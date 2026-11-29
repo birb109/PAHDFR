@@ -1,0 +1,562 @@
+from __future__ import annotations
+
+"""Algorithm 3: Provenance-Aware Temporal Reconstruction and Evidence Validation.
+
+Algorithm 3 reads preserved artifacts from Algorithm 1 and entity observations /
+clusters from Algorithm 2. It reconstructs candidate event timelines while
+keeping event time separate from archive capture and collection timestamps.
+
+The module is intentionally read-only with respect to the existing database.
+It does not modify Algorithm 1 or Algorithm 2 records.
+"""
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+import hashlib
+import json
+import math
+from pathlib import Path
+import sqlite3
+from typing import Any, Iterable, Mapping
+from src.hdfr.storage import ArtifactStorage
+
+
+ALGORITHM_VERSION = "1.0.0"
+
+
+@dataclass
+class ReconstructionResult:
+    """Results produced by one Algorithm 3 reconstruction run."""
+    algorithm2_run_id: str
+    timelines: list[dict[str, Any]] = field(default_factory=list)
+    unresolved_claims: list[dict[str, Any]] = field(default_factory=list)
+    validation_report: list[dict[str, Any]] = field(default_factory=list)
+    errors: list[dict[str, str]] = field(default_factory=list)
+    metadata: dict[str, Any] = field(default_factory=dict)
+
+
+# General helpers
+
+def _parse_datetime(value: Any) -> datetime | None:
+    """Parse ISO timestamps and common Wayback timestamp formats as UTC."""
+    if value is None or value == "":
+        return None
+    if isinstance(value, datetime):
+        parsed = value
+    elif isinstance(value, str):
+        raw = value.strip()
+        if not raw:
+            return None
+        if len(raw) == 14 and raw.isdigit():
+            parsed = datetime.strptime(raw, "%Y%m%d%H%M%S")
+        elif len(raw) == 8 and raw.isdigit():
+            parsed = datetime.strptime(raw, "%Y%m%d")
+        else:
+            if raw.endswith("Z"):
+                raw = raw[:-1] + "+00:00"
+            parsed = datetime.fromisoformat(raw)
+    else:
+        raise TypeError("timestamp must be a datetime, string, or None")
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc)
+
+def _iso(value: datetime | None) -> str | None:
+    if value is None:
+        return None
+    return value.isoformat().replace("+00:00", "Z")
+
+def _json_object(value: Any) -> dict[str, Any]:
+    """Decode a JSON object without allowing malformed data to stop a run."""
+    if isinstance(value, Mapping):
+        return dict(value)
+    if not value:
+        return {}
+    try:
+        decoded = json.loads(value)
+    except (TypeError, json.JSONDecodeError):
+        return {}
+    return dict(decoded) if isinstance(decoded, Mapping) else {}
+
+def _sha256_file(path_value: str | Path) -> str:
+    digest = hashlib.sha256()
+    with Path(path_value).open("rb") as file:
+        for chunk in iter(lambda: file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+def _safe_confidence(value: Any) -> float | None:
+    if value is None or value == "":
+        return None
+    try:
+        score = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(score) or not 0.0 <= score <= 1.0:
+        return None
+    return score
+
+def _event_description(attributes: Mapping[str, Any]) -> str:
+    """Use an explicit descriptive attribute when one was annotated."""
+    preferred_keys = (
+        "event_description", "description", "event", "title", "action"
+    )
+    for key in preferred_keys:
+        value = attributes.get(key)
+        if value is not None and str(value).strip():
+            return str(value).strip()
+    name = attributes.get("name")
+    if name is not None and str(name).strip():
+        return f"Observation of {str(name).strip()}"
+    return "Entity observation in an archived artifact"
+
+# Artifact provenance and integrity validation
+
+def validate_artifact(artifact: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate provenance fields and verify the stored content hash if possible.
+
+    A missing payload or hash is reported as unavailable, not as a successful
+    integrity check. The function never changes the artifact record.
+    """
+    artifact_id = str(artifact.get("artifact_id") or "")
+    required_fields = ("artifact_id", "source", "source_uri", "archive_uri")
+    missing_fields = [
+        name for name in required_fields
+        if not str(artifact.get(name) or "").strip()
+    ]
+    stored_hash = str(artifact.get("content_hash") or "").strip().lower()
+    storage_path = artifact.get("storage_path")
+    integrity_status = "unavailable"
+    calculated_hash = None
+    integrity_message = None
+    if stored_hash and storage_path:
+        path = Path(str(storage_path))
+        if path.is_file():
+            try:
+                calculated_hash = _sha256_file(path)
+                if calculated_hash == stored_hash:
+                    integrity_status = "verified"
+                else:
+                    integrity_status = "mismatch"
+                    integrity_message = "Stored content hash does not match the payload"
+            except OSError as exc:
+                integrity_status = "error"
+                integrity_message = str(exc)
+        else:
+            integrity_status = "missing_payload"
+            integrity_message = f"Stored payload does not exist: {path}"
+    elif not stored_hash:
+        integrity_message = "No content hash is recorded"
+    else:
+        integrity_message = "No storage path is recorded"
+    return {
+        "artifact_id": artifact_id,
+        "valid_provenance": len(missing_fields) == 0,
+        "missing_fields": missing_fields,
+        "integrity_status": integrity_status,
+        "stored_hash": stored_hash or None,
+        "calculated_hash": calculated_hash,
+        "message": integrity_message,
+    }
+
+
+# Evidence confidence
+
+def calculate_event_confidence(
+    artifacts: Iterable[Mapping[str, Any]],
+    validations: Iterable[Mapping[str, Any]],
+    *,
+    source_reliability: Mapping[str, float] | None = None,
+    weights: Mapping[str, float] | None = None,
+) -> float:
+    """Calculate a transparent heuristic confidence score in [0, 1].
+
+    Components: source reliability, metadata completeness, content integrity,
+    and cross-artifact temporal corroboration. Unknown source reliability uses
+    0.5 (neutral baseline); unavailable integrity is not treated as verified.
+    This is a heuristic score, not a calibrated probability.
+    """
+    artifact_rows = list(artifacts)
+    validation_rows = list(validations)
+    if not artifact_rows:
+        return 0.0
+    source_reliability = dict(source_reliability or {})
+    component_weights = {
+        "source": 0.25,
+        "metadata": 0.25,
+        "integrity": 0.25,
+        "temporal": 0.25,
+    }
+    if weights:
+        component_weights.update(weights)
+    for name, weight in component_weights.items():
+        try:
+            numeric_weight = float(weight)
+        except (TypeError, ValueError):
+            raise ValueError(f"Invalid confidence weight for {name!r}")
+        if not math.isfinite(numeric_weight) or numeric_weight < 0:
+            raise ValueError(f"Confidence weight for {name!r} must be non-negative")
+        component_weights[name] = numeric_weight
+    total_weight = sum(component_weights.values())
+    if total_weight <= 0:
+        raise ValueError("At least one confidence weight must be positive")
+    source_scores = []
+    metadata_scores = []
+    integrity_scores = []
+    event_dates = []
+    validation_by_id = {
+        str(item.get("artifact_id")): item for item in validation_rows
+    }
+    for artifact in artifact_rows:
+        source_name = str(artifact.get("source") or "")
+        source_score = _safe_confidence(source_reliability.get(source_name, 0.5))
+        source_scores.append(0.5 if source_score is None else source_score)
+        metadata_fields = (
+            "source", "source_uri", "archive_uri", "capture_time",
+            "publication_time", "event_time", "content_hash", "storage_path",
+        )
+        present = sum(
+            1 for name in metadata_fields
+            if str(artifact.get(name) or "").strip()
+        )
+        metadata_scores.append(present / len(metadata_fields))
+        validation = validation_by_id.get(str(artifact.get("artifact_id")), {})
+        integrity_status = validation.get("integrity_status")
+        if integrity_status == "verified":
+            integrity_scores.append(1.0)
+        elif integrity_status == "mismatch":
+            integrity_scores.append(0.0)
+        else:
+            integrity_scores.append(0.5)
+        parsed_event = _parse_datetime(artifact.get("event_time"))
+        if parsed_event is not None:
+            event_dates.append(parsed_event.date().isoformat())
+    source_component = sum(source_scores) / len(source_scores)
+    metadata_component = sum(metadata_scores) / len(metadata_scores)
+    integrity_component = sum(integrity_scores) / len(integrity_scores)
+
+    if len(artifact_rows) <= 1:
+        temporal_component = 0.5
+    elif event_dates and len(set(event_dates)) == 1:
+        temporal_component = 1.0
+    elif event_dates:
+        temporal_component = 0.0
+    else:
+        temporal_component = 0.5
+    components = {
+        "source": source_component,
+        "metadata": metadata_component,
+        "integrity": integrity_component,
+        "temporal": temporal_component,
+    }
+    weighted_sum = sum(
+        components[name] * component_weights[name]
+        for name in components
+    )
+    return round(weighted_sum / total_weight, 4)
+
+
+# Core temporal reconstruction
+
+def reconstruct_historical_timeline(
+    artifacts: Iterable[Mapping[str, Any]],
+    observations: Iterable[Mapping[str, Any]],
+    cluster_members: Iterable[Mapping[str, Any]],
+    *,
+    algorithm2_run_id: str,
+    minimum_evidence_confidence: float = 0.5,
+    source_reliability: Mapping[str, float] | None = None,
+    confidence_weights: Mapping[str, float] | None = None,
+) -> ReconstructionResult:
+    """Reconstruct candidate timelines from Algorithm 1/2 records.
+
+    `artifacts` are rows from the Algorithm 1 `artifacts` table.
+    `observations` are rows from `algorithm2_observations` for one run.
+    `cluster_members` are rows from `algorithm2_cluster_members` for one run.
+    Event dates are taken only from explicit event_time fields. Capture,
+    publication, and collection times are retained as separate metadata.
+    """
+    if not math.isfinite(minimum_evidence_confidence) or not 0 <= minimum_evidence_confidence <= 1:
+        raise ValueError("minimum_evidence_confidence must be between 0 and 1")
+    result = ReconstructionResult(algorithm2_run_id=str(algorithm2_run_id))
+    artifact_by_id: dict[str, dict[str, Any]] = {}
+    for row in artifacts:
+        artifact_id = str(row.get("artifact_id") or "").strip()
+        if not artifact_id:
+            result.errors.append({"record": "artifact", "error": "artifact_id is missing"})
+            continue
+        if artifact_id in artifact_by_id:
+            result.errors.append({"record": artifact_id, "error": "duplicate artifact_id; later row skipped"})
+            continue
+        artifact_by_id[artifact_id] = dict(row)
+    observation_by_id: dict[str, dict[str, Any]] = {}
+    for row in observations:
+        observation_id = str(row.get("observation_id") or "").strip()
+        if not observation_id:
+            result.errors.append({"record": "observation", "error": "observation_id is missing"})
+            continue
+        if observation_id in observation_by_id:
+            result.errors.append({"record": observation_id, "error": "duplicate observation_id; later row skipped"})
+            continue
+        observation_by_id[observation_id] = dict(row)
+    cluster_to_observations: dict[str, list[str]] = {}
+    observation_cluster: dict[str, str] = {}
+    for row in cluster_members:
+        cluster_id = str(row.get("cluster_id") or "").strip()
+        observation_id = str(row.get("observation_id") or "").strip()
+        artifact_id = str(row.get("artifact_id") or "").strip()
+        if not cluster_id or not observation_id:
+            result.errors.append({"record": "cluster_member", "error": "cluster_id or observation_id is missing"})
+            continue
+        if observation_id not in observation_by_id:
+            result.errors.append({"record": observation_id, "error": "cluster references an unknown observation"})
+            continue
+        if observation_id in observation_cluster and observation_cluster[observation_id] != cluster_id:
+            result.errors.append({"record": observation_id, "error": "observation belongs to multiple clusters; first cluster retained"})
+            continue
+        observation_cluster[observation_id] = cluster_id
+        cluster_to_observations.setdefault(cluster_id, [])
+        if observation_id not in cluster_to_observations[cluster_id]:
+            cluster_to_observations[cluster_id].append(observation_id)
+        observation_by_id[observation_id]["artifact_id"] = artifact_id or observation_by_id[observation_id].get("artifact_id")
+    timeline_by_cluster: dict[str, list[dict[str, Any]]] = {}
+    unresolved_by_cluster: dict[str, list[dict[str, Any]]] = {}
+    for cluster_id, observation_ids in cluster_to_observations.items():
+        candidate_events: dict[tuple[str, str], dict[str, Any]] = {}
+        for observation_id in observation_ids:
+            observation = observation_by_id[observation_id]
+            artifact_id = str(observation.get("artifact_id") or "")
+            artifact = artifact_by_id.get(artifact_id)
+            if artifact is None:
+                result.errors.append({
+                    "record": observation_id,
+                    "error": f"referenced Algorithm 1 artifact not found: {artifact_id}",
+                })
+                continue
+            attributes = _json_object(observation.get("attributes_json"))
+            event_time_value = observation.get("event_time")
+            if event_time_value in (None, ""):
+                event_time_value = artifact.get("event_time")
+            event_time_end_value = observation.get("event_time_end")
+            try:
+                event_start = _parse_datetime(event_time_value)
+                event_end = _parse_datetime(event_time_end_value)
+                capture_time = _parse_datetime(artifact.get("capture_time"))
+                publication_time = _parse_datetime(artifact.get("publication_time"))
+                collection_time = _parse_datetime(artifact.get("collection_time"))
+            except (TypeError, ValueError, OverflowError) as exc:
+                result.errors.append({"record": observation_id, "error": f"invalid timestamp: {exc}"})
+                event_start = None
+                event_end = None
+                capture_time = _parse_datetime(artifact.get("capture_time"))
+                publication_time = _parse_datetime(artifact.get("publication_time"))
+                collection_time = _parse_datetime(artifact.get("collection_time"))
+            if event_start is not None and event_end is not None and event_end < event_start:
+                result.errors.append({"record": observation_id, "error": "event_time_end precedes event_time"})
+                event_start = None
+                event_end = None
+            description = _event_description(attributes)
+            validation = validate_artifact(artifact)
+            result.validation_report.append(validation)
+            extraction_confidence = _safe_confidence(observation.get("extraction_confidence"))
+            artifact_confidence = _safe_confidence(artifact.get("evidence_confidence"))
+            base_confidence = extraction_confidence
+            if base_confidence is None: base_confidence = artifact_confidence
+            if event_start is None:
+                claim = {
+                    "claim_id": f"{cluster_id}:{observation_id}",
+                    "entity_cluster_id": cluster_id,
+                    "observation_id": observation_id,
+                    "artifact_id": artifact_id,
+                    "event_description": description,
+                    "event_time": None,
+                    "event_time_end": _iso(event_end),
+                    "temporal_status": "unavailable",
+                    "reason": (
+                        "No explicit event date is available. Archive capture, "
+                        "publication, and collection timestamps were not substituted."
+                    ),
+                    "capture_time": _iso(capture_time),
+                    "publication_time": _iso(publication_time),
+                    "collection_time": _iso(collection_time),
+                    "evidence_confidence": base_confidence,
+                    "provenance": {
+                        "source": artifact.get("source"),
+                        "source_uri": artifact.get("source_uri"),
+                        "archive_uri": artifact.get("archive_uri"),
+                        "content_hash": artifact.get("content_hash"),
+                    },
+                }
+                unresolved_by_cluster.setdefault(cluster_id, []).append(claim)
+                continue
+            event_key = (event_start.isoformat(), description.casefold())
+            if event_key not in candidate_events:
+                candidate_events[event_key] = {
+                    "event_id": f"{cluster_id}:event-{len(candidate_events) + 1}",
+                    "entity_cluster_id": cluster_id,
+                    "event_description": description,
+                    "event_time": _iso(event_start),
+                    "event_time_end": _iso(event_end),
+                    "temporal_status": "supported",
+                    "supporting_artifacts": [],
+                    "supporting_observations": [],
+                    "_artifact_rows": [],
+                    "_base_confidences": [],
+                }
+            event = candidate_events[event_key]
+            if artifact_id not in event["supporting_artifacts"]:
+                event["supporting_artifacts"].append(artifact_id)
+                event["_artifact_rows"].append(artifact)
+            event["supporting_observations"].append(observation_id)
+            if base_confidence is not None:
+                event["_base_confidences"].append(base_confidence)
+            if event_end is not None:
+                existing_end = _parse_datetime(event.get("event_time_end"))
+                if existing_end is None or event_end > existing_end:
+                    event["event_time_end"] = _iso(event_end)
+        descriptions_to_dates: dict[str, set[str]] = {}
+        for candidate in candidate_events.values():
+            descriptions_to_dates.setdefault(
+                candidate["event_description"].casefold(), set()
+            ).add(str(candidate["event_time"]))
+        conflicting_descriptions = {
+            description for description, dates in descriptions_to_dates.items()
+            if len(dates) > 1
+        }
+        for event in candidate_events.values():
+            if event["event_description"].casefold() in conflicting_descriptions:
+                event["temporal_status"] = "conflicting"
+                event["review_reason"] = (
+                    "Supporting observations provide different event dates "
+                    "for the same event description"
+                )
+            event_artifacts = event.pop("_artifact_rows")
+            base_confidences = event.pop("_base_confidences")
+            validations = [
+                item for item in result.validation_report
+                if item.get("artifact_id") in event["supporting_artifacts"]
+            ]
+            confidence = calculate_event_confidence(
+                event_artifacts,
+                validations,
+                source_reliability=source_reliability,
+                weights=confidence_weights,
+            )
+            if base_confidences:
+                confidence = round((confidence + (sum(base_confidences) / len(base_confidences))) / 2, 4)
+            event["evidence_confidence"] = confidence
+            event["confidence_components"] = {
+                "heuristic_score": confidence,
+                "interpretation": "heuristic, not a calibrated probability",
+            }
+            if confidence < minimum_evidence_confidence:
+                event["temporal_status"] = "uncertain"
+                event["review_reason"] = "Evidence confidence is below the configured threshold"
+            event["provenance"] = [
+                {
+                    "artifact_id": artifact["artifact_id"],
+                    "source": artifact.get("source"),
+                    "source_uri": artifact.get("source_uri"),
+                    "archive_uri": artifact.get("archive_uri"),
+                    "capture_time": artifact.get("capture_time"),
+                    "publication_time": artifact.get("publication_time"),
+                    "collection_time": artifact.get("collection_time"),
+                    "content_hash": artifact.get("content_hash"),
+                }
+                for artifact in event_artifacts
+            ]
+            timeline_by_cluster.setdefault(cluster_id, []).append(event)
+    for cluster_id, events in timeline_by_cluster.items():
+        events.sort(key=lambda item: (item.get("event_time") or "", item.get("event_id") or ""))
+        result.timelines.append({"entity_cluster_id": cluster_id, "events": events})
+    for cluster_id, claims in unresolved_by_cluster.items():
+        result.unresolved_claims.extend(claims)
+    result.metadata = {
+        "algorithm": "Algorithm 3: Provenance-Aware Temporal Reconstruction and Evidence Validation",
+        "algorithm_version": ALGORITHM_VERSION,
+        "algorithm2_run_id": str(algorithm2_run_id),
+        "minimum_evidence_confidence": minimum_evidence_confidence,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "temporal_rule": "Archive capture time does not imply event time",
+    }
+    return result
+
+
+# SQLite integration with Algorithm 1 and Algorithm 2
+
+class Algorithm3Pipeline:
+    """Read Algorithm 1/2 records and run the Algorithm 3 reconstruction."""
+
+    def __init__(self, database_path: str | Path = "data/hdfr.db") -> None:
+        self.database_path = Path(database_path)
+        self.storage = ArtifactStorage(str(self.database_path))
+
+    def _connect(self) -> sqlite3.Connection:
+        connection = sqlite3.connect(self.database_path, timeout=30)
+        connection.row_factory = sqlite3.Row
+        return connection
+
+    def available_algorithm2_runs(self) -> list[dict[str, Any]]:
+        """List Algorithm 2 runs that can be used as reconstruction inputs."""
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT * FROM algorithm2_runs ORDER BY created_at DESC"
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def run(
+        self,
+        algorithm2_run_id: str,
+        *,
+        minimum_evidence_confidence: float = 0.5,
+        source_reliability: Mapping[str, float] | None = None,
+        confidence_weights: Mapping[str, float] | None = None,
+    ) -> ReconstructionResult:
+        """Run reconstruction for one existing Algorithm 2 execution."""
+        run_id = str(algorithm2_run_id).strip()
+        if not run_id:
+            raise ValueError("algorithm2_run_id is required")
+        with self._connect() as connection:
+            run_row = connection.execute(
+                "SELECT run_id FROM algorithm2_runs WHERE run_id = ?", (run_id,)
+            ).fetchone()
+            if run_row is None:
+                raise ValueError(f"Algorithm 2 run was not found: {run_id}")
+            observation_rows = connection.execute(
+                """SELECT run_id, observation_id, artifact_id, entity_type,
+                          attributes_json, event_time, event_time_end,
+                          extraction_confidence
+                   FROM algorithm2_observations
+                   WHERE run_id = ? ORDER BY observation_id""",
+                (run_id,),
+            ).fetchall()
+            cluster_rows = connection.execute(
+                """SELECT run_id, cluster_id, observation_id, artifact_id
+                   FROM algorithm2_cluster_members
+                   WHERE run_id = ? ORDER BY cluster_id, observation_id""",
+                (run_id,),
+            ).fetchall()
+        artifact_ids = sorted({str(row["artifact_id"]) for row in cluster_rows})
+        all_artifacts = {
+            str(row["artifact_id"]): row for row in self.storage.get_artifacts()
+        }
+        artifacts = [all_artifacts[item] for item in artifact_ids if item in all_artifacts]
+        missing_artifacts = [item for item in artifact_ids if item not in all_artifacts]
+        result = reconstruct_historical_timeline(
+            artifacts,
+            [dict(row) for row in observation_rows],
+            [dict(row) for row in cluster_rows],
+            algorithm2_run_id=run_id,
+            minimum_evidence_confidence=minimum_evidence_confidence,
+            source_reliability=source_reliability,
+            confidence_weights=confidence_weights,
+        )
+        for artifact_id in missing_artifacts:
+            result.errors.append({
+                "record": artifact_id,
+                "error": "Algorithm 2 cluster references an artifact missing from Algorithm 1 storage",
+            })
+        result.metadata["artifact_count"] = len(artifacts)
+        result.metadata["observation_count"] = len(observation_rows)
+        result.metadata["cluster_count"] = len({row["cluster_id"] for row in cluster_rows})
+        return result
