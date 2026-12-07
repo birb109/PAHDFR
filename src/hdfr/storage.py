@@ -18,6 +18,12 @@ class ArtifactStorage:
         "warc_length": "INTEGER",
         "warc_record_id": "TEXT",
     }
+    
+    RUN_EXTRA_COLUMNS = {
+        "selected_count": "INTEGER",
+        "sampling_limit": "INTEGER",
+        "sampling_method": "TEXT",
+    }
 
     def __init__(self, database_path: str = "data/hdfr.db"):
         self.database_path = Path(database_path)
@@ -90,6 +96,19 @@ class ArtifactStorage:
                     connection.execute(
                         f"ALTER TABLE artifacts ADD COLUMN {column} {sql_type}"
                     )
+            
+            # Migrate collection_runs without deleting existing run records.
+            existing_run_columns = {
+                row["name"]
+                for row in connection.execute(
+                    "PRAGMA table_info(collection_runs)")
+            }
+            for column, sql_type in self.RUN_EXTRA_COLUMNS.items():
+                if column not in existing_run_columns:
+                    connection.execute(
+                        f"ALTER TABLE collection_runs "
+                        f"ADD COLUMN {column} {sql_type}"
+                    )
 
     def save_artifact(self, metadata: dict[str, Any]):
         fields = [
@@ -130,13 +149,26 @@ class ArtifactStorage:
         with self.connect() as connection:
             cursor = connection.execute("""
                 INSERT INTO collection_runs (
-                    target_url, started_at, finished_at,
-                    discovered_count, collected_count, failed_count
-                ) VALUES (?, ?, ?, ?, ?, ?)
+                    target_url,
+                    started_at,
+                    finished_at,
+                    discovered_count,
+                    selected_count,
+                    sampling_limit,
+                    sampling_method,
+                    collected_count,
+                    failed_count
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
-                result.get("target_url"), result.get("started_at"),
-                result.get("finished_at"), result.get("discovered_count", 0),
-                result.get("collected_count", 0), result.get("failed_count", 0),
+                result.get("target_url"),
+                result.get("started_at"),
+                result.get("finished_at"),
+                result.get("discovered_count", 0),
+                result.get("selected_count", 0),
+                result.get("sampling_limit"),
+                result.get("sampling_method"),
+                result.get("collected_count", 0),
+                result.get("failed_count", 0),
             ))
             return cursor.lastrowid
 

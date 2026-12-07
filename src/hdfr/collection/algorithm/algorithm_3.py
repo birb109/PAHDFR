@@ -162,6 +162,7 @@ def validate_artifact(artifact: Mapping[str, Any]) -> dict[str, Any]:
 
 # Evidence confidence
 
+
 def calculate_event_confidence(
     artifacts: Iterable[Mapping[str, Any]],
     validations: Iterable[Mapping[str, Any]],
@@ -171,90 +172,171 @@ def calculate_event_confidence(
 ) -> float:
     """Calculate a transparent heuristic confidence score in [0, 1].
 
-    Components: source reliability, metadata completeness, content integrity,
-    and cross-artifact temporal corroboration. Unknown source reliability uses
-    0.5 (neutral baseline); unavailable integrity is not treated as verified.
-    This is a heuristic score, not a calibrated probability.
+    Components:
+    - source reliability
+    - provenance metadata completeness
+    - content integrity
+    - event-time corroboration
+
+    Missing event time is treated as unavailable evidence, not as
+    neutral temporal corroboration.
+
+    This score is a heuristic, not a calibrated probability.
     """
     artifact_rows = list(artifacts)
     validation_rows = list(validations)
+
     if not artifact_rows:
         return 0.0
+
     source_reliability = dict(source_reliability or {})
+
     component_weights = {
         "source": 0.25,
         "metadata": 0.25,
         "integrity": 0.25,
         "temporal": 0.25,
     }
+
     if weights:
         component_weights.update(weights)
+
     for name, weight in component_weights.items():
         try:
             numeric_weight = float(weight)
         except (TypeError, ValueError):
-            raise ValueError(f"Invalid confidence weight for {name!r}")
+            raise ValueError(
+                f"Invalid confidence weight for {name!r}"
+            )
+
         if not math.isfinite(numeric_weight) or numeric_weight < 0:
-            raise ValueError(f"Confidence weight for {name!r} must be non-negative")
+            raise ValueError(
+                f"Confidence weight for {name!r} must be non-negative"
+            )
+
         component_weights[name] = numeric_weight
+
     total_weight = sum(component_weights.values())
+
     if total_weight <= 0:
-        raise ValueError("At least one confidence weight must be positive")
+        raise ValueError(
+            "At least one confidence weight must be positive"
+        )
+
     source_scores = []
     metadata_scores = []
     integrity_scores = []
     event_dates = []
+
     validation_by_id = {
-        str(item.get("artifact_id")): item for item in validation_rows
+        str(item.get("artifact_id")): item
+        for item in validation_rows
     }
+
+    # These fields describe provenance and artifact traceability.
+    # Publication time and event time are optional temporal evidence,
+    # so their absence must not reduce provenance completeness.
+    metadata_fields = (
+        "source",
+        "source_uri",
+        "archive_uri",
+        "capture_time",
+        "content_hash",
+        "storage_path",
+    )
+
     for artifact in artifact_rows:
         source_name = str(artifact.get("source") or "")
-        source_score = _safe_confidence(source_reliability.get(source_name, 0.5))
-        source_scores.append(0.5 if source_score is None else source_score)
-        metadata_fields = (
-            "source", "source_uri", "archive_uri", "capture_time",
-            "publication_time", "event_time", "content_hash", "storage_path",
+
+        source_score = _safe_confidence(
+            source_reliability.get(source_name, 0.5)
         )
+
+        source_scores.append(
+            0.5 if source_score is None else source_score
+        )
+
         present = sum(
-            1 for name in metadata_fields
-            if str(artifact.get(name) or "").strip()
+            1
+            for field_name in metadata_fields
+            if str(artifact.get(field_name) or "").strip()
         )
-        metadata_scores.append(present / len(metadata_fields))
-        validation = validation_by_id.get(str(artifact.get("artifact_id")), {})
+
+        metadata_scores.append(
+            present / len(metadata_fields)
+        )
+
+        validation = validation_by_id.get(
+            str(artifact.get("artifact_id")),
+            {},
+        )
+
         integrity_status = validation.get("integrity_status")
+
         if integrity_status == "verified":
             integrity_scores.append(1.0)
         elif integrity_status == "mismatch":
             integrity_scores.append(0.0)
         else:
             integrity_scores.append(0.5)
-        parsed_event = _parse_datetime(artifact.get("event_time"))
+
+        parsed_event = _parse_datetime(
+            artifact.get("event_time")
+        )
+
         if parsed_event is not None:
             event_dates.append(parsed_event.date().isoformat())
-    source_component = sum(source_scores) / len(source_scores)
-    metadata_component = sum(metadata_scores) / len(metadata_scores)
-    integrity_component = sum(integrity_scores) / len(integrity_scores)
 
+    source_component = (
+        sum(source_scores) / len(source_scores)
+    )
+
+    metadata_component = (
+        sum(metadata_scores) / len(metadata_scores)
+    )
+
+    integrity_component = (
+        sum(integrity_scores) / len(integrity_scores)
+    )
+
+    # Temporal corroboration is only assessed when event-time
+    # evidence is available for every artifact in the group.
     if len(artifact_rows) <= 1:
         temporal_component = 0.5
-    elif event_dates and len(set(event_dates)) == 1:
+    elif len(event_dates) != len(artifact_rows):
+        temporal_component = None
+    elif len(set(event_dates)) == 1:
         temporal_component = 1.0
-    elif event_dates:
-        temporal_component = 0.0
     else:
-        temporal_component = 0.5
+        temporal_component = 0.0
+
     components = {
         "source": source_component,
         "metadata": metadata_component,
         "integrity": integrity_component,
-        "temporal": temporal_component,
     }
+
+    effective_weight = sum(
+        component_weights[name]
+        for name in components
+    )
+
     weighted_sum = sum(
         components[name] * component_weights[name]
         for name in components
     )
-    return round(weighted_sum / total_weight, 4)
 
+    # Exclude temporal evidence from the denominator when unavailable.
+    if temporal_component is not None:
+        weighted_sum += (
+            temporal_component * component_weights["temporal"]
+        )
+        effective_weight += component_weights["temporal"]
+
+    if effective_weight <= 0:
+        return 0.0
+
+    return round(weighted_sum / effective_weight, 4)
 
 # Core temporal reconstruction
 
@@ -320,6 +402,7 @@ def reconstruct_historical_timeline(
             cluster_to_observations[cluster_id].append(observation_id)
         observation_by_id[observation_id]["artifact_id"] = artifact_id or observation_by_id[observation_id].get("artifact_id")
     timeline_by_cluster: dict[str, list[dict[str, Any]]] = {}
+    observation_timeline_by_cluster: dict[str, list[dict[str, Any]]] = {}
     unresolved_by_cluster: dict[str, list[dict[str, Any]]] = {}
     for cluster_id, observation_ids in cluster_to_observations.items():
         candidate_events: dict[tuple[str, str], dict[str, Any]] = {}
@@ -341,23 +424,99 @@ def reconstruct_historical_timeline(
             try:
                 event_start = _parse_datetime(event_time_value)
                 event_end = _parse_datetime(event_time_end_value)
-                capture_time = _parse_datetime(artifact.get("capture_time"))
-                publication_time = _parse_datetime(artifact.get("publication_time"))
-                collection_time = _parse_datetime(artifact.get("collection_time"))
+
+                capture_time = _parse_datetime(
+                    artifact.get("capture_time")
+                )
+
+                publication_time_value = (
+                    attributes.get("publication_time")
+                    or artifact.get("publication_time")
+                )
+                publication_time = _parse_datetime(
+                    publication_time_value
+                )
+
+                modification_time_value = (
+                    attributes.get("modification_time")
+                    or artifact.get("modification_time")
+                )
+                modification_time = _parse_datetime(
+                    modification_time_value
+                )
+
+                collection_time = _parse_datetime(
+                    artifact.get("collection_time")
+                )
             except (TypeError, ValueError, OverflowError) as exc:
-                result.errors.append({"record": observation_id, "error": f"invalid timestamp: {exc}"})
+                result.errors.append({
+                    "record": observation_id,
+                    "error": f"invalid timestamp: {exc}",
+                })
+
                 event_start = None
                 event_end = None
-                capture_time = _parse_datetime(artifact.get("capture_time"))
-                publication_time = _parse_datetime(artifact.get("publication_time"))
-                collection_time = _parse_datetime(artifact.get("collection_time"))
+
+                capture_time = _parse_datetime(
+                    artifact.get("capture_time")
+                )
+
+                publication_time = _parse_datetime(
+                    attributes.get("publication_time")
+                    or artifact.get("publication_time")
+                )
+
+                modification_time = _parse_datetime(
+                    attributes.get("modification_time")
+                    or artifact.get("modification_time")
+                )
+
+                collection_time = _parse_datetime(
+                    artifact.get("collection_time")
+                )
             if event_start is not None and event_end is not None and event_end < event_start:
                 result.errors.append({"record": observation_id, "error": "event_time_end precedes event_time"})
                 event_start = None
                 event_end = None
             description = _event_description(attributes)
+
             validation = validate_artifact(artifact)
             result.validation_report.append(validation)
+
+            # Preserve every historical observation separately from event time.
+            observation_record = {
+                "observation_id": observation_id,
+                "artifact_id": artifact_id,
+                "entity_type": observation.get("entity_type"),
+                "entity_name": attributes.get("name"),
+                "description": description,
+                "capture_time": _iso(capture_time),
+                "publication_time": _iso(publication_time),
+                "modification_time": _iso(modification_time),
+                "collection_time": _iso(collection_time),
+                "event_time": _iso(_parse_datetime(
+                    event_time_value
+                )),
+                "temporal_basis": (
+                    "event_time"
+                    if event_start is not None
+                    else "archive_capture_time"
+                ),
+                "integrity_status": validation["integrity_status"],
+                "extraction_confidence": _safe_confidence(
+                    observation.get("extraction_confidence")
+                ),
+                "provenance": {
+                    "source": artifact.get("source"),
+                    "source_uri": artifact.get("source_uri"),
+                    "archive_uri": artifact.get("archive_uri"),
+                    "content_hash": artifact.get("content_hash"),
+                },
+            }
+
+            observation_timeline_by_cluster.setdefault(
+                cluster_id, []
+            ).append(observation_record)
             extraction_confidence = _safe_confidence(observation.get("extraction_confidence"))
             artifact_confidence = _safe_confidence(artifact.get("evidence_confidence"))
             base_confidence = extraction_confidence
@@ -378,6 +537,7 @@ def reconstruct_historical_timeline(
                     ),
                     "capture_time": _iso(capture_time),
                     "publication_time": _iso(publication_time),
+                    "modification_time": _iso(modification_time),
                     "collection_time": _iso(collection_time),
                     "evidence_confidence": base_confidence,
                     "provenance": {
@@ -466,9 +626,38 @@ def reconstruct_historical_timeline(
                 for artifact in event_artifacts
             ]
             timeline_by_cluster.setdefault(cluster_id, []).append(event)
-    for cluster_id, events in timeline_by_cluster.items():
-        events.sort(key=lambda item: (item.get("event_time") or "", item.get("event_id") or ""))
-        result.timelines.append({"entity_cluster_id": cluster_id, "events": events})
+    # Combine historical observations and reconstructed events.
+    all_cluster_ids = set(observation_timeline_by_cluster)
+    all_cluster_ids.update(timeline_by_cluster)
+
+    for cluster_id in sorted(all_cluster_ids):
+        observations_for_cluster = observation_timeline_by_cluster.get(
+            cluster_id, []
+        )
+
+        events_for_cluster = timeline_by_cluster.get(
+            cluster_id, []
+        )
+
+        observations_for_cluster.sort(
+            key=lambda item: (
+                item.get("capture_time") or "",
+                item.get("observation_id") or "",
+            )
+        )
+
+        events_for_cluster.sort(
+            key=lambda item: (
+                item.get("event_time") or "",
+                item.get("event_id") or "",
+            )
+        )
+
+        result.timelines.append({
+            "entity_cluster_id": cluster_id,
+            "observations": observations_for_cluster,
+            "events": events_for_cluster,
+        })
     for cluster_id, claims in unresolved_by_cluster.items():
         result.unresolved_claims.extend(claims)
     result.metadata = {

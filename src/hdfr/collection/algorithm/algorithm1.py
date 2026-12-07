@@ -39,6 +39,48 @@ REQUEST_TIMEOUT = 30
 MAX_RETRIES = 3
 MAX_WARC_RECORD_BYTES = 100_000_000
 USER_AGENT = "PAHDFR-Historical-Artifact-Collector/1.1"
+DEFAULT_MAX_SNAPSHOTS = 20
+
+def select_temporally_distributed_artifacts(
+    artifacts: list[dict[str, Any]],
+    max_artifacts: int = DEFAULT_MAX_SNAPSHOTS,
+) -> list[dict[str, Any]]:
+    """
+    Select artifacts systematically across the chronological timeline.
+
+    All discovered artifacts are preserved. This function only determines
+    which artifacts will be retrieved and stored.
+    """
+    if max_artifacts < 1:
+        raise ValueError("max_artifacts must be greater than 0.")
+
+    if len(artifacts) <= max_artifacts:
+        return list(artifacts)
+
+    sorted_artifacts = sorted(
+        artifacts,
+        key=lambda item: (
+            str(item.get("capture_time") or ""),
+            str(item.get("source") or ""),
+            str(item.get("archive_uri") or ""),
+        ),
+    )
+
+    if max_artifacts == 1:
+        middle_index = len(sorted_artifacts) // 2
+        return [sorted_artifacts[middle_index]]
+
+    total = len(sorted_artifacts)
+
+    selected_indexes = [
+        (i * (total - 1)) // (max_artifacts - 1)
+        for i in range(max_artifacts)
+    ]
+
+    return [
+        sorted_artifacts[index]
+        for index in selected_indexes
+    ]
 
 logger = logging.getLogger(__name__)
 
@@ -65,8 +107,8 @@ def calculate_sha256(content: bytes) -> str:
     return hashlib.sha256(content).hexdigest()
 
 
-def create_artifact_id(source_uri: str, content_hash: str) -> str:
-    raw_value = f"{source_uri}:{content_hash}"
+def create_artifact_id(source_uri: str, content_hash: str, capture_time: str, archive_uri: str,) -> str:
+    raw_value = (f"{source_uri}:"f"{capture_time}:"f"{archive_uri}:"f"{content_hash}")
     return hashlib.sha256(raw_value.encode("utf-8")).hexdigest()
 
 
@@ -569,7 +611,7 @@ class HistoricalArtifactCollector:
 
             content_hash = calculate_sha256(content)
             source_uri = artifact["source_uri"]
-            artifact_id = create_artifact_id(source_uri, content_hash)
+            artifact_id = create_artifact_id(source_uri=source_uri, content_hash=content_hash, capture_time=artifact.get("capture_time") or "", archive_uri=artifact.get("archive_uri") or "",)
             artifact_dir = self.storage_dir / artifact_id
             artifact_dir.mkdir(parents=True, exist_ok=True)
 
@@ -618,6 +660,7 @@ class HistoricalArtifactCollector:
 
     # -------------------------- Orchestration -----------------------
 
+    
     def run(
         self,
         target_url: str,
@@ -628,17 +671,23 @@ class HistoricalArtifactCollector:
         crawl_site: bool = False,
         max_crawl_pages: int = 25,
         crawl_depth: int = 2,
+        max_snapshots: int = DEFAULT_MAX_SNAPSHOTS,
     ) -> dict[str, Any]:
         target_url = validate_url(target_url)
         validate_date(from_date, "from_date")
         validate_date(to_date, "to_date")
+
         if from_date and to_date and from_date > to_date:
             raise ValueError("from_date cannot be later than to_date")
+
+        if max_snapshots < 1:
+            raise ValueError("max_snapshots must be greater than 0.")
 
         if sources is None:
             sources = ["wayback", "common_crawl"]
         if not sources:
             raise ValueError("At least one archival source must be selected")
+
         invalid_sources = set(sources) - {"wayback", "common_crawl"}
         if invalid_sources:
             raise ValueError(f"Unsupported sources: {sorted(invalid_sources)}")
@@ -658,36 +707,55 @@ class HistoricalArtifactCollector:
 
         for page_url in target_urls:
             if "wayback" in sources:
-                discovered.extend(self.discover_wayback(page_url, from_date, to_date))
+                discovered.extend(
+                    self.discover_wayback(page_url, from_date, to_date)
+                )
             if "common_crawl" in sources:
-                discovered.extend(self.discover_common_crawl(page_url, common_crawl_index))
+                discovered.extend(
+                    self.discover_common_crawl(page_url, common_crawl_index)
+                )
 
         # Remove duplicate source/capture/location records before downloading.
         unique_discovered = []
         seen = set()
+
         for item in discovered:
             key = (
-                item.get("source"), item.get("source_uri"),
-                item.get("capture_time"), item.get("archive_uri"),
-                item.get("filename"), item.get("offset"),
+                item.get("source"),
+                item.get("source_uri"),
+                item.get("capture_time"),
+                item.get("archive_uri"),
+                item.get("filename"),
+                item.get("offset"),
             )
             if key not in seen:
                 seen.add(key)
                 unique_discovered.append(item)
 
-        for artifact in unique_discovered:
+        # Select a limited number of artifacts across the chronological timeline.
+        selected_artifacts = select_temporally_distributed_artifacts(
+            unique_discovered,
+            max_snapshots,
+        )
+
+        # Retrieve only selected artifacts instead of downloading all discoveries.
+        for artifact in selected_artifacts:
             if artifact["source"] == "wayback":
                 content = self.retrieve_wayback(artifact)
             else:
                 content = self.retrieve_common_crawl(artifact)
+
             if content is None:
                 continue
+
             metadata = self.store_artifact(artifact, content)
             if metadata is not None:
                 collected.append(metadata)
+
             time.sleep(0.1)
 
         finished_at = get_current_time()
+
         result = {
             "algorithm": "Algorithm 1: Historical Artifact Discovery and Collection",
             "target_url": target_url,
@@ -697,6 +765,9 @@ class HistoricalArtifactCollector:
             "started_at": started_at,
             "finished_at": finished_at,
             "discovered_count": len(unique_discovered),
+            "selected_count": len(selected_artifacts),
+            "sampling_limit": max_snapshots,
+            "sampling_method": "systematic_temporal_sampling",
             "collected_count": len(collected),
             "failed_count": len(self.errors),
             "discovery_error_count": sum(e["stage"] == "discovery" for e in self.errors),
@@ -705,5 +776,7 @@ class HistoricalArtifactCollector:
             "artifacts": collected,
             "errors": self.errors,
         }
+
         self.storage.save_run(result)
         return result
+

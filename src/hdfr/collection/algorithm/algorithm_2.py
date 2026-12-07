@@ -13,7 +13,7 @@ import math
 import re
 import unicodedata
 from typing import Any, Iterable, Mapping
-
+from urllib.parse import quote, unquote, urldefrag, urlparse, urlunparse
 
 @dataclass(frozen=True)
 class Provenance:
@@ -35,8 +35,6 @@ class EntityObservation:
     entity_type: str
     attributes: Mapping[str, Any]
     provenance: Provenance
-    # Optional interval/date inferred from the page's content; this is not the
-    # same as the archive's capture timestamp.
     event_time: datetime | str | None = None
     event_time_end: datetime | str | None = None
     extraction_confidence: float = 1.0
@@ -69,9 +67,101 @@ def _parse_time(value: datetime | str | None) -> datetime | None:
 def _normalize(value: Any) -> str | None:
     if value is None:
         return None
-    text = unicodedata.normalize("NFKC", str(value)).casefold().strip()
+    text = unicodedata.normalize("NFKC", str(value),).casefold().strip()
     text = re.sub(r"\s+", " ", text)
     return text or None
+
+
+def _normalize_url(value: Any) -> str | None:
+    """Normalize URLs for stable linked-entity identification."""
+    if value is None:
+        return None
+    raw = str(value).strip()
+    if not raw:
+        return None
+    raw = urldefrag(raw)[0]
+    parsed = urlparse(raw)
+    if not parsed.scheme or not parsed.hostname:
+        return None
+    scheme = parsed.scheme.casefold()
+    hostname = parsed.hostname.casefold()
+    netloc = hostname
+    try:
+        port = parsed.port
+    except ValueError:
+        return None
+    if port is not None:
+        if not (
+            (scheme == "http" and port == 80)
+            or (scheme == "https" and port == 443)
+        ):
+            netloc = f"{hostname}:{port}"
+    path = quote(unquote(parsed.path), safe="/:@!$&'()*+,;=-._~%",)
+    return urlunparse((scheme, netloc, path, "", "", "",))
+
+
+
+def _build_candidate_pairs(
+    valid: list[
+        tuple[
+            EntityObservation,
+            datetime | None,
+            datetime | None,
+            datetime | None,
+            None,
+        ]
+    ],
+) -> list[tuple[int, int]]:
+    """Generate candidate pairs using entity-type and URL blocking.
+
+    Heading observations are excluded because they usually represent
+    section titles rather than independently identifiable entities.
+
+    Linked entities are compared only when they share the same URL.
+
+    Other entity types retain the original all-pairs comparison.
+    """
+    groups: dict[str, list[int]] = {}
+    for index, entry in enumerate(valid):
+        observation = entry[0]
+        entity_type = _normalize(observation.entity_type)
+        if entity_type is None or entity_type == "heading":
+            continue
+        groups.setdefault(entity_type, []).append(index)
+    candidate_pairs: list[tuple[int, int]] = []
+    for entity_type, indexes in groups.items():
+        if entity_type == "linked_entity":
+            url_groups: dict[str, list[int]] = {}
+            for index in indexes:
+                observation = valid[index][0]
+                url = _normalize_url(
+                    observation.attributes.get("url")
+                )
+                if url is None:
+                    continue
+                url_groups.setdefault(url, []).append(index)
+            for url_indexes in url_groups.values():
+                for position in range(len(url_indexes)):
+                    for next_position in range(
+                        position + 1,
+                        len(url_indexes),
+                    ):
+                        candidate_pairs.append((
+                            url_indexes[position],
+                            url_indexes[next_position],
+                        ))
+        else:
+            for position in range(len(indexes)):
+                for next_position in range(
+                    position + 1,
+                    len(indexes),
+                ):
+                    candidate_pairs.append((
+                        indexes[position],
+                        indexes[next_position],
+                    ))
+    candidate_pairs.sort()
+    return candidate_pairs
 
 
 def _similarity(left: Any, right: Any) -> float | None:
@@ -129,12 +219,10 @@ def correlate_archived_entities(
         raise ValueError("threshold must be finite and between 0 and 1")
     if not math.isfinite(half_life_days) or half_life_days <= 0:
         raise ValueError("half_life_days must be finite and greater than zero")
-
     errors: list[dict[str, str]] = []
     valid: list[tuple[EntityObservation, datetime | None, datetime | None,
                       datetime | None, datetime | None]] = []
     seen: set[str] = set()
-
     for index, item in enumerate(observations):
         try:
             if not isinstance(item, EntityObservation):
@@ -143,9 +231,9 @@ def correlate_archived_entities(
             if not oid:
                 raise ValueError("observation_id is required")
             if oid in seen:
-                errors.append({"observation_id": oid, "error": "duplicate ID; skipped"})
+                errors.append({"observation_id": oid, "error": "duplicate ID; skipped",})
                 continue
-            if not str(item.entity_type).strip() or not isinstance(item.attributes, Mapping):
+            if (not str(item.entity_type).strip() or not isinstance(item.attributes, Mapping)):
                 raise ValueError("entity_type and mapping attributes are required")
             if not isinstance(item.provenance, Provenance):
                 raise ValueError("provenance is required")
@@ -154,13 +242,12 @@ def correlate_archived_entities(
             if missing:
                 raise ValueError("missing provenance fields: " + ", ".join(missing))
             confidence = float(item.extraction_confidence)
-            if not math.isfinite(confidence) or not 0 <= confidence <= 1:
+            if (not math.isfinite(confidence) or not 0 <= confidence <= 1):
                 raise ValueError("extraction_confidence must be between 0 and 1")
-
             capture = _parse_time(item.provenance.capture_timestamp)
             event = _parse_time(item.event_time)
             event_end = _parse_time(item.event_time_end)
-            if event is not None and event_end is not None and event_end < event:
+            if (event is not None and event_end is not None and event_end < event):
                 raise ValueError("event_time_end precedes event_time")
             seen.add(oid)
             valid.append((item, capture, event, event_end, None))
@@ -172,59 +259,95 @@ def correlate_archived_entities(
     pair_evidence: list[dict[str, Any]] = []
     accepted: list[tuple[str, str]] = []
 
-    for i, (a, capture_a, event_a, event_a_end, _) in enumerate(valid):
-        for b, capture_b, event_b, event_b_end, _ in valid[i + 1:]:
-            if _normalize(a.entity_type) != _normalize(b.entity_type):
-                continue
-            evidence: list[tuple[str, float, float]] = []
-            invalid_weight = False
-            for key in sorted(set(a.attributes) & set(b.attributes)):
-                try:
-                    weight = float(weights.get(key, 1.0))
-                except (TypeError, ValueError):
-                    weight = math.nan
-                if not math.isfinite(weight) or weight < 0:
-                    errors.append({"observation_id": f"{a.observation_id},{b.observation_id}",
-                                   "error": f"invalid weight for {key!r}; pair skipped"})
-                    invalid_weight = True
-                    break
-                similarity = _similarity(a.attributes[key], b.attributes[key])
-                if similarity is not None and weight > 0:
-                    evidence.append((key, similarity, weight))
-            if invalid_weight or not evidence:
-                continue
+    candidate_pairs = _build_candidate_pairs(valid)
+    for index_a, index_b in candidate_pairs:
+        (
+            a,
+            capture_a,
+            event_a,
+            event_a_end,
+            _,
+        ) = valid[index_a]
+        (
+            b,
+            capture_b,
+            event_b,
+            event_b_end,
+            _,
+        ) = valid[index_b]
+        evidence: list[tuple[str, float, float]] = []
+        invalid_weight = False
+        for key in sorted(set(a.attributes) & set(b.attributes)):
+            try:
+                weight = float(weights.get(key, 1.0))
+            except (TypeError, ValueError):
+                weight = math.nan
+            if not math.isfinite(weight) or weight < 0:
+                errors.append({
+                    "observation_id": f"{a.observation_id},{b.observation_id}",
+                    "error": f"invalid weight for {key!r}; pair skipped",
+                })
+                invalid_weight = True
+                break
+            similarity = _similarity(a.attributes[key], b.attributes[key],)
+            if similarity is not None and weight > 0:
+                evidence.append((key, similarity, weight))
+        if invalid_weight or not evidence:
+            continue
 
-            identity_score = sum(score * weight for _, score, weight in evidence) / sum(
-                weight for _, _, weight in evidence)
-            temporal_score, temporal_reason = _temporal_evidence(
-                a, b, capture_a, capture_b, event_a, event_a_end,
-                event_b, event_b_end, half_life_days)
-            confidence = min(float(a.extraction_confidence), float(b.extraction_confidence))
-            final_score = identity_score * temporal_score * confidence
-            decision = "correlate" if final_score >= threshold else "review"
-            row = {
-                "observation_a": a.observation_id,
-                "observation_b": b.observation_id,
-                "artifact_a": a.provenance.artifact_id,
-                "artifact_b": b.provenance.artifact_id,
-                "archive_a": a.provenance.archive_service,
-                "archive_b": b.provenance.archive_service,
-                "capture_a": a.provenance.capture_timestamp,
-                "capture_b": b.provenance.capture_timestamp,
-                "event_time_a": a.event_time,
-                "event_time_b": b.event_time,
-                "identity_score": round(identity_score, 4),
-                "temporal_score": round(temporal_score, 4),
-                "extraction_confidence": round(confidence, 4),
-                "score": round(final_score, 4),
-                "temporal_reason": temporal_reason,
-                "attribute_evidence": {key: round(score, 4)
-                                       for key, score, _ in evidence},
-                "decision": decision,
-            }
-            pair_evidence.append(row)
-            if decision == "correlate":
-                accepted.append((a.observation_id, b.observation_id))
+        identity_score = sum(
+            score * weight
+            for _, score, weight in evidence
+        ) / sum(
+            weight
+            for _, _, weight in evidence
+        )
+        temporal_score, temporal_reason = _temporal_evidence(
+            a,
+            b,
+            capture_a,
+            capture_b,
+            event_a,
+            event_a_end,
+            event_b,
+            event_b_end,
+            half_life_days,
+        )
+        confidence = min(
+            float(a.extraction_confidence),
+            float(b.extraction_confidence),
+        )
+        final_score = identity_score * temporal_score * confidence
+        decision = "correlate" if final_score >= threshold else "review"
+        row = {
+            "observation_a": a.observation_id,
+            "observation_b": b.observation_id,
+            "artifact_a": a.provenance.artifact_id,
+            "artifact_b": b.provenance.artifact_id,
+            "archive_a": a.provenance.archive_service,
+            "archive_b": b.provenance.archive_service,
+            "capture_a": a.provenance.capture_timestamp,
+            "capture_b": b.provenance.capture_timestamp,
+            "event_time_a": a.event_time,
+            "event_time_b": b.event_time,
+            "identity_score": round(identity_score, 4),
+            "temporal_score": round(temporal_score, 4),
+            "extraction_confidence": round(confidence, 4),
+            "score": round(final_score, 4),
+            "temporal_reason": temporal_reason,
+            "attribute_evidence": {
+                key: round(score, 4)
+                for key, score, _ in evidence
+            },
+            "decision": decision,
+        }
+        pair_evidence.append(row)
+
+        if decision == "correlate":
+            accepted.append((
+                a.observation_id,
+                b.observation_id,
+            ))
 
     # Connected components yield candidate entity histories. Pair evidence is
     # retained because transitive membership alone is not sufficient proof.

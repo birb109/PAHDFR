@@ -113,27 +113,46 @@ collection_tab, algorithm2_tab, artifact_tab, algorithm3_tab = st.tabs([
 with collection_tab:
     st.subheader("Algorithm 1: Historical Artifact Discovery and Collection")
     st.caption(f"Algorithm 1 storage: `{DATABASE_PATH}`")
+    
     with st.form("algorithm1_collection_form"):
         target_url = st.text_input("Target URL", placeholder="https://example.org/about")
+
         sources = st.multiselect(
             "Archive sources",
             options=["wayback", "common_crawl"],
             default=["wayback", "common_crawl"],
         )
+
         col1, col2, col3 = st.columns(3)
+
         from_date = col1.text_input(
             "Wayback from date (YYYYMMDD, optional)",
             placeholder="20200101",
             help="Enter exactly 8 digits, for example 20200101. Leave blank for no lower date limit.",
         )
+
         to_date = col2.text_input(
             "Wayback to date (YYYYMMDD, optional)",
             placeholder="20251231",
             help="Enter exactly 8 digits, for example 20251231. Leave blank for no upper date limit.",
         )
+
         common_crawl_index = col3.text_input(
             "Common Crawl index", value="CC-MAIN-2025-30"
         )
+
+        max_snapshots = st.number_input(
+            "Maximum snapshots to retrieve",
+            min_value=1,
+            max_value=500,
+            value=20,
+            step=1,
+            help=(
+                "Maximum number of discovered archived captures selected for retrieval. "
+                "The selection is distributed chronologically. Use 20, 50, or 100 for experiments."
+            ),
+        )
+
         crawl_site = st.checkbox(
             "Discover and crawl same-domain links",
             value=False,
@@ -143,7 +162,9 @@ with collection_tab:
                 "Live page content is not stored."
             ),
         )
+
         crawl_col1, crawl_col2 = st.columns(2)
+
         max_crawl_pages = crawl_col1.number_input(
             "Maximum pages to discover",
             min_value=1,
@@ -153,6 +174,7 @@ with collection_tab:
             disabled=not crawl_site,
             help="Includes the starting URL. Use a small limit for initial tests.",
         )
+
         crawl_depth = crawl_col2.number_input(
             "Link depth",
             min_value=0,
@@ -162,7 +184,8 @@ with collection_tab:
             disabled=not crawl_site,
             help="Depth 0 searches only the starting page; depth 1 also searches its direct links.",
         )
-        run_algorithm1 = st.form_submit_button("Run Algorithm 1", type="primary")
+
+        run_algorithm1 = st.form_submit_button("Run Algorithm 1", type="primary",)
 
     if run_algorithm1:
         st.session_state.pop("algorithm1_result", None)
@@ -208,11 +231,13 @@ with collection_tab:
                     crawl_site=crawl_site,
                     max_crawl_pages=int(max_crawl_pages),
                     crawl_depth=int(crawl_depth),
+                    max_snapshots=int(max_snapshots),
                 )
             st.session_state["algorithm1_result"] = result
             success_message = (
-                f"Algorithm 1 finished: {result['collected_count']} artifact(s) stored "
-                f"from {result['discovered_count']} discovered."
+                f"Algorithm 1 finished: {result['collected_count']} artifact(s) stored, "
+                f"from {result['selected_count']} selected out of "
+                f"{result['discovered_count']} discovered."
             )
             with st.container():
                 st.markdown(
@@ -240,10 +265,11 @@ with collection_tab:
                 "books or pages on that site. Enable same-domain link discovery to search linked "
                 "pages. Identical Wayback content is collapsed during discovery."
             )
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Artifacts discovered", collection_result["discovered_count"])
-        m2.metric("Artifacts stored", collection_result["collected_count"])
-        m3.metric("Collection errors", collection_result["failed_count"])
+        m1, m2, m3, m4 = st.columns(4)
+        m1.metric("Artifacts discovered", collection_result["discovered_count"],)
+        m2.metric("Artifacts selected", collection_result["selected_count"],)
+        m3.metric("Artifacts stored", collection_result["collected_count"],)
+        m4.metric("Collection errors", collection_result["failed_count"],)
         if collection_result.get("artifacts"):
             st.dataframe([{
                 "artifact_id": item.get("artifact_id"),
