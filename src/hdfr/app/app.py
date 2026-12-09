@@ -41,12 +41,13 @@ st.set_page_config(
 BOOTSTRAP_CSS_PATH = PROJECT_ROOT / "node_modules" / "bootstrap" / "dist" / "css" / "bootstrap.min.css"
 STYLESHEET_PATH = Path(__file__).with_name("styles.css")
 HTML_LAYOUT_PATH = Path(__file__).with_name("layout.html")
+bootstrap_css = (
+    BOOTSTRAP_CSS_PATH.read_text(encoding="utf-8")
+    if BOOTSTRAP_CSS_PATH.exists()
+    else ""
+)
 st.markdown(
-    "<style>"
-    + BOOTSTRAP_CSS_PATH.read_text(encoding="utf-8")
-    + "\n"
-    + STYLESHEET_PATH.read_text(encoding="utf-8")
-    + "</style>",
+    "<style>" + bootstrap_css + "\n" + STYLESHEET_PATH.read_text(encoding="utf-8") + "</style>",
     unsafe_allow_html=True,
 )
 
