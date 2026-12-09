@@ -24,6 +24,8 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from src.hdfr.collection.algorithm.algorithm1 import HistoricalArtifactCollector
 from src.hdfr.collection.algorithm.algorithm2_pipeline import Algorithm2Pipeline
+from src.hdfr.collection.algorithm.algorithm_3 import Algorithm3Pipeline
+from src.hdfr.collection.algorithm.dataset_a_loader import DatasetALoader
 from src.hdfr.storage import ArtifactStorage
 
 DATABASE_PATH = Path(os.getenv("HDFR_DATABASE_PATH", str(PROJECT_ROOT / "data" / "hdfr.db")))
@@ -101,6 +103,17 @@ def _latest_collection_artifact_ids() -> set[str] | None:
     return {str(row[0]) for row in rows}
 
 
+def _latest_collection_started_at() -> str | None:
+    """Return the start time used to scope downstream runs to the current collection."""
+    if not DATABASE_PATH.exists():
+        return None
+    with sqlite3.connect(DATABASE_PATH) as connection:
+        latest = connection.execute(
+            "SELECT started_at FROM collection_runs ORDER BY run_id DESC LIMIT 1"
+        ).fetchone()
+    return str(latest[0]) if latest and latest[0] else None
+
+
 with st.container():
     st.markdown(_html_fragment("hero"), unsafe_allow_html=True)
 
@@ -108,12 +121,37 @@ collection_tab, algorithm2_tab, artifact_tab, algorithm3_tab = st.tabs([
     "Algorithm 1 · Collect artifacts",
     "Algorithm 2 · Correlate entities",
     "Algorithm 1 · Stored artifacts",
-    "Algorithm 3 · Reserved",
+    "Algorithm 3 · Reconstruct timeline",
 ])
 
 with collection_tab:
     st.subheader("Algorithm 1: Historical Artifact Discovery and Collection")
     st.caption(f"Algorithm 1 storage: `{DATABASE_PATH}`")
+
+    with st.expander("Import local Dataset A benchmark"):
+        dataset_a_dir = PROJECT_ROOT / "data" / "dataset_a"
+        st.write(
+            "Dataset A contains local HTML snapshots and CSV metadata. This imports the 240 "
+            "benchmark artifacts into the shared database; it does not call archive APIs."
+        )
+        st.caption(f"Dataset directory: `{dataset_a_dir}`")
+        if st.button("Import Dataset A into artifact storage", key="import_dataset_a"):
+            st.session_state.pop("algorithm2_result", None)
+            st.session_state.pop("algorithm3_result", None)
+            st.session_state["algorithm2_selected_artifacts"] = []
+            st.session_state.pop("algorithm2_annotation_json", None)
+            st.session_state.pop("algorithm2_extraction_errors", None)
+            try:
+                dataset_result = DatasetALoader(
+                    dataset_dir=dataset_a_dir,
+                    database_path=DATABASE_PATH,
+                ).import_dataset()
+                st.session_state["algorithm1_result"] = dataset_result
+                st.success(
+                    f"Imported and verified {dataset_result['collected_count']} Dataset A HTML artifacts."
+                )
+            except (OSError, ValueError, sqlite3.Error) as exc:
+                st.error(f"Dataset A import failed: {exc}")
     
     with st.form("algorithm1_collection_form"):
         target_url = st.text_input("Target URL", placeholder="https://example.org/about")
@@ -191,6 +229,7 @@ with collection_tab:
     if run_algorithm1:
         st.session_state.pop("algorithm1_result", None)
         st.session_state.pop("algorithm2_result", None)
+        st.session_state.pop("algorithm3_result", None)
         st.session_state["algorithm2_selected_artifacts"] = []
         st.session_state.pop("algorithm2_annotation_json", None)
         st.session_state.pop("algorithm2_extraction_errors", None)
@@ -254,7 +293,12 @@ with collection_tab:
     collection_result: dict[str, Any] | None = st.session_state.get("algorithm1_result")
     if collection_result:
         st.divider()
-        if collection_result.get("crawl_enabled"):
+        if collection_result.get("dataset_a_import"):
+            st.caption(
+                "Counts represent local Dataset A snapshot files validated and imported into "
+                "Algorithm 1 storage; no online archive crawl was performed."
+            )
+        elif collection_result.get("crawl_enabled"):
             st.caption(
                 f"Link discovery found {collection_result.get('crawl_page_count', 1)} same-domain "
                 "page URL(s). Counts below represent archived captures of those URLs, not a count "
@@ -266,11 +310,21 @@ with collection_tab:
                 "books or pages on that site. Enable same-domain link discovery to search linked "
                 "pages. Identical Wayback content is collapsed during discovery."
             )
+        discovered_count = int(collection_result.get("discovered_count", 0) or 0)
+        collected_count = int(collection_result.get("collected_count", 0) or 0)
+        selected_count = collection_result.get("selected_count")
+        if selected_count is None:
+            # Older Dataset A results can remain in Streamlit session state
+            # after the importer schema is updated or the app is rerun.
+            selected_count = (
+                discovered_count if collection_result.get("dataset_a_import")
+                else collected_count
+            )
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("Artifacts discovered", collection_result["discovered_count"],)
-        m2.metric("Artifacts selected", collection_result["selected_count"],)
-        m3.metric("Artifacts stored", collection_result["collected_count"],)
-        m4.metric("Collection errors", collection_result["failed_count"],)
+        m1.metric("Artifacts discovered", discovered_count)
+        m2.metric("Artifacts selected", selected_count)
+        m3.metric("Artifacts stored", collected_count)
+        m4.metric("Collection errors", int(collection_result.get("failed_count", 0) or 0))
         if collection_result.get("artifacts"):
             st.dataframe([{
                 "artifact_id": item.get("artifact_id"),
@@ -314,6 +368,12 @@ with algorithm2_tab:
                 "remain in the stored-artifacts view for provenance."
             )
         id_to_artifact = {str(row["artifact_id"]): row for row in available}
+        if st.button(
+            "Select all displayed artifacts",
+            key="algorithm2_select_all_artifacts",
+        ):
+            st.session_state["algorithm2_selected_artifacts"] = list(id_to_artifact)
+            st.rerun()
         selected_ids = st.multiselect(
             "Select Algorithm 1 artifacts to correlate",
             options=list(id_to_artifact),
@@ -392,6 +452,8 @@ with algorithm2_tab:
                         + ", ".join(sorted(unknown_selected))
                     )
                 run = pipeline.run(annotations, threshold=float(threshold))
+                st.session_state.pop("algorithm3_result", None)
+                st.session_state["algorithm3_source_run_id"] = run.run_id
                 st.session_state["algorithm2_result"] = {
                     "run_id": run.run_id,
                     "artifact_count": len(selected_ids),
@@ -458,11 +520,105 @@ with artifact_tab:
         st.error(f"Could not read Algorithm 1 storage: {exc}")
 
 with algorithm3_tab:
-    with st.container():
-        st.markdown(_html_fragment("algorithm3-placeholder"), unsafe_allow_html=True)
+    st.subheader("Algorithm 3: Evidence-Based Timeline Reconstruction")
+    st.write(
+        "Choose an Algorithm 2 `run_id` created from the latest Algorithm 1 collection. Algorithm 3 "
+        "loads only that run's observations and clusters, resolves them to the stored artifacts, "
+        "reconstructs evidence timelines, and saves its own result tables in the same SQLite database. "
+        "Older runs remain available in run history for reproducibility."
+    )
+    try:
+        algorithm3_pipeline = Algorithm3Pipeline(DATABASE_PATH)
+        algorithm2_runs = algorithm3_pipeline.available_algorithm2_runs()
+        usable_runs = [
+            row for row in algorithm2_runs
+            if int(row.get("observation_count") or 0) > 0
+        ]
+        selected_algorithm2_run: str | None = None
+        latest_collection_started_at = _latest_collection_started_at()
+        if latest_collection_started_at:
+            usable_runs = [
+                row for row in usable_runs
+                if str(row.get("created_at") or "") >= latest_collection_started_at
+            ]
+        if not usable_runs:
+            st.info(
+                "No Algorithm 2 run with observations exists for the latest Algorithm 1 collection. "
+                "Import or collect artifacts, extract entities, and run Algorithm 2 first."
+            )
+        else:
+            algorithm2_run_labels = {
+                row["run_id"]: (
+                    f"{row['run_id']} · {row['observation_count']} observations"
+                )
+                for row in usable_runs
+            }
+            selected_algorithm2_run = st.selectbox(
+                "Algorithm 2 run_id",
+                options=[row["run_id"] for row in usable_runs],
+                format_func=lambda run_id: algorithm2_run_labels[run_id],
+                key="algorithm3_source_run_id",
+            )
+            minimum_evidence_confidence = st.slider(
+                "Minimum evidence confidence",
+                min_value=0.0,
+                max_value=1.0,
+                value=0.5,
+                step=0.05,
+            )
+            if st.button("Run Algorithm 3", type="primary", key="run_algorithm3"):
+                with st.spinner("Reconstructing timelines and validating evidence..."):
+                    reconstruction = algorithm3_pipeline.run(
+                        selected_algorithm2_run,
+                        minimum_evidence_confidence=float(minimum_evidence_confidence),
+                    )
+                st.session_state["algorithm3_result"] = {
+                    "metadata": reconstruction.metadata,
+                    "timelines": reconstruction.timelines,
+                    "unresolved_claims": reconstruction.unresolved_claims,
+                    "validation_report": reconstruction.validation_report,
+                    "errors": reconstruction.errors,
+                }
+
+        algorithm3_result = st.session_state.get("algorithm3_result")
+        if (
+            algorithm3_result
+            and selected_algorithm2_run
+            != algorithm3_result.get("metadata", {}).get("algorithm2_run_id")
+        ):
+            st.session_state.pop("algorithm3_result", None)
+            algorithm3_result = None
+        if algorithm3_result:
+            metadata = algorithm3_result["metadata"]
+            st.divider()
+            st.caption(
+                f"Saved Algorithm 3 run `{metadata.get('algorithm3_run_id')}` from Algorithm 2 "
+                f"run `{metadata.get('algorithm2_run_id')}` to `{DATABASE_PATH}`."
+            )
+            metric_cols = st.columns(4)
+            metric_cols[0].metric("Artifacts", metadata.get("artifact_count", 0))
+            metric_cols[1].metric("Observations", metadata.get("observation_count", 0))
+            metric_cols[2].metric("Entity clusters", metadata.get("cluster_count", 0))
+            metric_cols[3].metric("Candidate timelines", len(algorithm3_result["timelines"]))
+            with st.expander("Reconstructed timelines", expanded=True):
+                st.json(algorithm3_result["timelines"])
+            with st.expander("Unresolved temporal claims"):
+                st.json(algorithm3_result["unresolved_claims"])
+            with st.expander("Evidence validation"):
+                st.dataframe(algorithm3_result["validation_report"], use_container_width=True, hide_index=True)
+            if algorithm3_result["errors"]:
+                with st.expander("Algorithm 3 errors"):
+                    st.dataframe(algorithm3_result["errors"], use_container_width=True, hide_index=True)
+
+        recent_algorithm3_runs = algorithm3_pipeline.recent_runs()
+        if recent_algorithm3_runs:
+            with st.expander("Recent Algorithm 3 runs"):
+                st.dataframe(recent_algorithm3_runs, use_container_width=True, hide_index=True)
+    except (sqlite3.Error, ValueError, OSError) as exc:
+        st.error(f"Algorithm 3 could not load or run: {exc}")
 
 st.divider()
 st.caption(
-    "Algorithm 1 is imported unchanged. Algorithm 2 consumes its stored artifacts and persists "
-    "correlation runs to the same SQLite database."
+    "Algorithm 1 can collect archive captures or import Dataset A. Algorithms 2 and 3 save "
+    "provenance-linked runs in the shared SQLite database."
 )

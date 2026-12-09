@@ -62,7 +62,7 @@ _WIKIPEDIA_NAMESPACES = {
 class _CandidateParser(HTMLParser):
     """Extract entity candidates from archived HTML."""
 
-    def __init__(self, original_url: str) -> None:
+    def __init__(self, original_url: str, entity_type_hint: str | None = None) -> None:
         super().__init__(convert_charrefs=True)
 
         self.original_url = original_url
@@ -73,6 +73,8 @@ class _CandidateParser(HTMLParser):
         self.is_books_to_scrape = (
             self.original_host == "books.toscrape.com"
         )
+        self.entity_type_hint = entity_type_hint
+        self.canonical_domain: str | None = None
 
         self.is_wikipedia = (
             self.original_host == "wikipedia.org"
@@ -376,6 +378,11 @@ class _CandidateParser(HTMLParser):
 
         tag = tag.casefold()
 
+        if tag == "link" and "canonical" in (attr_map.get("rel") or "").casefold():
+            canonical_host = urlparse(attr_map.get("href") or "").hostname
+            if canonical_host:
+                self.canonical_domain = canonical_host.casefold()
+
         # Track the main Wikipedia article content.
         if self.is_wikipedia and tag == "div":
             if (
@@ -471,6 +478,10 @@ class _CandidateParser(HTMLParser):
                 entity_type = "webpage"
                 confidence = 0.7
 
+            elif tag == "h1" and self.entity_type_hint:
+                entity_type = self.entity_type_hint
+                confidence = 0.82
+
             elif (
                 self.is_books_to_scrape
                 and tag in {"h1", "h3"}
@@ -556,10 +567,17 @@ class _CandidateParser(HTMLParser):
 
                 confidence = float(parts[0])
 
+                attrs = {}
+                if self.canonical_domain and entity_type in {
+                    "organization", "project", "named_entity",
+                }:
+                    attrs["domain"] = self.canonical_domain
+
                 self._add(
                     entity_type,
                     " ".join(parts[1:]),
                     confidence,
+                    **attrs,
                 )
 
                 break
@@ -581,10 +599,12 @@ class _CandidateParser(HTMLParser):
 def extract_entity_candidates(
     html: str,
     original_url: str,
+    *,
+    entity_type_hint: str | None = None,
 ) -> list[dict[str, Any]]:
     """Return structured entity candidates from archived HTML."""
 
-    parser = _CandidateParser(original_url)
+    parser = _CandidateParser(original_url, entity_type_hint)
 
     parser.feed(html)
     parser.close()

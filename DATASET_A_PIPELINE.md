@@ -1,0 +1,69 @@
+# Running the HDFR pipeline with Dataset A
+
+Dataset A is a local benchmark, so it is not fetched by Algorithm 1's online
+archive collectors. Its 240 HTML snapshots and `metadata/snapshots.csv` are
+imported into the same SQLite artifact store used by Algorithm 1. The importer
+checks each file path and SHA-256 hash before writing anything.
+
+## One-command sequential run
+
+From the repository root (`D:\codes\PAHDFR`), activate the project's Python
+environment if it has one, then run:
+
+```powershell
+python scripts\run_dataset_a_pipeline.py
+```
+
+The script performs these steps in order:
+
+1. Imports and validates Dataset A artifacts into `data/hdfr.db`.
+2. Extracts entity observations from the stored HTML.
+3. Runs Algorithm 2 and saves its run, observations, pair evidence, clusters,
+   and errors to the same database.
+4. Passes the newly created Algorithm 2 `run_id` to Algorithm 3 and saves the
+   reconstruction, validation records, unresolved claims, and errors.
+5. Prints both run IDs and summary counts as JSON.
+
+The script does not contact archive services. Ground-truth files are not given
+to Algorithms 2 or 3; they should be used separately when evaluating results.
+
+Optional parameters:
+
+```powershell
+python scripts\run_dataset_a_pipeline.py --threshold 0.30 --half-life-days 3650 --minimum-evidence-confidence 0.5
+python scripts\run_dataset_a_pipeline.py --dataset-dir data\dataset_a --database data\hdfr.db
+```
+
+The default Algorithm 2 threshold and half-life are set to make a five-year
+synthetic benchmark practical to explore. They are experimental settings, not
+validated optimal values. Compare alternatives against Dataset A ground truth
+when measuring performance.
+
+## Run it from Streamlit
+
+Start the app from the repository root:
+
+```powershell
+streamlit run src\hdfr\app\app.py
+```
+
+In **Algorithm 1 · Collect artifacts**, open **Import local Dataset A
+benchmark** and click **Import Dataset A into artifact storage**. Then go to
+**Algorithm 2 · Correlate entities**, click **Select all displayed artifacts**,
+extract entity annotations, and run Algorithm 2. Finally, open **Algorithm 3 ·
+Reconstruct timeline**, select the resulting Algorithm 2 `run_id`, and run
+Algorithm 3. The app stores the run records in `data/hdfr.db`.
+
+## SQLite output tables
+
+- Algorithm 1 storage: `artifacts`, `collection_runs`
+- Algorithm 2: `algorithm2_runs`, `algorithm2_observations`,
+  `algorithm2_pair_evidence`, `algorithm2_cluster_members`,
+  `algorithm2_errors`
+- Algorithm 3: `algorithm3_runs`, `algorithm3_timelines`,
+  `algorithm3_unresolved_claims`, `algorithm3_validation`,
+  `algorithm3_errors`
+
+The importer is repeatable for the same Dataset A IDs and content hashes. It
+refuses to overwrite an existing artifact if that ID points to different
+content or a different source URL.

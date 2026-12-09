@@ -1,0 +1,148 @@
+"""Import the local Dataset A benchmark into Algorithm 1's artifact store."""
+
+from __future__ import annotations
+
+import csv
+from datetime import datetime, timezone
+import hashlib
+from pathlib import Path
+import sqlite3
+from typing import Any
+
+from src.hdfr.storage import ArtifactStorage
+
+
+class DatasetALoader:
+    """Validate Dataset A files and register them as SQLite artifacts."""
+
+    def __init__(
+        self,
+        dataset_dir: str | Path = "data/dataset_a",
+        database_path: str | Path = "data/hdfr.db",
+    ) -> None:
+        self.dataset_dir = Path(dataset_dir).resolve()
+        self.raw_dir = (self.dataset_dir / "raw").resolve()
+        self.metadata_file = self.dataset_dir / "metadata" / "snapshots.csv"
+        self.storage = ArtifactStorage(str(database_path))
+
+    @staticmethod
+    def _optional(value: str | None) -> str | None:
+        cleaned = (value or "").strip()
+        return cleaned or None
+
+    def _read_and_validate(self, import_time: str) -> list[dict[str, Any]]:
+        if not self.metadata_file.is_file():
+            raise FileNotFoundError(f"Dataset A metadata file not found: {self.metadata_file}")
+
+        artifacts: list[dict[str, Any]] = []
+        seen_ids: set[str] = set()
+        with self.metadata_file.open("r", encoding="utf-8-sig", newline="") as handle:
+            for line_number, row in enumerate(csv.DictReader(handle), start=2):
+                artifact_id = (row.get("artifact_id") or "").strip()
+                relative_path = (row.get("html_path") or "").strip()
+                if not artifact_id or not relative_path:
+                    raise ValueError(f"Dataset A row {line_number} lacks artifact_id or html_path")
+                if artifact_id in seen_ids:
+                    raise ValueError(f"Duplicate Dataset A artifact_id: {artifact_id}")
+                seen_ids.add(artifact_id)
+
+                html_path = (self.dataset_dir / relative_path).resolve()
+                if not html_path.is_relative_to(self.raw_dir):
+                    raise ValueError(f"Dataset A path escapes raw/: {relative_path}")
+                if not html_path.is_file():
+                    raise FileNotFoundError(f"Dataset A HTML file is missing: {html_path}")
+
+                expected_hash = (row.get("content_hash") or "").strip().casefold()
+                actual_hash = hashlib.sha256(html_path.read_bytes()).hexdigest()
+                if not expected_hash or actual_hash != expected_hash:
+                    raise ValueError(
+                        f"Dataset A SHA-256 mismatch for {artifact_id}: "
+                        f"expected {expected_hash or '(empty)'}, found {actual_hash}"
+                    )
+
+                artifacts.append({
+                    "artifact_id": artifact_id,
+                    "source": (row.get("source_name") or "Dataset A").strip(),
+                    "source_uri": self._optional(row.get("source_uri")),
+                    "archive_uri": self._optional(row.get("archive_uri")),
+                    "capture_time": self._optional(row.get("capture_time")),
+                    "collection_time": import_time,
+                    "publication_time": self._optional(row.get("publication_time")),
+                    "event_time": self._optional(row.get("event_time")),
+                    "content_hash": actual_hash,
+                    "storage_path": str(html_path),
+                    "mime_type": "text/html",
+                    "entity_id": None,
+                    "evidence_confidence": None,
+                    "supporting_artifacts": "[]",
+                    "collection_status": "success",
+                })
+
+        if not artifacts:
+            raise ValueError("Dataset A snapshots.csv contains no artifact rows")
+        return artifacts
+
+    def import_dataset(self) -> dict[str, Any]:
+        """Atomically import all validated snapshots and register one collection run."""
+        started_at = datetime.now(timezone.utc).isoformat()
+        artifacts = self._read_and_validate(started_at)
+        finished_at = datetime.now(timezone.utc).isoformat()
+        fields = [
+            "artifact_id", "source", "source_uri", "archive_uri", "capture_time",
+            "collection_time", "publication_time", "event_time", "content_hash",
+            "storage_path", "mime_type", "entity_id", "evidence_confidence",
+            "supporting_artifacts", "collection_status",
+            *self.storage.ARTIFACT_EXTRA_COLUMNS.keys(),
+        ]
+        placeholders = ", ".join("?" for _ in fields)
+        columns = ", ".join(fields)
+        values = [
+            tuple(artifact.get(field) for field in fields)
+            for artifact in artifacts
+        ]
+
+        with self.storage.connect() as connection:
+            existing_rows = connection.execute(
+                "SELECT artifact_id, source_uri, content_hash FROM artifacts "
+                "WHERE artifact_id IN (" + ",".join("?" for _ in artifacts) + ")",
+                [artifact["artifact_id"] for artifact in artifacts],
+            ).fetchall()
+            incoming = {row["artifact_id"]: row for row in artifacts}
+            for existing in existing_rows:
+                candidate = incoming[existing["artifact_id"]]
+                if (existing["source_uri"], existing["content_hash"]) != (
+                    candidate["source_uri"], candidate["content_hash"]
+                ):
+                    raise ValueError(
+                        f"Artifact ID collision in database for {existing['artifact_id']}; "
+                        "refusing to overwrite a different artifact"
+                    )
+
+            connection.executemany(
+                f"INSERT OR REPLACE INTO artifacts ({columns}) VALUES ({placeholders})",
+                values,
+            )
+            connection.execute(
+                """INSERT INTO collection_runs (
+                       target_url, started_at, finished_at, discovered_count,
+                       selected_count, sampling_method, collected_count, failed_count
+                   ) VALUES (?, ?, ?, ?, ?, ?, ?, 0)""",
+                (
+                    "dataset_a://local", started_at, finished_at,
+                    len(artifacts), len(artifacts), "dataset_a_import", len(artifacts),
+                ),
+            )
+
+        return {
+            "algorithm": "Dataset A import into Algorithm 1 artifact storage",
+            "dataset_a_import": True,
+            "target_url": "dataset_a://local",
+            "started_at": started_at,
+            "finished_at": finished_at,
+            "discovered_count": len(artifacts),
+            "selected_count": len(artifacts),
+            "collected_count": len(artifacts),
+            "failed_count": 0,
+            "artifacts": artifacts,
+            "errors": [],
+        }

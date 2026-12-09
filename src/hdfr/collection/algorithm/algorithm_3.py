@@ -6,11 +6,12 @@ Algorithm 3 reads preserved artifacts from Algorithm 1 and entity observations /
 clusters from Algorithm 2. It reconstructs candidate event timelines while
 keeping event time separate from archive capture and collection timestamps.
 
-The module is intentionally read-only with respect to the existing database.
-It does not modify Algorithm 1 or Algorithm 2 records.
+The module reads Algorithm 1 and Algorithm 2 records without changing them and
+stores its own versioned reconstruction results in Algorithm 3 tables.
 """
 
 from dataclasses import dataclass, field
+from contextlib import closing
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -18,6 +19,7 @@ import math
 from pathlib import Path
 import sqlite3
 from typing import Any, Iterable, Mapping
+from uuid import uuid4
 from src.hdfr.storage import ArtifactStorage
 
 
@@ -674,22 +676,91 @@ def reconstruct_historical_timeline(
 # SQLite integration with Algorithm 1 and Algorithm 2
 
 class Algorithm3Pipeline:
-    """Read Algorithm 1/2 records and run the Algorithm 3 reconstruction."""
+    """Run and persist Algorithm 3 results linked to an Algorithm 2 run."""
 
     def __init__(self, database_path: str | Path = "data/hdfr.db") -> None:
         self.database_path = Path(database_path)
         self.storage = ArtifactStorage(str(self.database_path))
+        self._initialize_algorithm3_tables()
 
     def _connect(self) -> sqlite3.Connection:
         connection = sqlite3.connect(self.database_path, timeout=30)
         connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
         return connection
+
+    def _initialize_algorithm3_tables(self) -> None:
+        with closing(self._connect()) as connection:
+            connection.executescript(
+                """
+                CREATE TABLE IF NOT EXISTS algorithm3_runs (
+                    run_id TEXT PRIMARY KEY,
+                    algorithm2_run_id TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    algorithm_version TEXT NOT NULL,
+                    minimum_evidence_confidence REAL NOT NULL,
+                    artifact_count INTEGER NOT NULL,
+                    observation_count INTEGER NOT NULL,
+                    cluster_count INTEGER NOT NULL,
+                    timeline_count INTEGER NOT NULL,
+                    unresolved_claim_count INTEGER NOT NULL,
+                    validation_count INTEGER NOT NULL,
+                    error_count INTEGER NOT NULL,
+                    metadata_json TEXT NOT NULL,
+                    FOREIGN KEY (algorithm2_run_id)
+                        REFERENCES algorithm2_runs(run_id)
+                );
+                CREATE TABLE IF NOT EXISTS algorithm3_timelines (
+                    run_id TEXT NOT NULL,
+                    cluster_id TEXT NOT NULL,
+                    timeline_json TEXT NOT NULL,
+                    PRIMARY KEY (run_id, cluster_id),
+                    FOREIGN KEY (run_id) REFERENCES algorithm3_runs(run_id)
+                );
+                CREATE TABLE IF NOT EXISTS algorithm3_unresolved_claims (
+                    run_id TEXT NOT NULL,
+                    claim_index INTEGER NOT NULL,
+                    cluster_id TEXT,
+                    artifact_id TEXT,
+                    claim_json TEXT NOT NULL,
+                    PRIMARY KEY (run_id, claim_index),
+                    FOREIGN KEY (run_id) REFERENCES algorithm3_runs(run_id)
+                );
+                CREATE TABLE IF NOT EXISTS algorithm3_validation (
+                    run_id TEXT NOT NULL,
+                    validation_index INTEGER NOT NULL,
+                    artifact_id TEXT,
+                    integrity_status TEXT,
+                    validation_json TEXT NOT NULL,
+                    PRIMARY KEY (run_id, validation_index),
+                    FOREIGN KEY (run_id) REFERENCES algorithm3_runs(run_id)
+                );
+                CREATE TABLE IF NOT EXISTS algorithm3_errors (
+                    run_id TEXT NOT NULL,
+                    error_index INTEGER NOT NULL,
+                    record_id TEXT,
+                    error TEXT NOT NULL,
+                    PRIMARY KEY (run_id, error_index),
+                    FOREIGN KEY (run_id) REFERENCES algorithm3_runs(run_id)
+                );
+                CREATE INDEX IF NOT EXISTS idx_algorithm3_runs_algorithm2
+                    ON algorithm3_runs(algorithm2_run_id);
+                """
+            )
 
     def available_algorithm2_runs(self) -> list[dict[str, Any]]:
         """List Algorithm 2 runs that can be used as reconstruction inputs."""
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             rows = connection.execute(
                 "SELECT * FROM algorithm2_runs ORDER BY created_at DESC"
+            ).fetchall()
+        return [dict(row) for row in rows]
+
+    def recent_runs(self, limit: int = 20) -> list[dict[str, Any]]:
+        with closing(self._connect()) as connection:
+            rows = connection.execute(
+                "SELECT * FROM algorithm3_runs ORDER BY created_at DESC LIMIT ?",
+                (limit,),
             ).fetchall()
         return [dict(row) for row in rows]
 
@@ -705,7 +776,7 @@ class Algorithm3Pipeline:
         run_id = str(algorithm2_run_id).strip()
         if not run_id:
             raise ValueError("algorithm2_run_id is required")
-        with self._connect() as connection:
+        with closing(self._connect()) as connection:
             run_row = connection.execute(
                 "SELECT run_id FROM algorithm2_runs WHERE run_id = ?", (run_id,)
             ).fetchone()
@@ -748,4 +819,87 @@ class Algorithm3Pipeline:
         result.metadata["artifact_count"] = len(artifacts)
         result.metadata["observation_count"] = len(observation_rows)
         result.metadata["cluster_count"] = len({row["cluster_id"] for row in cluster_rows})
+        algorithm3_run_id = str(uuid4())
+        result.metadata["algorithm3_run_id"] = algorithm3_run_id
+        self._save_result(
+            algorithm3_run_id,
+            run_id,
+            minimum_evidence_confidence,
+            result,
+        )
         return result
+
+    def _save_result(
+        self,
+        run_id: str,
+        algorithm2_run_id: str,
+        minimum_evidence_confidence: float,
+        result: ReconstructionResult,
+    ) -> None:
+        metadata = result.metadata
+        with closing(self._connect()) as connection:
+            with connection:
+                connection.execute(
+                    """INSERT INTO algorithm3_runs VALUES (
+                           ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                       )""",
+                    (
+                        run_id,
+                        algorithm2_run_id,
+                        datetime.now(timezone.utc).isoformat(),
+                        str(metadata.get("algorithm_version", ALGORITHM_VERSION)),
+                        float(minimum_evidence_confidence),
+                        int(metadata.get("artifact_count", 0)),
+                        int(metadata.get("observation_count", 0)),
+                        int(metadata.get("cluster_count", 0)),
+                        len(result.timelines),
+                        len(result.unresolved_claims),
+                        len(result.validation_report),
+                        len(result.errors),
+                        json.dumps(metadata, sort_keys=True, default=str),
+                    ),
+                )
+                connection.executemany(
+                    "INSERT INTO algorithm3_timelines VALUES (?, ?, ?)",
+                    [
+                        (
+                            run_id,
+                            str(timeline.get("entity_cluster_id") or f"cluster-{index}"),
+                            json.dumps(timeline, sort_keys=True, default=str),
+                        )
+                        for index, timeline in enumerate(result.timelines, start=1)
+                    ],
+                )
+                connection.executemany(
+                    "INSERT INTO algorithm3_unresolved_claims VALUES (?, ?, ?, ?, ?)",
+                    [
+                        (
+                            run_id,
+                            index,
+                            claim.get("entity_cluster_id"),
+                            claim.get("artifact_id"),
+                            json.dumps(claim, sort_keys=True, default=str),
+                        )
+                        for index, claim in enumerate(result.unresolved_claims, start=1)
+                    ],
+                )
+                connection.executemany(
+                    "INSERT INTO algorithm3_validation VALUES (?, ?, ?, ?, ?)",
+                    [
+                        (
+                            run_id,
+                            index,
+                            row.get("artifact_id"),
+                            row.get("integrity_status"),
+                            json.dumps(row, sort_keys=True, default=str),
+                        )
+                        for index, row in enumerate(result.validation_report, start=1)
+                    ],
+                )
+                connection.executemany(
+                    "INSERT INTO algorithm3_errors VALUES (?, ?, ?, ?)",
+                    [
+                        (run_id, index, row.get("record"), row.get("error", ""))
+                        for index, row in enumerate(result.errors, start=1)
+                    ],
+                )
