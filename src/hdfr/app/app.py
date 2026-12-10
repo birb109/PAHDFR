@@ -26,6 +26,7 @@ from src.hdfr.collection.algorithm.algorithm1 import HistoricalArtifactCollector
 from src.hdfr.collection.algorithm.algorithm2_pipeline import Algorithm2Pipeline
 from src.hdfr.collection.algorithm.algorithm_3 import Algorithm3Pipeline
 from src.hdfr.collection.algorithm.dataset_a_loader import DatasetALoader
+from src.hdfr.collection.algorithm.dataset_b_loader import DatasetBLoader
 from src.hdfr.storage import ArtifactStorage
 
 DATABASE_PATH = Path(os.getenv("HDFR_DATABASE_PATH", str(PROJECT_ROOT / "data" / "hdfr.db")))
@@ -153,6 +154,32 @@ with collection_tab:
             except (OSError, ValueError, sqlite3.Error) as exc:
                 st.error(f"Dataset A import failed: {exc}")
     
+    with st.expander("Import local Dataset B archival benchmark"):
+        dataset_b_dir = PROJECT_ROOT / "data" / "dataset_b"
+        st.write(
+            "Dataset B contains real public-archive captures collected from the Wayback Machine "
+            "and Common Crawl. Run scripts/collect_dataset_b.py first; this action verifies "
+            "local files and imports them into the shared artifact store."
+        )
+        st.caption(f"Dataset directory: `{dataset_b_dir}`")
+        if st.button("Import Dataset B into artifact storage", key="import_dataset_b"):
+            st.session_state.pop("algorithm2_result", None)
+            st.session_state.pop("algorithm3_result", None)
+            st.session_state["algorithm2_selected_artifacts"] = []
+            st.session_state.pop("algorithm2_annotation_json", None)
+            st.session_state.pop("algorithm2_extraction_errors", None)
+            try:
+                dataset_result = DatasetBLoader(
+                    dataset_dir=dataset_b_dir,
+                    database_path=DATABASE_PATH,
+                ).import_dataset()
+                st.session_state["algorithm1_result"] = dataset_result
+                st.success(
+                    f"Imported and verified {dataset_result['collected_count']} Dataset B HTML artifacts."
+                )
+            except (OSError, ValueError, sqlite3.Error) as exc:
+                st.error(f"Dataset B import failed: {exc}")
+
     with st.form("algorithm1_collection_form"):
         target_url = st.text_input("Target URL", placeholder="https://example.org/about")
 

@@ -1,0 +1,8 @@
+entity_id,canonical_name,target_domains,observation_start,observation_end,description
+R001,Let's Encrypt / ISRG,letsencrypt.org;abetterinternet.org,2014,2025,"Public certificate authority initiative and its parent organization"
+R002,Open Knowledge Foundation,okfn.org,2011,2025,"Open knowledge nonprofit organization"
+R003,W3C PROV Working Group & Standards,w3.org/TR/prov-o/;w3.org/2011/prov/,2011,2024,"W3C provenance standards and working group materials"
+R004,Apache Airflow,airflow.incubator.apache.org;airflow.apache.org,2016,2025,"Apache Airflow project across incubator and top-level project domains"
+R005,Common Crawl Foundation,commoncrawl.org,2011,2025,"Public web crawl infrastructure and corpus announcements"
+R006,Creative Commons,creativecommons.org,2010,2025,"Creative Commons licenses and organizational website"
+R007,Mozilla Science Lab / Open Leadership,mozillascience.org;foundation.mozilla.org,2014,2023,"Mozilla Science Lab and related Open Leadership initiative"

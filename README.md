@@ -115,6 +115,27 @@ To check Dataset A files and annotations independently:
 python scripts\validate_dataset_a.py
 ```
 
+## Dataset B — Real-World Archival Case Studies
+
+Dataset B complements the synthetic Dataset A benchmark with public historical captures from the Wayback Machine and Common Crawl. Seven case studies and their tracked domains are configured in `data/dataset_b/ground_truth/entities.csv`.
+
+Collect archive captures:
+
+```powershell
+py -u scripts/collect_dataset_b.py
+```
+
+The default target is 135 Wayback captures and 75 Common Crawl captures. Actual counts depend on archive availability and successful retrieval; the collector records raw index manifests, WARC locators, collection timestamps, SHA-256 hashes, and retrieval errors.
+
+Validate and run the HDFR pipeline:
+
+```powershell
+py -u scripts/validate_dataset_b.py
+py -u scripts/run_dataset_b_pipeline.py
+```
+
+The optional `--strict-target` validation flag requires exactly 210 snapshots (135/75). Ground-truth labels and historical event citations require manual verification and are not fabricated by the collector. See `data/dataset_b/README.md` and `DATASET_B_PIPELINE.md` for details.
+
 ## SQLite storage
 
 All three algorithms use the same database file. Algorithm 1 stores artifact metadata and collection summaries; retrieved online payloads are file-backed under `data/artifacts`. Dataset A payloads stay at their existing local paths under `data/dataset_a/raw`.
@@ -137,5 +158,10 @@ Dataset A re-imports with the same artifact IDs and matching content hashes are 
 - `src/hdfr/collection/algorithm/algorithm_2.py` — temporal-aware entity correlation and pair evidence scoring.
 - `src/hdfr/collection/algorithm/algorithm_3.py` — timeline reconstruction, evidence validation, and Algorithm 3 persistence.
 - `src/hdfr/collection/algorithm/dataset_a_loader.py` — local Dataset A validation and import.
+- `src/hdfr/collection/algorithm/dataset_b_loader.py` — Dataset B archive artifact validation and import.
 - `scripts/run_dataset_a_pipeline.py` — sequential Dataset A runner.
+- `scripts/collect_dataset_b.py` — Wayback Machine and Common Crawl capture collector.
+- `scripts/validate_dataset_b.py` — Dataset B integrity and ground-truth reference validation.
+- `scripts/run_dataset_b_pipeline.py` — sequential Dataset B runner.
 - `DATASET_A_PIPELINE.md` — focused Dataset A run instructions.
+- `DATASET_B_PIPELINE.md` — focused Dataset B collection, validation, and run instructions.
