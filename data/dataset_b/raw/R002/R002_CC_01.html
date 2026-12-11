@@ -1,0 +1,207 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/images/favicon.ico">
+    <!-- ... more header stuff ... -->
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>okcon - The Open Knowledge Foundation</title>
+<script type="text/javascript" src="/moinhtdocs/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--// common functions
+
+// We keep here the state of the search box
+searchIsDisabled = false;
+
+function searchChange(e) {
+    // Update search buttons status according to search box content.
+    // Ignore empty or whitespace search term.
+    var value = e.value.replace(/\s+/, '');
+    if (value == '' || searchIsDisabled) { 
+        searchSetDisabled(true);
+    } else {
+        searchSetDisabled(false);
+    }
+}
+
+function searchSetDisabled(flag) {
+    // Enable or disable search
+    document.getElementById('fullsearch').disabled = flag;
+    document.getElementById('titlesearch').disabled = flag;
+}
+
+function searchFocus(e) {
+    // Update search input content on focus
+    if (e.value == 'Search') {
+        e.value = '';
+        e.className = '';
+        searchIsDisabled = false;
+    }
+}
+
+function searchBlur(e) {
+    // Update search input content on blur
+    if (e.value == '') {
+        e.value = 'Search';
+        e.className = 'disabled';
+        searchIsDisabled = true;
+    }
+}
+
+function actionsMenuInit(title) {
+    // Initialize action menu
+    for (i = 0; i < document.forms.length; i++) {
+        var form = document.forms[i];
+        if (form.className == 'actionsmenu') {
+            // Check if this form needs update
+            var div = form.getElementsByTagName('div')[0];
+            var label = div.getElementsByTagName('label')[0];
+            if (label) {
+                // This is the first time: remove label and do buton.
+                div.removeChild(label);
+                var dobutton = div.getElementsByTagName('input')[0];
+                div.removeChild(dobutton);
+                // and add menu title
+                var select = div.getElementsByTagName('select')[0];
+                var item = document.createElement('option');
+                item.appendChild(document.createTextNode(title));
+                item.value = 'show';
+                select.insertBefore(item, select.options[0]);
+                select.selectedIndex = 0;
+            }
+        }
+    }
+}
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moinhtdocs/boxyellow/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moinhtdocs/boxyellow/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moinhtdocs/boxyellow/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moinhtdocs/boxyellow/css/projection.css">
+
+
+<link rel="Start" href="/FrontPage">
+<link rel="Alternate" title="Wiki Markup" href="/okcon?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/okcon?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="wrap">
+<div id="header">
+<div id="logo"><a href="/FrontPage">
+    	<a href="/">The Open Knowledge Foundation</a>
+	<p style="font-size: 0.5em; letter-spacing: 0em;">Protecting and Promoting Open Knowledge in a Digital Age</p>
+	</a></div>
+
+<ul id="navibar">
+<li class="wikilink"><a class="nonexistent" href="/">Home</a></li>
+<li class="wikilink"><a href="/projects">Projects</a></li>
+<li class="wikilink"><a href="http://blog.okfn.org/">Weblog</a></li>
+<li class="wikilink"><a href="/about">About</a></li>
+</ul>
+
+
+</div>
+
+
+        <div id="sidewrap">
+	        <div id="sidebartop">
+	          <span>&nbsp;</span>
+	        </div><!-- /sidebartop -->
+	        
+	        <div id="sidebar">
+                
+            <h3><a href="/">General</a></h3>
+            <ul>
+                <li><a href="http://blog.okfn.org/">Weblog and News</a></li>
+                <li><a href="/projects/">Projects</a></li>
+                <li><a href="/participate/">Participate</a></li>
+                <li><a href="/contact/">Contact Us</a></li>
+                <li><a href="/support/">Support the Foundation</a></li>
+            </ul>
+
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" style="margin-left: 20%; margin-bottom: 7px;">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="admin@okfn.org" />
+            <input type="hidden" name="item_name" value="Open Knowledge Foundation" />
+            <input type="hidden" name="item_number" value="okfn" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="cn" value="Donation to be used for (opt):" />
+            <input type="hidden" name="currency_code" value="GBP" />
+            <input type="hidden" name="tax" value="0" />
+            <input type="hidden" name="bn" value="PP-DonationsBF" />
+            <input type="image" src="https://www.paypal.com/en_US/i/btn/x-click-but21.gif" border="0" name="submit" alt="Make payments with PayPal - it's fast, free and secure!" />
+            <img alt="" border="0" src="https://www.paypal.com/en_GB/i/scr/pixel.gif" width="1" height="1" />
+        </form>    
+            
+            <h3><a href="/resources/">Resources</a></h3>
+            <ul>
+                <li><a href="/wiki/">Wiki</a></li>
+                <li><a href="http://lists.okfn.org/mailman/listinfo">Mailing Lists</a></li>
+                <li><a href="/search/">Search</a></li>
+                <li><a href="/ok_trail/">Open Knowledge Trail</a></li>
+                <li><a href="/research/">Research</a></li>
+            </ul>
+            
+            <h3><a href="/about/">About</a></h3>
+            <ul>
+                <li><a href="/about/people/">People</a></li>
+                <li><a href="/advisory_board/">Advisory Board</a></li>
+                <li><a href="/activities/">Activities</a></li>
+                <li><a href="/roadmap/">Roadmap</a></li>
+                <li><a href="/governance/">Governance</a></li>
+            </ul>
+	    
+	        </div><!-- /sidebar -->
+	        
+        </div><!-- /sidewrap -->
+        
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><p class="line867">
+<h1 id="head-2b33a29565f2dbd3c90e7c652496bc2a3dd0efae">OKCon: The Annual Open Knowledge Conference</h1>
+<span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span><p class="line862">OKCon is the annual Open Knowledge Conference organised by The Open Knowledge Foundation. The next event will be in early 2009.If you would like to be notified, please join our <a class="http" href="http://lists.okfn.org/mailman/listinfo/okfn-announce">announce</a> or <a class="http" href="http://lists.okfn.org/cgi-bin/mailman/listinfo/okfn-discuss">discuss</a> list. <span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><p class="line874">For details of previous conferences, please see: <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><ul><li><p class="line891"><a class="nonexistent" href="/okcon/2008/"> OKCon 2008</a> <span class="anchor" id="line-10"></span></li><li><p class="line891"><a class="nonexistent" href="/okcon/2007/"> OKCon 2007</a> <span class="anchor" id="line-11"></span></li></ul><span class="anchor" id="bottom"></span></div><div id="pagebottom"></div>
+</div>
+
+
+<div id="clear">
+                &nbsp;
+            </div><!-- /clear -->
+<div id="footer">
+
+
+<div id="div-pagetrail">
+
+</div>
+<div id="new-credits">
+
+        <p>
+            <a title="Valid XHTML 1.1" href="http://validator.w3.org/check/referer">Valid XHTML 1.1</a>
+            &mdash;
+            <a title="Valid CSS 1/2" href="http://jigsaw.w3.org/css-validator/check/referer">Valid CSS</a>
+            <br />
+            Licensed under a
+            <a title="CC License" href="http://creativecommons.org/licenses/by/2.5/">
+                Creative Commons Attribution License (v2.5)
+            </a>
+
+            <br />
+            info [at] okfn.org
+        </p>
+        
+</div>
+</div>
+</div><!-- wrap --></body>
+</html>
+
+

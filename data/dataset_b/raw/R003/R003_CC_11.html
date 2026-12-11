@@ -1,0 +1,611 @@
+<?xml version="1.0"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="r" profile="http://www.w3.org/2000/07/hs78/#">
+  <title>DAML Scribblings</title>
+  <link id="" rel="r:classes" href="https://www.w3.org/2000/07/hs78/#" />
+  <meta http-equiv="Content-Type" content="text/html" />
+  <link href="hs78/style.css" rel="stylesheet" type="text/css" />
+</head>
+
+<body>
+<p><a href="/">W3C</a> <a href="../01/sw/">SW Dev</a></p>
+
+<h1>DAML Scribblings and @@Fodder</h1>
+
+<p>@@@@@@@@@@</p>
+
+<p>for the syntax section:</p>
+
+<p>see also <a href="rdf.xsd">XML Schema for RDF</a>, <a
+href="rdfs.xsd">rdfs</a>, <a
+href="../04shoe-swell/inference.xsd">inference</a>, <a
+href="hs78/lists.xsd">lists</a>, <a
+href="http://lists.w3.org/Archives/Public/xmlschema-dev/2000Jul/0033.html">problem
+report</a> of 28Jul2000</p>
+
+<blockquote>
+  <p><em>@@stuff to be reviewed...</em></p>
+
+  <p>The RDF model and syntax specification defined a number of features which
+  are not required for DAML. DAML agents will not be required to be able to
+  process these.</p>
+  <ul>
+    <li>RDF "aboutEachPrefix"</li>
+    <li>RDF bags (??@@) and "aboutEach"</li>
+    <li>xml:lang attributes are not represented in the RDF model</li>
+  </ul>
+
+  <p>RDF documents are encoded in XML syntax [XML1.0] using namespaces [NS].
+  For the purposes of this project, the following XML features are not
+  required for DAML, and DAML agents are not required to process them.</p>
+  <ul>
+    <li>DTD parsing</li>
+  </ul>
+
+  <p>DAML project participants should note that the current  RDF-Schema
+  document [RDFS0] has dissimilar definitions of range and domain. This
+  document assumes that this error will be fixed and the conventional meanings
+  <em>[@@what are those? --DanC 31Jul]</em> associated in a future version of
+  the specification <em>[do the new definitions get new names, i.e. new URIs?
+  --DanC 31Jul]</em>.</p>
+
+  <h3>RDF within other XML documents</h3>
+
+  <p>Practical considerations require DAML to be able to be inserted into
+  other XML documents [which practical considerations? do we really need this
+  now? --DanC 31Jul]. For this to be possible, the DAML parser must have a
+  hint as to whether the other namesapces are ignorable, or have some RDF
+  semantics.  The document management section includes an RDF property for
+  asserting that a given namespace is transparent to RDF in that any non-RDF
+  elements may be replcaed by their content with no change to the RDF model
+  conveyed by the document.</p>
+</blockquote>
+
+<p>@@ check we have covered:</p>
+<ul>
+  <li><em>RDF  Normal form</em>
+    <ul>
+      <li><em>DAML involves exchange of information reduced to
+      RDF-NF</em></li>
+      <li><em>Bits of RDF M&amp;S+rdf-schema which you can ignore
+        (foreach*...)</em></li>
+      <li><em>Bits of XML which you can ignore (DTDs... see Ora)</em></li>
+      <li><em>Semantics of RDF message = conjunction of statements which are
+        assertions -</em>
+        <p><em>semantics (stefan)</em></p>
+        <ul>
+          <li><em>deleting arcs (@@ref earlier discussion)</em></li>
+          <li><em>reification will save you</em></li>
+          <li><em>namespace URI -> defining ontology (language) definition
+            dociument</em></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p></p>
+
+<p>@@@@@@@@@@</p>
+
+<p>from the Model section:</p>
+
+<p></p>
+
+<div class="ClassTree">
+<h3>Abstract Algebra</h3>
+
+<p>(borrowing from the terminology of <a
+href="http://meta2.stanford.edu/kif/Hypertext/node46.html#SECTION000130000000000000000">a
+section of the KIF 3.0 spec</a>)</p>
+
+<p>@@hmm... we could define "reflexive on S" rather than just "reflexive".</p>
+<ul>
+  <li><a href="/1999/02/22-rdf-syntax-ns#Property">Property</a>
+    <ul>
+      <li><b id="Reflexive">Reflexive</b>
+        <dl class="Rule">
+          <dt><var>p</var>(<var>x</var>, <var>x</var>)</dt>
+            <dd>if
+              <ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Reflexive">Reflexive</a>)</li>
+                <li><var>p</var>(<var>x</var>, <var>y</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+        <ul>
+          <li><a href="DAML-0-5#Equivalence">Equivalence</a></li>
+        </ul>
+      </li>
+      <li><b id="Transitive">Transitive</b>
+        <dl class="Rule">
+          <dt><var>p</var>(<var>x</var>,<var>z</var>)</dt>
+            <dd>if
+              <ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Transitive">Transitive</a>)</li>
+                <li><var>p</var>(<var>x</var>,<var>y</var>)</li>
+                <li><var>p</var>(<var>y</var>, <var>z</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+        <ul>
+          <li><a href="DAML-0-5#Equivalence">Equivalence</a></li>
+        </ul>
+      </li>
+      <li><b id="Symmetric">Symmetric</b>
+        <p>(commutative?)</p>
+        <dl class="Rule">
+          <dt><var>p</var>(<var>y</var>,<var>x</var>)</dt>
+            <dd>if
+              <ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Symmetric">Symmetric</a>)</li>
+                <li><var>p</var>(<var>x</var>,<var>y</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+        <ul>
+          <li><a href="DAML-0-5#Equivalence">Equivalence</a></li>
+        </ul>
+      </li>
+      <li><b id="Equivalence">Equivalence</b>
+        <dl class="Rule">
+          <dt><a href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+          <a href="DAML-0-5#Equivalence">Equivalence</a>)</dt>
+            <dd>if (@@and only if)
+              <ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Reflexive">Reflexive</a>)</li>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Transitive">Transitive</a>)</li>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Symmetric">Symmetric</a>)</li>
+              </ul>
+            </dd>
+        </dl>
+      </li>
+      <li><b id="Acyclic">Acyclic</b>
+        <dl class="Rule">
+          <dt><a href="hs78/FOPC#implies">implies</a>(<a
+          href="hs78/FOPC#true">true</a>, <a
+          href="hs78/FOPC#false">false</a>)</dt>
+            <dd>if
+              <ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Acyclic">Acyclic</a>)</li>
+                <li><a
+                  href="DAML-0-5#path">path</a>(<var>p</var>,<var>l</var>)</li>
+                <li><a
+                  href="hs78/lists#first">first</a>(<var>l</var>,<var>a</var>)</li>
+                <li><a
+                  href="hs78/lists#reverse">reverse</a>(<var>l</var>,<var>lrev</var>)</li>
+                <li><a
+                  href="hs78/lists#first">first</a>(<var>lrev</var>,<var>a</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+      </li>
+    </ul>
+  </li>
+</ul>
+</div>
+<ul>
+  <li class="Property"><b id="isDisjointFrom">isDisjointFrom</b>: <a
+    href="../01/rdf-schema#Class">Class</a> -> <a
+    href="../01/rdf-schema#Class">Class</a>
+    <dl class="RuleNeedsMarkup">
+      <dt>implies(true, false)</dt>
+        <dd>if
+          <ul>
+            <li><a
+              href="DAML-0-5#isDisjointFrom">isDisjointFrom</a>(<var>x</var>,<var>y</var>)</li>
+            <li><a
+              href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>z</var>,<var>x</var>)</li>
+            <li><a
+              href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>z</var>,<var>y</var>)</li>
+          </ul>
+        </dd>
+    </dl>
+  </li>
+</ul>
+<ul>
+  <li class="Property"><b id="path">path</b>: <a
+    href="/1999/02/22-rdf-syntax-ns#Property">Property</a> -> <a
+    href="hs78/lists#List">List</a>
+    <dl class="Rule">
+      <dt><a href="DAML-0-5#path">path</a>(<var>p</var>,<var>l</var>)</dt>
+        <dd>if
+          <ul>
+            <li><a
+              href="hs78/lists#first">first</a>(<var>l</var>,<var>a</var>)</li>
+            <li><a
+              href="hs78/lists#rest">rest</a>(<var>l</var>,<var>lrest</var>)</li>
+            <li><a
+              href="hs78/lists#first">first</a>(<var>lrest</var>,<var>b</var>)</li>
+            <li><var>p</var>(<var>a</var>,<var>b</var>)</li>
+            <li><a href="hs78/lists#rest">rest</a>(<var>lrest</var>,<a
+              href="hs78/lists#empty">empty</a>)</li>
+          </ul>
+        </dd>
+      <dt><a href="DAML-0-5#path">path</a>(<var>p</var>,<var>l</var>)</dt>
+        <dd>if
+          <ul>
+            <li><a
+              href="hs78/lists#first">first</a>(<var>l</var>,<var>a</var>)</li>
+            <li><a
+              href="hs78/lists#rest">rest</a>(<var>l</var>,<var>lrest</var>)</li>
+            <li><a
+              href="hs78/lists#first">first</a>(<var>lrest</var>,<var>b</var>)</li>
+            <li><var>p</var>(<var>a</var>,<var>b</var>)</li>
+            <li><a
+              href="DAML-0-5#path">path</a>(<var>p</var>,<var>lrest</var>)</li>
+          </ul>
+        </dd>
+    </dl>
+  </li>
+</ul>
+
+<h3>Equivalence and derived classes</h3>
+<ul>
+  <li><b id="isEquivalentTo">isEquivalentTo</b>: Resource ->
+  Resource@@links</li>
+</ul>
+
+<p>The concept of equivalence is a crucuial one upon which much else is then
+based.  It must be stressed that this is one equivalence relation which is
+defined here, while anyone is free to define their own for their own purposes.
+The one defined here is a strict  higher-order equivalence, in that the
+semantics are that the resources connected by isEquivalentTo relation can be
+subsituted for each other under any circumstances.</p>
+
+<p>The only processing which is disallowed (following web architecture) is
+that properties are not allowd to peek into the content of the URI string
+identifying a resource.  That is, to define a property "The schema string of
+the URI identifying the resource" is illegal.</p>
+<ul>
+  <li>isEquivalentTo</li>
+</ul>
+
+<p>isEquivalentTo(a,b) => ( a(x,y) => b(x,y)) &amp;  (x(a,y)=>x(b,y)) &amp;
+..</p>
+
+<p></p>
+<ul>
+  <li class="Property"><b id="isInverseOf">isInverseOf</b>: <a
+    href="/1999/02/22-rdf-syntax-ns#Property">Property</a> -> <a
+    href="/1999/02/22-rdf-syntax-ns#Property">Property</a>
+    <p>equivalent: see OIL's isInverse of</p>
+    <p>@@@ Question as to whether you count this as following isEquivalentTo
+    or not. It gives you a way of expressing equivalence of  properties as</p>
+    <p>inverse(a,b) and inverse(b,c) gives effect of equivalence.</p>
+    <dl class="Rule">
+      <dt><var>q</var>(<var>y</var>, <var>x</var>)</dt>
+        <dd>if
+          <ul>
+            <li><a href="DAML-0-5#isInverseOf">isInverseOf</a>(<var>p</var>,
+              <var>q</var>)</li>
+            <li><var>p</var>(<var>x</var>, <var>y</var>)</li>
+          </ul>
+        </dd>
+    </dl>
+    <dl class="Rule">
+      <dt><a href="/1999/02/22-rdf-syntax-ns#type">type</a>(<a
+      href="DAML-0-5#isInverseOf">isInverseOf</a>, <a
+      href="DAML-0-5#Symmetric">Symmetric</a>)</dt>
+    </dl>
+  </li>
+</ul>
+
+<div class="ClassTree">
+<h3>More types of Properties</h3>
+<ul>
+  <li><a href="/1999/02/22-rdf-syntax-ns#Property">Property</a>
+    <ul>
+      <li><b id="Unambiguous">Unambiguous</b>
+        <p>aka Injective, or 1-1. Compary max-cardinality=1.</p>
+        <dl class="Rule">
+          <dt><a
+          href="DAML-0-5#isEquivalentTo">isEquivalentTo</a>(<var>x</var>,<var>z</var>)</dt>
+            <dd><ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Unambiguous">Unambiguous</a>)</li>
+                <li><var>p</var>(<var>x</var>, <var>y</var>)</li>
+                <li><var>p</var>(<var>z</var>, <var>y</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+      </li>
+      <li><b id="Unique">Unique</b>
+        <p>aka functional</p>
+        <dl class="Rule">
+          <dt><a
+          href="DAML-0-5#isEquivalentTo">isEquivalentTo</a>(<var>y</var>,
+          <var>z</var>)</dt>
+            <dd><ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Unique">Unique</a>)</li>
+                <li><var>p</var>(<var>x</var>, <var>y</var>)</li>
+                <li><var>p</var>(<var>x</var>, <var>z</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+      </li>
+      <li><b id="Antisymmetric">Antisymmetric</b>
+        <dl class="Rule">
+          <dt><a
+          href="DAML-0-5#isEquivalentTo">isEquivalentTo</a>(<var>x</var>,
+          <var>y</var>)</dt>
+            <dd>if
+              <ul>
+                <li><a
+                  href="/1999/02/22-rdf-syntax-ns#type">type</a>(<var>p</var>,
+                  <a href="DAML-0-5#Antisymmetric">Antisymmetric</a>)</li>
+                <li><var>p</var>(<var>x</var>, <var>y</var>)</li>
+                <li><var>p</var>(<var>y</var>, <var>x</var>)</li>
+              </ul>
+            </dd>
+        </dl>
+      </li>
+      <li><b id="PartialOrder">PartialOrder</b>
+        <p>transitive, antisymmetric@@</p>
+      </li>
+    </ul>
+    <p></p>
+  </li>
+</ul>
+</div>
+
+<p>@@@ Check: Have we included</p>
+<ol>
+  <li>Some useful properties and classes for the above
+    <p>"a survey of the literature"</p>
+    <p>split into things whioch require equivalence and things which do;
+    things implying HOL; etc- in fact we have no FOL layer all is HOL.</p>
+    <p>look for dependencies elsewhere;</p>
+    <p>look for a table of what system understands what terms;</p>
+    <p>Write this in <a href="hs78/">dan-ish</a></p>
+    <p></p>
+    <ul>
+      <li>Equivalence, Uniqueness (i.e. max. cardinality=1)   F => s/x/y/
+      (F)</li>
+      <li></li>
+      <li>inverse  -- type-> property</li>
+      <li>acyclic, symmetric, reflexive, daml:transitiveThing -- type ->
+        class<a href="/DesignIssues/Notation3.html">; </a>-- subclass ->
+        property</li>
+      <li>rdfExtractor -- type -> property</li>
+      <li>mutuallyDisjoint</li>
+      <li>Containers? List, enumerated set (Stefan, Deborah)</li>
+      <li>@@@@<strong><span style="color: #FF0000"> contributions
+        please</span></strong></li>
+      <li></li>
+      <li>Chapters 2 and 1 and 5 define DAML-0.5 deliverable</li>
+      <li>Note on how you represent nary predicates in DAML</li>
+      <li>Examples of shoe rules expresses in DAML-0.5</li>
+      <li>Check staphan stchabe's articel @@link;</li>
+      <li>@@ People check Ontolingua (Stefan), SHOE (Jeff); KRSS (Lynn);
+        Netscape MCF submission  (DanBri)
+        <p><a
+        href="http://www.ai.sri.com/~okbc/spec/okbc2/okbc2.html#SECTION00300000000000000000">OKBC
+        Knowledge Model</a> @@GFP knowledge model</p>
+      </li>
+      <li>Discuss datatyping with respect to XML Schema stuff if they have
+        URIs
+        <p>In contrast to HTML - if you want to change this list you don't
+        change this list but you put something different ideas on the web. Use
+        equivalence to show when yours is the same as mine. Future standard
+        may be a new list with a lot of this list and others.</p>
+      </li>
+      <li>Examples of rules in RDF syntax. Circles and arrows.</li>
+    </ul>
+  </li>
+</ol>
+
+<p></p>
+
+<p>@@Building HOL section</p>
+
+<p>@ disclaimers of status of thius chapter</p>
+
+<p>@@ Dan to put his work on this here</p>
+
+<p></p>
+
+<p>@@@ check have we included:</p>
+<ol>
+  <li>Building HOL on top of RDF-NF
+    <ul>
+      <li>Really a second chapter 2 - not dependent on ch 2</li>
+      <li>HOL axioms (and, implies, false, forall?)</li>
+      <li>The arbitrariness of the choice of axioms</li>
+      <li>Derived useful things</li>
+      <li>Explaining how to write rules</li>
+      <li>Lots of Dan-derivation and examples</li>
+      <li>Pointer to test datasets</li>
+      <li>Examples of SHOE rules (etc) reduced to FOPC primitives</li>
+    </ul>
+  </li>
+</ol>
+
+<p></p>
+
+<p><a name="Solidifyin1" id="Solidifyin"></a></p>
+
+<h2><a name="Solidifying1" id="Solidifying">Solidifying DAML 0.5</a></h2>
+
+<p>This chapter is not formally part of DAML as it assumes conversance with
+the previous chapter in which logical primitives were introduced.  Here we use
+these primitives to give a formal set of rules for DAML; rules which were
+implicitly or explicitly stated in the RDF Model and Syntax, RDF Schema
+documents, and in the Chapter on ontological terms in this document.</p>
+
+<p><a href="hs78/rdf-ms">RDF Model and Syntax, RDF Schema</a></p>
+
+<p>Ontological Rules</p>
+
+<p>The raw transfer syntax RDF corresponding to these rules is given in an
+appendix.</p>
+
+<p>@@ from Doc Mgmt section:</p>
+
+<h3 id="Housekeepi">Housekeeping terms</h3>
+
+<p></p>
+
+<h4>Supercedes</h4>
+<ul>
+  <li class="Property"><b id="Supercedes">Supercedes</b>: <a
+    href="../01/rdf-schema#Class">Class</a> -> <a
+    href="../01/rdf-schema#Class">Class</a>
+    <dl class="RuleNeedsMarkup">
+      <dt>implies(true, false)</dt>
+        <dd>if
+          <ul>
+            <li>isDisjointFrom(x,y)</li>
+            <li><a href="/1999/02/22-rdf-syntax-ns#type">type</a>(z,x)</li>
+            <li><a href="/1999/02/22-rdf-syntax-ns#type">type</a>(z,y)</li>
+          </ul>
+        </dd>
+    </dl>
+  </li>
+</ul>
+
+<p></p>
+
+<p>@@ check:</p>
+<ol>
+  <li>Practicalities of logic on the web: document management etc
+    <ul>
+      <li>supercedes domain-> namespace; range->namesapce, (obsoletes?);
+        derived-from?</li>
+      <li>is-time-specific-version-of</li>
+      <li>persistent -- rdf:type-> class;  --superclass-> nameSpace <em>will
+        not change</em></li>
+      <li>sublanguage (relationship between namespaces)</li>
+      <li>toolbox bits such as toolbox:include, according-to etc</li>
+      <li>this ontology includes this other ontology</li>
+      <li>deprocates domain->property; range->property  [Jeff suggets
+      useful]</li>
+      <li>rdf-extractor maps document (or XML namespace?) to script.</li>
+      <li>'According to' (says, justification)  doc => F</li>
+    </ul>
+  </li>
+</ol>
+
+<p></p>
+
+<p>@@@@@@@@</p>
+
+<p>A gloss on the RDF spec, in KIF terms:</p>
+<dl>
+  <dt>resource</dt>
+    <dd>object (though I think the RDF spec confuses resources with URIs in
+      some cases)</dd>
+  <dt>URI*</dt>
+    <dd>word (this is a rough correspondence)
+      <p>*absolute URI with optional fragment identifier, that is</p>
+    </dd>
+  <dt>statement</dt>
+    <dd>sentence, or relational sentence</dd>
+  <dt>property</dt>
+    <dd>relation</dd>
+  <dt>predicate</dt>
+    <dd>relation constant</dd>
+  <dt>subject</dt>
+    <dd>term; in particular: object constant</dd>
+  <dt>object</dt>
+    <dd>term; in particular: object constant</dd>
+</dl>
+
+<p></p>
+
+<p>@@@@Future Work</p>
+
+<p>@@check:</p>
+<ul>
+  <li>inconsistency</li>
+  <li>trust
+    <ul>
+      <li>DSIG</li>
+    </ul>
+  </li>
+  <li>use cases
+    <ul>
+      <li>cf pc week article</li>
+      <li>target audience</li>
+    </ul>
+  </li>
+  <li>internationalization</li>
+  <li>order</li>
+  <li>english equivalence and GUI aids
+    <p>(authoring tools --Dan)</p>
+  </li>
+  <li>graphical notation</li>
+  <li>whiteboard ASCII syntax??? Notation3? Metalog?  namespace-kif? (DC
+    against?)</li>
+  <li>Efficient transmission syntx for reified statements?</li>
+  <li>temporal logic</li>
+  <li>Ontology (if danbri can define it)</li>
+</ul>
+
+<p></p>
+
+<p>@@@</p>
+
+<p>auto generating stuff...</p>
+
+<p>(@@hmm... relative URIs aren't handled correctly)</p>
+
+<p>or</p>
+
+<p>./DAML-0-5.html,apply=/magic/dan5.xsl</p>
+
+<p>(to allow relative URI for target of conversion!)</p>
+
+<p>@@@@@@</p>
+
+<p>some stuff in bibliography of <a
+href="../01/sw/DevelopmentProposal">proposal</a></p>
+
+<p>see also: References in <a href="../06/sw594">toward swell...</a></p>
+<ul>
+  <li><a
+    href="http://lists.w3.org/Archives/Team/sw-team/2000Jul/0000.html">Some
+    "What is RDF" bits</a>Lynn Stein (Mon, Jul 03 2000)</li>
+  <li><a href="../06/sw594.html#Introduction"><em>text by
+    Lynn/Dan</em></a><em> that discusses the RDF statement model in the
+    context of the literature.</em></li>
+  <li><a href="/DesignIssues/Toolbox.html">Semantic Web Toolbox</a> Tim BL,
+    1999 (in progress)</li>
+  <li><a
+    href="http://lists.w3.org/Archives/Team/sw-team/2000Jun/0021.html">notes
+    from 'modelling inference rules' discussion</a> Ralph R. Swick (Fri, Jun
+    23 2000)</li>
+  <li><a href="../01/sw/bibliography.html">bibliography from work on DARPA
+    proposal</a></li>
+</ul>
+
+<p></p>
+<hr />
+<address>
+  <a href="https://www.w3.org/People/Connolly/">Dan</a>, Tim, Ralph, and
+  Lynn<br />
+  $Revision: 1.6 $ of $Date: 2000/08/11 18:41:06 $ by $Author: connolly $ 
+</address>
+</body>
+</html>
+
+

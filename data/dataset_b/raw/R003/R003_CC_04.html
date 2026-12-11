@@ -1,0 +1,328 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+<meta name=Generator content="Microsoft FrontPage 5.0">
+<title>Reliable Messaging</title>
+
+<style type="text/css">
+<!--
+ /* Style Definitions */
+ p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+h1
+	{margin-top:12.0pt;
+	margin-right:0in;
+	margin-bottom:3.0pt;
+	margin-left:0in;
+	page-break-after:avoid;
+	font-size:16.0pt;
+	font-family:Arial;
+	font-weight:bold;}
+h2
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:18.0pt;
+	font-family:"Times New Roman";
+	font-weight:bold;}
+h3
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:13.5pt;
+	font-family:"Times New Roman";
+	font-weight:bold;}
+h4
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";
+	font-weight:bold;}
+h5
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:10.0pt;
+	font-family:"Times New Roman";
+	font-weight:bold;}
+p.MsoFootnoteText, li.MsoFootnoteText, div.MsoFootnoteText
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoCommentText, li.MsoCommentText, div.MsoCommentText
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoHeader, li.MsoHeader, div.MsoHeader
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoFooter, li.MsoFooter, div.MsoFooter
+	{margin:0in;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoCaption, li.MsoCaption, div.MsoCaption
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+span.MsoFootnoteReference
+	{vertical-align:super;}
+p.MsoListBullet, li.MsoListBullet, div.MsoListBullet
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoListBullet2, li.MsoListBullet2, div.MsoListBullet2
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.MsoBodyText, li.MsoBodyText, div.MsoBodyText
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+a:link, span.MsoHyperlink
+	{color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{color:purple;
+	text-decoration:underline;}
+p
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.issue, li.issue, div.issue
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.figure0, li.figure0, div.figure0
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.instruction, li.instruction, div.instruction
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.tableitem, li.tableitem, div.tableitem
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.tabletext, li.tabletext, div.tabletext
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.pdl, li.pdl, div.pdl
+	{margin-right:0in;
+	margin-left:0in;
+	font-size:12.0pt;
+	font-family:"Times New Roman";}
+p.figure, li.figure, div.figure
+	{margin:0in;
+	margin-bottom:.0001pt;
+	text-align:center;
+	line-height:12.0pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman";}
+@page Section1
+	{size:8.5in 11.0in;
+	margin:1.0in 1.25in 1.0in 1.25in;}
+div.Section1
+	{page:Section1;}
+ /* List Definitions */
+ ol
+	{margin-bottom:0in;}
+ul
+	{margin-bottom:0in;}
+-->
+</style>
+
+</head>
+
+<body lang=EN-US link=blue vlink=purple>
+
+<div class=Section1>
+
+<h1 align=center style='text-align:center'>Reliable Messaging</h1>
+<h3 style="text-align: center">for W3C Workshop on Web Services
+11-12 April 2001, San Jose, CA - USA</h3>
+
+<p><i>Allen Brown<br>
+Microsoft Corporation<br>
+<a href="mailto:allenbr@microsoft.com">AllenBr@microsoft.com</a><br>
++1(425)705-3290</i></p>
+
+<p>©  2001 Microsoft Corporation.  All rights reserved.<br>
+Note: The <a
+href="http://www.w3.org/Consortium/Legal/copyright-documents-19990405">W3C-Document-License</a> was
+granted</p>
+
+
+<h2>Abstract</h2>
+
+<p class=MsoNormal>Message-based electronic commerce and services require <i>reliable</i>
+messaging. We anticipate the development of an XML-based messaging protocol to
+provide reliable end-to-end messaging, and propose a set of assertions that
+such a protocol must guarantee despite the challenges of an evolving and
+unpredictable environment. The main purpose of this protocol is to carry
+messages reliably on behalf of business processes. These processes will often
+be longer-lived than the computational and communications resources hosting
+them.</p>
+
+<h2>Introduction</h2>
+
+<p class=MsoNormal>The Internet's universal connectivity, based on open
+standards, has encouraged the growth of both business-to-business and
+business-to-consumer electronic commerce.  The communications implicit in such
+commerce are increasingly taking place through the medium of XML, and, in
+particular, using the XML messaging framework of SOAP 1.1.<a href="#_ftn1"
+name="_ftnref1" title=""><span class=MsoFootnoteReference><span
+class=MsoFootnoteReference><span style='font-size:12.0pt;font-family:"Times New Roman"'>[1]</span></span></span></a>
+This framework does not, of itself, address the various quality-of-service
+demands that will be imposed by electronic commerce.  Any workable approach to
+business integration across the Internet requires that an open messaging
+protocol provide a consistent, composable, reliable communication mechanism
+between participating applications.</p>
+
+<p class=MsoNormal>In this note we examine the requirements for a messaging
+protocol whose primary goal is to carry message traffic reliably, in an
+evolving and unpredictable environment, where the core business may outlive the
+components carrying the messages.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+<p class=MsoNormal>Many mechanisms and services are necessary for the fully
+functional high-performance messaging required by electronic business,
+including</p>
+
+<ul type=disc>
+ <li class=MsoNormal>authentication, authorization </li>
+ <li class=MsoNormal>interest-based routing (publish/subscribe) </li>
+ <li class=MsoNormal>message correlation </li>
+ <li class=MsoNormal>business process orchestration (workflow) </li>
+ <li class=MsoNormal>message content transformation </li>
+ <li class=MsoNormal>signatures and encryption </li>
+ <li class=MsoNormal>attachments and MIME encapsulation (packaging) </li>
+</ul>
+
+<p class=MsoNormal>While these enumerated services are <i>not</i> the subject
+of the subject of this note, we fully expect such services to be specified
+separately using the SOAP composability model (or that of its W3C-sanctioned
+successor) and composed with reliable message delivery services.</p>
+
+<h2>Quality-of-Service Objectives</h2>
+
+<p class=MsoNormal>We believe that the goal articulated above is best achieved
+by a protocol design that can guarantee (any combination of) the following
+quality-of-service assertions.</p>
+
+<ul style='margin-top:0in' type=disc>
+ <li class=MsoNormal>that sending and receiving services be authenticatable</li>
+ <li class=MsoNormal>that messages be traceable</li>
+ <li class=MsoNormal>that each message sent be received exactly once</li>
+ <li class=MsoNormal>that messages be received in the same order in which they
+     were sent</li>
+ <li class=MsoNormal>that failure to deliver a message be made known to <i>both</i>
+     the sender and receiver</li>
+</ul>
+
+<p class=MsoNormal>With the exception of the last, these assertions are
+entirely uncontroversial. Indeed, any number of <i>transport</i> protocols have
+guaranteed such assertions, although at a finer granularity than the <i>business</i>
+message. The need for a <i>new</i> protocol to guarantee these assertions
+arises from the fact that such guarantees need to be imposed at a granularity
+coarser than that historically addressed, and in an environment where there are
+considerations that do not obtain at the transport level. We will come to those
+considerations in the due course.</p>
+
+<p class=MsoNormal>Novel among the assertions above is the <i>symmetry</i> of
+failure. In the setting of typical <i>a</i>symmetric reliable messaging
+protocols one of the participants in a dialogue that has suffered an
+irreparable failure is usually unaware that such a failure has occurred. This
+circumstance requires intervention on the part of the <i>informed</i>
+participant to bring the other participant in the dialogue to a similar state
+of awareness. Another consequence of asymmetry is that both parties to the
+dialogue must expend resources in diagnosing the nature of the failure.
+Symmetric failure reduces an application’s software complexity burden (in
+adhering to the protocol) on both counts. That is, symmetric failure makes
+simpler the writing of applications programs.</p>
+
+<h2>Environment</h2>
+
+<p class=MsoNormal>In addition to the set of assertions that a reliable
+messaging protocol must be able to guarantee, there is also a set of
+environmental circumstances that such a protocol must accommodate with little
+or no software complexity burden imposed upon an application using the
+protocol.</p>
+
+<p class=MsoNormal>We imagine that a business process is an evolving set of
+sub-processes carrying on pair-wise conversations with one another. The
+(sub-)processes are <i>hosted</i> on physical machines. The conversations are <i>mediated</i>
+by channels (both physical and logical). Machines and channels are subject to
+failures. The business process must be immune to such failures. Reliable
+messaging has a substantial role to play in providing such immunity.</p>
+
+<p class=MsoNormal>Both processes and conversations should be viewed as <i>mobile</i>.
+In order to achieve reliability of service and economy of resource utilization,
+the platforms hosting the (sub&#8209;)processes and the channels mediating the
+conversations may change during the lifetime of a business process. Indeed, the
+protocol <i>itself</i> may change during the lifetime of a business process.
+The reliable messaging protocol should accommodate such mobility.</p>
+
+<p class=MsoNormal>Finally, a business conversation may be <i>brokered</i> by
+any number of intermediaries. The correspondents in a service-related
+conversation will often have no <i>a priori</i> knowledge of one another. Not
+only might the conversation have come into being between two correspondents
+through the intervention of (one or more) brokers, these intermediaries may
+themselves come and go during the course of the conversation. Reliable
+messaging between the end points should be both supportive of and robust in the
+face of such brokering.</p>
+
+<h2>Conclusions</h2>
+
+<p class=MsoNormal>In this note we have describes the role of a reliable
+messaging protocol in the evolving environment of Internet-based electronic
+commerce. We have also elucidated the specific quality-of-service guarantees
+that such a protocol should enforce. Finally, we have presented a number of
+environmental conditions endemic to a dynamically evolving web infrastructure.
+A reliable messaging protocol needs to meet the challenges offered by these
+conditions with minimal impact upon the applications using the protocol. Such a
+protocol will support reliable business messaging while simplifying the writing
+of applications.</p>
+
+<p class=MsoNormal>&nbsp;</p>
+
+</div>
+
+<div><br clear=all>
+
+<hr align=left size=1 width="33%">
+
+<div id=ftn1>
+
+<p class=MsoFootnoteText><a href="#_ftnref1" name="_ftn1" title=""><span
+class=MsoFootnoteReference><span class=MsoFootnoteReference><span
+style='font-size:12.0pt;font-family:"Times New Roman"'>[1]</span></span></span></a>
+We expect that SOAP 1.1 will soon be succeeded by a very similar protocol
+developed within the W3C XML protocol working group and sanctioned by the W3C.</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
+

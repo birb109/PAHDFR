@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML+RDFa 1.0//EN" "http://www.w3.org/MarkUp/DTD/xhtml-rdfa-1.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" version="XHTML+RDFa 1.0"
+	  xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" 
+	  xmlns:foaf="http://xmlns.com/foaf/0.1/" 
+	  xmlns:bibo="http://purl.org/ontology/bibo/"
+	  xmlns:xhv="http://www.w3.org/1999/xhtml/vocab#"
+	  xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+	  xmlns:dc="http://purl.org/dc/terms/"
+	  xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+	  >
+  <head about="http://www.w3.org/2001/sw/sweo/public/UseCases/FAO/Overview.html">
+    <meta name="generator" content=
+    "HTML Tidy for Windows (vers 14 February 2006), see www.w3.org" />
+    <title>
+      The Semantic Web for the Agricultural Domain: Semantic Navigation of Food, Nutrition and Agriculture
+Journal
+    </title>
+    <link href="../style/ucstyle.css" rel="stylesheet" type="text/css" />
+  </head>
+   <body about="http://www.w3.org/2001/sw/sweo/public/UseCases/FAO/" typeof="bibo:Document">
+    <div id="navblock">
+      <ul id="nav">
+        <li>
+          <a rel="bibo:distributor" href="http://www.w3.org/">W3C Home</a>
+        </li>
+        <li>
+          <a href="http://www.w3.org/2001/sw">Semantic Web Activity</a>
+        </li>
+        <li>On this page:
+          <ul class="level1">
+            <li>
+              <a href="#general">General Description</a>
+            </li>
+            <li>
+              <a href="#benefit">Benefits of using SW</a>
+            </li>
+            <li>
+              <a href="#future">Future Work</a>
+            </li>
+          </ul>
+        </li>
+        <li>
+          <a href="FAO.pdf">PDF Version</a>
+        </li>
+        <li>
+          <a href="../">List of SW Use cases</a>
+        </li>
+      </ul>
+      <p id="endnav"></p>
+    </div>
+    <div class="head" rel="dc:subject" resource="http://id.loc.gov/authorities/sh2002000569#concept">
+      <h1>
+        <a href="http://www.w3.org/"><img src="../style/w3c_home.png" alt="W3C" height="48" width=
+        "72" /></a> &gt; Semantic Web Use Cases and Case Studies
+      </h1>
+    </div>
+    <div id="intro">
+      <h2 property="dc:title">Case Study: The Semantic Web for the Agricultural Domain, Semantic Navigation of Food, Nutrition and Agriculture Journal</h2>
+      <div class="origin">
+	  	<p class="author" rel="bibo:authorList" resource="[_:a]">
+			<span about="[_:a]">
+				<span rel="rdf:first">
+					<span typeof="foaf:Person">
+						<span property="foaf:name" xml:lang="en">Gauri Salokhe</span>,
+						<span style="display:none" rel="foaf:workplaceHomepage" resource="http://www.fao.org/">Food and Agriculture Organization of the United Nations</span>
+					</span>
+				</span>
+				<span rel="rdf:rest" resource="[_:b]"/>
+			</span>
+			<span about="[_:b]">
+				<span rel="rdf:first">
+					<span typeof="foaf:Person">
+						<span property="foaf:name" xml:lang="it">Margherita Sini</span>,
+						<span  style="display:none" rel="foaf:workplaceHomepage" resource="http://www.fao.org/">Food and Agriculture Organization of the United Nations</span>
+					</span>
+				</span>
+				<span rel="rdf:rest" resource="[_:c]"/>
+			</span> and
+			<span about="[_:c]">
+				<span rel="rdf:first">
+					<span typeof="foaf:Person">
+						<span property="foaf:name" xml:lang="de">Johannes Keizer</span>,
+						<span rel="foaf:workplaceHomepage" resource="http://www.fao.org/">Food and Agriculture Organization of the United Nations</span>,
+					</span>
+				</span>
+				<span rel="rdf:rest" resource="[rdf:nil]"/>
+			</span>Italy
+		</p>
+        <p class="date" property="dc:date" content="2007-05" datatype="xsd:dateTime">
+          May 2007
+        </p><a href="http://www.fao.org/"><img src="logo.jpg" alt="FAO Logo" /></a>
+      </div>
+    </div>
+ 	<p style="clear:both" rel="dc:subject" resource="http://id.loc.gov/authorities/sh85002494#concept"></p>
+    <h3 id="general">
+      General Description
+    </h3>
+      <h4>
+        Introduction
+      </h4>
+      <p>
+        The Food and Agriculture Organization of the United Nations (FAO) leads international
+        efforts to defeat hunger with information. FAO's activities comprise four main areas: (a)
+        putting information within reach, (b) sharing policy expertise, (c) providing a meeting
+        place for nations, and (d) bringing knowledge to the field.
+      </p>
+       <p>
+        With the advent of the Web in the 1990s, there have been enormous advances in “putting
+        information within reach” and “bringing knowledge to the field”, however this has been at
+        the cost of increasing complexity. The information resources available from the
+        international agriculture arena differ in degree of coverage. For example, some resources
+        focus on generic agriculture and food safety; some focus on sub-disciplines such as
+        nutrition, or animal and plant health; and others focus on the type of data represented for
+        example images or news announcements. As information is so distributed, and heterogeneous
+        in nature, there is not a single search engine that can effectively retrieve a
+        comprehensive set of the resources. As the current Web architecture does not allow
+        integration of similar data from different sources, we are exploring the use of the
+        Semantic Web.
+      </p>
+      <h4>
+        Current Applications
+      </h4>
+      <p>
+        Current applications in the agricultural domain that use the Semantic Web include:
+      </p>
+      <ul>
+        <li><strong>The AGRIS Application Profile (or AGRIS Application Ontology)</strong> consists of concepts
+        describing document-like resource objects or DLIOs such as title, creator, publisher. It is
+        a root ontology and controlled vocabularies provide values for the attributes of the
+        resource, e.g., language, keyword, etc. This ontology is used to resolve the issue of
+        semantic heterogeneity that is associated with distributed data repositories. The
+        assignment of metadata to the repositories enables services such as: (a) search by
+        organization, resource type, subject category, (b) issue complex queries, such as checking
+        to see if a given author wrote any articles written within a given time period, (c) present
+        the user with information related to the query, such as titles associated with a particular
+        author, and co-authors. In the future, the same technique may be applied for sharing
+        information on other types of resources, namely, events, news, projects, organizations and
+        experts.
+        </li>
+        <li>
+          <strong>Use of Application Ontology and Thesaurus</strong> – The AGRIS Application Ontology is used
+          with AGROVOC, the multilingual agricultural thesaurus, to create an information
+          retrieval application that performs query expansion (<a href="#figure1">Figure 1</a>). In contrast to the
+          previous scenarios, where semantic relations exist only between metadata descriptors, the
+          relationship between thesaurus terms allow for development of intelligent applications.
+        </li>
+      </ul>
+	  
+	   <div id="figure1" class="figure">
+	      <img src="figure1.jpg" alt="Searching XML files with Keywords from AGROVOC Thesaurus (screendump)" />
+	      <p>
+	        Figure 1: Searching XML files with Keywords from AGROVOC Thesaurus
+	      </p>
+	    </div>
+	  
+     <h4>
+        Use of Ontologies to improve search results
+      </h4>
+      <p>
+        The articles in the Food, Nutrition and Agriculture (FNA) Journal cover topics such as
+        community nutrition, food quality and safety, nutrition assessment, nutrient requirements,
+        food security and rural development. The full-text articles may be in English, French or
+        Spanish. The FAO provides information in this journal about nutrition and food safety to
+        audiences around the world for over four decades.
+      </p>
+      <p>
+        Metadata about each article in the FNA Journal was available in FAO’s Corporate Document
+        Repository and the FAO’s bibliographical database. The two metadata sets contained slightly
+        overlapping metadata information about each resource. Work has been undertaken to combine
+        the metadata and to convert it to a single RDFS format. The bibliographic multilingual data
+        was managed and stored using the Karlsruhe ontology (KAON) suite of tools.
+      </p>
+      <p>
+        An ontology was developed in RDF using metadata about articles from FAO’s cataloguing and
+        indexing systems. The AGRIS Application Ontology provided the backbone on which
+        agricultural resources, namely the individual articles from the FNA Journal, could be
+        organized and described (<a href="#figure2">Figure 2</a>). Following the creation of this ontology, instances were
+        created taking the actual metadata merged from the FAO’s Corporate Document Repository and
+        the FAO Bibliographical Database.
+      </p>
+       <p>
+        A search application (see <a href="#figure3">Figure 3</a>) was created on top of the ontology and the instance data. When a user
+        enters a phrase in the query box, the system searches all the objects in the ontology which
+        may be lexicalized with the query string. The objects can be articles, publications,
+        authors, keywords, subject categories, languages or geographical areas. When one or more
+        matches are found, the user is provided with the list of objects.
+      </p>
+ 	   <div id="figure2" class="figure">
+	      <img src="figure2.jpg" alt="Application Ontology and its relationships expressed in RDF" />
+	      <p>
+	        Figure 2: Application Ontology and its relationships expressed in RDF
+	      </p>
+	    </div>
+      <p>
+        The portal is predominantly browse-based although users can also search the metadata using
+        a free-text search. A user is guided through the navigation of data by following the links
+        that connect the different metadata elements, such as articles within a specific issue,
+        authors, languages, or keyword. The user is able to get answers with a single click to
+        questions such as “give me all articles published in this issue”, “give me all authors that
+        wrote about this article”, “list all articles about ‘allergens’”.
+      </p>
+	   <div id="figure3" class="figure">
+	      <img src="figure3.jpg" alt="Screendump of the FNA journal interface" />
+	      <p>
+	        Figure 3: The browser interface to the FNA journal
+	      </p>
+	    </div>
+     <h3 id="benefit" style="text-align:left">
+      Key Benefits of Using Semantic Web Technology
+    </h3>
+      <ul>
+        <li>One major advantage of an ontology-based system over a traditional system is in its
+        ability to perform concept-based searches. The FNA portal allows searches for specific
+        concepts; for example, a search for “child” or “children” will give same result even though
+        these are two different lexicalizations of the same concept, that is one is the plural of
+        the other.
+        </li>
+        <li>The portal also allows multilingual searches: “children” or “<span xml:lang="fr">enfants</span>” will retrieve the
+        same result.
+        </li>
+      </ul>
+      <h3 id="future">
+        Future work
+      </h3>
+      <p>
+        These steps are a starting point for further exploitation of other semantic relationships
+        available in a bibliographic metadata record. Making use of existing semantic relationships
+        between, for example, author and keyword, that are not normally exploited in bibliographic
+        databases allowed for more meaningful and hence user-friendly browse experiences. The
+        benefits of converting from RDFS to OWL are currently being explored.
+      </p>
+      <p>
+        
+      </p>
+      <p>
+        A best case scenario would be a question and answer service which brings together different
+        resource types (people, experts, projects etc.) and exploits the relationships between them
+        to provide answers to questions such as:
+      </p>
+      <ul>
+        <li>Who can I contact for more information on “water pollution in Nigeria”?
+        </li>
+        <li>Have there been any projects in collaboration with the FAO in Eastern Thailand?
+        </li>
+      </ul>
+      <p>
+        This would require the heterogeneous data repositories are made available in RDF along with
+        the controlled vocabularies in RDF/OWL. The access to information also should be languages
+        independent and the tools on top should be able to exploit the multilingual semantics
+        encoded in the RDF/OWL subject ontologies.
+      </p>
+
+	   <div id="figure4" class="figure">
+	      <img src="figure4.jpg" alt="Seamless integration of the ontology layer, metadata layer and data repositories in a chart" />
+	      <p>
+	        Figure 4: Seamless integration of the ontology layer, metadata layer and data repositories
+	      </p>
+	    </div>
+
+    <div id="foot">
+      <hr />
+      <address>
+        Last modified $Date: 2009/05/02 09:47:06 $ by $Author: ivan $
+      </address>
+      <p class="copyright" property="dc:rights" datatype="">© Copyright 2007, <a href="http://www.fao.org/">Food and Agriculture Organization of the United Nations (FAO)</a></p>
+    </div>
+  </body>
+</html>
+
+

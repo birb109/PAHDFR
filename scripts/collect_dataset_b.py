@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
+from http.client import IncompleteRead, RemoteDisconnected
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -31,6 +32,7 @@ SNAPSHOTS_FILE = METADATA_DIR / "snapshots.csv"
 WAYBACK_MANIFEST = METADATA_DIR / "wayback_cdx_raw.jsonl"
 CC_MANIFEST = METADATA_DIR / "commoncrawl_index_raw.jsonl"
 USER_AGENT = "HDFR-DatasetB-Research/1.0 (public archival research; respectful rate limiting)"
+CC_ONLINE_ENABLED = True
 SNAPSHOT_FIELDS = [
     "artifact_id", "source_uri", "archive_uri", "source_name", "archive_source",
     "capture_time", "publication_time", "event_time", "collection_time",
@@ -58,11 +60,21 @@ def append_jsonl(path: Path, value: dict[str, Any]) -> None:
         handle.write(json.dumps(value, ensure_ascii=False) + "\n")
 
 
-def http_get(url: str, *, headers: dict[str, str] | None = None, timeout: int = 45) -> tuple[bytes, dict[str, str]]:
+def http_get(url: str, *, headers: dict[str, str] | None = None, timeout: int = 20,) -> tuple[bytes, dict[str, str]]:
     request_headers = {"User-Agent": USER_AGENT, **(headers or {})}
     request = Request(url, headers=request_headers)
-    with urlopen(request, timeout=timeout) as response:
-        return response.read(), dict(response.headers.items())
+    for attempt in range(2):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read(), dict(response.headers.items())
+        except HTTPError:
+            raise
+        except (IncompleteRead, RemoteDisconnected, URLError, TimeoutError, OSError,) as exc:
+            if attempt == 1:
+                raise
+            print(f"  Connection interrupted. Retry 1/1 " f"after 3s: {exc}", flush=True,)
+            time.sleep(3)
+    raise RuntimeError("HTTP request failed after retries.")
 
 
 def utc_now() -> str:
@@ -100,91 +112,276 @@ def load_entities() -> list[dict[str, str]]:
 
 
 def target_patterns(target: str) -> list[str]:
-    """Return apex and wildcard patterns; allow path-scoped targets such as w3.org/TR/prov-o/."""
+    """Generate archive search patterns for apex, www and subdomains."""
     target = target.strip()
     host, separator, path = target.partition("/")
     path = path.strip("/")
-    suffix = f"/{path}/*" if separator else "/*"
-    return [f"{host}{suffix}", f"*.{host}{suffix}"]
+
+    if separator and path:
+        suffix = f"/{path}/*"
+    else:
+        suffix = "/*"
+
+    patterns = [
+        f"{host}{suffix}",
+        f"www.{host}{suffix}",
+        f"*.{host}{suffix}",
+    ]
+
+    return list(dict.fromkeys(patterns))
 
 
-def query_wayback(pattern: str, start: str, end: str, delay: float) -> list[dict[str, Any]]:
-    params = {
-        "url": pattern,
-        "output": "json",
-        "fl": "timestamp,original,statuscode,mimetype,digest,length",
-        "filter": ["statuscode:200", "mimetype:text/html"],
-        "from": start,
-        "to": end,
-        "collapse": "digest",
-    }
-    # urllib encodes list-valued query params when passed as doseq=True.
-    url = "https://web.archive.org/cdx/search/cdx?" + urlencode(params, doseq=True)
-    payload, _ = http_get(url)
-    text = payload.decode("utf-8", errors="replace")
-    lines = [line for line in text.splitlines() if line.strip()]
-    records: list[dict[str, Any]] = []
-    if lines:
+def query_wayback(
+    pattern: str,
+    start: str,
+    end: str,
+    delay: float
+) -> list[dict[str, Any]]:
+    """Query Wayback CDX in smaller time windows to avoid timeouts."""
+
+    all_records: list[dict[str, Any]] = []
+    start_year = int(start[:4])
+    end_year = int(end[:4])
+
+    for year_start in range(start_year, end_year + 1, 2):
+        year_end = min(year_start + 1, end_year)
+
+        params = {
+            "url": pattern,
+            "output": "json",
+            "fl": "timestamp,original,statuscode,mimetype,digest,length",
+            "filter": ["statuscode:200", "mimetype:text/html"],
+            "from": str(year_start),
+            "to": str(year_end),
+            "collapse": "digest",
+        }
+
+        url = "https://web.archive.org/cdx/search/cdx?" + urlencode(
+            params, doseq=True
+        )
+
         try:
-            header = json.loads(lines[0])
-            for line in lines[1:]:
-                values = json.loads(line)
-                if isinstance(header, list) and isinstance(values, list):
-                    records.append(dict(zip(header, values)))
-        except (json.JSONDecodeError, TypeError):
-            # Some CDX responses are JSON arrays per line without a header.
-            for line in lines:
-                try:
-                    item = json.loads(line)
-                    if isinstance(item, dict):
-                        records.append(item)
-                except json.JSONDecodeError:
-                    continue
+            payload, _ = http_get(url, timeout=45)
+            text = payload.decode("utf-8", errors="replace").strip()
+
+            if text:
+                data = json.loads(text)
+
+                if isinstance(data, list) and data:
+                    header = data[0]
+
+                    if isinstance(header, list):
+                        for values in data[1:]:
+                            if isinstance(values, list):
+                                all_records.append(dict(zip(header, values)))
+
+                    elif isinstance(header, dict):
+                        all_records.extend(
+                            item for item in data if isinstance(item, dict)
+                        )
+
+            print(
+                f"  [WAYBACK] {pattern} {year_start}-{year_end}: "
+                f"{len(all_records)} cumulative records",
+                flush=True,
+            )
+
+        except (
+            HTTPError, URLError, TimeoutError,
+            IncompleteRead, RemoteDisconnected,
+            ValueError, json.JSONDecodeError
+        ) as exc:
+            print(
+                f"  [WAYBACK ERROR] {pattern} "
+                f"{year_start}-{year_end}: {exc}",
+                flush=True,
+            )
+        time.sleep(delay)
+    unique = {}
+    for record in all_records:
+        key = (
+            record.get("timestamp"),
+            record.get("original"),
+            record.get("digest"),
+        )
+        unique[key] = record
+    records = list(unique.values())
     append_jsonl(WAYBACK_MANIFEST, {
-        "queried_at": utc_now(), "url_pattern": pattern, "query_url": url,
-        "record_count": len(records), "records": records,
+        "queried_at": utc_now(),
+        "url_pattern": pattern,
+        "query_url": "CDX queried in two-year windows",
+        "record_count": len(records),
+        "records": records,
     })
-    time.sleep(delay)
     return records
 
 
 def get_commoncrawl_indexes(limit: int) -> list[dict[str, Any]]:
-    payload, _ = http_get("https://index.commoncrawl.org/collinfo.json")
-    indexes = json.loads(payload.decode("utf-8"))
-    # The public index catalog is newest-first. Select evenly across the available
-    # catalog so older observation windows are represented, not only recent crawls.
-    if len(indexes) <= limit:
-        return indexes
-    positions = [round(i * (len(indexes) - 1) / max(1, limit - 1)) for i in range(limit)]
-    return [indexes[i] for i in positions]
+    """Load cached indexes first; disable online access if catalog is unreachable."""
+    global CC_ONLINE_ENABLED
+    cached_indexes = []
+    seen = set()
+    if CC_MANIFEST.exists():
+        with CC_MANIFEST.open("r", encoding="utf-8") as file:
+            for line in file:
+                if not line.strip():
+                    continue
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                index_id = str(item.get("index_name", "")).strip()
+                if index_id and index_id not in seen:
+                    seen.add(index_id)
+                    cached_indexes.append({
+                        "id": index_id,
+                        "cdx-api": (
+                            f"https://index.commoncrawl.org/"
+                            f"{index_id}-index"
+                        ),
+                    })
+    online_indexes = []
+    try:
+        payload, _ = http_get(
+            "https://index.commoncrawl.org/collinfo.json"
+        )
+        online_indexes = json.loads(payload.decode("utf-8"))
+    except (HTTPError,URLError, TimeoutError, IncompleteRead, RemoteDisconnected, OSError, json.JSONDecodeError,) as exc:
+        CC_ONLINE_ENABLED = False
+        print(
+            f"  Common Crawl catalog unavailable. "
+            f"Using cached indexes only: {exc}",
+            flush=True,)
+    indexes = list(cached_indexes)
+    for index in online_indexes:
+        index_id = str(index.get("id", "")).strip()
+        if index_id and index_id not in seen:
+            seen.add(index_id)
+            indexes.append(index)
+    if not indexes:
+        raise RuntimeError("No Common Crawl indexes available in cache or online catalog.")
+    selected_limit = max(1, limit)
+    if len(cached_indexes) > selected_limit:
+        positions = [
+            round(i * (len(cached_indexes) - 1) / max(1, selected_limit - 1))
+            for i in range(selected_limit)
+        ]
+        indexes = [cached_indexes[i] for i in positions]
+    else:
+        indexes = indexes[:selected_limit]
+    print(
+        f"  Common Crawl indexes selected: {len(indexes)} "
+        f"(cached indexes available: {len(cached_indexes)}); "
+        f"online enabled: {CC_ONLINE_ENABLED}",
+        flush=True,
+    )
+    return indexes
 
 
-def query_commoncrawl(pattern: str, index: dict[str, Any], delay: float) -> list[dict[str, Any]]:
-    index_id = str(index.get("id", ""))
-    api = str(index.get("cdx-api", f"https://index.commoncrawl.org/{index_id}-index"))
+def query_commoncrawl(pattern: str, index: dict[str, Any], delay: float, start: str, end: str,) -> list[dict[str, Any]]:
+    """Reuse cached CDX records and stop repeated requests when offline."""
+    global CC_ONLINE_ENABLED
+    index_id = str(index.get("id", "")).strip()
+    start_year = int(str(start)[:4])
+    end_year = int(str(end)[:4])
+    records: list[dict[str, Any]] = []
+    # 1. Read matching records from cache.
+    if CC_MANIFEST.exists():
+        with CC_MANIFEST.open("r", encoding="utf-8") as file:
+            for line in file:
+                if not line.strip():
+                    continue
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if (item.get("url_pattern") != pattern or str(item.get("index_name", "")).strip() != index_id):
+                    continue
+                for record in item.get("records", []):
+                    timestamp = str(record.get("timestamp", ""))
+                    if len(timestamp) < 4 or not timestamp[:4].isdigit():
+                        continue
+                    year = int(timestamp[:4])
+                    if not start_year <= year <= end_year:
+                        continue
+                    if (str(record.get("status", "")) != "200" or record.get("mime") != "text/html"):
+                        continue
+                    if not all(record.get(field) for field in ("url", "filename", "offset", "length")):
+                        continue
+                    row = dict(record)
+                    row["index_name"] = index_id
+                    records.append(row)
+    # 2. Remove duplicates.
+    unique_records = {}
+    for record in records:
+        key = (
+            str(record.get("timestamp", "")),
+            str(record.get("url", "")),
+            str(record.get("filename", "")),
+            str(record.get("offset", "")),
+        )
+        unique_records[key] = record
+    records = list(unique_records.values())
+    # 3. Return cached records.
+    if records:
+        print(
+            f"  [CACHE] {pattern} | {index_id}: "
+            f"{len(records)} records",
+            flush=True,
+        )
+        return records
+    # 4. Do not repeatedly query an unreachable service.
+    if not CC_ONLINE_ENABLED:
+        return []
+    api = str(
+        index.get(
+            "cdx-api",
+            f"https://index.commoncrawl.org/{index_id}-index",
+        )
+    )
     params = {
         "url": pattern,
         "output": "json",
         "filter": ["status:200", "mime:text/html"],
         "fl": "url,timestamp,filename,offset,length,digest,status,mime",
+        "from": str(start_year),
+        "to": str(end_year),
     }
     url = api + "?" + urlencode(params, doseq=True)
-    payload, _ = http_get(url)
-    records: list[dict[str, Any]] = []
+    try:
+        payload, _ = http_get(url)
+    except (URLError, TimeoutError, IncompleteRead, RemoteDisconnected,):
+        CC_ONLINE_ENABLED = False
+        raise
     for line in payload.decode("utf-8", errors="replace").splitlines():
         if not line.strip():
             continue
         try:
             row = json.loads(line)
-            row["index_name"] = index_id
-            records.append(row)
         except json.JSONDecodeError:
             continue
+        timestamp = str(row.get("timestamp", ""))
+        if len(timestamp) < 4 or not timestamp[:4].isdigit():
+            continue
+        year = int(timestamp[:4])
+        if not start_year <= year <= end_year:
+            continue
+        if (str(row.get("status", "")) != "200" or row.get("mime") != "text/html"):
+            continue
+        if not all(row.get(field) for field in ("url", "filename", "offset", "length")):
+            continue
+        row["index_name"] = index_id
+        records.append(row)
     append_jsonl(CC_MANIFEST, {
-        "queried_at": utc_now(), "url_pattern": pattern, "index_name": index_id,
-        "query_url": url, "record_count": len(records), "records": records,
+        "queried_at": utc_now(),
+        "url_pattern": pattern,
+        "index_name": index_id,
+        "query_url": url,
+        "record_count": len(records),
+        "records": records,
     })
     time.sleep(delay)
+    print(f"  [ONLINE] {pattern} | {index_id}: " f"{len(records)} records", flush=True,)
     return records
 
 
@@ -192,7 +389,6 @@ class _MetaParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.dates: list[str] = []
-
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.casefold() != "meta":
             return
@@ -234,27 +430,63 @@ def parse_http_date(value: str) -> str:
 
 
 def extract_warc_payload(gzipped_record: bytes) -> tuple[bytes, str, str]:
-    """Return the HTTP response body, WARC record ID, and Last-Modified value."""
+    """Extract a non-empty HTTP response body from a WARC record."""
     raw = gzip.decompress(gzipped_record)
     warc_id = ""
     header_end = raw.find(b"\r\n\r\n")
     if header_end < 0:
-        return raw, warc_id, ""
-    warc_header = raw[:header_end].decode("latin-1", errors="replace")
-    match = re.search(r"(?im)^WARC-Record-ID:\s*(.+)$", warc_header)
+        return b"", warc_id, ""
+    warc_header = raw[:header_end].decode(
+        "latin-1",
+        errors="replace",
+    )
+    match = re.search(
+        r"(?im)^WARC-Record-ID:\s*(.+)$",
+        warc_header,
+    )
     if match:
         warc_id = match.group(1).strip()
+    record_type = re.search(
+        r"(?im)^WARC-Type:\s*(.+)$",
+        warc_header,
+    )
+    if record_type and record_type.group(1).strip().lower() != "response":
+        return b"", warc_id, ""
     remainder = raw[header_end + 4:]
     http_end = remainder.find(b"\r\n\r\n")
-    if remainder.startswith(b"HTTP/") and http_end >= 0:
-        http_headers = remainder[:http_end].decode("latin-1", errors="replace")
-        body = remainder[http_end + 4:]
-        last_modified_match = re.search(r"(?im)^Last-Modified:\s*(.+)$", http_headers)
-        last_modified = parse_http_date(last_modified_match.group(1).strip()) if last_modified_match else ""
-        if "transfer-encoding: chunked" in http_headers.casefold():
-            body = decode_chunked(body)
-        return body, warc_id, last_modified
-    return remainder, warc_id, ""
+    if not remainder.startswith(b"HTTP/") or http_end < 0:
+        return b"", warc_id, ""
+    http_headers = remainder[:http_end].decode(
+        "latin-1",
+        errors="replace",
+    )
+    status_match = re.match(r"HTTP/\S+\s+(\d+)", http_headers)
+    if not status_match or status_match.group(1) != "200":
+        return b"", warc_id, ""
+    body = remainder[http_end + 4:]
+    last_modified_match = re.search(
+        r"(?im)^Last-Modified:\s*(.+)$",
+        http_headers,
+    )
+    last_modified = (
+        parse_http_date(last_modified_match.group(1).strip())
+        if last_modified_match
+        else ""
+    )
+    # Common Crawl may use X-Crawler-Transfer-Encoding,
+    # while the archived body is already de-chunked.
+    transfer_encoding = re.search(
+        r"(?im)^(?:X-Crawler-Transfer-Encoding|Transfer-Encoding):\s*(.+)$",
+        http_headers,
+    )
+    if transfer_encoding:
+        encoding = transfer_encoding.group(1).strip().lower()
+        if encoding == "chunked":
+            # Only decode when the body actually starts with a chunk-size line.
+            first_line = body.split(b"\r\n", 1)[0].split(b";", 1)[0]
+            if re.fullmatch(rb"[0-9a-fA-F]+", first_line):
+                body = decode_chunked(body)
+    return body, warc_id, last_modified
 
 
 def decode_chunked(data: bytes) -> bytes:
@@ -283,13 +515,24 @@ def fetch_wayback(record: dict[str, Any]) -> tuple[bytes, str]:
     return http_get(url)
 
 
-def fetch_commoncrawl(record: dict[str, Any]) -> tuple[bytes, str, str]:
+def fetch_commoncrawl(record: dict[str, Any],) -> tuple[bytes, str, str]:
     filename = str(record["filename"])
     offset = int(record["offset"])
     length = int(record["length"])
     url = "https://data.commoncrawl.org/" + filename.lstrip("/")
-    payload, _ = http_get(url, headers={"Range": f"bytes={offset}-{offset + length - 1}"}, timeout=90)
+    payload, _ = http_get(
+        url,
+        headers={
+            "Range": f"bytes={offset}-{offset + length - 1}"
+        },
+        timeout=20,
+    )
     body, record_id, last_modified = extract_warc_payload(payload)
+    if not body or not body.strip():
+        raise ValueError(
+            f"Invalid or empty WARC response: "
+            f"{filename}, offset={offset}, length={length}"
+        )
     return body, record_id, last_modified
 
 
@@ -361,7 +604,6 @@ def collect(args: argparse.Namespace) -> int:
     indexes = get_commoncrawl_indexes(args.cc_index_limit) if args.commoncrawl_total > 0 else []
     wb_base, wb_extra = divmod(args.wayback_total, len(entities))
     cc_base, cc_extra = divmod(args.commoncrawl_total, len(entities))
-
     for entity_index, entity in enumerate(entities):
         wb_limit = wb_base + (1 if entity_index < wb_extra else 0)
         cc_limit = cc_base + (1 if entity_index < cc_extra else 0)
@@ -374,50 +616,192 @@ def collect(args: argparse.Namespace) -> int:
                 if wb_limit > 0:
                     try:
                         wb_candidates.extend(query_wayback(pattern, start, end, args.delay))
-                    except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+                    except (HTTPError, URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ValueError, json.JSONDecodeError) as exc:
                         errors.append({"entity_id": entity_id, "archive": "wayback_machine", "url_pattern": pattern, "error": str(exc)})
                 if cc_limit > 0:
                     for index in indexes:
                         try:
-                            cc_candidates.extend(query_commoncrawl(pattern, index, args.delay))
-                        except (HTTPError, URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+                            cc_candidates.extend(
+                                query_commoncrawl(
+                                    pattern,
+                                    index,
+                                    args.delay,
+                                    start,
+                                    end,
+                                )
+                            )
+                        except (HTTPError, URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ValueError, json.JSONDecodeError) as exc:
                             errors.append({"entity_id": entity_id, "archive": "common_crawl", "url_pattern": pattern, "index": str(index.get("id", "")), "error": str(exc)})
-
         # Remove repeated captures before stratified sampling.
         wb_selected = evenly_sample(wb_candidates, wb_limit)
         cc_selected = evenly_sample(cc_candidates, cc_limit)
         print(f"{entity_id}: discovered Wayback={len(wb_candidates)}, CommonCrawl={len(cc_candidates)}; selected={len(wb_selected)+len(cc_selected)}")
-
         for archive_code, selected in [("WB", wb_selected), ("CC", cc_selected)]:
-            for sequence, record in enumerate(selected, start=1):
-                artifact_id = f"{entity_id}_{archive_code}_{sequence:02d}"
-                if artifact_id in existing_ids:
-                    continue
-                try:
-                    record_id = ""
-                    response_last_modified = ""
-                    if archive_code == "WB":
+            if archive_code == "WB":
+                for sequence, record in enumerate(selected, start=1):
+                    artifact_id = f"{entity_id}_WB_{sequence:02d}"
+                    if artifact_id in existing_ids:
+                        continue
+                    try:
                         body, response_headers = fetch_wayback(record)
                         record["original"] = record.get("original", "")
                         response_last_modified = parse_http_date(
                             response_headers.get("X-Archive-Orig-Last-Modified", "")
                             or response_headers.get("Last-Modified", "")
                         )
-                    else:
-                        body, record_id, response_last_modified = fetch_commoncrawl(record)
-                    row = write_artifact(
-                        entity_id, archive_code, sequence, record, body, record_id,
-                        response_last_modified,
-                    )
-                    row["warc_record_id"] = record_id
-                    rows.append(row)
-                    existing_ids.add(artifact_id)
-                    print(f"  saved {artifact_id}")
-                except (HTTPError, URLError, TimeoutError, ValueError, OSError, KeyError) as exc:
-                    errors.append({"entity_id": entity_id, "archive": archive_code, "artifact_id": artifact_id, "error": str(exc)})
-                    print(f"  failed {artifact_id}: {exc}")
-                time.sleep(args.delay)
+                        row = write_artifact(
+                            entity_id, archive_code, sequence, record,
+                            body, "", response_last_modified,
+                        )
+                        row["warc_record_id"] = ""
+                        rows.append(row)
+                        existing_ids.add(artifact_id)
+                        rows.sort(key=lambda item: item["artifact_id"])
+                        write_csv(SNAPSHOTS_FILE, SNAPSHOT_FIELDS, rows)
+                        print(f"  saved {artifact_id}", flush=True)
+                    except Exception as exc:
+                        errors.append({
+                            "entity_id": entity_id,
+                            "archive": archive_code,
+                            "artifact_id": artifact_id,
+                            "error": str(exc),
+                        })
+                        print(f"  failed {artifact_id}: {exc}", flush=True)
+                    time.sleep(args.delay)
+            
+            else:
+                # Find missing artifact sequence numbers.
+                missing_sequences = [
+                    sequence
+                    for sequence in range(1, cc_limit + 1)
+                    if f"{entity_id}_CC_{sequence:02d}" not in existing_ids
+                ]
 
+                # Exclude already saved URLs.
+                saved_urls = {
+                    row["source_uri"]
+                    for row in rows
+                    if row["artifact_id"].startswith(f"{entity_id}_CC_")
+                }
+
+                # Read URLs that failed in previous runs.
+                failed_urls = set()
+                error_path = METADATA_DIR / "collection_errors.jsonl"
+
+                if error_path.exists():
+                    with error_path.open("r", encoding="utf-8") as file:
+                        for line in file:
+                            try:
+                                item = json.loads(line)
+                                if item.get("entity_id") == entity_id:
+                                    failed_url = item.get("record_url", "")
+                                    if failed_url:
+                                        failed_urls.add(failed_url)
+                            except json.JSONDecodeError:
+                                continue
+
+                # Exclude the original selected records.
+                original_selected_keys = {
+                    (
+                        str(record.get("timestamp", "")),
+                        str(record.get("url", "")),
+                        str(record.get("filename", "")),
+                        str(record.get("offset", "")),
+                    )
+                    for record in selected
+                }
+
+                available_candidates = []
+
+                for record in evenly_sample(
+                    cc_candidates, len(cc_candidates)
+                ):
+                    record_key = (
+                        str(record.get("timestamp", "")),
+                        str(record.get("url", "")),
+                        str(record.get("filename", "")),
+                        str(record.get("offset", "")),
+                    )
+
+                    if record.get("url", "") in saved_urls:
+                        continue
+
+                    if record.get("url", "") in failed_urls:
+                        continue
+
+                    if record_key in original_selected_keys:
+                        continue
+
+                    available_candidates.append(record)
+
+                candidate_position = 0
+
+                # Try at most 2 different records for each missing artifact.
+                for sequence in missing_sequences:
+                    artifact_id = f"{entity_id}_CC_{sequence:02d}"
+                    saved = False
+
+                    for attempt in range(2):
+                        if candidate_position >= len(available_candidates):
+                            break
+
+                        record = available_candidates[candidate_position]
+                        candidate_position += 1
+
+                        try:
+                            body, record_id, response_last_modified = (
+                                fetch_commoncrawl(record)
+                            )
+
+                            row = write_artifact(
+                                entity_id,
+                                archive_code,
+                                sequence,
+                                record,
+                                body,
+                                record_id,
+                                response_last_modified,
+                            )
+
+                            row["warc_record_id"] = record_id
+                            rows.append(row)
+                            existing_ids.add(artifact_id)
+
+                            rows.sort(
+                                key=lambda item: item["artifact_id"]
+                            )
+                            write_csv(
+                                SNAPSHOTS_FILE,
+                                SNAPSHOT_FIELDS,
+                                rows,
+                            )
+
+                            print(f"  saved {artifact_id}", flush=True)
+                            saved = True
+                            break
+
+                        except Exception as exc:
+                            errors.append({
+                                "entity_id": entity_id,
+                                "archive": archive_code,
+                                "artifact_id": artifact_id,
+                                "record_url": record.get("url", ""),
+                                "error": str(exc),
+                            })
+
+                            print(
+                                f"  attempt {attempt + 1}/2 failed "
+                                f"for {artifact_id}: {exc}",
+                                flush=True,
+                            )
+
+                        time.sleep(args.delay)
+
+                    if not saved:
+                        print(
+                            f"  unable to save {artifact_id}",
+                            flush=True,
+                        )
     rows.sort(key=lambda row: row["artifact_id"])
     write_csv(SNAPSHOTS_FILE, SNAPSHOT_FIELDS, rows)
     error_path = METADATA_DIR / "collection_errors.jsonl"

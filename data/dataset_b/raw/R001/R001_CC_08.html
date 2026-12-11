@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="The Big Bytes: Let&#39;s Encrypt and the Certificate Ecosystem • News from our Parent Organization, ISRG! • Updates from our Sibling Projects • Event Round-Up: Visit us at Open Source North! • New Sponsors!" />
+  <title>May Brighter Bytes from Let&#39;s Encrypt and ISRG - Internet Security Research Group</title>
+  <link href="/favicon.png" rel="icon" type="image/png" />
+  <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet" />
+  <link type="text/css" href="/purpose-theme/libs/@fancyapps/fancybox/dist/jquery.fancybox.min.css" rel="stylesheet" />
+  <link type="text/css" href="/purpose-theme/css/theme.min.css" rel="stylesheet" />
+  <link type="text/css" href="/_additional-styles.css" rel="stylesheet" />
+  
+  <link rel="alternate" type="application/rss+xml" title="Internet Security Research Group" href="/index.xml">
+  
+  <meta property="og:url" content="https://www.abetterinternet.org/newsletters/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/">
+	<meta property="og:site_name" content="Internet Security Research Group">
+	<meta property="og:title" content="May Brighter Bytes from Let&#39;s Encrypt and ISRG">
+	<meta property="og:description" content="The Big Bytes: Let&#39;s Encrypt and the Certificate Ecosystem • News from our Parent Organization, ISRG! • Updates from our Sibling Projects • Event Round-Up: Visit us at Open Source North! • New Sponsors!">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="newsletters">
+		<meta property="article:published_time" content="2023-05-18T09:01:00-07:00">
+		<meta property="article:modified_time" content="2023-05-18T09:01:00-07:00">
+		<meta property="og:image" content="https://www.abetterinternet.org/images/opengraph/ISRG-opengraph-wide.png">
+
+  <meta name="twitter:card" content="summary_large_image" />
+</head>
+ <body>
+  <header class="header-transparent">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary py-3" id="navbar-main">
+      <div class="container">
+        <a class="navbar-brand mr-lg-5" href="/"><img src="/images/ISRG-Logo-Blue.svg" style="width: 160px; padding: 0px" /></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-main-collapse" aria-controls="navbar-main-collapse" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbar-main-collapse">
+          <ul class="navbar-nav align-items-lg-center">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">About Us</a>
+              <div class="dropdown-menu dropdown-menu-lg py-0">
+                <div class="list-group list-group-flush">
+                  <a href="/about/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">About ISRG</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/policies/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Policies</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/careers/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Careers</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/contact/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Contact</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/annual-reports/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Annual Reports</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/radiantaward/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Radiant Award</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/tenth-anniversary/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Celebrating 10 Years</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/research/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Research</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/newsletters/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Newsletters</h2>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Projects</a>
+              <div class="dropdown-menu dropdown-menu-lg py-0">
+                <div class="list-group list-group-flush">
+                  <a href="https://letsencrypt.org/" target="_blank" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Let's Encrypt</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="https://www.memorysafety.org/" target="_blank" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Prossimo</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="https://divviup.org/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Divvi Up</h2>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/blog/">Blog</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav align-items-lg-center ml-lg-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Contribute</a>
+              <div class="dropdown-menu dropdown-menu-lg py-0">
+                <div class="list-group list-group-flush">
+                  <a href="/sponsors/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Current Sponsors and Donors</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/sponsor/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Become a Sponsor</h2>
+                      </div>
+                    </div>
+                  </a>
+                  <a href="/getinvolved/" class="list-group-item list-group-item-action">
+                    <div class="media d-flex align-items-center">
+                      <div class="media-body ml-3">
+                        <h2 class="heading h6 mb-1">Get Involved</h2>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="nav-item mr-0">
+              <a href="/donate/" class="nav-link d-lg-none">Donate now</a>
+              <a href="/donate/" class="btn btn-sm btn-primary btn-circle btn-icon d-none d-lg-inline-flex">
+                <span class="btn-inner--text">Donate now</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+ <section class="slice slice-isrg bg-gradient-secondary" data-separator="rounded-left" data-separator-orientation="bottom">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8">
+        
+        <h1 id="page-title" class="display-4 text-black">May Brighter Bytes from Let&#39;s Encrypt and ISRG</h1>
+        
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section class="slice slice-sm">
+  
+
+
+
+
+  
+    
+  
+
+
+<section id="cmp-NewsletterDetail">
+  <div class="container">
+    <div class="cmp-NewsletterDetail__header">
+      <nav class="cmp-NewsletterDetail__nav text-sm">
+        <div class="cmp-NewsletterDetail__nav-prev">
+          <a href="/newsletters/2023-04-20-april-brighter-bytes-from-let-s-encrypt-and-isrg/">&larr; Older</a>
+        </div>
+        <a href="/newsletters/">All Newsletters</a>
+        <div class="cmp-NewsletterDetail__nav-next">
+          <a href="/newsletters/2023-05-24-isrg-celebrates-10-year-anniversary/">Newer &rarr;</a>
+        </div>
+      </nav>
+      <div class="cmp-NewsletterDetail__meta text-sm">
+        <time class="cmp-NewsletterDetail__date">May 18, 2023</time>
+        <a href="#" id="cmp-NewsletterDetail__popout" target="_blank" rel="noopener">Open in New Tab</a>
+      </div>
+    </div>
+  </div>
+  <article class="cmp-NewsletterDetail__article">
+    <div class="cmp-NewsletterDetail__frame">
+      <iframe
+        id="cmp-NewsletterDetail__iframe"
+        class="cmp-NewsletterDetail__iframe"
+        title="May Brighter Bytes from Let&#39;s Encrypt and ISRG"
+        srcdoc="&lt;!DOCTYPE html PUBLIC &#34;-//W3C//DTD XHTML 1.0 Transitional//EN&#34; &#34;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&#34;&gt;
+&lt;html xmlns=&#34;http://www.w3.org/1999/xhtml&#34;&gt;
+&lt;head&gt;
+    &lt;meta content=&#34;text/html; charset=utf-8&#34; http-equiv=&#34;Content-Type&#34; /&gt;
+    &lt;!-- Facebook sharing information tags --&gt;
+    &lt;meta property=&#34;og:title&#34; content=&#34;{{Subject}}&#34; /&gt;
+
+    &lt;title&gt;{{Subject}}&lt;/title&gt;
+&lt;meta name=&#34;viewport&#34; content=&#34;width=device-width, initial-scale=1&#34;&gt;&lt;base target=&#34;_blank&#34;&gt;&lt;style&gt;html,body{margin:0;padding:0;height:auto !important;min-height:0 !important;overflow:hidden;background:#f9f7ed;}img{max-width:100% !important;height:auto !important;}table{width:100% !important;max-width:600px !important;}#bodyTable{margin:0 auto !important;}.original-only{display:none !important;}&lt;/style&gt;&lt;script src=&#34;/js/newsletter-archive-frame.js&#34;&gt;&lt;/script&gt;&lt;/head&gt;
+
+&lt;body bgcolor=&#34;#FAFAFA&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; height: 100% !important; width: 100% !important; background-color: #f9f7ed; margin: 0; padding: 0;&#34;&gt;
+&lt;style type=&#34;text/css&#34;&gt;#outlook a {
+              padding: 0;
+          }
+          .body{
+              width: 100% !important;
+              -webkit-text-size-adjust: 100%;
+              -ms-text-size-adjust: 100%;
+              margin: 0;
+              padding: 0;
+          }
+          .ExternalClass {
+              width:100%;
+          }
+          .ExternalClass,
+          .ExternalClass p,
+          .ExternalClass span,
+          .ExternalClass font,
+          .ExternalClass td,
+          .ExternalClass div {
+              line-height: 100%;
+          }
+          img {
+              outline: none;
+              text-decoration: none;
+              -ms-interpolation-mode: bicubic;
+          }
+          a img {
+              border: none;
+          }
+          p {
+              margin: 1em 0;
+          }
+          table td {
+              border-collapse: collapse;
+          }
+          /* hide unsubscribe from forwards*/
+          blockquote .original-only, .WordSection1 .original-only {
+            display: none !important;
+          }
+
+          @media only screen and (max-width: 480px){
+            body, table, td, p, a, li, blockquote{-webkit-text-size-adjust:none !important;} /* Prevent Webkit platforms from changing default text sizes */
+            body{width:100% !important; min-width:100% !important;} /* Prevent iOS Mail from adding padding to the body */
+
+            #bodyCell{padding:10px !important;}
+
+            #templateContainer{
+              max-width:600px !important;
+              width:100% !important;
+            }
+
+            h1{
+              font-size:24px !important;
+              line-height:100% !important;
+            }
+
+            h2{
+              font-size:20px !important;
+              line-height:100% !important;
+            }
+
+            h3{
+              font-size:18px !important;
+              line-height:100% !important;
+            }
+
+            h4{
+              font-size:16px !important;
+              line-height:100% !important;
+            }
+
+
+            #templatePreheader{display:none !important;} /* Hide the template preheader to save space */
+
+            #headerImage{
+              height:auto !important;
+              max-width:600px !important;
+              width:100% !important;
+            }
+
+            .headerContent{
+              font-size:20px !important;
+              line-height:125% !important;
+            }
+
+            #bodyImage{
+              height:auto !important;
+              max-width:560px !important;
+              width:100% !important;
+            }
+
+            .bodyContent{
+              font-size:18px !important;
+              line-height:125% !important;
+            }
+
+            .footerContent{
+              font-size:14px !important;
+              line-height:115% !important;
+            }
+
+            .footerContent a{display:block !important;} /* Place footer social and utility links on their own lines, for easier access */
+          }
+&lt;/style&gt;
+&lt;table align=&#34;center&#34; border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; id=&#34;bodyTable&#34; style=&#34;-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; background-color: #f9f7ed; border-collapse: collapse !important; height: 100% !important; margin: 0; mso-table-lspace: 0pt; mso-table-rspace: 0pt; padding: 0; width: 100% !important&#34; width=&#34;100%&#34;&gt;
+	&lt;tbody&gt;
+		&lt;tr&gt;
+			&lt;td align=&#34;center&#34; id=&#34;bodyCell&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; height: 100% !important; width: 100% !important; border-top-width: 0px; border-top-color: #f9f7ed; border-top-style: solid; margin: 0; padding: 20px;&#34; valign=&#34;top&#34;&gt;&lt;!-- BEGIN TEMPLATE // --&gt;
+			&lt;table border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; id=&#34;templateContainer&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse !important; width: 600px; border: 1px solid #f9f7ed;&#34;&gt;
+				&lt;tbody&gt;
+					&lt;tr&gt;
+						&lt;td align=&#34;center&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt;&#34; valign=&#34;top&#34;&gt;&lt;!-- BEGIN PREHEADER // --&gt;
+						&lt;table border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; id=&#34;templatePreheader&#34; style=&#34;-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; background-color: #f9f7ed; border-bottom-color: #f9f7ed; border-bottom-style: solid; border-bottom-width: 1px; border-collapse: collapse !important; mso-table-lspace: 0pt; mso-table-rspace: 0pt&#34; width=&#34;100%&#34;&gt;
+							&lt;tbody&gt;
+								&lt;tr style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;preheaderContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;preheader_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(128, 128, 128); font-family: Helvetica; font-size: 10px; line-height: 12.5px; text-align: left; padding: 10px 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;Brighter Bytes from Let&#39;s Encrypt and ISRG&lt;/td&gt;
+									&lt;td align=&#34;left&#34; class=&#34;preheaderContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;preheader_content01&#34; style=&#34;text-size-adjust: 100%; color: rgb(128, 128, 128); font-family: Helvetica; font-size: 10px; line-height: 12.5px; text-align: left; padding: 10px 20px 10px 0px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34; width=&#34;180&#34;&gt;&amp;nbsp;&lt;/td&gt;
+								&lt;/tr&gt;
+							&lt;/tbody&gt;
+						&lt;/table&gt;
+						&lt;!-- // END PREHEADER --&gt;&lt;/td&gt;
+					&lt;/tr&gt;
+					&lt;tr&gt;
+						&lt;td align=&#34;center&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt;&#34; valign=&#34;top&#34;&gt;&lt;!-- BEGIN HEADER // --&gt;
+						&lt;table border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; id=&#34;templateHeader&#34; style=&#34;-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; background-color: #f9f7ed; border-bottom-color: #f9f7ed; border-bottom-style: solid; border-bottom-width: 1px; border-collapse: collapse !important; mso-table-lspace: 0pt; mso-table-rspace: 0pt&#34; width=&#34;100%&#34;&gt;
+							&lt;tbody&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;headerContent&#34; pardot-region=&#34;header_image&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt; color: #505050; font-family: Helvetica; font-size: 20px; font-weight: bold; line-height: 20px; text-align: left; vertical-align: middle; padding: 0;&#34; valign=&#34;top&#34;&gt;&lt;a href=&#34;https://outreach.abetterinternet.org/e/1011011/2023-05-18/ftl1/%%email_id%%?h=%%internal.tracker_url_hash%%&#34;&gt;&lt;img alt=&#34;&#34; border=&#34;0&#34; height=&#34;310&#34; id=&#34;headerImage&#34; src=&#34;/images/newsletters/2023/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/image-01.png&#34; style=&#34;max-width: 600px; outline: none; text-decoration: none; width: 600px; height: 310px; border-width: 0px; border-style: solid;&#34; width=&#34;600&#34;&gt;&lt;/a&gt;&lt;/td&gt;
+								&lt;/tr&gt;
+							&lt;/tbody&gt;
+						&lt;/table&gt;
+						&lt;!-- // END HEADER --&gt;&lt;/td&gt;
+					&lt;/tr&gt;
+					&lt;tr&gt;
+						&lt;td align=&#34;center&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt;&#34; valign=&#34;top&#34;&gt;&lt;!-- BEGIN BODY // --&gt;
+						&lt;table border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; id=&#34;templateBody&#34; style=&#34;-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; background-color: #f9f7ed; border-bottom-color: #f9f7ed; border-bottom-style: solid; border-bottom-width: 1px; border-collapse: collapse !important; border-top-color: #f9f7ed; border-top-style: solid; border-top-width: 1px; mso-table-lspace: 0pt; mso-table-rspace: 0pt&#34; width=&#34;100%&#34;&gt;
+							&lt;tbody&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;p style=&#34;line-height:1.38&#34;&gt;&lt;strong&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;As the music icon Justin Timberlake once said, It’s Gonna be May.&amp;nbsp;&lt;br&gt;
+This month, the parent org of Let’s Encrypt, ISRG, celebrates its 10th anniversary. We kicked off this milestone with a shoutout from Google’s Eric Brewer at last week’s Open Source Summit North America. We’re continuing the celebration at Open Source North in Saint Paul, MN, as well as launching a major Web celebration over on the &lt;a href=&#34;abetterinternet.org/tenth-anniversary/&#34;&gt;anniversary webpage&lt;/a&gt;.&lt;br&gt;
+But that’s not the only exciting news this month; keep reading to learn about the importance of TLS encryption, Prossimo’s big funding announcement, and more!&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;h1 style=&#34;display: block; font-family: Helvetica; font-size: 26px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 26px; margin: 0px; padding-bottom: 10px; text-align: left;&#34;&gt;&lt;font color=&#34;#171347&#34;&gt;The Big Bytes: Let&#39;s Encrypt and the Certificate Ecosystem&lt;/font&gt;&lt;/h1&gt;
+
+&lt;p style=&#34;line-height:1.38&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Last month, we announced that we were issuing three million certificates every day. This month, we’re reminding you that our work is far from over.&amp;nbsp;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+
+&lt;p style=&#34;line-height:1.38&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Since our launch in 2015, Let’s Encrypt has helped increase the availability of free, easy to use TLS certificates. Our contributions to the PKI ecosystem have helped the Web inch closer to being fully encrypted with HTTPS. But that’s not where our work ends. It’s our job to sustain the certificate ecosystem that we helped build. Some of the ways we support the ecosystem include: &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;
+&lt;br&gt;
+&lt;a href=&#34;letsencrypt.org/2023/03/23/improving-resliiency-and-reliability-with-ari.html&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#1155cc&#34;&gt;&lt;span style=&#34;font-weight:700&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Developing ARI:&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt; The development of ACME Renewal Information (ARI) helps issue and renew certificates at a regular cadence so our subscribers can maintain their webpages and projects with ease.&lt;br&gt;
+&lt;a href=&#34;letsencrypt.org/2022/05/19/nurturing-ct-log-growth.html&#34;&gt;&lt;strong&gt;Maintaining Oak:&lt;/strong&gt;&lt;/a&gt; Let’s Encrypt manages the only open source Certificate Log, Oak, which has housed over one billion pre-certs since its inception and has 2.6 billion entries total. Oak is one of the largest CT logs and plays a critical role in uploading the CT ecosystem.&lt;br&gt;
+&lt;a href=&#34;community.letsencrypt.org/t/enabling-acme-caa-account-and-method-binding/189588&#34;&gt;&lt;strong&gt;Enabling CAA Binding:&lt;/strong&gt;&lt;/a&gt; In December of 2022, we enabled CAA Account and Method binding in our production environment. CAA allows subscribers to use a specific DNS record to limit which Certificate Authorities are allowed to issue for that domain name. Likewise, Method binding limits the validation methods that can be used for a domain. CAA makes it possible for subscribers to apply extra security measures, which is particularly appealing for our enterprise users.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;
+&lt;span style=&#34;font-weight:700&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Last but not least, Let’s Encrypt secures connections for 329 million websites around the world, every day.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt; Our hard work ensures that TLS encryption is possible for anyone who needs it, whenever they need it. &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;
+&lt;br&gt;
+&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;You too can support the certificate ecosystem by contributing to Let’s Encrypt, either by participating in our &lt;a href=&#34;letsencrypt.org/getinvolved/&#34; style=&#34;color:#1155cc;&#34;&gt;community&lt;/a&gt; or by making a &lt;a href=&#34;letsencrypt.org/donate/&#34; style=&#34;color:#1155cc;&#34;&gt;donation in support of our work&lt;/a&gt;.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;​​​&lt;/p&gt;
+&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;h1 style=&#34;display: block; font-family: Helvetica; font-size: 26px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 26px; margin: 0px; padding-bottom: 10px; text-align: left;&#34;&gt;&lt;font color=&#34;#171347&#34;&gt;News from our Parent Organization, ISRG!&lt;/font&gt;&lt;/h1&gt;
+
+&lt;p style=&#34;line-height:1.38&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;&lt;strong&gt;ISRG Celebrates 10 Years of Building a More Secure Web&lt;/strong&gt;&lt;br&gt;
+ISRG will begin celebrating our tenth anniversary next Wednesday, May 24, the date of our founding.We will continue to mark the occasion with special anniversary newsletter features throughout the rest of the year. ISRG was founded as a home for public benefit digital infrastructure projects, the first of which was Let’s Encrypt. We’re excited to celebrate a decade of helping build a brighter Web.&amp;nbsp;&lt;br&gt;
+We also want to thank the sponsors who’ve contributed to our 10th anniversary. You can see a list of anniversary sponsors on our commemorative webpage, where you can also hear from some of ISRG’s biggest supporters, as well as learn more about the work we’ve accomplished over the past ten years and our continued impact in the years ahead.&lt;br&gt;
+If you’d like to support us during our tenth anniversary, it’s not too late! You can help celebrate and &lt;a href=&#34;abetterinternet.org/donate/&#34;&gt;support our impact with a donation&lt;/a&gt;. Questions? Email &lt;a href=&#34;sponsor@abetterinternet.org&#34;&gt;sponsor@abetterinternet.org&lt;/a&gt;.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;h1 style=&#34;display: block; font-family: Helvetica; font-size: 26px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 26px; margin: 0px; padding-bottom: 10px; text-align: left;&#34;&gt;&lt;font color=&#34;#171347&#34;&gt;Updates from our Sibling Projects&lt;/font&gt;&lt;/h1&gt;
+
+&lt;p style=&#34;line-height:1.38&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;&lt;strong&gt;Prossimo Announces sudo and su Initiative&lt;/strong&gt;&lt;br&gt;
+In late April, &lt;a href=&#34;memorysafety.org/blog/sudo-and-su/&#34;&gt;our Executive Director Josh Aas announced&lt;/a&gt; that we’re bringing memory safe code to critical software utilities sudo and su. These tools are essential for performing changes in an operating system at minimum risk; we aim to reimplement sudo and su in Rust to further secure these crucial operations.&lt;br&gt;
+We’re excited to once again partner with our longtime collaborator Tweede golf, who will be developing this initiative alongside Ferrous Systems.&lt;br&gt;
+&lt;strong&gt;AWS Gifts $1 Million to Prossimo Memory Safety Initiatives&lt;/strong&gt;&lt;br&gt;
+We were also honored to receive $1 million from Amazon Web Services supporting four Prossimo initiatives, including our work with sudo and su. This support was announced during the 2023 Open Source Summit in Vancouver by Phil Estes. AWS is a long time supporter of ISRG and is a Diamond sponsor of Let’s Encrypt. You can read more about the funding and how it’ll support Prossimo in &lt;a href=&#34;memorysafety.org/blog/aws-funding/&#34;&gt;this blog post from our Executive Director&lt;/a&gt;.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;
+									&lt;h1 style=&#34;display: block; font-family: Helvetica; font-size: 26px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 26px; margin: 0px; padding-bottom: 10px; text-align: left;&#34;&gt;&lt;font color=&#34;#171347&#34;&gt;Event Round-Up: Visit us at Open Source North!&amp;nbsp;&lt;/font&gt;&lt;/h1&gt;
+
+									&lt;p&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Hey Twin Cities cryptographers and open source aficionados: Let’s Encrypt will be at &lt;a href=&#34;opensourcenorth.com/&#34; style=&#34;color:#1155cc;&#34;&gt;Open Source North&lt;/a&gt; next week! You can catch our team enjoying sessions at the conference and at the Smallstep booth in the Sponsor Hall. Stop by to learn more about our 10th anniversary, our sibling projects Prossimo and Divvi Up, and how you can help Let’s Encrypt and Smallstep build a better Internet.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+									&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;h1 style=&#34;display: block; font-family: Helvetica; font-size: 26px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 26px; margin: 0px; padding-bottom: 10px; text-align: left;&#34;&gt;&lt;font color=&#34;#171347&#34;&gt;ICYMI:&lt;/font&gt;&lt;/h1&gt;
+
+&lt;p style=&#34;line-height:1.38&#34;&gt;&lt;a href=&#34;divviup.org/blog/divvi-up-funding-update/&#34; style=&#34;color:#1155cc;&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#1155cc&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:underline&#34;&gt;&lt;span style=&#34;-webkit-text-decoration-skip:none&#34;&gt;&lt;span style=&#34;text-decoration-skip-ink:none&#34;&gt;Divvi Up Announces New Funding:&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/a&gt;&amp;nbsp;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Privacy-preserving metrics collection project Divvi Up announced new funding from Meta and Internet Society Foundation.&amp;nbsp;&lt;br&gt;
+&lt;a href=&#34;memorysafety.org/blog/ntp-and-nts-have-arrived/&#34;&gt;NTP Finds New Home with Tweede golf:&lt;/a&gt; Prossimo’s memory safety initiative ntpd-rs officially found its long term home with Tweede golf. The memory safe NTP implementation is now available for early adopters.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;
+									&lt;h1 style=&#34;color: #202020 !important; display: block; font-family: Helvetica; font-size: 26px; font-style: normal; font-weight: bold; letter-spacing: normal; line-height: 26px; margin: 0; padding-bottom:10px; text-align: left&#34;&gt;&lt;span style=&#34;color:#171347;&#34;&gt;New Sponsors!&lt;/span&gt;&lt;/h1&gt;
+									&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000;&#34;&gt;&lt;span style=&#34;font-weight:700&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;We’re excited to shout out the companies who’ve joined us in our mission to build a better Web. Meet our newest sponsors!&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;br&gt;
+									​&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-repeatable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;bodyContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;body_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: &amp;quot;Helvetica Neue&amp;quot;, Helvetica, Arial, sans-serif; font-size: 14px; line-height: 21px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;
+									&lt;table align=&#34;left&#34; border=&#34;0&#34; cellpadding=&#34;1&#34; cellspacing=&#34;1&#34; class=&#34;pd-table&#34; style=&#34;width:500px;&#34;&gt;
+										&lt;tbody&gt;
+											&lt;tr&gt;
+												&lt;td&gt;&lt;img alt=&#34;&#34; border=&#34;0&#34; height=&#34;110&#34; src=&#34;/images/newsletters/2023/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/image-02.png&#34; style=&#34;width: 200px; height: 110px; border-width: 0px; border-style: solid;&#34; width=&#34;200&#34;&gt;&lt;/td&gt;
+												&lt;td&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000;&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;Founded by the original creators of Apache Kafka®, &lt;a href=&#34;confluent.io/confluent-cloud/&#34;&gt;Confluent&lt;/a&gt; provides the industry’s only cloud-native and complete data streaming platform available across hybrid and multicloud environments to fuel modern, real-time customer experiences and data-driven backend operations.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+											&lt;/tr&gt;
+											&lt;tr&gt;
+												&lt;td&gt;&lt;img alt=&#34;&#34; border=&#34;0&#34; height=&#34;92&#34; src=&#34;/images/newsletters/2023/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/image-03.png&#34; style=&#34;width: 199px; height: 92px; border-width: 0px; border-style: solid;&#34; width=&#34;199&#34;&gt;&lt;/td&gt;
+												&lt;td&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;&lt;a href=&#34;ngrok.com/&#34;&gt;Online in One Line.&lt;/a&gt; &lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+											&lt;/tr&gt;
+											&lt;tr&gt;
+												&lt;td&gt;&lt;img alt=&#34;&#34; border=&#34;0&#34; height=&#34;200&#34; src=&#34;/images/newsletters/2023/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/image-04.png&#34; style=&#34;width: 200px; height: 200px; border-width: 0px; border-style: solid;&#34; width=&#34;200&#34;&gt;&lt;/td&gt;
+												&lt;td&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:400&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;&lt;a href=&#34;jetbrains.com/?utm_source=abetterinternet.org&amp;amp;utm_medium=referral&amp;amp;utm_campaign=tenth-anniversary&#34;&gt;JetBrains&lt;/a&gt; creates intelligent software development tools and advanced collaboration solutions used by over 15 million professionals worldwide.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+											&lt;/tr&gt;
+										&lt;/tbody&gt;
+									&lt;/table&gt;
+
+									&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+									&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+
+									&lt;p&gt;&amp;nbsp;&lt;/p&gt;
+									&lt;/td&gt;
+								&lt;/tr&gt;
+							&lt;/tbody&gt;
+						&lt;/table&gt;
+						&lt;!-- // END BODY --&gt;&lt;/td&gt;
+					&lt;/tr&gt;
+					&lt;tr&gt;
+						&lt;td align=&#34;center&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; mso-table-lspace: 0pt; mso-table-rspace: 0pt;&#34; valign=&#34;top&#34;&gt;&lt;!-- BEGIN FOOTER // --&gt;
+						&lt;table border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; id=&#34;templateFooter&#34; style=&#34;-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; background-color: #f9f7ed; border-collapse: collapse !important; border-top-color: #f9f7ed; border-top-style: solid; border-top-width: 1px; mso-table-lspace: 0pt; mso-table-rspace: 0pt&#34; width=&#34;100%&#34;&gt;
+							&lt;tbody&gt;
+								&lt;tr pardot-removable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;footerContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;footer_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(128, 128, 128); font-family: Helvetica; font-size: 10px; line-height: 15px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:700&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;If you’re interested in supporting Let’s Encrypt or one of our sibling projects, &lt;a href=&#34;abetterinternet.org/sponsor/&#34; style=&#34;color:#1155cc;&#34;&gt;visit our website fo&lt;/a&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;font-size:12pt; font-variant:normal; white-space:pre-wrap&#34;&gt;&lt;span style=&#34;font-family:&#39;Open Sans&#39;,sans-serif&#34;&gt;&lt;span style=&#34;color:#000000&#34;&gt;&lt;span style=&#34;font-weight:700&#34;&gt;&lt;span style=&#34;font-style:normal&#34;&gt;&lt;span style=&#34;text-decoration:none&#34;&gt;&lt;a href=&#34;abetterinternet.org/sponsor/&#34; style=&#34;color:#1155cc;&#34;&gt;r more information&lt;/a&gt;.&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr pardot-removable=&#34;&#34; style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;footerContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;footer_content00&#34; style=&#34;text-size-adjust: 100%; color: rgb(128, 128, 128); font-family: Helvetica; font-size: 10px; line-height: 15px; text-align: left; padding: 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;
+									&lt;table align=&#34;left&#34; border=&#34;0&#34; cellpadding=&#34;0&#34; cellspacing=&#34;0&#34; role=&#34;presentation&#34;&gt;
+										&lt;tbody&gt;
+											&lt;tr&gt;
+												&lt;td align=&#34;center&#34; ng-show=&#34;slink.link != &#39;&#39;&#34; style=&#34;padding: 0px 5px;&#34; width=&#34;24&#34;&gt;&lt;a data-link-id=&#34;76937043599427518&#34; href=&#34;twitter.com/letsencrypt&#34; target=&#34;_self&#34;&gt;&lt;img alt=&#34;twitter&#34; border=&#34;0&#34; src=&#34;/images/newsletters/2023/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/image-05.png&#34; style=&#34;display: block;&#34; width=&#34;24&#34;&gt; &lt;/a&gt;&lt;/td&gt;
+												&lt;td align=&#34;center&#34; ng-show=&#34;slink.link != &#39;&#39;&#34; style=&#34;padding: 0px 5px;&#34; width=&#34;24&#34;&gt;&lt;a data-link-id=&#34;76937043604670399&#34; href=&#34;linkedin.com/company/internet-security-research-group&#34; target=&#34;_self&#34;&gt;&lt;img alt=&#34;instagram&#34; border=&#34;0&#34; src=&#34;/images/newsletters/2023/2023-05-18-may-brighter-bytes-from-let-s-encrypt-and-isrg/image-06.png&#34; style=&#34;display: block;&#34; width=&#34;24&#34;&gt; &lt;/a&gt;&lt;/td&gt;
+											&lt;/tr&gt;
+										&lt;/tbody&gt;
+									&lt;/table&gt;
+									&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;footerContent&#34; pardot-data=&#34;&#34; pardot-region=&#34;footer_content01&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: Helvetica; font-size: 10px; line-height: 15px; text-align: left; padding: 0px 20px 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;Internet Security Research Group&lt;br&gt;
+									548 Market St, PMB 77519&lt;br&gt;
+									San Francisco, California&lt;br&gt;
+									94104-5401&lt;/td&gt;
+								&lt;/tr&gt;
+								&lt;tr style=&#34;&#34;&gt;
+									&lt;td align=&#34;left&#34; class=&#34;footerContent original-only&#34; pardot-data=&#34;&#34; pardot-region=&#34;footer_content02&#34; style=&#34;text-size-adjust: 100%; color: rgb(80, 80, 80); font-family: Helvetica; font-size: 10px; line-height: 15px; text-align: left; padding: 0px 20px 20px; background: rgb(249, 247, 237);&#34; valign=&#34;top&#34;&gt;&lt;a href=&#34;{{Unsubscribe}}&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; color: #606060; font-weight: normal; text-decoration: underline;&#34;&gt;unsubscribe from all emails&lt;/a&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;a href=&#34;{{EmailPreferenceCenter}}&#34; style=&#34;-webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; color: #606060; font-weight: normal; text-decoration: underline;&#34;&gt;update subscription preferences&lt;/a&gt;&amp;nbsp;&lt;/td&gt;
+								&lt;/tr&gt;
+							&lt;/tbody&gt;
+						&lt;/table&gt;
+						&lt;!-- // END FOOTER --&gt;&lt;/td&gt;
+					&lt;/tr&gt;
+				&lt;/tbody&gt;
+			&lt;/table&gt;
+			&lt;!-- // END TEMPLATE --&gt;&lt;/td&gt;
+		&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;br&gt;
+&lt;!--
+          This email was originally designed by the wonderful folks at MailChimp and remixed by Pardot.
+          It is licensed under CC BY-SA 3.0
+        --&gt;
+&lt;/body&gt;
+&lt;/html&gt;"
+        scrolling="no"></iframe>
+    </div>
+  </article>
+</section>
+<script src="/js/newsletter-archive.js"></script>
+
+</section>
+     </main>
+    <footer class="footer py-5 bg-secondary" data-separator="rounded-right" data-separator-orientation="top">
+        <div class="container mt-4">
+            <div class="row row-grid">
+                <div id="footer-copyright-column" class="col-12 col-md-6 col-lg-6 align-items-start">
+                    <div class="">
+                        <span class="d-block">
+                        <div class="mb-2"><a href="/privacy-policy/">Privacy Policy</a> | <a href="/trademarks/">Trademark Policy</a> | <a href="/terms-of-service/">Terms of Service</a><br></div>
+                        <div class="mb-2">&copy; 2026 Internet Security Research Group</div>
+                        <div class="mb-2">548 Market St, PMB 77519, San Francisco, California 94104-5401</div>
+                        <p> Send all mail or inquiries to:
+                            <span itemscope itemtype="http://schema.org/PostalAddress">
+                            <span itemprop="streetAddress">PO Box 18666</span>,
+                            <span itemprop="addressLocality">Minneapolis</span>,
+                            <span itemprop="addressRegion">MN</span>
+                            <span itemprop="postalCode">55418-0666</span>,
+                            <span itemprop="addressCountry">USA</span>
+                            </span>
+                        </p>
+                        </span>
+                    </div>
+                </div>
+    
+                <div id="footer-newsletter-column" class="col-12 col-md-6 col-lg-6">
+                    <div class="mb-4">
+                        Read all about our nonprofit work this year in our <a href="/documents/2025-ISRG-Annual-Report.pdf">2025 Annual Report</a>.
+                    </div>
+                    <h6 class="font-weight-bold">Subscribe for email updates about ISRG and our projects</h6>
+                    <iframe id="newsletter-iframe" src="https://outreach.abetterinternet.org/l/1011011/2025-01-14/31v6r" width="100%"  type="text/html" frameborder="0" allowTransparency="true" style="border: 0; min-height: 375px;"></iframe>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+    <script src="/purpose-theme/libs/jquery/dist/jquery.min.js"></script>
+    <script src="/purpose-theme/libs/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="/purpose-theme/libs/@fancyapps/fancybox/dist/jquery.fancybox.min.js"></script>
+    <script src="/purpose-theme/js/purpose.js"></script>
+    <script src="/js/newsletter-iframe.js"></script>
+    <script src="/js/smooth-scroll.js"></script>
+</body>
+
+</html>
+
+

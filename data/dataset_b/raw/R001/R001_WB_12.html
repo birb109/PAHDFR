@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width initial-scale=1" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>
+    Intent to End OCSP Service -  Let&#39;s Encrypt
+  </title>
+  <meta
+    name="description"
+    content="Today we are announcing our intent to end Online Certificate Status Protocol (OCSP) support in favor of Certificate Revocation Lists (CRLs) as soon as possible. OCSP and CRLs are both mechanisms by which CAs can communicate certificate revocation information, but CRLs have significant advantages over OCSP. Let&amp;rsquo;s Encrypt has been providing an OCSP responder since our launch nearly ten years ago. We added support for CRLs in 2022.
+Websites and people who visit them will not be affected by this change, but some non-browser software might be."
+  />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@letsencrypt" />
+  <meta name="twitter:title" content="Intent to End OCSP Service" />
+  <meta name="twitter:url" content="https://letsencrypt.org/2024/07/23/replacing-ocsp-with-crls.html" />
+  <meta
+    name="twitter:description"
+    content="Today we are announcing our intent to end Online Certificate Status Protocol (OCSP) support in favor of Certificate Revocation Lists (CRLs) as soon as possible. OCSP and CRLs are both mechanisms by which CAs can communicate certificate revocation information, but CRLs have significant advantages over OCSP. Let&amp;rsquo;s Encrypt has been providing an OCSP responder since our launch nearly ten years ago. We added support for CRLs in 2022.
+Websites and people who visit them will not be affected by this change, but some non-browser software might be."
+  />
+  <meta name="twitter:image:src" content="https://letsencrypt.org/images/le-logo-twitter-noalpha.png"> <meta name="og:image"
+  content="https://letsencrypt.org/images/LetsEncrypt-SocialShare.png">
+
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-XEJKGKMHBK"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+    gtag("config", "G-XEJKGKMHBK");
+  </script>
+
+  
+  <link
+    rel="stylesheet"
+    href="/css/main.min.4755b5283569574bf93f0a5b80808e5f7e35ec9290c457a4383b050df07a602aabf6d6a4dc84de2ea0dca6b79cb3d1ac8e6a142444a8ee62e69253635e135e97.css"
+    integrity="sha512-R1W1KDVpV0v5PwpbgICOX3417JKQxFekODsFDfB6YCqr9tak3ITeLqDcprecs9GsjmoUJESo7mLmklNjXhNelw=="
+  />
+
+  <link rel="stylesheet" href="/fontawesome-free-6.5.2-web/css/all.min.css" />
+  
+  <link rel="canonical" href="/2024/07/23/replacing-ocsp-with-crls.html" />
+   <link rel="alternate"
+  href="/feed.xml" type="application/rss+xml" title="Let&#39;s Encrypt Blog Feed" />
+   
+</head>
+
+  <body>
+    
+<header class="site-header">
+  <a id="skiplink" href="#main-content">Skip navigation links</a>
+  <div class="wrapper">
+    <a class="site-title" href="/"><img src="/images/letsencrypt-logo-horizontal.svg" alt="Let's Encrypt"></a>
+
+    <span id="menuIcon">
+      <i class="fas fa-bars"></i>
+    </span>
+    <nav class="site-nav" id="menu">
+      <div class="pure-menu pure-menu-horizontal custom-can-transform">
+        <ul class="pure-menu-list">
+          
+          <li class="pure-menu-item">
+            <a href="/docs/" class="pure-menu-link" tabindex="0">Documentation</a>
+            
+          </li>
+          
+          <li class="pure-menu-item">
+            <a href="https://community.letsencrypt.org/" class="pure-menu-link" tabindex="0">Get Help</a>
+            
+          </li>
+          
+          <li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link" tabindex="0">Donate</a>
+            
+            <ul class="pure-menu-children">
+              
+              <li class="pure-menu-item">
+                <a href="/donate/" class="pure-menu-link">Make a Donation</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="https://www.abetterinternet.org/sponsor/" class="pure-menu-link">Become a Sponsor</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/sponsors/" class="pure-menu-link">Current Sponsors and Funders</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/getinvolved/" class="pure-menu-link">Get Involved</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/donation-information/" class="pure-menu-link">Additional Donation Information</a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          <li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link" tabindex="0">About Us</a>
+            
+            <ul class="pure-menu-children">
+              
+              <li class="pure-menu-item">
+                <a href="/about/" class="pure-menu-link">Let&#39;s Encrypt</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="https://www.abetterinternet.org/about/" class="pure-menu-link">Internet Security Research Group (ISRG)</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/docs/faq/" class="pure-menu-link">Frequently Asked Questions (FAQ)</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a class='pure-menu-link' href='/2023/07/10/cross-sign-expiration'>Shortening the Let&#39;s Encrypt Chain of Trust</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/repository/" class="pure-menu-link">Policy and Legal Repository</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="https://letsencrypt.status.io/" class="pure-menu-link">Service Status</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/stats/" class="pure-menu-link">Statistics</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="https://www.abetterinternet.org/careers/" class="pure-menu-link">Careers</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/contact/" class="pure-menu-link">Contact</a>
+              </li>
+              
+              <li class="pure-menu-item">
+                <a href="/blog/" class="pure-menu-link">Blog</a>
+              </li>
+              
+            </ul>
+            
+          </li>
+          
+          
+          
+          
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+              
+            
+          
+          
+          <li class="pure-menu-item pure-menu-has-children">
+            <a href="#" class="pure-menu-link" tabindex="0">Languages <img src="/images/language-icon128px-black.png" class="inline-icon" alt="" aria-hidden="true"></a>
+            <ul class="pure-menu-children menu-for-languages">
+              
+              
+              <li class="pure-menu-item">
+                <a href="/" lang="en-US" hreflang="en-US" class="pure-menu-link">✓ English</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/ca/" lang="ca" hreflang="ca" class="pure-menu-link">Català</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/cs/" lang="cs-CZ" hreflang="cs-CZ" class="pure-menu-link">Čeština</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/el/" lang="el" hreflang="el" class="pure-menu-link">Greek</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/pl/" lang="pl" hreflang="pl" class="pure-menu-link">Polish</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/ta/" lang="ta" hreflang="ta" class="pure-menu-link">Tamil</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/th/" lang="th" hreflang="th" class="pure-menu-link">Thai</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/da/" lang="da" hreflang="da" class="pure-menu-link">Dansk</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/de/" lang="de-DE" hreflang="de-DE" class="pure-menu-link">Deutsch</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/es/" lang="es-US" hreflang="es-US" class="pure-menu-link">Español</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/fi/" lang="fi" hreflang="fi" class="pure-menu-link">Suomi</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/fr/" lang="fr-FR" hreflang="fr-FR" class="pure-menu-link">Français</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/he/" lang="he" hreflang="he" class="pure-menu-link">עברית</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/hu/" lang="hu" hreflang="hu" class="pure-menu-link">Hungarian</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/id/" lang="id-ID" hreflang="id-ID" class="pure-menu-link">Bahasa Indonesia</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/it/" lang="it-IT" hreflang="it-IT" class="pure-menu-link">Italiano</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/ja/" lang="ja" hreflang="ja" class="pure-menu-link">日本語</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/ko/" lang="ko-KR" hreflang="ko-KR" class="pure-menu-link">한국어</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/pt-br/" lang="pt-BR" hreflang="pt-BR" class="pure-menu-link">Português do Brasil</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/ru/" lang="ru-RU" hreflang="ru-RU" class="pure-menu-link">Русский</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/si/" lang="si" hreflang="si" class="pure-menu-link">සිංහල</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/sr/" lang="sr" hreflang="sr" class="pure-menu-link">Srpski</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/sv/" lang="sv" hreflang="sv" class="pure-menu-link">Svenska</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/uk/" lang="uk-UA" hreflang="uk-UA" class="pure-menu-link">Українська</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/vi/" lang="vi-VN" hreflang="vi-VN" class="pure-menu-link">Tiếng Việt</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/zh-cn/" lang="zh-Hans-CN" hreflang="zh-Hans-CN" class="pure-menu-link">简体中文</a>
+              </li>
+              
+              
+              <li class="pure-menu-item">
+                <a href="/zh-tw/" lang="zh-Hant-TW" hreflang="zh-Hant-TW" class="pure-menu-link">繁體中文</a>
+              </li>
+              
+            </ul>
+          </li>
+          
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+
+
+<div id="main-content"></div>
+
+
+    
+    <div class="page-content">
+      <div class="wrapper">
+        
+<div class="post">
+	<header class="post-header">
+		<h1 class="post-title">Intent to End OCSP Service</h1>
+		<p class="post-meta">Jul 23, 2024 • Josh Aas</p>
+	</header>
+	<article class="post-content">
+		<p>Today we are announcing our intent to end <a href="https://en.wikipedia.org/wiki/Online_Certificate_Status_Protocol">Online Certificate Status Protocol (OCSP)</a> support in favor of <a href="https://letsencrypt.org/2022/09/07/new-life-for-crls">Certificate Revocation Lists (CRLs)</a> as soon as possible. OCSP and CRLs are both mechanisms by which CAs can communicate certificate revocation information, but CRLs have significant advantages over OCSP. Let&rsquo;s Encrypt has been providing an OCSP responder since our launch nearly ten years ago. We added support for CRLs in 2022.</p>
+<p>Websites and people who visit them will not be affected by this change, but some non-browser software might be.</p>
+<p>We plan to end support for OCSP primarily because it represents a considerable risk to privacy on the Internet. When someone visits a website using a browser or other software that checks for certificate revocation via OCSP, the Certificate Authority (CA) operating the OCSP responder immediately becomes aware of which website is being visited from that visitor&rsquo;s particular IP address. Even when a CA intentionally does not retain this information, as is the case with Let&rsquo;s Encrypt, CAs could be legally compelled to collect it. CRLs do not have this issue.</p>
+<p>We are also taking this step because keeping our CA infrastructure as simple as possible is critical for the continuity of compliance, reliability, and efficiency at Let&rsquo;s Encrypt. For every year that we have existed, operating OCSP services has taken up considerable resources that can soon be better spent on other aspects of our operations. Now that we support CRLs, our OCSP service has become unnecessary.</p>
+<p>In August of 2023 the <a href="https://cabforum.org/">CA/Browser Forum</a> passed <a href="https://lists.cabforum.org/pipermail/servercert-wg/2023-September/003998.html">a ballot</a> to make providing OCSP services optional for publicly trusted CAs like Let&rsquo;s Encrypt. With one exception, Microsoft, the root programs themselves no longer require OCSP. As soon as the <a href="https://learn.microsoft.com/en-us/security/trusted-root/program-requirements">Microsoft Root Program</a> also makes OCSP optional, which we are optimistic will happen within the next six to twelve months, Let&rsquo;s Encrypt intends to announce a specific and rapid timeline for shutting down our OCSP services. We hope to serve our last OCSP response between three and six months after that announcement. The best way to stay apprised of updates on these plans is to <a href="https://community.letsencrypt.org/c/api-announcements/18">subscribe to our API Announcements</a> category on Discourse.</p>
+<p>We recommend that anyone relying on OCSP services today start the process of ending that reliance as soon as possible. If you use Let&rsquo;s Encrypt certificates to secure non-browser communications such as a VPN, you should ensure that your software operates correctly if certificates contain no OCSP URL. Fortunately, most OCSP implementations &ldquo;fail open&rdquo; which means that an inability to fetch an OCSP response will not break the system.</p>
+<p><em><a href="https://abetterinternet.org/">Internet Security Research Group (ISRG)</a> is the parent organization of <a href="http://letsencrypt.org/">Let&rsquo;s Encrypt</a>, <a href="http://memorysafety.org/">Prossimo</a>, and <a href="http://divviup.org/">Divvi Up</a>. ISRG is a 501(c)(3) nonprofit. If you&rsquo;d like to support our work, please consider <a href="https://www.abetterinternet.org/getinvolved/">getting involved</a>, <a href="https://www.abetterinternet.org/donate/">donating</a>, or encouraging your company to <a href="https://www.abetterinternet.org/sponsor/">become a sponsor</a>.</em></p>
+
+	</article>
+</div>
+
+      </div>
+    </div>
+    
+<div class="donate-footer">
+  <div class="wrapper text-center">
+    <h2>Support a more secure and privacy-respecting Web.</h2>
+    <div class="buttons">
+      <a class="accent" href="/donate/">Donate</a>
+    </div>
+  </div>
+</div>
+
+
+
+<footer class="site-footer">
+
+  <div class="wrapper">
+    <div class="footer-col-wrapper">
+      <div class="footer-col  footer-col-2">
+        <p>Let's Encrypt is a free, automated, and open certificate authority brought to you by the nonprofit <a href="https://www.abetterinternet.org/">Internet Security Research Group (ISRG)</a>. Read all about our nonprofit work this year in our <a href="https://www.abetterinternet.org/annual-reports/">2023 Annual Report</a>.
+</p>
+        <p>
+          <span itemscope itemtype="http://schema.org/PostalAddress">
+            <span itemprop="streetAddress">548 Market St, PMB 77519</span>,
+            <span itemprop="addressLocality">San Francisco</span>,
+            <span itemprop="addressRegion">CA</span>
+            <span itemprop="postalCode">94104-5401</span>,
+            <span itemprop="addressCountry">USA</span>
+          </span>
+        </p>
+        <p>Send all mail or inquiries to:</p>
+        <p>
+          <span itemscope itemtype="http://schema.org/PostalAddress">
+            <span itemprop="streetAddress">PO Box 18666</span>,
+            <span itemprop="addressLocality">Minneapolis</span>,
+            <span itemprop="addressRegion">MN</span>
+            <span itemprop="postalCode">55418-0666</span>,
+            <span itemprop="addressCountry">USA</span>
+          </span>
+        </p>
+      </div>
+
+      <div class="footer-col  footer-col-1">
+        <ul class="social-media-list">
+          
+          <li>
+            <a href="https://github.com/letsencrypt">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span class="username">GitHub</span>
+            </a>
+          </li>
+          
+
+          
+          <li>
+            <a href="https://www.linkedin.com/company/lets-encrypt/">
+              <i class="fab fa-brands fa-linkedin-in" aria-hidden="true"></i>
+              <span class="username">LinkedIn</span>
+            </a>
+          </li>
+         
+          
+          <li>
+            <a href="https://x.com/letsencrypt">
+              <i class="fab fa-brands fa-x-twitter" aria-hidden="true"></i>
+              <span class="username">X</span>
+            </a>
+          </li>
+         
+          
+          <li>
+            <a rel="me" href="https://infosec.exchange/@letsencrypt">
+              <i class="fab fa-mastodon" aria-hidden="true"></i>
+              <span class="username">Mastodon</span>
+            </a>
+          </li>
+         
+        </ul>
+        View our <a href="/privacy/">privacy policy</a>.<br>
+View our <a href="https://www.abetterinternet.org/trademarks">trademark policy</a>.
+
+      </div>
+
+      <div class="footer-col footer-newsletter-col  footer-col-3">
+        <h6>Subscribe to our Newsletter</h6>
+        <iframe src="https://outreach.abetterinternet.org/l/1011011/2023-02-16/6l51" height="200" style="width: 100%; border: 0"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+</footer>
+
+
+
+<script src="/js/main.9c0b9add2dc0db21de0f695103830dbde01e31d77fa9a2db9ac3c1b9e09e4806f2e0d9a7281b06461b2e162a3560c605b038169b42ff376b4cd28cc71203c8f0.js" integrity="sha512-nAua3S3A2yHeD2lRA4MNveAeMdd/qaLbmsPBueCeSAby4NmnKBsGRhsuFio1YMYFsDgWm0L/N2tM0ozHEgPI8A=="></script>
+
+  </body>
+</html>

@@ -1,0 +1,357 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+	<link rel="stylesheet" type="text/css" href="css/reset-min.css" />
+	<link rel="stylesheet" type="text/css" href="css/new_main.css" />
+	<link rel="stylesheet" type="text/css" href="css/detail.css" />
+	<link rel="stylesheet" type="text/css" href="css/flexigrid/flexigrid.css">
+	<script type="text/javascript" src="js/jquery-1-1.3.2.js"></script>
+	<script type="text/javascript" src="js/jquery.blockUI.js"></script>
+	<script type="text/javascript" src="js/flexigrid.js"></script>	
+	<script type="text/javascript" src="js/pageQuery.js"></script>
+	<script type="text/javascript" src="js/dateFormat.js"></script>
+	<script type="text/javascript" src="js/pagination.history.js"></script>	
+	<title>URL Detail</title>
+</head>
+
+<body>
+<table style="height: 100%;" width="100%" border="0" cellspacing="0">
+<tbody>
+<tr class="header" cellpadding="0" style="background-color:rgb(0,0,0)">
+<td cellpadding="0" width="222" height="77">&nbsp;</td>
+<td valign="top" width="223" align="center" height="77"><img src="img/logo-on-black.jpg" /></td>
+<td width="*" height="77"><img src="img/light_effects.png" valign="top" align="right" /></td>
+</tr>
+<tr height="24" style="background-color:rgb(0,0,0)">
+<td colspan="3"><!-- menu --> 
+<table>
+	<tr>
+		<td class="menu_off">
+			<a class="menu" href="index.html">About</a>
+		</td>
+		<td class="menu_off">
+			<a class="menu" href="faq.htm">ccBot</a>
+		</td>
+		<td class="menu_off">
+			<a class="menu" href="crawlstats.html"><nobr>&nbsp;Crawl Stats<span style="position:relative;top:-5px;letter-spacing:-1px;font-size:9px">&nbsp;(BETA)</span>&nbsp;</nobr></a>
+		</td>
+		<td class="menu_on">
+			<a class="menu" href="domainQuery.html"><nobr>&nbsp;URL DB<span style="position:relative;top:-5px;letter-spacing:-1px;font-size:9px">&nbsp;(BETA)</span>&nbsp;</nobr></a>
+		</td>
+	</tr>
+</table>
+</td>
+</tr>
+<tr height="*">
+<td colspan="3" style="text-align:center;padding:40px">
+<h1 class="section_header" style="text-align:left" >
+	<span style="padding-top:3px;font-size:16px;">
+		URL Detail For:&nbsp;<span id=urlName></span>
+	</span>
+	<span style="float:right;font-size:16px;float:right" id=domainName>&nbsp;
+	</span>
+	
+</h1>
+<div style="clear:both;height:1px;"> </div>
+<div id="detail" class="float_left">
+	<div>
+		<h2 class="section_header">Crawl Detail</h2>
+		<table id=summary class=trans style="height:215px;width:100%;background-color:white">
+		<tr id=status  class=dyndata><th>Status</th><td>&nbsp;</td></tr>
+		<tr id=metadataLastModified style='display:none'<th>Last Modified:</th><td>&nbsp;</td></tr>	
+		<tr id=arcFileLocation class="dyndata arcFileData" style="display:none"><th>Cache File Location:</th><td>&nbsp;</td></tr>
+		<tr id=arcFileOffset class="dyndata arcFileData" style="display:none"><th>Cache File Offset:</th><td>&nbsp;</td></tr>
+		<tr id=arcFileSize class="dyndata arcFileData" style="display:none"><th>Cache File Size:</th><td>&nbsp;</td></tr>
+		<tr id=contentType class="dyndata" style="display:none"><th>Content Type:</th><td>&nbsp;</td></tr>
+		<tr id=lastFetchTime class="dyndata fetchData" style="display:none"><th>Last Fetch Time:</th><td>&nbsp;</td></tr>	
+ 	  <tr id=lastFetchSize class="dyndata fetchData" style="display:none"><th>Last Fetch Size:</th><td>&nbsp;</td></tr>	
+ 	  <tr id=pageRank class=dyndata><th>Rank</th><td>&nbsp;</td></tr>	
+ 	  <tr id=redirectURL style='display:none'><th>Redirect URL:</th><td>&nbsp;</td></tr>	
+ 	  <tr id=httpLastModified style='display:none'> <th>HTTP Last Modified:</th><td>&nbsp;</td></tr>	
+ 	  <tr id=httpDate style='display:none'> <th>HTTP Date:</th><td>&nbsp;</td></tr>	
+ 	  <tr id=httpExpires style='display:none'> <th>HTTP Expires:</th><td>&nbsp;</td></tr>
+ 	  <tr id=httpCacheFlags style='display:none'> <th>HTTP Cache Flags:</th><td>&nbsp;</td></tr>	
+ 	  
+ 	  
+ 	  <tr><td colspan=2 height='100%'>&nbsp;</td></tr>
+		</table>
+	</div>
+</div>
+<div id="detail" class="float_right">
+	<div>
+		<h2 class="section_header" style="text-align:left;">Inlinking Domains</h2>
+		<table id="inlinkingDomains" class="linkgrid" style="display:none"></table>	
+	</div>
+</div>
+<div style="clear:both;height:1px;"> </div>
+<div id="detail" class="float_left">
+	<div>
+		<h2 class="section_header" style="text-align:left;">Discovered Outlinks</h2>
+		<table id="outlinkList" class="linkgrid" style="display:none"></table>	
+	</div>
+</div>
+<div id="detail" class="float_right">
+	<div>
+		<h2 class="section_header" style="text-align:left;">Inlinking URLS</h2>
+		<table id="inlinkingURLS" class="linkgrid" style="display:none"></table>	
+	</div>
+</div>
+<form style="display:none">
+	<input type=text id="navHistory"></input>
+</form>
+
+<script type="text/javascript">
+	
+	function populateField(data,fieldName,isDate) { 
+		if (data[fieldName] !== undefined) {
+			if (!isDate) { 
+				$('#' + fieldName +' td:first').html(data[fieldName]);
+			}
+			else { 
+				$('#' + fieldName +' td:first').html(new Date(data[fieldName]).format());
+			}
+			
+			//alert($('#' + fieldName +' td:first').html());
+			$('#' + fieldName).show();
+		}
+		else { 
+			$('#' + fieldName).hide();
+		}
+	}
+		
+	function initializePage() { 
+
+		$.initPaginationHistory(
+			{ 
+				outlinkList$page_no : 1, 
+				outlinkList$sort_by : 'PR', 
+				outlinkList$sort_order : 'desc',
+				inlinkingDomains$page_no : 1, 
+				inlinkingDomains$sort_by : 'NAME', 
+				inlinkingDomains$sort_order : 'ASC' 
+			} );
+
+
+		$('#urlName').html("<a href='" + queryString('name') + "'>" + queryString('name') + "</a>");
+		$('#domainName').html("<a href='domainDetail.html?name="+encodeURIComponent(queryString('domain')) + "'>" + queryString('domain') + "</a>");
+		$.blockUI.defaults.overlayCSS = {};
+		$.blockUI({ message: '<h2 style="padding:15px 10px 15px 0" ><img src="img/busy.gif"> Running Query ...</h2>' });
+		
+		$.ajax({
+			 type: 'GET',
+			 url: 'urlDetail.jsp',
+			 data: { 
+			 	'request_type' : 1
+			 	,'render_type' : 'x-json'
+			 	,'name' : encodeURIComponent(queryString('name'))
+			 },
+			 dataType: 'json',
+			 success: function(data){
+			 
+									$.unblockUI();
+									
+
+									$('#urlName').html("<a href='" + data.canonicalURL + "'>" + data.canonicalURL + "</a>");
+									$('#status td:first').html(data.status);
+									
+									populateField(data,'metadataLastModified',true);
+									populateField(data,'httpDate',true);
+									populateField(data,'httpLastModified',true);
+									populateField(data,'httpExpires',true);
+									populateField(data,'httpCacheFlags')
+									
+									if (data.hasArcFileData == 1) { 
+										$('.arcFileData').show();
+										$('#arcFileLocation td:first').html(makeArcFileURL(data.arcFileIndex,data.arcFileOffset,data.arcFilePath));
+										$('#arcFileOffset td:first').html(data.arcFileOffset);
+										$('#arcFileSize td:first').html(data.arcFileCompressedSize);
+									}
+									
+									if (data.contentType.length != 0) { 
+										$('#contentType').show();
+										$('#contentType td:first').html(data.contentType);
+									}
+										
+									
+									if (data.hasFetchMetadata == 1) { 
+										$('.fetchData').show();
+										$('#lastFetchTime td:first').html(new Date(data.lastFetchTime).format());
+										$('#lastFetchSize td:first').html(data.lastFetchSize);
+									}	
+									
+									$('#pageRank td:first').html(data.pageRank);
+									
+									if (data.hasOutlinkData == 1) { 									
+										var p = {url:"linkDetail.jsp?query_type=LINKS_QUERY&render_type=x-json" 
+										+ "&linkdbTS=" + data.linkdbTS  
+										+ "&linkdbFileNo=" + data.linkdbFileNo  
+										+ "&linkdbOffset=" + data.linkdbOffset  
+										+ "&name=" + encodeURIComponent(data.canonicalURL)  										
+										};
+										$("#outlinkList").flexReload(p);
+									}
+									if (data.hasInlinkData == 1) { 
+										var p = {url:"linkDetail.jsp?query_type=INVERSE_BY_DOMAIN_QUERY&render_type=x-json" 
+										+ "&linkdbTS=" 		+ data.InverseLinkdbTS  
+										+ "&linkdbFileNo=" + data.InverseLinkdbFileNo  
+										+ "&linkdbOffset=" + data.InverseLinkdbOffset  
+										+ "&name=" + encodeURIComponent(data.canonicalURL) 										
+										};
+										$("#inlinkingDomains").flexReload(p);									
+									}
+									
+									if (data.RedirectLocation !== undefined) {
+										$("#redirectURL td:first").html(
+											"<a href=\"javascript:naviateToURLDetail('urlDetail.html?name="+encodeURIComponent(data.RedirectLocation) + "&domain=" + data.RedirectDomain + "&renderType=x-json')\">"+data.RedirectLocation+"</a>"
+										);
+										$("#redirectURL").show();
+									}
+									
+								 },
+			 error: function(data) { 
+					$.unblockUI();
+					($).each($('.dyndata'),function() { 
+						$('#'+ this.id + ' td:first').html('QUERY FAILED');
+					});
+					try { 
+							if (p.onError) 
+									p.onError(data); 
+					} catch (e) {} 
+			 }
+		 });
+
+			$("#outlinkList").flexigrid
+			(
+			{
+			autoload: false,
+			method: 'GET',
+			dataType: 'json',
+			colModel : [
+				{display: 'URL', name : 'NAME', width : 520, align: 'left'},
+				{display: 'Rank', name : 'PR', width : 100, align: 'left'},
+				{display: 'Status', name : 'STATUS', width : 80,  align: 'left'},
+				],
+			sortname: $.paginationHistory.getSortBy('outlinkList'),
+			sortorder: $.paginationHistory.getSortOrder('outlinkList'),
+			newp:$.paginationHistory.getPageNumber('outlinkList'),
+			usepager: true,
+			title: '',
+			useRp: false,
+			rp: 25,
+			showTableToggleBtn: false,
+			width: 'auto',
+			height: '150',
+			cellRenderer: function(index,cellData,rowData) { 
+				if (index == 0) { 
+					return "<a href=\"javascript:naviateToURLDetail('urlDetail.html?name="+encodeURIComponent(cellData) + "&domain=" + rowData.cell[3] + "&renderType=x-json')\">"+cellData+"</a>";
+				}
+				return cellData;
+			}}
+			);  
+			
+			$("#inlinkingDomains").flexigrid
+			(
+			{
+			autoload: false,
+			method: 'GET',
+			dataType: 'json',
+			colModel : [
+				{display: 'Domain', name : 'NAME', width : 520, sortable : true, align: 'left'},
+				{display: 'URL Count', name : 'URLCOUNT', width : 50, align: 'left'}					
+				],
+			sortname: $.paginationHistory.getSortBy('inlinkingDomains'),
+			sortorder: $.paginationHistory.getSortOrder('inlinkingDomains'),
+			newp:$.paginationHistory.getPageNumber('inlinkingDomains'),
+			usepager: true,
+			title: '',
+			useRp: false,
+			rp: 100,
+			showTableToggleBtn: false,
+			width: 'auto',
+			height: '150',
+			cellRenderer: function(index,cellData,rowData) {
+				if (index == 0) { 
+					// get the source url 
+					var uri = encodeURIComponent(queryString('name'));				
+					var urlCount = rowData.cell[1];
+					var urlDataPos = rowData.cell[2];
+					return "<a href='javascript:loadInlinkingURLS(" + urlCount+"," + urlDataPos+")'>"+cellData+"</a>";
+				}
+				return cellData;
+			}}
+			);  			
+			
+			$("#inlinkingURLS").flexigrid
+			(
+			{
+			autoload: false,
+			method: 'GET',
+			dataType: 'json',
+			colModel : [
+				{display: 'URL', name : 'NAME', width : 520, align: 'left'},
+				{display: 'Rank', name : 'PR', width : 100, align: 'left'},
+				{display: 'Status', name : 'STATUS', width : 80,  align: 'left'},
+
+				],
+			sortname: "PR",
+			sortorder: "DESC",
+			usepager: true,
+			title: '',
+			useRp: false,
+			rp: 18,
+			showTableToggleBtn: false,
+			width: 'auto',
+			height: '150',
+			cellRenderer: function(index,cellData,rowData) { 
+				if (index == 0) { 
+					return "<a href=\"javascript:naviateToURLDetail('urlDetail.html?name="+encodeURIComponent(cellData) + "&domain=" + rowData.cell[3] + "&renderType=x-json')\">"+cellData+"</a>";
+				}
+				return cellData;
+			}}
+			);
+		}
+			
+		function makeArcFileURL(arcFileDate,arcFileOffset,arcFilePath) { 
+			return "<a target='ccContentWindow' href=\"getCachedContent.jsp?name=" +encodeURIComponent(queryString('name')) +  "&arcFileDate=" + arcFileDate + "&arcFileOffset=" + arcFileOffset + "\">"+arcFilePath+"</a>";
+		}
+		function loadInlinkingURLS(urlCount,urlDataPos) { 
+			var p = {
+				url:"linkDetail.jsp?query_type=INVERSE_BY_DOMAIN_DETAIL_QUERY&render_type=x-json" 
+				+ "&name=" + encodeURIComponent(queryString('name'))  										
+				+ "&urlCount=" + urlCount  
+				+ "&urlDataOffset=" + urlDataPos  
+				};
+				$("#inlinkingURLS").attr('p').newp=1;
+				$("#inlinkingURLS").flexReload(p);
+			
+		}
+		
+		function naviateToURLDetail(url) { 
+			// get grid properties 
+			var outlinkGridState = $("#outlinkList").attr('p');
+			var inlinkingDomainsGridState = $("#inlinkingDomains").attr('p');
+			// update and navigate 
+			$.paginationHistory.updateAndNavigate( 
+				{ 
+					outlinkList$page_no : outlinkGridState.newp,
+					outlinkList$sort_by:  outlinkGridState.sortname,
+					outlinkList$sort_order: outlinkGridState.sortorder,
+					inlinkingDomains$page_no : inlinkingDomainsGridState.newp,
+					inlinkingDomains$sort_by:  inlinkingDomainsGridState.sortname,
+					inlinkingDomains$sort_order: inlinkingDomainsGridState.sortorder,
+				}, url);				
+		}					
+		
+		$(document).ready(function(){ 
+			initializePage();
+		});		
+			
+</script>
+</tr>
+<tr height="*">
+<td colspan="3" class="copyright"><!-- footer --> &copy; Copyright 2009 | CommonCrawl.org</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

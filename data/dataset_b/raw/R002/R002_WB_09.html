@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8"><script type="text/javascript">(window.NREUM||(NREUM={})).loader_config={licenseKey:"c6fb544dc9",applicationID:"19267323"};window.NREUM||(NREUM={}),__nr_require=function(e,t,n){function r(n){if(!t[n]){var i=t[n]={exports:{}};e[n][0].call(i.exports,function(t){var i=e[n][1][t];return r(i||t)},i,i.exports)}return t[n].exports}if("function"==typeof __nr_require)return __nr_require;for(var i=0;i<n.length;i++)r(n[i]);return r}({1:[function(e,t,n){function r(){}function i(e,t,n){return function(){return o(e,[u.now()].concat(c(arguments)),t?null:this,n),t?void 0:this}}var o=e("handle"),a=e(6),c=e(7),f=e("ee").get("tracer"),u=e("loader"),s=NREUM;"undefined"==typeof window.newrelic&&(newrelic=s);var d=["setPageViewName","setCustomAttribute","setErrorHandler","finished","addToTrace","inlineHit","addRelease"],p="api-",l=p+"ixn-";a(d,function(e,t){s[t]=i(p+t,!0,"api")}),s.addPageAction=i(p+"addPageAction",!0),s.setCurrentRouteName=i(p+"routeName",!0),t.exports=newrelic,s.interaction=function(){return(new r).get()};var m=r.prototype={createTracer:function(e,t){var n={},r=this,i="function"==typeof t;return o(l+"tracer",[u.now(),e,n],r),function(){if(f.emit((i?"":"no-")+"fn-start",[u.now(),r,i],n),i)try{return t.apply(this,arguments)}catch(e){throw f.emit("fn-err",[arguments,this,e],n),e}finally{f.emit("fn-end",[u.now()],n)}}}};a("actionText,setName,setAttribute,save,ignore,onEnd,getContext,end,get".split(","),function(e,t){m[t]=i(l+t)}),newrelic.noticeError=function(e,t){"string"==typeof e&&(e=new Error(e)),o("err",[e,u.now(),!1,t])}},{}],2:[function(e,t,n){function r(){return c.exists&&performance.now?Math.round(performance.now()):(o=Math.max((new Date).getTime(),o))-a}function i(){return o}var o=(new Date).getTime(),a=o,c=e(8);t.exports=r,t.exports.offset=a,t.exports.getLastTimestamp=i},{}],3:[function(e,t,n){function r(e,t){var n=e.getEntries();n.forEach(function(e){"first-paint"===e.name?d("timing",["fp",Math.floor(e.startTime)]):"first-contentful-paint"===e.name&&d("timing",["fcp",Math.floor(e.startTime)])})}function i(e,t){var n=e.getEntries();n.length>0&&d("lcp",[n[n.length-1]])}function o(e){e.getEntries().forEach(function(e){e.hadRecentInput||d("cls",[e])})}function a(e){if(e instanceof m&&!g){var t=Math.round(e.timeStamp),n={type:e.type};t<=p.now()?n.fid=p.now()-t:t>p.offset&&t<=Date.now()?(t-=p.offset,n.fid=p.now()-t):t=p.now(),g=!0,d("timing",["fi",t,n])}}function c(e){d("pageHide",[p.now(),e])}if(!("init"in NREUM&&"page_view_timing"in NREUM.init&&"enabled"in NREUM.init.page_view_timing&&NREUM.init.page_view_timing.enabled===!1)){var f,u,s,d=e("handle"),p=e("loader"),l=e(5),m=NREUM.o.EV;if("PerformanceObserver"in window&&"function"==typeof window.PerformanceObserver){f=new PerformanceObserver(r);try{f.observe({entryTypes:["paint"]})}catch(v){}u=new PerformanceObserver(i);try{u.observe({entryTypes:["largest-contentful-paint"]})}catch(v){}s=new PerformanceObserver(o);try{s.observe({type:"layout-shift",buffered:!0})}catch(v){}}if("addEventListener"in document){var g=!1,y=["click","keydown","mousedown","pointerdown","touchstart"];y.forEach(function(e){document.addEventListener(e,a,!1)})}l(c)}},{}],4:[function(e,t,n){function r(e,t){if(!i)return!1;if(e!==i)return!1;if(!t)return!0;if(!o)return!1;for(var n=o.split("."),r=t.split("."),a=0;a<r.length;a++)if(r[a]!==n[a])return!1;return!0}var i=null,o=null,a=/Version\/(\S+)\s+Safari/;if(navigator.userAgent){var c=navigator.userAgent,f=c.match(a);f&&c.indexOf("Chrome")===-1&&c.indexOf("Chromium")===-1&&(i="Safari",o=f[1])}t.exports={agent:i,version:o,match:r}},{}],5:[function(e,t,n){function r(e){function t(){e(a&&document[a]?document[a]:document[i]?"hidden":"visible")}"addEventListener"in document&&o&&document.addEventListener(o,t,!1)}t.exports=r;var i,o,a;"undefined"!=typeof document.hidden?(i="hidden",o="visibilitychange",a="visibilityState"):"undefined"!=typeof document.msHidden?(i="msHidden",o="msvisibilitychange"):"undefined"!=typeof document.webkitHidden&&(i="webkitHidden",o="webkitvisibilitychange",a="webkitVisibilityState")},{}],6:[function(e,t,n){function r(e,t){var n=[],r="",o=0;for(r in e)i.call(e,r)&&(n[o]=t(r,e[r]),o+=1);return n}var i=Object.prototype.hasOwnProperty;t.exports=r},{}],7:[function(e,t,n){function r(e,t,n){t||(t=0),"undefined"==typeof n&&(n=e?e.length:0);for(var r=-1,i=n-t||0,o=Array(i<0?0:i);++r<i;)o[r]=e[t+r];return o}t.exports=r},{}],8:[function(e,t,n){t.exports={exists:"undefined"!=typeof window.performance&&window.performance.timing&&"undefined"!=typeof window.performance.timing.navigationStart}},{}],ee:[function(e,t,n){function r(){}function i(e){function t(e){return e&&e instanceof r?e:e?f(e,c,o):o()}function n(n,r,i,o){if(!p.aborted||o){e&&e(n,r,i);for(var a=t(i),c=v(n),f=c.length,u=0;u<f;u++)c[u].apply(a,r);var d=s[w[n]];return d&&d.push([b,n,r,a]),a}}function l(e,t){h[e]=v(e).concat(t)}function m(e,t){var n=h[e];if(n)for(var r=0;r<n.length;r++)n[r]===t&&n.splice(r,1)}function v(e){return h[e]||[]}function g(e){return d[e]=d[e]||i(n)}function y(e,t){u(e,function(e,n){t=t||"feature",w[n]=t,t in s||(s[t]=[])})}var h={},w={},b={on:l,addEventListener:l,removeEventListener:m,emit:n,get:g,listeners:v,context:t,buffer:y,abort:a,aborted:!1};return b}function o(){return new r}function a(){(s.api||s.feature)&&(p.aborted=!0,s=p.backlog={})}var c="nr@context",f=e("gos"),u=e(6),s={},d={},p=t.exports=i();p.backlog=s},{}],gos:[function(e,t,n){function r(e,t,n){if(i.call(e,t))return e[t];var r=n();if(Object.defineProperty&&Object.keys)try{return Object.defineProperty(e,t,{value:r,writable:!0,enumerable:!1}),r}catch(o){}return e[t]=r,r}var i=Object.prototype.hasOwnProperty;t.exports=r},{}],handle:[function(e,t,n){function r(e,t,n,r){i.buffer([e],r),i.emit(e,t,n)}var i=e("ee").get("handle");t.exports=r,r.ee=i},{}],id:[function(e,t,n){function r(e){var t=typeof e;return!e||"object"!==t&&"function"!==t?-1:e===window?0:a(e,o,function(){return i++})}var i=1,o="nr@id",a=e("gos");t.exports=r},{}],loader:[function(e,t,n){function r(){if(!E++){var e=b.info=NREUM.info,t=p.getElementsByTagName("script")[0];if(setTimeout(u.abort,3e4),!(e&&e.licenseKey&&e.applicationID&&t))return u.abort();f(h,function(t,n){e[t]||(e[t]=n)});var n=a();c("mark",["onload",n+b.offset],null,"api"),c("timing",["load",n]);var r=p.createElement("script");r.src="https://"+e.agent,t.parentNode.insertBefore(r,t)}}function i(){"complete"===p.readyState&&o()}function o(){c("mark",["domContent",a()+b.offset],null,"api")}var a=e(2),c=e("handle"),f=e(6),u=e("ee"),s=e(4),d=window,p=d.document,l="addEventListener",m="attachEvent",v=d.XMLHttpRequest,g=v&&v.prototype;NREUM.o={ST:setTimeout,SI:d.setImmediate,CT:clearTimeout,XHR:v,REQ:d.Request,EV:d.Event,PR:d.Promise,MO:d.MutationObserver};var y=""+location,h={beacon:"bam.nr-data.net",errorBeacon:"bam.nr-data.net",agent:"js-agent.newrelic.com/nr-1184.min.js"},w=v&&g&&g[l]&&!/CriOS/.test(navigator.userAgent),b=t.exports={offset:a.getLastTimestamp(),now:a,origin:y,features:{},xhrWrappable:w,userAgent:s};e(1),e(3),p[l]?(p[l]("DOMContentLoaded",o,!1),d[l]("load",r,!1)):(p[m]("onreadystatechange",i),d[m]("onload",r)),c("mark",["firstbyte",a.getLastTimestamp()],null,"api");var E=0},{}],"wrap-function":[function(e,t,n){function r(e){return!(e&&e instanceof Function&&e.apply&&!e[a])}var i=e("ee"),o=e(7),a="nr@original",c=Object.prototype.hasOwnProperty,f=!1;t.exports=function(e,t){function n(e,t,n,i){function nrWrapper(){var r,a,c,f;try{a=this,r=o(arguments),c="function"==typeof n?n(r,a):n||{}}catch(u){p([u,"",[r,a,i],c])}s(t+"start",[r,a,i],c);try{return f=e.apply(a,r)}catch(d){throw s(t+"err",[r,a,d],c),d}finally{s(t+"end",[r,a,f],c)}}return r(e)?e:(t||(t=""),nrWrapper[a]=e,d(e,nrWrapper),nrWrapper)}function u(e,t,i,o){i||(i="");var a,c,f,u="-"===i.charAt(0);for(f=0;f<t.length;f++)c=t[f],a=e[c],r(a)||(e[c]=n(a,u?c+i:i,o,c))}function s(n,r,i){if(!f||t){var o=f;f=!0;try{e.emit(n,r,i,t)}catch(a){p([a,n,r,i])}f=o}}function d(e,t){if(Object.defineProperty&&Object.keys)try{var n=Object.keys(e);return n.forEach(function(n){Object.defineProperty(t,n,{get:function(){return e[n]},set:function(t){return e[n]=t,t}})}),t}catch(r){p([r])}for(var i in e)c.call(e,i)&&(t[i]=e[i]);return t}function p(t){try{e.emit("internal-error",t)}catch(n){}}return e||(e=i),n.inPlace=u,n.flag=a,n}},{}]},{},["loader"]);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="shortcut icon" href="https://blog.okfn.org/wp-content/themes/wordpress-theme/assets/img/favicon.ico" />
+<link rel="profile" href="https://gmpg.org/xfn/11">
+<link rel="pingback" href="https://blog.okfn.org/xmlrpc.php">
+<title>The “right to be forgotten” &#8211; a threat to Transparency and Open Data? &#8211; Open Knowledge Foundation blog</title>
+<script>
+      var okiConsent = {
+        analyticsTrackingID: 'UA-8271754-5'
+      };
+    </script>
+<link rel='dns-prefetch' href='//a.okfn.org' />
+<link rel='dns-prefetch' href='//secure.gravatar.com' />
+<link rel='dns-prefetch' href='//s.w.org' />
+<link rel="alternate" type="application/rss+xml" title="Open Knowledge Foundation blog &raquo; Feed" href="https://blog.okfn.org/feed/" />
+<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/12.0.0-1\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/12.0.0-1\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/blog.okfn.org\/wp-includes\/js\/wp-emoji-release.min.js?ver=5.3.2"}};
+			!function(e,a,t){var r,n,o,i,p=a.createElement("canvas"),s=p.getContext&&p.getContext("2d");function c(e,t){var a=String.fromCharCode;s.clearRect(0,0,p.width,p.height),s.fillText(a.apply(this,e),0,0);var r=p.toDataURL();return s.clearRect(0,0,p.width,p.height),s.fillText(a.apply(this,t),0,0),r===p.toDataURL()}function l(e){if(!s||!s.fillText)return!1;switch(s.textBaseline="top",s.font="600 32px Arial",e){case"flag":return!c([127987,65039,8205,9895,65039],[127987,65039,8203,9895,65039])&&(!c([55356,56826,55356,56819],[55356,56826,8203,55356,56819])&&!c([55356,57332,56128,56423,56128,56418,56128,56421,56128,56430,56128,56423,56128,56447],[55356,57332,8203,56128,56423,8203,56128,56418,8203,56128,56421,8203,56128,56430,8203,56128,56423,8203,56128,56447]));case"emoji":return!c([55357,56424,55356,57342,8205,55358,56605,8205,55357,56424,55356,57340],[55357,56424,55356,57342,8203,55358,56605,8203,55357,56424,55356,57340])}return!1}function d(e){var t=a.createElement("script");t.src=e,t.defer=t.type="text/javascript",a.getElementsByTagName("head")[0].appendChild(t)}for(i=Array("flag","emoji"),t.supports={everything:!0,everythingExceptFlag:!0},o=0;o<i.length;o++)t.supports[i[o]]=l(i[o]),t.supports.everything=t.supports.everything&&t.supports[i[o]],"flag"!==i[o]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[i[o]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(n=function(){t.readyCallback()},a.addEventListener?(a.addEventListener("DOMContentLoaded",n,!1),e.addEventListener("load",n,!1)):(e.attachEvent("onload",n),a.attachEvent("onreadystatechange",function(){"complete"===a.readyState&&t.readyCallback()})),(r=t.source||{}).concatemoji?d(r.concatemoji):r.wpemoji&&r.twemoji&&(d(r.twemoji),d(r.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='okf-panel-master-frontend-css' href='https://blog.okfn.org/wp-content/plugins/okf-panel-master/assets/css/frontend.css' type='text/css' media='all' />
+<link rel='stylesheet' id='okf-wordpress-footer-frontend-css' href='https://blog.okfn.org/wp-content/plugins/okf-wordpress-footer/assets/css/frontend.css' type='text/css' media='all' />
+<link rel='stylesheet' id='jetpack_related-posts-css' href='https://blog.okfn.org/wp-content/plugins/jetpack/modules/related-posts/related-posts.css?ver=20191011' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-block-library-css' href='https://blog.okfn.org/wp-includes/css/dist/block-library/style.min.css?ver=5.3.2' type='text/css' media='all' />
+<link rel='stylesheet' id='bcct_style-css' href='https://blog.okfn.org/wp-content/plugins/better-click-to-tweet/assets/css/styles.css?ver=3.0' type='text/css' media='all' />
+<link rel='stylesheet' id='sidebar-login-css' href='https://blog.okfn.org/wp-content/plugins/sidebar-login/assets/css/sidebar-login.css?ver=2.7.3' type='text/css' media='all' />
+<link rel='stylesheet' id='sharedaddy-css' href='https://blog.okfn.org/wp-content/plugins/jetpack/modules/sharedaddy/sharing.css?ver=8.5' type='text/css' media='all' />
+<link rel='stylesheet' id='social-logos-css' href='https://blog.okfn.org/wp-content/plugins/jetpack/_inc/social-logos/social-logos.min.css?ver=1' type='text/css' media='all' />
+<link rel='stylesheet' id='stylesheet-css' href='https://blog.okfn.org/wp-content/themes/wordpress-theme/style.css?ver=1589294118' type='text/css' media='all' />
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/themes/wordpress-theme/assets/js/jquery.min.js?ver=5.3.2'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/okf-wordpress-footer/assets/js/frontend.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var related_posts_js_options = {"post_heading":"h4"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/jetpack/_inc/build/related-posts/related-posts.min.js?ver=20191011'></script>
+<script type='text/javascript' src='https://a.okfn.org/html/oki/consent/assets/js/consent.js?ver=5.3.2'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/sidebar-login/assets/js/jquery.blockUI.min.js?ver=2.70'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sidebar_login_params = {"ajax_url":"https:\/\/blog.okfn.org\/wp-admin\/admin-ajax.php","force_ssl_admin":"1","is_ssl":"1","i18n_username_required":"Please enter your username","i18n_password_required":"Please enter your password","error_class":"sidebar_login_error"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/sidebar-login/assets/js/sidebar-login.min.js?ver=2.7.3'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/themes/wordpress-theme/assets/js/bootstrap.min.js?ver=5.3.2'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/themes/wordpress-theme/assets/js/jquery.mmenu.all.js?ver=5.3.2'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://blog.okfn.org/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://blog.okfn.org/wp-includes/wlwmanifest.xml" />
+<link rel='prev' title='Announcing our newest round of Local Groups' href='https://blog.okfn.org/2014/05/21/announcing-our-newest-round-of-local-groups/' />
+<link rel='next' title='Making it Matter: open data, education and the developing world' href='https://blog.okfn.org/2014/05/22/making-it-matter-open-data-education-and-the-developing-world/' />
+<link rel="canonical" href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/" />
+<link rel='shortlink' href='https://blog.okfn.org/?p=17246' />
+<link rel="alternate" type="application/json+oembed" href="https://blog.okfn.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblog.okfn.org%2F2014%2F05%2F22%2Fthe-right-to-be-forgotten-a-threat-to-transparency-and-open-data%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://blog.okfn.org/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fblog.okfn.org%2F2014%2F05%2F22%2Fthe-right-to-be-forgotten-a-threat-to-transparency-and-open-data%2F&#038;format=xml" />
+<link rel='dns-prefetch' href='//i0.wp.com' />
+<link rel='dns-prefetch' href='//i1.wp.com' />
+<link rel='dns-prefetch' href='//i2.wp.com' />
+<style type='text/css'>img#wpstats{display:none}</style>
+
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The “right to be forgotten” &#8211; a threat to Transparency and Open Data?" />
+<meta property="og:url" content="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/" />
+<meta property="og:description" content="A recent European Court Justice (ECJ) ruling may affect how privacy, transparency, and open data interact and has a direct relation with growing discussion about the “right to be forgotten”. Roughl…" />
+<meta property="article:published_time" content="2014-05-22T11:23:03+00:00" />
+<meta property="article:modified_time" content="2016-07-02T18:10:48+00:00" />
+<meta property="og:site_name" content="Open Knowledge Foundation blog" />
+<meta property="og:image" content="https://farm1.staticflickr.com/58/185742728_6608fc293f.jpg" />
+<meta property="og:image:width" content="375" />
+<meta property="og:image:height" content="500" />
+<meta property="og:image:alt" content="Forgotten" />
+<meta property="og:locale" content="en_GB" />
+<meta name="twitter:text:title" content="The “right to be forgotten” &#8211; a threat to Transparency and Open Data?" />
+<meta name="twitter:card" content="summary" />
+
+<link rel="icon" href="https://i2.wp.com/blog.okfn.org/files/2020/02/cropped-OKF-icon-for-social-media.png?fit=32%2C32&#038;ssl=1" sizes="32x32" />
+<link rel="icon" href="https://i2.wp.com/blog.okfn.org/files/2020/02/cropped-OKF-icon-for-social-media.png?fit=192%2C192&#038;ssl=1" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://i2.wp.com/blog.okfn.org/files/2020/02/cropped-OKF-icon-for-social-media.png?fit=180%2C180&#038;ssl=1" />
+<meta name="msapplication-TileImage" content="https://i2.wp.com/blog.okfn.org/files/2020/02/cropped-OKF-icon-for-social-media.png?fit=270%2C270&#038;ssl=1" />
+</head>
+<body class="post-template-default single single-post postid-17246 single-format-standard do-etfw">
+<div id="page">
+<header class="site-header">
+<div class="header">
+<div class="container">
+<div class="brand" id="header-brand">
+<h1>
+<a class="brand_link" rel="home" href="https://blog.okfn.org">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 261.49"><title>Open Knowledge Foundation</title><path class="a" d="M162.31,99.18a44.43,44.43,0,0,1,12.47,24.52l19.1-19.1,47.81-47.81-37-37L156.89,67.62V0h-52.3V94.63A44.63,44.63,0,0,1,162.31,99.18Z" /><path class="a" d="M174.78,137.8a44.53,44.53,0,0,1-70.18,29.06v94.63h52.29V193.88l47.82,47.81,37-37-47.82-47.82Z" /><path class="b" d="M99.18,162.31a44.64,44.64,0,0,1,0-63.13,45.28,45.28,0,0,1,5.41-4.55v-27L56.79,19.8l-37,37L67.62,104.6H0v52.29H67.62L19.8,204.71l37,37,47.81-47.81v-27A44.59,44.59,0,0,1,99.18,162.31Z" /><path class="c" d="M174.78,137.8a44.62,44.62,0,1,1-75.6-38.62,45.28,45.28,0,0,1,5.41-4.55,44.53,44.53,0,0,1,70.19,29.07l19.1-19.1,47.81-47.81-37-37L156.89,67.62V0h-52.3V67.62L56.79,19.8l-37,37L67.62,104.6H0v52.29H67.62L19.8,204.71l37,37,47.81-47.81v67.61h52.29V193.88l47.82,47.81,37-37-47.82-47.82ZM164,74.67l40.76-40.76,22.87,22.88L186.82,97.54l-7.75,7.76a54.3,54.3,0,0,0-9.71-13.17,55.15,55.15,0,0,0-13.15-9.72Zm-17-64.7v68.6a55,55,0,0,0-32.35,0V10Zm-113,46.82L56.79,33.91,94.62,71.75V89.81c-.88.77-1.71,1.54-2.49,2.32a54.92,54.92,0,0,0-9.73,13.15l-7.73-7.74ZM10,146.92V114.57H78.56a55,55,0,0,0,0,32.35H10Zm84.65,42.82L56.79,227.58,33.91,204.71,74.67,164l7.73-7.74a54.9,54.9,0,0,0,9.72,13.14c.79.79,1.62,1.56,2.5,2.33Zm52.3,4.14v57.64H114.57V182.88a55,55,0,0,0,32.35,0Zm57.79,33.7L164,186.82l-7.74-7.74a54.92,54.92,0,0,0,22.86-22.89l7.75,7.75,40.76,40.77Z" /><path d="M343.77,82a34.68,34.68,0,0,1-2.24,12.59,29.68,29.68,0,0,1-6.35,10,28.82,28.82,0,0,1-9.87,6.6,35.78,35.78,0,0,1-25.61,0,29.1,29.1,0,0,1-9.89-6.6,29.77,29.77,0,0,1-6.39-10,36.17,36.17,0,0,1,0-25.17,29.68,29.68,0,0,1,6.39-10,29.1,29.1,0,0,1,9.89-6.6,33.37,33.37,0,0,1,12.79-2.37,34.48,34.48,0,0,1,8.84,1.09,30.57,30.57,0,0,1,7.61,3.08,28.09,28.09,0,0,1,6.22,4.82,29.52,29.52,0,0,1,4.68,6.35,31.22,31.22,0,0,1,2.93,7.61A36.18,36.18,0,0,1,343.77,82ZM332,82a28.37,28.37,0,0,0-1.37-9.12,19.57,19.57,0,0,0-3.89-6.86,16.74,16.74,0,0,0-6.13-4.32,22.86,22.86,0,0,0-16.29,0,16.82,16.82,0,0,0-6.15,4.32,19.3,19.3,0,0,0-3.91,6.86A28.1,28.1,0,0,0,292.91,82a28.12,28.12,0,0,0,1.37,9.13A19.12,19.12,0,0,0,298.19,98a16.86,16.86,0,0,0,6.15,4.29,22.86,22.86,0,0,0,16.29,0A16.79,16.79,0,0,0,326.76,98a19.39,19.39,0,0,0,3.89-6.84A28.39,28.39,0,0,0,332,82Z" /><path d="M361.51,75.07a22.94,22.94,0,0,1,6.11-4.92,16.47,16.47,0,0,1,8-1.88,14.35,14.35,0,0,1,6.56,1.5,14.61,14.61,0,0,1,5.13,4.34,20.89,20.89,0,0,1,3.33,7,35.47,35.47,0,0,1,1.18,9.56,30.14,30.14,0,0,1-1.33,9.1,22.11,22.11,0,0,1-3.78,7.27,17.6,17.6,0,0,1-5.94,4.81,17.39,17.39,0,0,1-7.8,1.73,15.67,15.67,0,0,1-6.29-1.14,15.21,15.21,0,0,1-4.65-3.14v18H351.51V69.08H358A2.58,2.58,0,0,1,360.65,71Zm.56,26.5a10.4,10.4,0,0,0,3.91,3.08,11.77,11.77,0,0,0,4.59.89,10.2,10.2,0,0,0,4.32-.89,8.57,8.57,0,0,0,3.27-2.74,13.43,13.43,0,0,0,2.07-4.64,26.19,26.19,0,0,0,.73-6.6,29.48,29.48,0,0,0-.62-6.52,12.72,12.72,0,0,0-1.78-4.34,7.07,7.07,0,0,0-2.8-2.44,8.74,8.74,0,0,0-3.74-.76,10.65,10.65,0,0,0-5.6,1.39,16.7,16.7,0,0,0-4.35,3.91Z" /><path d="M408.18,92.33a21,21,0,0,0,1.2,5.84,11.91,11.91,0,0,0,2.48,4.06,9.62,9.62,0,0,0,3.65,2.39,13.21,13.21,0,0,0,4.68.79,14.52,14.52,0,0,0,4.43-.6,19.58,19.58,0,0,0,3.25-1.32q1.38-.72,2.43-1.32a4.1,4.1,0,0,1,2-.6,2.17,2.17,0,0,1,2,1l3,3.85a17.54,17.54,0,0,1-3.93,3.44,22.52,22.52,0,0,1-4.55,2.22,24.67,24.67,0,0,1-4.83,1.18,35.93,35.93,0,0,1-4.77.34,23.42,23.42,0,0,1-8.5-1.52,19.07,19.07,0,0,1-6.84-4.49,21,21,0,0,1-4.57-7.35,28.45,28.45,0,0,1-1.67-10.15,24.22,24.22,0,0,1,1.45-8.44,20.25,20.25,0,0,1,4.17-6.88,19.52,19.52,0,0,1,6.63-4.64,21.75,21.75,0,0,1,8.82-1.71,21.49,21.49,0,0,1,7.65,1.32,16.81,16.81,0,0,1,6,3.87,18,18,0,0,1,3.95,6.24,23.16,23.16,0,0,1,1.43,8.44,6.87,6.87,0,0,1-.51,3.23,2.11,2.11,0,0,1-2,.83ZM428.32,86a12.85,12.85,0,0,0-.58-3.87A9.38,9.38,0,0,0,426,78.91a8,8,0,0,0-2.93-2.15A10,10,0,0,0,419,76a9.76,9.76,0,0,0-7.2,2.61A12.77,12.77,0,0,0,408.4,86Z" /><path d="M455.58,74.47a31,31,0,0,1,2.8-2.46,18.7,18.7,0,0,1,3.12-1.92,17.25,17.25,0,0,1,7.63-1.69,15.73,15.73,0,0,1,6.37,1.22A12.57,12.57,0,0,1,480.14,73,15,15,0,0,1,483,78.29a22.45,22.45,0,0,1,1,6.74v27.91H473.37V85a9.46,9.46,0,0,0-1.84-6.22q-1.84-2.2-5.6-2.2a11,11,0,0,0-5.13,1.24,18.14,18.14,0,0,0-4.53,3.37v31.72H445.71V69.08h6.46A2.6,2.6,0,0,1,454.86,71Z" /><path d="M527.86,77h2.69a6.93,6.93,0,0,0,2.69-.45,4.38,4.38,0,0,0,1.84-1.43l17.06-21.58a6.14,6.14,0,0,1,2.24-1.9,7.1,7.1,0,0,1,3-.54h9.92L546.45,76.82a11.4,11.4,0,0,1-3.8,3.33,8.71,8.71,0,0,1,2.54,1.44A10.94,10.94,0,0,1,547.35,84l21.46,28.94H558.68a6.38,6.38,0,0,1-3.06-.58,4.88,4.88,0,0,1-1.69-1.69L536.45,87.85a4.65,4.65,0,0,0-1.88-1.63,8,8,0,0,0-3.08-.47h-3.63v27.19h-11.5V51.13h11.5Z" /><path d="M583.17,74.47A28.48,28.48,0,0,1,586,72a17.92,17.92,0,0,1,3.12-1.92,17.24,17.24,0,0,1,3.52-1.24,17.67,17.67,0,0,1,4.11-.45,15.72,15.72,0,0,1,6.36,1.22A12.48,12.48,0,0,1,607.72,73a15,15,0,0,1,2.82,5.25,22.45,22.45,0,0,1,1,6.74v27.91H601V85a9.46,9.46,0,0,0-1.84-6.22c-1.23-1.47-3.09-2.2-5.6-2.2a11,11,0,0,0-5.13,1.24,18.51,18.51,0,0,0-4.53,3.37v31.72H573.29V69.08h6.46A2.59,2.59,0,0,1,582.44,71Z" /><path d="M640.91,68.4A24,24,0,0,1,649.78,70a19.57,19.57,0,0,1,6.84,4.49A19.86,19.86,0,0,1,661,81.56a29.37,29.37,0,0,1,0,18.77,20.34,20.34,0,0,1-4.38,7.14,19.39,19.39,0,0,1-6.84,4.53,24,24,0,0,1-8.87,1.58A24.27,24.27,0,0,1,632,112a19.21,19.21,0,0,1-6.86-4.53,20.24,20.24,0,0,1-4.4-7.14,28.84,28.84,0,0,1,0-18.77,19.76,19.76,0,0,1,4.4-7.09A19.38,19.38,0,0,1,632,70,24.27,24.27,0,0,1,640.91,68.4Zm0,37.06q5.48,0,8.1-3.68T651.64,91q0-7.1-2.63-10.81t-8.1-3.72c-3.7,0-6.45,1.24-8.23,3.74S630,86.31,630,91s.89,8.29,2.67,10.75S637.21,105.46,640.91,105.46Z" /><path d="M732.51,69.08l-13.94,43.86h-8.46c-1,0-1.64-.63-2-1.88l-7.86-25.35c-.26-.86-.49-1.7-.71-2.54s-.39-1.69-.53-2.55c-.17.86-.37,1.72-.58,2.59s-.45,1.73-.7,2.59l-8,25.26a2.22,2.22,0,0,1-2.26,1.88h-8.12l-13.9-43.86h8.42a3.41,3.41,0,0,1,2,.56,2.59,2.59,0,0,1,1.07,1.41l6.28,23.42c.32,1.28.59,2.54.84,3.76s.44,2.45.62,3.68c.31-1.23.64-2.45,1-3.68s.73-2.48,1.13-3.76L694,71a2.66,2.66,0,0,1,1-1.41,3,3,0,0,1,1.82-.55h4.66a3.23,3.23,0,0,1,1.9.55A2.6,2.6,0,0,1,704.47,71l7,23.51q.56,1.92,1.05,3.78c.32,1.24.64,2.48,1,3.7a71.57,71.57,0,0,1,1.58-7.48l6.45-23.42a2.91,2.91,0,0,1,1.07-1.41,3.09,3.09,0,0,1,1.84-.56Z" /><path d="M749.18,49.42v63.52H738.62V49.42Z" /><path d="M767.85,92.33a20.62,20.62,0,0,0,1.2,5.84,11.91,11.91,0,0,0,2.48,4.06,9.54,9.54,0,0,0,3.65,2.39,13.21,13.21,0,0,0,4.68.79,14.52,14.52,0,0,0,4.43-.6,19.11,19.11,0,0,0,3.24-1.32c.93-.48,1.74-.92,2.44-1.32a4.1,4.1,0,0,1,2-.6,2.19,2.19,0,0,1,2,1l3,3.85a18,18,0,0,1-3.93,3.44,22.52,22.52,0,0,1-4.55,2.22,24.67,24.67,0,0,1-4.83,1.18,35.93,35.93,0,0,1-4.77.34,23.42,23.42,0,0,1-8.5-1.52,19,19,0,0,1-6.84-4.49,21.16,21.16,0,0,1-4.58-7.35,28.46,28.46,0,0,1-1.66-10.15,24.22,24.22,0,0,1,1.45-8.44A20.25,20.25,0,0,1,763,74.75a19.57,19.57,0,0,1,6.62-4.64,21.84,21.84,0,0,1,8.83-1.71,21.56,21.56,0,0,1,7.65,1.32,16.9,16.9,0,0,1,6,3.87A18,18,0,0,1,796,79.83a23.37,23.37,0,0,1,1.43,8.44A6.87,6.87,0,0,1,797,91.5a2.12,2.12,0,0,1-2,.83ZM788,86a12.85,12.85,0,0,0-.57-3.87,9.56,9.56,0,0,0-1.73-3.19,8,8,0,0,0-2.93-2.15,10,10,0,0,0-4.13-.8,9.76,9.76,0,0,0-7.2,2.61,12.77,12.77,0,0,0-3.35,7.4Z" /><path d="M843.46,49.42v63.52H837a2.49,2.49,0,0,1-2.65-1.93l-.9-4.23a22.24,22.24,0,0,1-6.09,4.92,16.49,16.49,0,0,1-8,1.88,14.51,14.51,0,0,1-6.59-1.5,14.69,14.69,0,0,1-5.15-4.34,20.59,20.59,0,0,1-3.33-7,35.6,35.6,0,0,1-1.18-9.57,30,30,0,0,1,1.33-9.06,22.06,22.06,0,0,1,3.8-7.27A18,18,0,0,1,814.18,70,17.21,17.21,0,0,1,822,68.27a15.67,15.67,0,0,1,6.29,1.15,16.1,16.1,0,0,1,4.66,3.13V49.42ZM832.91,80.28A10.5,10.5,0,0,0,829,77.2a11.65,11.65,0,0,0-4.55-.89,10.19,10.19,0,0,0-4.31.89,8.76,8.76,0,0,0-3.3,2.72,13,13,0,0,0-2.09,4.61,26.75,26.75,0,0,0-.73,6.61,29.54,29.54,0,0,0,.62,6.52,13,13,0,0,0,1.78,4.36,6.8,6.8,0,0,0,2.82,2.43,9,9,0,0,0,3.72.75,10.74,10.74,0,0,0,5.6-1.37,16.8,16.8,0,0,0,4.36-3.89Z" /><path d="M892.36,70.58v3.93c0,1.26-.76,2-2.27,2.31l-3.93.73a13.29,13.29,0,0,1,.9,5,12.9,12.9,0,0,1-4.92,10.35,17,17,0,0,1-5.45,2.84,22.08,22.08,0,0,1-6.77,1,24.82,24.82,0,0,1-2.48-.12c-.8-.09-1.58-.2-2.35-.35C863.72,97.05,863,98,863,99a2,2,0,0,0,1.21,2,10.14,10.14,0,0,0,3.23.87,45.07,45.07,0,0,0,4.58.32c1.71,0,3.46.14,5.25.28a42.69,42.69,0,0,1,5.26.75,15.51,15.51,0,0,1,4.57,1.69,9,9,0,0,1,3.23,3.14,9.66,9.66,0,0,1,1.22,5.11,12,12,0,0,1-1.43,5.64,15.21,15.21,0,0,1-4.15,4.87,21.5,21.5,0,0,1-6.67,3.44,28.59,28.59,0,0,1-9,1.31,34,34,0,0,1-8.64-1,20.43,20.43,0,0,1-6.11-2.56,11,11,0,0,1-3.63-3.7,8.64,8.64,0,0,1-1.2-4.36,7.43,7.43,0,0,1,1.86-5.15,12.91,12.91,0,0,1,5.11-3.31,7.39,7.39,0,0,1-2.78-2.39,6.8,6.8,0,0,1-1-3.94,6,6,0,0,1,.37-2,8.65,8.65,0,0,1,1.06-2.07A10.69,10.69,0,0,1,857.14,96a12.07,12.07,0,0,1,2.52-1.65,13.87,13.87,0,0,1-5.24-4.79,12.84,12.84,0,0,1-1.9-7,12.92,12.92,0,0,1,4.94-10.36A16.44,16.44,0,0,1,863,69.3a23.3,23.3,0,0,1,6.95-1,23.59,23.59,0,0,1,5.3.58,18.37,18.37,0,0,1,4.53,1.69ZM881.84,114.9a2.89,2.89,0,0,0-.77-2.09,5.06,5.06,0,0,0-2.09-1.26,15.28,15.28,0,0,0-3.1-.66c-1.18-.15-2.44-.25-3.76-.33l-4.1-.19c-1.41-.06-2.79-.17-4.13-.34a10,10,0,0,0-2.84,2.31,4.68,4.68,0,0,0-1.09,3.08,4.21,4.21,0,0,0,.58,2.15,4.82,4.82,0,0,0,1.83,1.74,11,11,0,0,0,3.27,1.13,25.43,25.43,0,0,0,4.92.4,25.86,25.86,0,0,0,5.09-.44,12.42,12.42,0,0,0,3.52-1.24,5.34,5.34,0,0,0,2-1.89A4.53,4.53,0,0,0,881.84,114.9Zm-11.92-25a10.07,10.07,0,0,0,3.42-.53,6.69,6.69,0,0,0,2.41-1.48,6.08,6.08,0,0,0,1.46-2.26,8.5,8.5,0,0,0,.49-2.91,6.87,6.87,0,0,0-2-5.15c-1.29-1.27-3.24-1.9-5.83-1.9s-4.54.63-5.84,1.9a6.91,6.91,0,0,0-1.94,5.15,8.07,8.07,0,0,0,.49,2.86,6.26,6.26,0,0,0,1.45,2.29,6.63,6.63,0,0,0,2.44,1.5A10.11,10.11,0,0,0,869.92,89.94Z" /><path d="M906.38,92.33a20.62,20.62,0,0,0,1.2,5.84,11.76,11.76,0,0,0,2.48,4.06,9.54,9.54,0,0,0,3.65,2.39,13.21,13.21,0,0,0,4.68.79,14.45,14.45,0,0,0,4.42-.6,19.23,19.23,0,0,0,3.25-1.32c.93-.48,1.74-.92,2.44-1.32a4.07,4.07,0,0,1,2-.6,2.19,2.19,0,0,1,2,1l3,3.85a18,18,0,0,1-3.93,3.44,22.78,22.78,0,0,1-4.55,2.22,25,25,0,0,1-4.84,1.18,35.66,35.66,0,0,1-4.76.34,23.51,23.51,0,0,1-8.51-1.52,18.94,18.94,0,0,1-6.83-4.49,21,21,0,0,1-4.58-7.35,28.46,28.46,0,0,1-1.66-10.15,24.22,24.22,0,0,1,1.45-8.44,20.09,20.09,0,0,1,4.17-6.88,19.47,19.47,0,0,1,6.62-4.64,21.84,21.84,0,0,1,8.83-1.71,21.56,21.56,0,0,1,7.65,1.32,16.85,16.85,0,0,1,6,3.87,18.11,18.11,0,0,1,4,6.24A23.37,23.37,0,0,1,936,88.27a6.87,6.87,0,0,1-.51,3.23,2.13,2.13,0,0,1-2,.83ZM926.51,86a12.54,12.54,0,0,0-.58-3.87,9.21,9.21,0,0,0-1.73-3.19,8,8,0,0,0-2.92-2.15,10,10,0,0,0-4.13-.8,9.76,9.76,0,0,0-7.2,2.61,12.84,12.84,0,0,0-3.36,7.4Z" /><path d="M293,152.69v18.5h22.16v6.65H293v23.43h-8.23V146H319v6.66Z" /><path d="M340,161.57a20.59,20.59,0,0,1,7.79,1.41,16.23,16.23,0,0,1,5.92,4,18,18,0,0,1,3.75,6.35,27.2,27.2,0,0,1,0,16.68,17.73,17.73,0,0,1-3.75,6.34,16.21,16.21,0,0,1-5.92,4,22.33,22.33,0,0,1-15.62,0,16.37,16.37,0,0,1-5.94-4,17.81,17.81,0,0,1-3.79-6.34,26.81,26.81,0,0,1,0-16.68,18.12,18.12,0,0,1,3.79-6.35,16.39,16.39,0,0,1,5.94-4A20.69,20.69,0,0,1,340,161.57ZM340,196q5.53,0,8.27-3.73t2.73-10.5q0-6.78-2.73-10.52T340,167.46c-3.75,0-6.53,1.25-8.37,3.75s-2.75,6-2.75,10.52.92,8,2.75,10.5S336.25,196,340,196Z" /><path d="M399.62,162.19v39.08h-4.5a1.92,1.92,0,0,1-2-1.5l-.54-3.92a29,29,0,0,1-2.65,2.46,16.54,16.54,0,0,1-3,1.9,16,16,0,0,1-3.35,1.23,15.43,15.43,0,0,1-3.81.45,13.89,13.89,0,0,1-5.67-1.08,11.32,11.32,0,0,1-4.1-3,13.05,13.05,0,0,1-2.5-4.68,20.13,20.13,0,0,1-.85-6V162.19h7.54v24.88a9.9,9.9,0,0,0,1.93,6.52c1.28,1.56,3.24,2.33,5.88,2.33a11.07,11.07,0,0,0,5.39-1.36,18.43,18.43,0,0,0,4.69-3.75V162.19Z" /><path d="M417.16,167.61a25.5,25.5,0,0,1,2.66-2.46,16.44,16.44,0,0,1,2.94-1.91,16.27,16.27,0,0,1,3.35-1.23,16.07,16.07,0,0,1,3.82-.44,13.94,13.94,0,0,1,5.68,1.08,11.17,11.17,0,0,1,4.09,3,12.85,12.85,0,0,1,2.5,4.67,20.18,20.18,0,0,1,.85,6v24.89h-7.54V176.38a10,10,0,0,0-1.92-6.52q-1.93-2.33-5.89-2.33a11.17,11.17,0,0,0-5.4,1.37,18.17,18.17,0,0,0-4.68,3.71v28.66h-7.5V162.19h4.5a1.84,1.84,0,0,1,2,1.5Z" /><path d="M485.9,144.49v56.78h-4.54a1.83,1.83,0,0,1-2-1.5l-.65-4.5a20.87,20.87,0,0,1-5.67,4.75,14.71,14.71,0,0,1-7.33,1.79,13.81,13.81,0,0,1-6.06-1.31,12.72,12.72,0,0,1-4.64-3.83,18.23,18.23,0,0,1-3-6.25,32.21,32.21,0,0,1-1-8.58,27.14,27.14,0,0,1,1.16-8.07,19.36,19.36,0,0,1,3.34-6.47,15.3,15.3,0,0,1,12.35-5.84,13.16,13.16,0,0,1,10.46,4.42V144.49Zm-7.54,27.16a10.61,10.61,0,0,0-4-3.39,11.54,11.54,0,0,0-4.79-1,9.47,9.47,0,0,0-8,3.71q-2.82,3.72-2.83,10.83a27.2,27.2,0,0,0,.64,6.37,12.06,12.06,0,0,0,1.85,4.31,7.35,7.35,0,0,0,3,2.46,9.65,9.65,0,0,0,4,.79,10.63,10.63,0,0,0,5.65-1.46,17.1,17.1,0,0,0,4.46-4.12Z" /><path d="M495.4,167.65a21.4,21.4,0,0,1,15.51-6.19,15,15,0,0,1,5.92,1.09,12.15,12.15,0,0,1,4.35,3.06,13,13,0,0,1,2.67,4.69,19.28,19.28,0,0,1,.9,6v24.93h-3.34a3.09,3.09,0,0,1-1.69-.37,2.45,2.45,0,0,1-.93-1.36l-.81-3.43a31.4,31.4,0,0,1-3,2.45,18.93,18.93,0,0,1-3.06,1.81,15.61,15.61,0,0,1-3.4,1.13,19,19,0,0,1-4,.39,14.48,14.48,0,0,1-4.33-.64,9.75,9.75,0,0,1-3.52-1.94,9.05,9.05,0,0,1-2.36-3.27,11.21,11.21,0,0,1-.87-4.58,8.68,8.68,0,0,1,1.25-4.44,11.17,11.17,0,0,1,4.08-3.83,26.23,26.23,0,0,1,7.38-2.77,55,55,0,0,1,11.22-1.23v-2.85q0-4.43-1.89-6.61a6.87,6.87,0,0,0-5.54-2.2,12,12,0,0,0-4.13.62,15.92,15.92,0,0,0-2.89,1.36c-.8.5-1.51,1-2.11,1.37a3.29,3.29,0,0,1-1.87.62,2.12,2.12,0,0,1-1.33-.43,3.43,3.43,0,0,1-.9-1Zm22,16.27a57.2,57.2,0,0,0-7.77.71,21.68,21.68,0,0,0-5.2,1.48,7,7,0,0,0-2.88,2.18,4.7,4.7,0,0,0-.88,2.79,6,6,0,0,0,.48,2.51,4.69,4.69,0,0,0,1.3,1.74,5.43,5.43,0,0,0,2,1,9.26,9.26,0,0,0,2.42.31,13.62,13.62,0,0,0,3.17-.35,12.74,12.74,0,0,0,2.72-1,13.45,13.45,0,0,0,2.42-1.56,22.16,22.16,0,0,0,2.27-2.12Z" /><path d="M571.38,201.27h-7.54v-33H544.22v22.89a4.69,4.69,0,0,0,1.14,3.45,3.93,3.93,0,0,0,2.9,1.13,5.31,5.31,0,0,0,1.79-.27,7.83,7.83,0,0,0,1.29-.59c.36-.22.66-.42.92-.6A1.26,1.26,0,0,1,553,194a1,1,0,0,1,.6.17,2.13,2.13,0,0,1,.44.56l2.23,3.62a13,13,0,0,1-4.38,2.61,15.2,15.2,0,0,1-5.27.93q-4.74,0-7.29-2.66c-1.71-1.77-2.56-4.29-2.56-7.58V168.26h-4.54a1.47,1.47,0,0,1-1.54-1.61v-3l6.39-.88,1.65-11.66a1.75,1.75,0,0,1,.6-1,1.73,1.73,0,0,1,1.13-.37h3.81V162.8h27.16Zm1.69-51.39a4.82,4.82,0,0,1-.42,2,5.44,5.44,0,0,1-1.13,1.65,5.21,5.21,0,0,1-1.68,1.12,5.1,5.1,0,0,1-2,.4,4.84,4.84,0,0,1-2-.4,5.27,5.27,0,0,1-2.75-2.77,5,5,0,0,1-.41-2,5.2,5.2,0,0,1,.41-2,5.35,5.35,0,0,1,1.11-1.68,5.4,5.4,0,0,1,1.64-1.11,4.85,4.85,0,0,1,2-.41,5.11,5.11,0,0,1,2,.41,5.35,5.35,0,0,1,1.68,1.11,5.58,5.58,0,0,1,1.13,1.68A5,5,0,0,1,573.07,149.88Z" /><path d="M598.92,161.57a20.59,20.59,0,0,1,7.79,1.41,16.27,16.27,0,0,1,5.93,4,18.34,18.34,0,0,1,3.75,6.35,27.2,27.2,0,0,1,0,16.68,18,18,0,0,1-3.75,6.34,16.25,16.25,0,0,1-5.93,4,22.33,22.33,0,0,1-15.62,0,16.37,16.37,0,0,1-5.94-4,18,18,0,0,1-3.79-6.34,26.81,26.81,0,0,1,0-16.68,18.27,18.27,0,0,1,3.79-6.35,16.39,16.39,0,0,1,5.94-4A20.69,20.69,0,0,1,598.92,161.57Zm0,34.39q5.55,0,8.27-3.73t2.73-10.5q0-6.78-2.73-10.52t-8.27-3.75q-5.61,0-8.36,3.75t-2.76,10.52q0,6.77,2.76,10.5T598.92,196Z" /><path d="M633.08,167.61a26.46,26.46,0,0,1,2.65-2.46,16.89,16.89,0,0,1,2.95-1.91A16.4,16.4,0,0,1,642,162a16.22,16.22,0,0,1,3.83-.44,13.94,13.94,0,0,1,5.68,1.08,11.26,11.26,0,0,1,4.09,3,13,13,0,0,1,2.5,4.67,20.18,20.18,0,0,1,.85,6v24.89h-7.54V176.38a10,10,0,0,0-1.92-6.52q-1.93-2.33-5.89-2.33a11.21,11.21,0,0,0-5.41,1.37,18.29,18.29,0,0,0-4.67,3.71v28.66H626V162.19h4.5a1.83,1.83,0,0,1,2,1.5Z" /></svg>
+</a>
+</h1>
+</div>
+<a href="#mmenu" class="show-menu">
+<span class="icon-menu" aria-hidden="true"></span>
+<span class="sr-only">Open the menu</span>
+</a>
+<nav>
+<ul id="nav-social" class="secondary nav">
+<li class="nav-item">
+<a class="facebook nav-link" href="https://www.facebook.com/OKFNetwork">Facebook</a>
+</li>
+<li class="nav-item">
+<a class="twitter nav-link" href="https://twitter.com/okfn">Twitter</a>
+</li>
+</ul>
+<ul class="primary nav"><li id="menu-item-17197" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17197"><a href="https://okfn.org">Open Knowledge homepage</a></li>
+<li id="menu-item-12596" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-has-children menu-item-12596"><a href="https://blog.okfn.org/">Blog</a>
+<ul class="sub-menu">
+<li id="menu-item-12666" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12666"><a href="https://blog.okfn.org/submit/">Submit a guest post</a></li>
+</ul>
+</li>
+<li id="menu-item-8980" class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-8980"><a href="https://blog.okfn.org/latest/">All posts</a></li>
+<li id="menu-item-11454" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11454"><a href="https://okfn.org/donate">Donate</a></li>
+<li id="menu-item-12588" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12588"><a href="https://okfn.org/about/">About us</a></li>
+<li class="search"><label for="search"><span class="icon-search" aria-hidden="true" id="display-search-bar"></span><span class="sr-only">Search</span></label></li></ul>
+</nav>
+</div>
+<div class="search-bar" id="main-search-bar">
+<div class="container">
+<form class="search-form" action="/" method="get" role="search">
+<input type="text" name="s" class="search-bar_input" value="" placeholder="Search...">
+<div class="search-bar_submit">
+<button type="submit" class="search-bar_button">
+<span class="icon-search"></span>
+<span class="sr-only">Submit</span>
+</button>
+</div>
+</form>
+<button class="search-bar_button cancel">
+<span class="icon-close" aria-hidden="true"></span>
+<span class="sr-only">Cancel</span>
+</button>
+</div>
+</div>
+</div>
+<div class="banner" id="page-banner">
+<div class="container">
+<div class="banner_text">
+<h1>
+The “right to be forgotten” &#8211; a threat to Transparency and Open Data? </h1>
+</div>
+</div>
+</div>
+</header>
+<div id="breadcrumb" role="navigation" class="d-none d-xl-block">
+<nav class="container" aria-label="breadcrumb">
+<ol class="breadcrumb"><li class="breadcrumb-item"><a class="breadcrumb-item_link" href="https://blog.okfn.org">Home</a></li><li class="breadcrumb-item"><a class="breadcrumb-item_link" href="https://blog.okfn.org/category/featured/">Featured</a></li><li class="breadcrumb-item active">The “right to be forgotten” &#8211; a threat to Transparency and Open Data?</li></ol> </nav>
+</div>
+<main class="content">
+<div class="container">
+<div class="row">
+<div class="main col-lg-8">
+<article id="post-17246" class="post--single post-17246 post type-post status-publish format-standard hentry category-featured category-privacy">
+<p class="post__meta">May 22, 2014, by	<a href="https://blog.okfn.org/author/rgrp/" title="Posts by Rufus Pollock" rel="author">Rufus Pollock</a> </p>
+<div class="entry-content">
+<p></p>
+<p>A recent <a href="http://curia.europa.eu/jcms/upload/docs/application/pdf/2014-05/cp140070en.pdf">European Court Justice (ECJ) ruling</a> may affect how privacy, transparency, and <a href="https://okfn.org/opendata/">open data</a> interact and has a direct relation with growing discussion about the <strong>“right to be forgotten”</strong>. Roughly summarized the ruling finds that organisations which publish information may be obliged to “take down” and remove information when an individual requests that removal even when the information is true and is a matter of “public record”.</p>
+<p>This is potentially a significant change, adding to the work and responsibilities not just of big corporations like Google, but also to <strong>the creators of open databases big and small</strong>. The so-called &#8220;right to be forgotten&#8221; undoubtedly encapsulates a justified fear that lots of us have about our loss of personal privacy. However, this decision also appears to have the potential for significant (unintended) <strong>negative consequences</strong> for the publication and availability of <strong>key public interest information</strong> &#8211; the kind of information that is central to <strong>government and corporate accountability</strong>.</p>
+<p><em>More discussion on this and related topics in area of open data and privacy in the <a href="http://personal-data.okfn.org/">Personal Data, Privacy and Open Data working group</a></em></p>
+<p><a href="https://www.flickr.com/photos/to-steve/185742728" title="Forgotten by Stephen Nicholas, on Flickr"><img src="https://i2.wp.com/farm1.staticflickr.com/58/185742728_6608fc293f.jpg?resize=375%2C500&#038;ssl=1" width="375" height="500" alt="Forgotten" data-recalc-dims="1"></a></p>
+<h3>The Ruling and What it Means</h3>
+<p>The core of the case was the request by a citizen to have web pages about him dating from 1998 removed from online newspaper archives of La Vanguardia, <strong>and significantly</strong>, for the Google Search results linking to that article also to be removed.</p>
+<p>Now the pages in question contained information that one would normally consider to be of reasonable &#8220;public record&#8221;, specifically as summarized by the ECJ they &#8220;contained an announcement for a real-estate auction organised following attachment proceedings for the recovery of social security debts owed [by the citizen]&#8221;.</p>
+<p>The Spanish Data Protection Agency (AEPD) who handled this in the first instance made what seemed a somewhat surprising ruling in that:</p>
+<ul>
+<li>They rejected the complaint against La Vanguardia, taking the view that the information in question had been lawfully published by it.</li>
+<li>But they upheld the complaint against Google and &#8220;requested those two companies [Google Spain and Google Inc] to take the necessary measures to withdraw the data from their index and to render access to the data impossible in the future.&#8221;</li>
+</ul>
+<p>The ECJ (which opines on law not facts) essentially upheld the legal logic of AEPD&#8217;s decision, stating:</p>
+<blockquote><p>
+Court holds that the operator [e.g. Google] is, in certain circumstances, obliged to remove links to web pages that are published by third parties and contain information relating to a person from the list of results displayed following a search made on the basis of that person’s name. The Court makes it clear that such an obligation may also exist in a case where that name or information is not erased beforehand or simultaneously from those web pages, and even, as the case may be, when its publication in itself on those pages is lawful.
+</p></blockquote>
+<p>At first glance, this decision has some rather substantial implications, for example:</p>
+<ul>
+<li>It imposes potentially very <strong>substantial obligations on those who collect and curate &#8220;public&#8221; (open) data</strong> and information. For example, to respond to requests to remove information (and to continue to track this going forward to ensure continuing compliance).</li>
+<li>It appears to entitle individuals to request <strong>the take-down of information with a strong &#8220;public-interest&#8221; component</strong>. For example, imagine an online database providing information on corporate entities which may list the (true) fact that someone was a director of a company convicted of fraud. Would this ruling allow the director to request their removal?</li>
+</ul>
+<p>What is especially noteworthy is that the decision appears to imply that even if the data comes from an official source (and is correct) a downstream collector or aggregator of that information may be required to remove it (and even where the original source does <strong>not</strong> have to remove the information).</p>
+<p>We should, of course, remember that any holder of information (whether an original source or an aggregator) has legal (and moral) obligations to remove content in a variety of circumstances. Most obviously, there is an obligation to remove if something is false or some private information has been mistakenly published. This already has implications for transparency and <a href="https://okfn.org/opendata/">open data projects</a>.</p>
+<p>For example, in the <a href="http://OpenSpending.org/">OpenSpending project</a> information is collected from official sources about government finances including (in the UK) details of individual spending transactions. It is possible that (by accident) the description of a published transaction could provide sensitive information about a person (for example, it could be a payment to social services regarding an abused child where the child&#8217;s name is listed). In such circumstances both the original source (the government data) and OpenSpending would have a responsibility to redact the personal information as quickly as possible.</p>
+<p>However, the case discussed here concerned what one would normally consider <strong>&#8220;public-interest&#8221; information</strong>. Traditionally, society has accepted that <strong>transparency concerns trump privacy in a variety of public interest areas</strong>: for example, one should be able to find who are the directors of limited liability companies, or know the name of one&#8217;s elected representatives, or know who it is who was convicted of a crime (though we note that some countries have systems whereby an offender&#8217;s conviction is, after some period, expunged from the record).</p>
+<p>This ruling appears seriously to undermine this either in theory or in fact.</p>
+<p>In particular, whilst a company like Google may dislike this ruling they have the resources ultimately to comply (in fact it may be good for them as it will increase the barriers to entry!). But for <a href="https://okfn.org/opendata/">open data</a> projects this ruling creates substantial issues &#8211; for example, it now seems possible that open projects like Wikipedia, Poderopedia, OpenCorporates or even OpenSpending will now have to deal with requests to remove information on the basis of infringing on personal data protection even though the information collected only derives from material published elsewhere and has a clear public interest component.</p>
+<p>The everlasting memory of the internet, and the control of our personal data by corporations like Facebook and Google, undoubtedly present huge challenges to our rights to privacy and our very conception of the public/private divide. But we mustn’t let our justified concerns about ancient Facebook photos prejudicing our job prospects lead to knee-jerk reactions that will <strong>harm transparency and undermine the potential of open data</strong>.</p>
+<p><em>More discussion on this and related topics in area of open data and privacy in the <a href="http://personal-data.okfn.org/">Personal Data, Privacy and Open Data working group</a></em></p>
+<h2>Excerpted Summary from the ECJ Summary</h2>
+<p>Excerpted from the <a href="http://curia.europa.eu/jcms/upload/docs/application/pdf/2014-05/cp140070en.pdf">ECJ Summary</a>:</p>
+<blockquote><p>
+In 2010 Mario Costeja González, a Spanish national, lodged with the Agencia Española de Protección de Datos (Spanish Data Protection Agency, the AEPD) a complaint against La Vanguardia Ediciones SL (the publisher of a daily newspaper with a large circulation in Spain, in particular in Catalonia) and against Google Spain and Google Inc. Mr Costeja González contended that, when an internet user entered his name in the search engine of the Google group (‘Google Search’), the list of results would display links to two pages of La Vanguardia’s newspaper, of January and March 1998. Those pages in particular contained an announcement for a real-estate auction organised following attachment proceedings for the recovery of social security debts owed by Mr Costeja González.</p>
+<p> With that complaint, Mr Costeja González requested, first, that La Vanguardia be required either to remove or alter the pages in question (so that the personal data relating to him no longer appeared) or to use certain tools made available by search engines in order to protect the data. Second, he requested that Google Spain or Google Inc. be required to remove or conceal the personal data relating to him so that the data no longer appeared in the search results and in the links to La Vanguardia. In this context, Mr Costeja González stated that the attachment proceedings concerning him had been fully resolved for a number of years and that reference to them was now entirely irrelevant.</p>
+<p> The AEPD rejected the complaint against La Vanguardia, taking the view that the information in question had been lawfully published by it. On the other hand, the complaint was upheld as regards Google Spain and Google Inc. The AEPD requested those two companies to take the necessary measures to withdraw the data from their index and to render access to the data impossible in the future. Google Spain and Google Inc. brought two actions before the Audiencia Nacional (National High Court, Spain), claiming that the AEPD’s decision should be annulled. It is in this context that the Spanish court referred a series of questions to the Court of Justice.</p>
+<p> [The ECJ then summarizes its interpretation. Basically Google can be treated as a data controller and &#8230;]</p>
+<p> &#8230; the Court holds that the operator is, in certain circumstances, obliged to remove links to web pages that are published by third parties and contain information relating to a person from the list of results displayed following a search made on the basis of that person’s name. The Court makes it clear that such an obligation may also exist in a case where that name or information is not erased beforehand or simultaneously from those web pages, and even, as the case may be, when its publication in itself on those pages is lawful.</p>
+<p> Finally, in response to the question whether the directive enables the data subject to request that links to web pages be removed from such a list of results on the grounds that he wishes the information appearing on those pages relating to him personally to be ‘forgotten’ after a certain time, the Court holds that, if it is found, following a request by the data subject, that the inclusion of those links in the list is, at this point in time, incompatible with the directive, the links and information in the list of results must be erased.
+</p></blockquote>
+<p><em>Image: Forgotten by Stephen Nicholas, CC-BY-NC-SA</em></p>
+<div class="sharedaddy sd-sharing-enabled"><div class="robots-nocontent sd-block sd-social sd-social-icon sd-sharing"><h3 class="sd-title">Share this:</h3><div class="sd-content"><ul><li class="share-twitter"><a rel="nofollow noopener noreferrer" data-shared="sharing-twitter-17246" class="share-twitter sd-button share-icon no-text" href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/?share=twitter" target="_blank" title="Click to share on Twitter"><span></span><span class="sharing-screen-reader-text">Click to share on Twitter (Opens in new window)</span></a></li><li class="share-facebook"><a rel="nofollow noopener noreferrer" data-shared="sharing-facebook-17246" class="share-facebook sd-button share-icon no-text" href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/?share=facebook" target="_blank" title="Click to share on Facebook"><span></span><span class="sharing-screen-reader-text">Click to share on Facebook (Opens in new window)</span></a></li><li class="share-jetpack-whatsapp"><a rel="nofollow noopener noreferrer" data-shared="" class="share-jetpack-whatsapp sd-button share-icon no-text" href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/?share=jetpack-whatsapp" target="_blank" title="Click to share on WhatsApp"><span></span><span class="sharing-screen-reader-text">Click to share on WhatsApp (Opens in new window)</span></a></li><li class="share-reddit"><a rel="nofollow noopener noreferrer" data-shared="" class="share-reddit sd-button share-icon no-text" href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/?share=reddit" target="_blank" title="Click to share on Reddit"><span></span><span class="sharing-screen-reader-text">Click to share on Reddit (Opens in new window)</span></a></li><li class="share-email"><a rel="nofollow noopener noreferrer" data-shared="" class="share-email sd-button share-icon no-text" href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/?share=email" target="_blank" title="Click to email this to a friend"><span></span><span class="sharing-screen-reader-text">Click to email this to a friend (Opens in new window)</span></a></li><li class="share-end"></li></ul></div></div></div>
+<div id='jp-relatedposts' class='jp-relatedposts'>
+<h3 class="jp-relatedposts-headline"><em>Related</em></h3>
+</div> </div>
+<footer class="entry-footer">
+<span class="cat-links">Posted in: <a href="https://blog.okfn.org/category/featured/" rel="category tag">Featured</a>, <a href="https://blog.okfn.org/category/privacy/" rel="category tag">Privacy</a></span>
+</footer>
+</article>
+<div id="comments" class="comments-area">
+<h2 class="comments-title">
+5 thoughts on &ldquo;The “right to be forgotten” &#8211; a threat to Transparency and Open Data?&rdquo;	</h2>
+<ol class="comment-list">
+<li id="comment-6004" class="comment even thread-even depth-1 parent">
+<article id="div-comment-6004" class="comment-body">
+<footer class="comment-meta">
+<div class="comment-author vcard">
+<img alt='' src='https://secure.gravatar.com/avatar/0cb30ed6f4ca2207c3080e73da3027c8?s=34&#038;d=blank&#038;r=g' srcset='https://secure.gravatar.com/avatar/0cb30ed6f4ca2207c3080e73da3027c8?s=68&#038;d=blank&#038;r=g 2x' class='avatar avatar-34 photo' height='34' width='34' /> <b class="fn">javierruizdiaz</b> <span class="says">says:</span> </div>
+<div class="comment-metadata">
+<a href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/#comment-6004">
+<time datetime="2014-05-22T14:37:00+01:00">
+May 22, 2014 at 14:37 </time>
+</a>
+</div>
+</footer>
+<div class="comment-content">
+<p>Rufus</p>
+<p>I agree that the ruling could be used to stifle transparency projects. but I think you are missing a few key elements.</p>
+<p>The basic argument is that the Google results under your name form a profile &#8211; leaving aside the issues around unique correspondence of names, etc. This means that Google has to make sure that the profile is accurate and relevant. It is the inclusion of information that it is no longer relevant in a prominent position in a profile that it is under question here. Not the publication of the information itself.</p>
+<p>The ruling makes clear that public interest can override privacy, but it makes this the exception. The only criteria explored by the court is whether the person is a public figure. The problem is that transparency projects may relate to people who avoid the public eye, but are nevertheless powerful, so this criterion is not good enough. But future cases can and should expand on the public interest.</p>
+<p>Ultimately, it is true that you need a good reason to hold and process my data. Reversing the argument by saying that that &#8220;transparency concerns trump privacy in a variety of public interest areas&#8221; is not very useful either. Each case balancing different rights has to be considered in its own merits.</p>
+<p>For Open Data projects, the ruling confirms what European data protection experts (Article 29) have been saying about open data for some time now: data protection applies to published data (unless it is self-disclosed). Wikipedia, Poderopedia and OpenCorporates always had data protection obligations when building profiles of living individuals based on publicly available information. The novelty is to apply this to search engines.</p>
+<p>These issues are being discussed in the personal data working group <a href="http://personal-data.okfn.org/" rel="nofollow ugc">http://personal-data.okfn.org/</a></p>
+ </div>
+</article>
+<ol class="children">
+<li id="comment-6006" class="comment odd alt depth-2">
+<article id="div-comment-6006" class="comment-body">
+<footer class="comment-meta">
+<div class="comment-author vcard">
+<img alt='' src='https://secure.gravatar.com/avatar/ac086224f032de72d628aac1bbdb3643?s=34&#038;d=blank&#038;r=g' srcset='https://secure.gravatar.com/avatar/ac086224f032de72d628aac1bbdb3643?s=68&#038;d=blank&#038;r=g 2x' class='avatar avatar-34 photo' height='34' width='34' /> <b class="fn"><a href='http://rufuspollock.org/' rel='external nofollow ugc' class='url'>Rufus Pollock</a></b> <span class="says">says:</span> </div>
+<div class="comment-metadata">
+<a href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/#comment-6006">
+<time datetime="2014-05-22T15:24:00+01:00">
+May 22, 2014 at 15:24 </time>
+</a>
+</div>
+</footer>
+<div class="comment-content">
+<p>Javier: great points (as always!) and I think all clarifications are well taken. As you say, the need to strike some balance between public interest disclosure and the needs of privacy has been (long) acknowledged. The question is how these two needs get balanced and I do think this decision can be seen to bring this trade-off sharply into perspective as well as to raise new issues.</p>
+<p>As you rightly point out, Google could be seen as somewhat unusual both because of its ubiquity and power and because of the way it presents the information. I also hope it was clear from the post that there are very genuine privacy issues here &#8211; both about what is presented about someone, when it becomes obsolete (when it should be &#8220;forgotten&#8221;) etc.</p>
+<p>Lastly, let me endorse strongly your suggestion for people interested in this to join the Personal Data working group :-)</p>
+</div>
+</article>
+</li>
+</ol>
+</li>
+<li id="comment-6005" class="comment even thread-odd thread-alt depth-1">
+<article id="div-comment-6005" class="comment-body">
+<footer class="comment-meta">
+<div class="comment-author vcard">
+<img alt='' src='https://secure.gravatar.com/avatar/ac086224f032de72d628aac1bbdb3643?s=34&#038;d=blank&#038;r=g' srcset='https://secure.gravatar.com/avatar/ac086224f032de72d628aac1bbdb3643?s=68&#038;d=blank&#038;r=g 2x' class='avatar avatar-34 photo' height='34' width='34' /> <b class="fn"><a href='http://rufuspollock.org/' rel='external nofollow ugc' class='url'>Rufus Pollock</a></b> <span class="says">says:</span> </div>
+<div class="comment-metadata">
+<a href="https://blog.okfn.org/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/#comment-6005">
+<time datetime="2014-05-22T15:14:00+01:00">
+May 22, 2014 at 15:14 </time>
+</a>
+</div>
+</footer>
+<div class="comment-content">
+<p>Posting this on behalf of Tony Hirst who has struggled with disqus &#8230;</p>
+<p>To the extent that the ruling suggests that operators act so as to process personal information and are de facto data controllers of that information, and notwithstanding the public interest exceptions, it strikes me there may be another form of exemption if the operator is a news organisation (because I think news organisations have exemptions from certain disclosure requirements under eg things like the Data Protection Act in the UK.</p>
+<p>This is tough on watchdog NGOs that aren&#8217;t classed as news organisations, but that do collect and process personal data on subjects they are investigating, and I think are subject to personal data disclosure requests etc from individuals?</p>
+</div>
+ </article>
+</li>
+<li id="comment-6008" class="pingback odd alt thread-even depth-1">
+<div class="comment-body">
+Pingback: <a href='http://thoughtmanagement.org/2014/05/22/has-ecjs-google-ruling-made-us-forget-there-are-other-memories/' rel='external nofollow ugc' class='url'>Has ECJ’s Google ruling made us forget there are other memories? | Thoughts on management</a> </div>
+</li>
+<li id="comment-6014" class="pingback even thread-odd thread-alt depth-1">
+<div class="comment-body">
+Pingback: <a href='http://okfn.jp/2014/05/26/the-right-to-be-forgotten/' rel='external nofollow ugc' class='url'>「忘れられる権利」 &#8211; 透明性とオープンデータに対する脅威？ | オープンデータとオープンガバメントを推進する Open Knowledge Foundation Japan</a> </div>
+</li>
+</ol>
+<p class="no-comments">Comments are closed.</p>
+</div>
+</div>
+<div class="sidebar col-lg-4">
+<aside class="author-info">
+<a class="author-info_link" href="https://www.gravatar.com/9a05859ce895e24f593846e0096993d6">
+<span class="author-info_thumbnail"><img alt='' src='https://secure.gravatar.com/avatar/9a05859ce895e24f593846e0096993d6?s=80&#038;d=blank&#038;r=g' class='avatar avatar-80 photo' height='80' width='80' /></span>
+</a>
+<h4 class="author-info_name">
+About Rufus Pollock </h4>
+<p>Rufus Pollock is Founder and President of Open Knowledge.</p>
+</aside>
+<ul>
+<li id="text-12" class="widget widget_text"> <div class="textwidget"><p style="text-align: center;"><a href="https://creativecommons.org/licenses/by/4.0/" rel="license"><img class="alignnone aligncenter" style="border-width: 3;" src="https://i2.wp.com/i.creativecommons.org/l/by/4.0/88x31.png?w=600&#038;ssl=1" alt="Creative Commons License" data-recalc-dims="1" /></a></p>
+<p style="text-align: center;">This work is licensed under a <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International License</a>.</p></div>
+</li><li id="text-15" class="widget widget_text"> <div class="textwidget"><a class="twitter-timeline" data-width="400" data-height="650" href="https://twitter.com/OKFN">Tweets by OKFN</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script></div>
+</li><li id="tag_cloud-4" class="widget widget_tag_cloud"><h3 class="widgettitle">Topics of Interest</h3><div class="tagcloud"><a href="https://blog.okfn.org/tag/argentina/" class="tag-cloud-link tag-link-1751 tag-link-position-1" style="font-size: 8.5185185185185pt;" aria-label="argentina (7 items)">argentina</a>
+<a href="https://blog.okfn.org/tag/brazil/" class="tag-cloud-link tag-link-113 tag-link-position-2" style="font-size: 9.9703703703704pt;" aria-label="Brazil (10 items)">Brazil</a>
+<a href="https://blog.okfn.org/tag/ckan-2/" class="tag-cloud-link tag-link-259 tag-link-position-3" style="font-size: 9.037037037037pt;" aria-label="ckan (8 items)">ckan</a>
+<a href="https://blog.okfn.org/tag/community/" class="tag-cloud-link tag-link-280 tag-link-position-4" style="font-size: 11.62962962963pt;" aria-label="community (15 items)">community</a>
+<a href="https://blog.okfn.org/tag/copyright/" class="tag-cloud-link tag-link-84 tag-link-position-5" style="font-size: 8.5185185185185pt;" aria-label="copyright (7 items)">copyright</a>
+<a href="https://blog.okfn.org/tag/data-journalism/" class="tag-cloud-link tag-link-440 tag-link-position-6" style="font-size: 8.5185185185185pt;" aria-label="Data Journalism (7 items)">Data Journalism</a>
+<a href="https://blog.okfn.org/tag/eu/" class="tag-cloud-link tag-link-437 tag-link-position-7" style="font-size: 8.5185185185185pt;" aria-label="EU (7 items)">EU</a>
+<a href="https://blog.okfn.org/tag/europe/" class="tag-cloud-link tag-link-176 tag-link-position-8" style="font-size: 8pt;" aria-label="Europe (6 items)">Europe</a>
+<a href="https://blog.okfn.org/tag/events/" class="tag-cloud-link tag-link-496 tag-link-position-9" style="font-size: 9.5555555555556pt;" aria-label="events (9 items)">events</a>
+<a href="https://blog.okfn.org/tag/fiscal-transparency/" class="tag-cloud-link tag-link-1596 tag-link-position-10" style="font-size: 8.5185185185185pt;" aria-label="Fiscal transparency (7 items)">Fiscal transparency</a>
+<a href="https://blog.okfn.org/tag/follow-the-money/" class="tag-cloud-link tag-link-406 tag-link-position-11" style="font-size: 10.385185185185pt;" aria-label="follow the money (11 items)">follow the money</a>
+<a href="https://blog.okfn.org/tag/frictionless-data/" class="tag-cloud-link tag-link-1847 tag-link-position-12" style="font-size: 13.496296296296pt;" aria-label="frictionless data (23 items)">frictionless data</a>
+<a href="https://blog.okfn.org/tag/germany/" class="tag-cloud-link tag-link-91 tag-link-position-13" style="font-size: 8.5185185185185pt;" aria-label="germany (7 items)">germany</a>
+<a href="https://blog.okfn.org/tag/global-open-data-index/" class="tag-cloud-link tag-link-459 tag-link-position-14" style="font-size: 11.111111111111pt;" aria-label="Global Open Data Index (13 items)">Global Open Data Index</a>
+<a href="https://blog.okfn.org/tag/godi/" class="tag-cloud-link tag-link-1579 tag-link-position-15" style="font-size: 10.385185185185pt;" aria-label="GODI (11 items)">GODI</a>
+<a href="https://blog.okfn.org/tag/india/" class="tag-cloud-link tag-link-220 tag-link-position-16" style="font-size: 9.037037037037pt;" aria-label="india (8 items)">india</a>
+<a href="https://blog.okfn.org/tag/internet/" class="tag-cloud-link tag-link-505 tag-link-position-17" style="font-size: 8.5185185185185pt;" aria-label="internet (7 items)">internet</a>
+<a href="https://blog.okfn.org/tag/mexico/" class="tag-cloud-link tag-link-360 tag-link-position-18" style="font-size: 8.5185185185185pt;" aria-label="Mexico (7 items)">Mexico</a>
+<a href="https://blog.okfn.org/tag/mydata/" class="tag-cloud-link tag-link-511 tag-link-position-19" style="font-size: 8.5185185185185pt;" aria-label="MyData (7 items)">MyData</a>
+<a href="https://blog.okfn.org/tag/nepal/" class="tag-cloud-link tag-link-416 tag-link-position-20" style="font-size: 10.385185185185pt;" aria-label="Nepal (11 items)">Nepal</a>
+<a href="https://blog.okfn.org/tag/nigeria/" class="tag-cloud-link tag-link-1945 tag-link-position-21" style="font-size: 9.9703703703704pt;" aria-label="nigeria (10 items)">nigeria</a>
+<a href="https://blog.okfn.org/tag/ok-nepal/" class="tag-cloud-link tag-link-1911 tag-link-position-22" style="font-size: 9.037037037037pt;" aria-label="OK Nepal (8 items)">OK Nepal</a>
+<a href="https://blog.okfn.org/tag/open-access-week/" class="tag-cloud-link tag-link-369 tag-link-position-23" style="font-size: 9.037037037037pt;" aria-label="Open Access Week (8 items)">Open Access Week</a>
+<a href="https://blog.okfn.org/tag/open-contracting/" class="tag-cloud-link tag-link-1958 tag-link-position-24" style="font-size: 9.5555555555556pt;" aria-label="open contracting (9 items)">open contracting</a>
+<a href="https://blog.okfn.org/tag/open-culture/" class="tag-cloud-link tag-link-184 tag-link-position-25" style="font-size: 8.5185185185185pt;" aria-label="open culture (7 items)">open culture</a>
+<a href="https://blog.okfn.org/tag/open-data/" class="tag-cloud-link tag-link-451 tag-link-position-26" style="font-size: 17.955555555556pt;" aria-label="Open Data (63 items)">Open Data</a>
+<a href="https://blog.okfn.org/tag/open-data-day/" class="tag-cloud-link tag-link-454 tag-link-position-27" style="font-size: 22pt;" aria-label="Open Data Day (156 items)">Open Data Day</a>
+<a href="https://blog.okfn.org/tag/open-data-day-2018/" class="tag-cloud-link tag-link-1897 tag-link-position-28" style="font-size: 15.051851851852pt;" aria-label="open data day 2018 (33 items)">open data day 2018</a>
+<a href="https://blog.okfn.org/tag/open-data-day-2019/" class="tag-cloud-link tag-link-2016 tag-link-position-29" style="font-size: 14.222222222222pt;" aria-label="open data day 2019 (27 items)">open data day 2019</a>
+<a href="https://blog.okfn.org/tag/open-data-day-2020/" class="tag-cloud-link tag-link-2077 tag-link-position-30" style="font-size: 18.162962962963pt;" aria-label="Open Data Day 2020 (67 items)">Open Data Day 2020</a>
+<a href="https://blog.okfn.org/tag/open-data-index/" class="tag-cloud-link tag-link-480 tag-link-position-31" style="font-size: 9.5555555555556pt;" aria-label="open data index (9 items)">open data index</a>
+<a href="https://blog.okfn.org/tag/open-economics/" class="tag-cloud-link tag-link-99 tag-link-position-32" style="font-size: 8pt;" aria-label="Open Economics (6 items)">Open Economics</a>
+<a href="https://blog.okfn.org/tag/open-government/" class="tag-cloud-link tag-link-100 tag-link-position-33" style="font-size: 11.111111111111pt;" aria-label="open government (13 items)">open government</a>
+<a href="https://blog.okfn.org/tag/open-government-data-2/" class="tag-cloud-link tag-link-384 tag-link-position-34" style="font-size: 11.62962962963pt;" aria-label="open government data (15 items)">open government data</a>
+<a href="https://blog.okfn.org/tag/open-government-partnership/" class="tag-cloud-link tag-link-286 tag-link-position-35" style="font-size: 8pt;" aria-label="Open Government Partnership (6 items)">Open Government Partnership</a>
+<a href="https://blog.okfn.org/tag/open-knowledge/" class="tag-cloud-link tag-link-38 tag-link-position-36" style="font-size: 10.385185185185pt;" aria-label="Open Knowledge (11 items)">Open Knowledge</a>
+<a href="https://blog.okfn.org/tag/open-knowledge-foundation/" class="tag-cloud-link tag-link-103 tag-link-position-37" style="font-size: 11.111111111111pt;" aria-label="Open Knowledge Foundation (13 items)">Open Knowledge Foundation</a>
+<a href="https://blog.okfn.org/tag/open-mapping/" class="tag-cloud-link tag-link-1921 tag-link-position-38" style="font-size: 11.62962962963pt;" aria-label="open mapping (15 items)">open mapping</a>
+<a href="https://blog.okfn.org/tag/open-science/" class="tag-cloud-link tag-link-1777 tag-link-position-39" style="font-size: 12.666666666667pt;" aria-label="open science (19 items)">open science</a>
+<a href="https://blog.okfn.org/tag/open-source/" class="tag-cloud-link tag-link-261 tag-link-position-40" style="font-size: 8pt;" aria-label="open source (6 items)">open source</a>
+<a href="https://blog.okfn.org/tag/openspending/" class="tag-cloud-link tag-link-126 tag-link-position-41" style="font-size: 10.696296296296pt;" aria-label="OpenSpending (12 items)">OpenSpending</a>
+<a href="https://blog.okfn.org/tag/open-spending/" class="tag-cloud-link tag-link-405 tag-link-position-42" style="font-size: 10.696296296296pt;" aria-label="open spending (12 items)">open spending</a>
+<a href="https://blog.okfn.org/tag/personal-data/" class="tag-cloud-link tag-link-1577 tag-link-position-43" style="font-size: 8.5185185185185pt;" aria-label="personal data (7 items)">personal data</a>
+<a href="https://blog.okfn.org/tag/policy-2/" class="tag-cloud-link tag-link-141 tag-link-position-44" style="font-size: 9.9703703703704pt;" aria-label="policy (10 items)">policy</a>
+<a href="https://blog.okfn.org/tag/research/" class="tag-cloud-link tag-link-407 tag-link-position-45" style="font-size: 11.111111111111pt;" aria-label="research (13 items)">research</a></div>
+</li><li id="search-3" class="widget widget_search"><h3 class="widgettitle">Search</h3><form class="search-form" action="/" method="get" role="search">
+<input type="text" name="s" class="search-bar_input" value="" placeholder="Search...">
+<div class="search-bar_submit">
+<button type="submit" class="search-bar_button">
+<span class="icon-search"></span>
+<span class="sr-only">Submit</span>
+</button>
+</div>
+</form>
+</li><li id="archives-3" class="widget widget_archive"><h3 class="widgettitle">Archives</h3> <label class="screen-reader-text" for="archives-dropdown-3">Archives</label>
+<select id="archives-dropdown-3" name="archive-dropdown">
+<option value="">Select Month</option>
+<option value='https://blog.okfn.org/2020/09/'> September 2020 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2020/08/'> August 2020 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2020/07/'> July 2020 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2020/06/'> June 2020 &nbsp;(16)</option>
+<option value='https://blog.okfn.org/2020/05/'> May 2020 &nbsp;(25)</option>
+<option value='https://blog.okfn.org/2020/04/'> April 2020 &nbsp;(31)</option>
+<option value='https://blog.okfn.org/2020/03/'> March 2020 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2020/02/'> February 2020 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2020/01/'> January 2020 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2019/12/'> December 2019 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2019/11/'> November 2019 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2019/10/'> October 2019 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2019/09/'> September 2019 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2019/08/'> August 2019 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2019/07/'> July 2019 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2019/06/'> June 2019 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2019/05/'> May 2019 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2019/04/'> April 2019 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2019/03/'> March 2019 &nbsp;(21)</option>
+<option value='https://blog.okfn.org/2019/02/'> February 2019 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2019/01/'> January 2019 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2018/12/'> December 2018 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2018/11/'> November 2018 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2018/10/'> October 2018 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2018/09/'> September 2018 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2018/08/'> August 2018 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2018/07/'> July 2018 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2018/06/'> June 2018 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2018/05/'> May 2018 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2018/04/'> April 2018 &nbsp;(14)</option>
+<option value='https://blog.okfn.org/2018/03/'> March 2018 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2018/02/'> February 2018 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2018/01/'> January 2018 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2017/12/'> December 2017 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2017/11/'> November 2017 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2017/10/'> October 2017 &nbsp;(11)</option>
+<option value='https://blog.okfn.org/2017/09/'> September 2017 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2017/08/'> August 2017 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2017/07/'> July 2017 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2017/06/'> June 2017 &nbsp;(16)</option>
+<option value='https://blog.okfn.org/2017/05/'> May 2017 &nbsp;(30)</option>
+<option value='https://blog.okfn.org/2017/04/'> April 2017 &nbsp;(25)</option>
+<option value='https://blog.okfn.org/2017/03/'> March 2017 &nbsp;(35)</option>
+<option value='https://blog.okfn.org/2017/02/'> February 2017 &nbsp;(16)</option>
+<option value='https://blog.okfn.org/2017/01/'> January 2017 &nbsp;(11)</option>
+<option value='https://blog.okfn.org/2016/12/'> December 2016 &nbsp;(9)</option>
+<option value='https://blog.okfn.org/2016/11/'> November 2016 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2016/10/'> October 2016 &nbsp;(11)</option>
+<option value='https://blog.okfn.org/2016/09/'> September 2016 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2016/08/'> August 2016 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2016/07/'> July 2016 &nbsp;(9)</option>
+<option value='https://blog.okfn.org/2016/06/'> June 2016 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2016/05/'> May 2016 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2016/04/'> April 2016 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2016/03/'> March 2016 &nbsp;(15)</option>
+<option value='https://blog.okfn.org/2016/02/'> February 2016 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2016/01/'> January 2016 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2015/12/'> December 2015 &nbsp;(11)</option>
+<option value='https://blog.okfn.org/2015/11/'> November 2015 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2015/10/'> October 2015 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2015/09/'> September 2015 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2015/08/'> August 2015 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2015/07/'> July 2015 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2015/06/'> June 2015 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2015/05/'> May 2015 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2015/04/'> April 2015 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2015/03/'> March 2015 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2015/02/'> February 2015 &nbsp;(9)</option>
+<option value='https://blog.okfn.org/2015/01/'> January 2015 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2014/12/'> December 2014 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2014/11/'> November 2014 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2014/10/'> October 2014 &nbsp;(22)</option>
+<option value='https://blog.okfn.org/2014/09/'> September 2014 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2014/08/'> August 2014 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2014/07/'> July 2014 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2014/06/'> June 2014 &nbsp;(21)</option>
+<option value='https://blog.okfn.org/2014/05/'> May 2014 &nbsp;(16)</option>
+<option value='https://blog.okfn.org/2014/04/'> April 2014 &nbsp;(15)</option>
+<option value='https://blog.okfn.org/2014/03/'> March 2014 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2014/02/'> February 2014 &nbsp;(18)</option>
+<option value='https://blog.okfn.org/2014/01/'> January 2014 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2013/12/'> December 2013 &nbsp;(23)</option>
+<option value='https://blog.okfn.org/2013/11/'> November 2013 &nbsp;(28)</option>
+<option value='https://blog.okfn.org/2013/10/'> October 2013 &nbsp;(34)</option>
+<option value='https://blog.okfn.org/2013/09/'> September 2013 &nbsp;(29)</option>
+<option value='https://blog.okfn.org/2013/08/'> August 2013 &nbsp;(17)</option>
+<option value='https://blog.okfn.org/2013/07/'> July 2013 &nbsp;(23)</option>
+<option value='https://blog.okfn.org/2013/06/'> June 2013 &nbsp;(24)</option>
+<option value='https://blog.okfn.org/2013/05/'> May 2013 &nbsp;(25)</option>
+<option value='https://blog.okfn.org/2013/04/'> April 2013 &nbsp;(24)</option>
+<option value='https://blog.okfn.org/2013/03/'> March 2013 &nbsp;(31)</option>
+<option value='https://blog.okfn.org/2013/02/'> February 2013 &nbsp;(24)</option>
+<option value='https://blog.okfn.org/2013/01/'> January 2013 &nbsp;(34)</option>
+<option value='https://blog.okfn.org/2012/12/'> December 2012 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2012/11/'> November 2012 &nbsp;(21)</option>
+<option value='https://blog.okfn.org/2012/10/'> October 2012 &nbsp;(22)</option>
+<option value='https://blog.okfn.org/2012/09/'> September 2012 &nbsp;(26)</option>
+<option value='https://blog.okfn.org/2012/08/'> August 2012 &nbsp;(20)</option>
+<option value='https://blog.okfn.org/2012/07/'> July 2012 &nbsp;(15)</option>
+<option value='https://blog.okfn.org/2012/06/'> June 2012 &nbsp;(17)</option>
+<option value='https://blog.okfn.org/2012/05/'> May 2012 &nbsp;(18)</option>
+<option value='https://blog.okfn.org/2012/04/'> April 2012 &nbsp;(20)</option>
+<option value='https://blog.okfn.org/2012/03/'> March 2012 &nbsp;(25)</option>
+<option value='https://blog.okfn.org/2012/02/'> February 2012 &nbsp;(25)</option>
+<option value='https://blog.okfn.org/2012/01/'> January 2012 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2011/12/'> December 2011 &nbsp;(21)</option>
+<option value='https://blog.okfn.org/2011/11/'> November 2011 &nbsp;(29)</option>
+<option value='https://blog.okfn.org/2011/10/'> October 2011 &nbsp;(29)</option>
+<option value='https://blog.okfn.org/2011/09/'> September 2011 &nbsp;(19)</option>
+<option value='https://blog.okfn.org/2011/08/'> August 2011 &nbsp;(23)</option>
+<option value='https://blog.okfn.org/2011/07/'> July 2011 &nbsp;(27)</option>
+<option value='https://blog.okfn.org/2011/06/'> June 2011 &nbsp;(48)</option>
+<option value='https://blog.okfn.org/2011/05/'> May 2011 &nbsp;(16)</option>
+<option value='https://blog.okfn.org/2011/04/'> April 2011 &nbsp;(14)</option>
+<option value='https://blog.okfn.org/2011/03/'> March 2011 &nbsp;(15)</option>
+<option value='https://blog.okfn.org/2011/02/'> February 2011 &nbsp;(14)</option>
+<option value='https://blog.okfn.org/2011/01/'> January 2011 &nbsp;(15)</option>
+<option value='https://blog.okfn.org/2010/12/'> December 2010 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2010/11/'> November 2010 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2010/10/'> October 2010 &nbsp;(19)</option>
+<option value='https://blog.okfn.org/2010/09/'> September 2010 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2010/08/'> August 2010 &nbsp;(16)</option>
+<option value='https://blog.okfn.org/2010/07/'> July 2010 &nbsp;(25)</option>
+<option value='https://blog.okfn.org/2010/06/'> June 2010 &nbsp;(26)</option>
+<option value='https://blog.okfn.org/2010/05/'> May 2010 &nbsp;(14)</option>
+<option value='https://blog.okfn.org/2010/04/'> April 2010 &nbsp;(17)</option>
+<option value='https://blog.okfn.org/2010/03/'> March 2010 &nbsp;(12)</option>
+<option value='https://blog.okfn.org/2010/02/'> February 2010 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2010/01/'> January 2010 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2009/12/'> December 2009 &nbsp;(15)</option>
+<option value='https://blog.okfn.org/2009/11/'> November 2009 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2009/10/'> October 2009 &nbsp;(13)</option>
+<option value='https://blog.okfn.org/2009/09/'> September 2009 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2009/08/'> August 2009 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2009/07/'> July 2009 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2009/06/'> June 2009 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2009/05/'> May 2009 &nbsp;(11)</option>
+<option value='https://blog.okfn.org/2009/04/'> April 2009 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2009/03/'> March 2009 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2009/02/'> February 2009 &nbsp;(9)</option>
+<option value='https://blog.okfn.org/2009/01/'> January 2009 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2008/12/'> December 2008 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2008/11/'> November 2008 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2008/10/'> October 2008 &nbsp;(14)</option>
+<option value='https://blog.okfn.org/2008/09/'> September 2008 &nbsp;(9)</option>
+<option value='https://blog.okfn.org/2008/08/'> August 2008 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2008/07/'> July 2008 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2008/06/'> June 2008 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2008/05/'> May 2008 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2008/04/'> April 2008 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2008/03/'> March 2008 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2008/02/'> February 2008 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2008/01/'> January 2008 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2007/12/'> December 2007 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2007/11/'> November 2007 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2007/10/'> October 2007 &nbsp;(11)</option>
+<option value='https://blog.okfn.org/2007/09/'> September 2007 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2007/08/'> August 2007 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2007/07/'> July 2007 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2007/06/'> June 2007 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2007/05/'> May 2007 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2007/04/'> April 2007 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2007/03/'> March 2007 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2007/02/'> February 2007 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2007/01/'> January 2007 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2006/12/'> December 2006 &nbsp;(7)</option>
+<option value='https://blog.okfn.org/2006/11/'> November 2006 &nbsp;(8)</option>
+<option value='https://blog.okfn.org/2006/10/'> October 2006 &nbsp;(4)</option>
+<option value='https://blog.okfn.org/2006/09/'> September 2006 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2006/08/'> August 2006 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2006/07/'> July 2006 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2006/06/'> June 2006 &nbsp;(6)</option>
+<option value='https://blog.okfn.org/2006/05/'> May 2006 &nbsp;(5)</option>
+<option value='https://blog.okfn.org/2006/04/'> April 2006 &nbsp;(3)</option>
+<option value='https://blog.okfn.org/2006/03/'> March 2006 &nbsp;(10)</option>
+<option value='https://blog.okfn.org/2006/01/'> January 2006 &nbsp;(1)</option>
+<option value='https://blog.okfn.org/2005/11/'> November 2005 &nbsp;(1)</option>
+<option value='https://blog.okfn.org/2005/10/'> October 2005 &nbsp;(2)</option>
+<option value='https://blog.okfn.org/2005/08/'> August 2005 &nbsp;(1)</option>
+<option value='https://blog.okfn.org/2005/04/'> April 2005 &nbsp;(1)</option>
+<option value='https://blog.okfn.org/2004/10/'> October 2004 &nbsp;(2)</option>
+<option value='https://blog.okfn.org/2004/06/'> June 2004 &nbsp;(1)</option>
+<option value='https://blog.okfn.org/2004/05/'> May 2004 &nbsp;(1)</option>
+</select>
+<script type="text/javascript">
+/* <![CDATA[ */
+(function() {
+	var dropdown = document.getElementById( "archives-dropdown-3" );
+	function onSelectChange() {
+		if ( dropdown.options[ dropdown.selectedIndex ].value !== '' ) {
+			document.location.href = this.options[ this.selectedIndex ].value;
+		}
+	}
+	dropdown.onchange = onSelectChange;
+})();
+/* ]]> */
+</script>
+</li><li id="rss-3" class="widget widget_rss"><h3 class="widgettitle"><a class="rsswidget" href="http://planet.okfn.org/feed/"><img class="rss-widget-icon" style="border:0" width="14" height="14" src="https://blog.okfn.org/wp-includes/images/rss.png" alt="RSS" /></a> <a class="rsswidget" href="https://planet.okfn.org/">OKF Network Planet</a></h3><ul><li><a class='rsswidget' href='https://publicdomainreview.org/collection/observations-on-street-nuisances-charles-babbage'>Charles Babbage’s Observations on Street Nuisances (1864)</a></li><li><a class='rsswidget' href='https://blog.okfn.org/2020/09/30/an-update-from-the-2020-frictionless-tool-fund-grantees/'>An update from the 2020 Frictionless Tool Fund grantees</a></li><li><a class='rsswidget' href='https://opendata.ch/2020/09/opendata-ch-2020-forum-from-data-visions-to-action-points/?utm_source=rss&#038;utm_medium=rss&#038;utm_campaign=opendata-ch-2020-forum-from-data-visions-to-action-points'>Opendata.ch/2020 Forum: From Data Visions to Action Points</a></li><li><a class='rsswidget' href='https://publicdomainreview.org/collection/kaspar-hauser-art'>Kaspar Hauser’s Art (1828–1833)</a></li><li><a class='rsswidget' href='https://blog.okfn.org/2020/09/22/open-data-day-2021-will-take-place-on-saturday-6th-march/'>Open Data Day 2021 will take place on Saturday 6th March</a></li><li><a class='rsswidget' href='https://publicdomainreview.org/collection/korean-fairy-tales'>William Elliot Griffis’ Korean Fairy Tales (1922)</a></li><li><a class='rsswidget' href='https://dk.okfn.org/2020/09/21/gaesteindlaeg-hvorfor-frie-kort/'>Gæsteindlæg: Hvorfor frie kort?</a></li></ul></li> </ul>
+</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-primary">
+<a class="footer-logo" href="https://okfn.org/">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 261.49"><title>Open Knowledge Foundation</title><path class="a" d="M162.31,99.18a44.43,44.43,0,0,1,12.47,24.52l19.1-19.1,47.81-47.81-37-37L156.89,67.62V0h-52.3V94.63A44.63,44.63,0,0,1,162.31,99.18Z" /><path class="a" d="M174.78,137.8a44.53,44.53,0,0,1-70.18,29.06v94.63h52.29V193.88l47.82,47.81,37-37-47.82-47.82Z" /><path class="b" d="M99.18,162.31a44.64,44.64,0,0,1,0-63.13,45.28,45.28,0,0,1,5.41-4.55v-27L56.79,19.8l-37,37L67.62,104.6H0v52.29H67.62L19.8,204.71l37,37,47.81-47.81v-27A44.59,44.59,0,0,1,99.18,162.31Z" /><path class="c" d="M174.78,137.8a44.62,44.62,0,1,1-75.6-38.62,45.28,45.28,0,0,1,5.41-4.55,44.53,44.53,0,0,1,70.19,29.07l19.1-19.1,47.81-47.81-37-37L156.89,67.62V0h-52.3V67.62L56.79,19.8l-37,37L67.62,104.6H0v52.29H67.62L19.8,204.71l37,37,47.81-47.81v67.61h52.29V193.88l47.82,47.81,37-37-47.82-47.82ZM164,74.67l40.76-40.76,22.87,22.88L186.82,97.54l-7.75,7.76a54.3,54.3,0,0,0-9.71-13.17,55.15,55.15,0,0,0-13.15-9.72Zm-17-64.7v68.6a55,55,0,0,0-32.35,0V10Zm-113,46.82L56.79,33.91,94.62,71.75V89.81c-.88.77-1.71,1.54-2.49,2.32a54.92,54.92,0,0,0-9.73,13.15l-7.73-7.74ZM10,146.92V114.57H78.56a55,55,0,0,0,0,32.35H10Zm84.65,42.82L56.79,227.58,33.91,204.71,74.67,164l7.73-7.74a54.9,54.9,0,0,0,9.72,13.14c.79.79,1.62,1.56,2.5,2.33Zm52.3,4.14v57.64H114.57V182.88a55,55,0,0,0,32.35,0Zm57.79,33.7L164,186.82l-7.74-7.74a54.92,54.92,0,0,0,22.86-22.89l7.75,7.75,40.76,40.77Z" /><path d="M343.77,82a34.68,34.68,0,0,1-2.24,12.59,29.68,29.68,0,0,1-6.35,10,28.82,28.82,0,0,1-9.87,6.6,35.78,35.78,0,0,1-25.61,0,29.1,29.1,0,0,1-9.89-6.6,29.77,29.77,0,0,1-6.39-10,36.17,36.17,0,0,1,0-25.17,29.68,29.68,0,0,1,6.39-10,29.1,29.1,0,0,1,9.89-6.6,33.37,33.37,0,0,1,12.79-2.37,34.48,34.48,0,0,1,8.84,1.09,30.57,30.57,0,0,1,7.61,3.08,28.09,28.09,0,0,1,6.22,4.82,29.52,29.52,0,0,1,4.68,6.35,31.22,31.22,0,0,1,2.93,7.61A36.18,36.18,0,0,1,343.77,82ZM332,82a28.37,28.37,0,0,0-1.37-9.12,19.57,19.57,0,0,0-3.89-6.86,16.74,16.74,0,0,0-6.13-4.32,22.86,22.86,0,0,0-16.29,0,16.82,16.82,0,0,0-6.15,4.32,19.3,19.3,0,0,0-3.91,6.86A28.1,28.1,0,0,0,292.91,82a28.12,28.12,0,0,0,1.37,9.13A19.12,19.12,0,0,0,298.19,98a16.86,16.86,0,0,0,6.15,4.29,22.86,22.86,0,0,0,16.29,0A16.79,16.79,0,0,0,326.76,98a19.39,19.39,0,0,0,3.89-6.84A28.39,28.39,0,0,0,332,82Z" /><path d="M361.51,75.07a22.94,22.94,0,0,1,6.11-4.92,16.47,16.47,0,0,1,8-1.88,14.35,14.35,0,0,1,6.56,1.5,14.61,14.61,0,0,1,5.13,4.34,20.89,20.89,0,0,1,3.33,7,35.47,35.47,0,0,1,1.18,9.56,30.14,30.14,0,0,1-1.33,9.1,22.11,22.11,0,0,1-3.78,7.27,17.6,17.6,0,0,1-5.94,4.81,17.39,17.39,0,0,1-7.8,1.73,15.67,15.67,0,0,1-6.29-1.14,15.21,15.21,0,0,1-4.65-3.14v18H351.51V69.08H358A2.58,2.58,0,0,1,360.65,71Zm.56,26.5a10.4,10.4,0,0,0,3.91,3.08,11.77,11.77,0,0,0,4.59.89,10.2,10.2,0,0,0,4.32-.89,8.57,8.57,0,0,0,3.27-2.74,13.43,13.43,0,0,0,2.07-4.64,26.19,26.19,0,0,0,.73-6.6,29.48,29.48,0,0,0-.62-6.52,12.72,12.72,0,0,0-1.78-4.34,7.07,7.07,0,0,0-2.8-2.44,8.74,8.74,0,0,0-3.74-.76,10.65,10.65,0,0,0-5.6,1.39,16.7,16.7,0,0,0-4.35,3.91Z" /><path d="M408.18,92.33a21,21,0,0,0,1.2,5.84,11.91,11.91,0,0,0,2.48,4.06,9.62,9.62,0,0,0,3.65,2.39,13.21,13.21,0,0,0,4.68.79,14.52,14.52,0,0,0,4.43-.6,19.58,19.58,0,0,0,3.25-1.32q1.38-.72,2.43-1.32a4.1,4.1,0,0,1,2-.6,2.17,2.17,0,0,1,2,1l3,3.85a17.54,17.54,0,0,1-3.93,3.44,22.52,22.52,0,0,1-4.55,2.22,24.67,24.67,0,0,1-4.83,1.18,35.93,35.93,0,0,1-4.77.34,23.42,23.42,0,0,1-8.5-1.52,19.07,19.07,0,0,1-6.84-4.49,21,21,0,0,1-4.57-7.35,28.45,28.45,0,0,1-1.67-10.15,24.22,24.22,0,0,1,1.45-8.44,20.25,20.25,0,0,1,4.17-6.88,19.52,19.52,0,0,1,6.63-4.64,21.75,21.75,0,0,1,8.82-1.71,21.49,21.49,0,0,1,7.65,1.32,16.81,16.81,0,0,1,6,3.87,18,18,0,0,1,3.95,6.24,23.16,23.16,0,0,1,1.43,8.44,6.87,6.87,0,0,1-.51,3.23,2.11,2.11,0,0,1-2,.83ZM428.32,86a12.85,12.85,0,0,0-.58-3.87A9.38,9.38,0,0,0,426,78.91a8,8,0,0,0-2.93-2.15A10,10,0,0,0,419,76a9.76,9.76,0,0,0-7.2,2.61A12.77,12.77,0,0,0,408.4,86Z" /><path d="M455.58,74.47a31,31,0,0,1,2.8-2.46,18.7,18.7,0,0,1,3.12-1.92,17.25,17.25,0,0,1,7.63-1.69,15.73,15.73,0,0,1,6.37,1.22A12.57,12.57,0,0,1,480.14,73,15,15,0,0,1,483,78.29a22.45,22.45,0,0,1,1,6.74v27.91H473.37V85a9.46,9.46,0,0,0-1.84-6.22q-1.84-2.2-5.6-2.2a11,11,0,0,0-5.13,1.24,18.14,18.14,0,0,0-4.53,3.37v31.72H445.71V69.08h6.46A2.6,2.6,0,0,1,454.86,71Z" /><path d="M527.86,77h2.69a6.93,6.93,0,0,0,2.69-.45,4.38,4.38,0,0,0,1.84-1.43l17.06-21.58a6.14,6.14,0,0,1,2.24-1.9,7.1,7.1,0,0,1,3-.54h9.92L546.45,76.82a11.4,11.4,0,0,1-3.8,3.33,8.71,8.71,0,0,1,2.54,1.44A10.94,10.94,0,0,1,547.35,84l21.46,28.94H558.68a6.38,6.38,0,0,1-3.06-.58,4.88,4.88,0,0,1-1.69-1.69L536.45,87.85a4.65,4.65,0,0,0-1.88-1.63,8,8,0,0,0-3.08-.47h-3.63v27.19h-11.5V51.13h11.5Z" /><path d="M583.17,74.47A28.48,28.48,0,0,1,586,72a17.92,17.92,0,0,1,3.12-1.92,17.24,17.24,0,0,1,3.52-1.24,17.67,17.67,0,0,1,4.11-.45,15.72,15.72,0,0,1,6.36,1.22A12.48,12.48,0,0,1,607.72,73a15,15,0,0,1,2.82,5.25,22.45,22.45,0,0,1,1,6.74v27.91H601V85a9.46,9.46,0,0,0-1.84-6.22c-1.23-1.47-3.09-2.2-5.6-2.2a11,11,0,0,0-5.13,1.24,18.51,18.51,0,0,0-4.53,3.37v31.72H573.29V69.08h6.46A2.59,2.59,0,0,1,582.44,71Z" /><path d="M640.91,68.4A24,24,0,0,1,649.78,70a19.57,19.57,0,0,1,6.84,4.49A19.86,19.86,0,0,1,661,81.56a29.37,29.37,0,0,1,0,18.77,20.34,20.34,0,0,1-4.38,7.14,19.39,19.39,0,0,1-6.84,4.53,24,24,0,0,1-8.87,1.58A24.27,24.27,0,0,1,632,112a19.21,19.21,0,0,1-6.86-4.53,20.24,20.24,0,0,1-4.4-7.14,28.84,28.84,0,0,1,0-18.77,19.76,19.76,0,0,1,4.4-7.09A19.38,19.38,0,0,1,632,70,24.27,24.27,0,0,1,640.91,68.4Zm0,37.06q5.48,0,8.1-3.68T651.64,91q0-7.1-2.63-10.81t-8.1-3.72c-3.7,0-6.45,1.24-8.23,3.74S630,86.31,630,91s.89,8.29,2.67,10.75S637.21,105.46,640.91,105.46Z" /><path d="M732.51,69.08l-13.94,43.86h-8.46c-1,0-1.64-.63-2-1.88l-7.86-25.35c-.26-.86-.49-1.7-.71-2.54s-.39-1.69-.53-2.55c-.17.86-.37,1.72-.58,2.59s-.45,1.73-.7,2.59l-8,25.26a2.22,2.22,0,0,1-2.26,1.88h-8.12l-13.9-43.86h8.42a3.41,3.41,0,0,1,2,.56,2.59,2.59,0,0,1,1.07,1.41l6.28,23.42c.32,1.28.59,2.54.84,3.76s.44,2.45.62,3.68c.31-1.23.64-2.45,1-3.68s.73-2.48,1.13-3.76L694,71a2.66,2.66,0,0,1,1-1.41,3,3,0,0,1,1.82-.55h4.66a3.23,3.23,0,0,1,1.9.55A2.6,2.6,0,0,1,704.47,71l7,23.51q.56,1.92,1.05,3.78c.32,1.24.64,2.48,1,3.7a71.57,71.57,0,0,1,1.58-7.48l6.45-23.42a2.91,2.91,0,0,1,1.07-1.41,3.09,3.09,0,0,1,1.84-.56Z" /><path d="M749.18,49.42v63.52H738.62V49.42Z" /><path d="M767.85,92.33a20.62,20.62,0,0,0,1.2,5.84,11.91,11.91,0,0,0,2.48,4.06,9.54,9.54,0,0,0,3.65,2.39,13.21,13.21,0,0,0,4.68.79,14.52,14.52,0,0,0,4.43-.6,19.11,19.11,0,0,0,3.24-1.32c.93-.48,1.74-.92,2.44-1.32a4.1,4.1,0,0,1,2-.6,2.19,2.19,0,0,1,2,1l3,3.85a18,18,0,0,1-3.93,3.44,22.52,22.52,0,0,1-4.55,2.22,24.67,24.67,0,0,1-4.83,1.18,35.93,35.93,0,0,1-4.77.34,23.42,23.42,0,0,1-8.5-1.52,19,19,0,0,1-6.84-4.49,21.16,21.16,0,0,1-4.58-7.35,28.46,28.46,0,0,1-1.66-10.15,24.22,24.22,0,0,1,1.45-8.44A20.25,20.25,0,0,1,763,74.75a19.57,19.57,0,0,1,6.62-4.64,21.84,21.84,0,0,1,8.83-1.71,21.56,21.56,0,0,1,7.65,1.32,16.9,16.9,0,0,1,6,3.87A18,18,0,0,1,796,79.83a23.37,23.37,0,0,1,1.43,8.44A6.87,6.87,0,0,1,797,91.5a2.12,2.12,0,0,1-2,.83ZM788,86a12.85,12.85,0,0,0-.57-3.87,9.56,9.56,0,0,0-1.73-3.19,8,8,0,0,0-2.93-2.15,10,10,0,0,0-4.13-.8,9.76,9.76,0,0,0-7.2,2.61,12.77,12.77,0,0,0-3.35,7.4Z" /><path d="M843.46,49.42v63.52H837a2.49,2.49,0,0,1-2.65-1.93l-.9-4.23a22.24,22.24,0,0,1-6.09,4.92,16.49,16.49,0,0,1-8,1.88,14.51,14.51,0,0,1-6.59-1.5,14.69,14.69,0,0,1-5.15-4.34,20.59,20.59,0,0,1-3.33-7,35.6,35.6,0,0,1-1.18-9.57,30,30,0,0,1,1.33-9.06,22.06,22.06,0,0,1,3.8-7.27A18,18,0,0,1,814.18,70,17.21,17.21,0,0,1,822,68.27a15.67,15.67,0,0,1,6.29,1.15,16.1,16.1,0,0,1,4.66,3.13V49.42ZM832.91,80.28A10.5,10.5,0,0,0,829,77.2a11.65,11.65,0,0,0-4.55-.89,10.19,10.19,0,0,0-4.31.89,8.76,8.76,0,0,0-3.3,2.72,13,13,0,0,0-2.09,4.61,26.75,26.75,0,0,0-.73,6.61,29.54,29.54,0,0,0,.62,6.52,13,13,0,0,0,1.78,4.36,6.8,6.8,0,0,0,2.82,2.43,9,9,0,0,0,3.72.75,10.74,10.74,0,0,0,5.6-1.37,16.8,16.8,0,0,0,4.36-3.89Z" /><path d="M892.36,70.58v3.93c0,1.26-.76,2-2.27,2.31l-3.93.73a13.29,13.29,0,0,1,.9,5,12.9,12.9,0,0,1-4.92,10.35,17,17,0,0,1-5.45,2.84,22.08,22.08,0,0,1-6.77,1,24.82,24.82,0,0,1-2.48-.12c-.8-.09-1.58-.2-2.35-.35C863.72,97.05,863,98,863,99a2,2,0,0,0,1.21,2,10.14,10.14,0,0,0,3.23.87,45.07,45.07,0,0,0,4.58.32c1.71,0,3.46.14,5.25.28a42.69,42.69,0,0,1,5.26.75,15.51,15.51,0,0,1,4.57,1.69,9,9,0,0,1,3.23,3.14,9.66,9.66,0,0,1,1.22,5.11,12,12,0,0,1-1.43,5.64,15.21,15.21,0,0,1-4.15,4.87,21.5,21.5,0,0,1-6.67,3.44,28.59,28.59,0,0,1-9,1.31,34,34,0,0,1-8.64-1,20.43,20.43,0,0,1-6.11-2.56,11,11,0,0,1-3.63-3.7,8.64,8.64,0,0,1-1.2-4.36,7.43,7.43,0,0,1,1.86-5.15,12.91,12.91,0,0,1,5.11-3.31,7.39,7.39,0,0,1-2.78-2.39,6.8,6.8,0,0,1-1-3.94,6,6,0,0,1,.37-2,8.65,8.65,0,0,1,1.06-2.07A10.69,10.69,0,0,1,857.14,96a12.07,12.07,0,0,1,2.52-1.65,13.87,13.87,0,0,1-5.24-4.79,12.84,12.84,0,0,1-1.9-7,12.92,12.92,0,0,1,4.94-10.36A16.44,16.44,0,0,1,863,69.3a23.3,23.3,0,0,1,6.95-1,23.59,23.59,0,0,1,5.3.58,18.37,18.37,0,0,1,4.53,1.69ZM881.84,114.9a2.89,2.89,0,0,0-.77-2.09,5.06,5.06,0,0,0-2.09-1.26,15.28,15.28,0,0,0-3.1-.66c-1.18-.15-2.44-.25-3.76-.33l-4.1-.19c-1.41-.06-2.79-.17-4.13-.34a10,10,0,0,0-2.84,2.31,4.68,4.68,0,0,0-1.09,3.08,4.21,4.21,0,0,0,.58,2.15,4.82,4.82,0,0,0,1.83,1.74,11,11,0,0,0,3.27,1.13,25.43,25.43,0,0,0,4.92.4,25.86,25.86,0,0,0,5.09-.44,12.42,12.42,0,0,0,3.52-1.24,5.34,5.34,0,0,0,2-1.89A4.53,4.53,0,0,0,881.84,114.9Zm-11.92-25a10.07,10.07,0,0,0,3.42-.53,6.69,6.69,0,0,0,2.41-1.48,6.08,6.08,0,0,0,1.46-2.26,8.5,8.5,0,0,0,.49-2.91,6.87,6.87,0,0,0-2-5.15c-1.29-1.27-3.24-1.9-5.83-1.9s-4.54.63-5.84,1.9a6.91,6.91,0,0,0-1.94,5.15,8.07,8.07,0,0,0,.49,2.86,6.26,6.26,0,0,0,1.45,2.29,6.63,6.63,0,0,0,2.44,1.5A10.11,10.11,0,0,0,869.92,89.94Z" /><path d="M906.38,92.33a20.62,20.62,0,0,0,1.2,5.84,11.76,11.76,0,0,0,2.48,4.06,9.54,9.54,0,0,0,3.65,2.39,13.21,13.21,0,0,0,4.68.79,14.45,14.45,0,0,0,4.42-.6,19.23,19.23,0,0,0,3.25-1.32c.93-.48,1.74-.92,2.44-1.32a4.07,4.07,0,0,1,2-.6,2.19,2.19,0,0,1,2,1l3,3.85a18,18,0,0,1-3.93,3.44,22.78,22.78,0,0,1-4.55,2.22,25,25,0,0,1-4.84,1.18,35.66,35.66,0,0,1-4.76.34,23.51,23.51,0,0,1-8.51-1.52,18.94,18.94,0,0,1-6.83-4.49,21,21,0,0,1-4.58-7.35,28.46,28.46,0,0,1-1.66-10.15,24.22,24.22,0,0,1,1.45-8.44,20.09,20.09,0,0,1,4.17-6.88,19.47,19.47,0,0,1,6.62-4.64,21.84,21.84,0,0,1,8.83-1.71,21.56,21.56,0,0,1,7.65,1.32,16.85,16.85,0,0,1,6,3.87,18.11,18.11,0,0,1,4,6.24A23.37,23.37,0,0,1,936,88.27a6.87,6.87,0,0,1-.51,3.23,2.13,2.13,0,0,1-2,.83ZM926.51,86a12.54,12.54,0,0,0-.58-3.87,9.21,9.21,0,0,0-1.73-3.19,8,8,0,0,0-2.92-2.15,10,10,0,0,0-4.13-.8,9.76,9.76,0,0,0-7.2,2.61,12.84,12.84,0,0,0-3.36,7.4Z" /><path d="M293,152.69v18.5h22.16v6.65H293v23.43h-8.23V146H319v6.66Z" /><path d="M340,161.57a20.59,20.59,0,0,1,7.79,1.41,16.23,16.23,0,0,1,5.92,4,18,18,0,0,1,3.75,6.35,27.2,27.2,0,0,1,0,16.68,17.73,17.73,0,0,1-3.75,6.34,16.21,16.21,0,0,1-5.92,4,22.33,22.33,0,0,1-15.62,0,16.37,16.37,0,0,1-5.94-4,17.81,17.81,0,0,1-3.79-6.34,26.81,26.81,0,0,1,0-16.68,18.12,18.12,0,0,1,3.79-6.35,16.39,16.39,0,0,1,5.94-4A20.69,20.69,0,0,1,340,161.57ZM340,196q5.53,0,8.27-3.73t2.73-10.5q0-6.78-2.73-10.52T340,167.46c-3.75,0-6.53,1.25-8.37,3.75s-2.75,6-2.75,10.52.92,8,2.75,10.5S336.25,196,340,196Z" /><path d="M399.62,162.19v39.08h-4.5a1.92,1.92,0,0,1-2-1.5l-.54-3.92a29,29,0,0,1-2.65,2.46,16.54,16.54,0,0,1-3,1.9,16,16,0,0,1-3.35,1.23,15.43,15.43,0,0,1-3.81.45,13.89,13.89,0,0,1-5.67-1.08,11.32,11.32,0,0,1-4.1-3,13.05,13.05,0,0,1-2.5-4.68,20.13,20.13,0,0,1-.85-6V162.19h7.54v24.88a9.9,9.9,0,0,0,1.93,6.52c1.28,1.56,3.24,2.33,5.88,2.33a11.07,11.07,0,0,0,5.39-1.36,18.43,18.43,0,0,0,4.69-3.75V162.19Z" /><path d="M417.16,167.61a25.5,25.5,0,0,1,2.66-2.46,16.44,16.44,0,0,1,2.94-1.91,16.27,16.27,0,0,1,3.35-1.23,16.07,16.07,0,0,1,3.82-.44,13.94,13.94,0,0,1,5.68,1.08,11.17,11.17,0,0,1,4.09,3,12.85,12.85,0,0,1,2.5,4.67,20.18,20.18,0,0,1,.85,6v24.89h-7.54V176.38a10,10,0,0,0-1.92-6.52q-1.93-2.33-5.89-2.33a11.17,11.17,0,0,0-5.4,1.37,18.17,18.17,0,0,0-4.68,3.71v28.66h-7.5V162.19h4.5a1.84,1.84,0,0,1,2,1.5Z" /><path d="M485.9,144.49v56.78h-4.54a1.83,1.83,0,0,1-2-1.5l-.65-4.5a20.87,20.87,0,0,1-5.67,4.75,14.71,14.71,0,0,1-7.33,1.79,13.81,13.81,0,0,1-6.06-1.31,12.72,12.72,0,0,1-4.64-3.83,18.23,18.23,0,0,1-3-6.25,32.21,32.21,0,0,1-1-8.58,27.14,27.14,0,0,1,1.16-8.07,19.36,19.36,0,0,1,3.34-6.47,15.3,15.3,0,0,1,12.35-5.84,13.16,13.16,0,0,1,10.46,4.42V144.49Zm-7.54,27.16a10.61,10.61,0,0,0-4-3.39,11.54,11.54,0,0,0-4.79-1,9.47,9.47,0,0,0-8,3.71q-2.82,3.72-2.83,10.83a27.2,27.2,0,0,0,.64,6.37,12.06,12.06,0,0,0,1.85,4.31,7.35,7.35,0,0,0,3,2.46,9.65,9.65,0,0,0,4,.79,10.63,10.63,0,0,0,5.65-1.46,17.1,17.1,0,0,0,4.46-4.12Z" /><path d="M495.4,167.65a21.4,21.4,0,0,1,15.51-6.19,15,15,0,0,1,5.92,1.09,12.15,12.15,0,0,1,4.35,3.06,13,13,0,0,1,2.67,4.69,19.28,19.28,0,0,1,.9,6v24.93h-3.34a3.09,3.09,0,0,1-1.69-.37,2.45,2.45,0,0,1-.93-1.36l-.81-3.43a31.4,31.4,0,0,1-3,2.45,18.93,18.93,0,0,1-3.06,1.81,15.61,15.61,0,0,1-3.4,1.13,19,19,0,0,1-4,.39,14.48,14.48,0,0,1-4.33-.64,9.75,9.75,0,0,1-3.52-1.94,9.05,9.05,0,0,1-2.36-3.27,11.21,11.21,0,0,1-.87-4.58,8.68,8.68,0,0,1,1.25-4.44,11.17,11.17,0,0,1,4.08-3.83,26.23,26.23,0,0,1,7.38-2.77,55,55,0,0,1,11.22-1.23v-2.85q0-4.43-1.89-6.61a6.87,6.87,0,0,0-5.54-2.2,12,12,0,0,0-4.13.62,15.92,15.92,0,0,0-2.89,1.36c-.8.5-1.51,1-2.11,1.37a3.29,3.29,0,0,1-1.87.62,2.12,2.12,0,0,1-1.33-.43,3.43,3.43,0,0,1-.9-1Zm22,16.27a57.2,57.2,0,0,0-7.77.71,21.68,21.68,0,0,0-5.2,1.48,7,7,0,0,0-2.88,2.18,4.7,4.7,0,0,0-.88,2.79,6,6,0,0,0,.48,2.51,4.69,4.69,0,0,0,1.3,1.74,5.43,5.43,0,0,0,2,1,9.26,9.26,0,0,0,2.42.31,13.62,13.62,0,0,0,3.17-.35,12.74,12.74,0,0,0,2.72-1,13.45,13.45,0,0,0,2.42-1.56,22.16,22.16,0,0,0,2.27-2.12Z" /><path d="M571.38,201.27h-7.54v-33H544.22v22.89a4.69,4.69,0,0,0,1.14,3.45,3.93,3.93,0,0,0,2.9,1.13,5.31,5.31,0,0,0,1.79-.27,7.83,7.83,0,0,0,1.29-.59c.36-.22.66-.42.92-.6A1.26,1.26,0,0,1,553,194a1,1,0,0,1,.6.17,2.13,2.13,0,0,1,.44.56l2.23,3.62a13,13,0,0,1-4.38,2.61,15.2,15.2,0,0,1-5.27.93q-4.74,0-7.29-2.66c-1.71-1.77-2.56-4.29-2.56-7.58V168.26h-4.54a1.47,1.47,0,0,1-1.54-1.61v-3l6.39-.88,1.65-11.66a1.75,1.75,0,0,1,.6-1,1.73,1.73,0,0,1,1.13-.37h3.81V162.8h27.16Zm1.69-51.39a4.82,4.82,0,0,1-.42,2,5.44,5.44,0,0,1-1.13,1.65,5.21,5.21,0,0,1-1.68,1.12,5.1,5.1,0,0,1-2,.4,4.84,4.84,0,0,1-2-.4,5.27,5.27,0,0,1-2.75-2.77,5,5,0,0,1-.41-2,5.2,5.2,0,0,1,.41-2,5.35,5.35,0,0,1,1.11-1.68,5.4,5.4,0,0,1,1.64-1.11,4.85,4.85,0,0,1,2-.41,5.11,5.11,0,0,1,2,.41,5.35,5.35,0,0,1,1.68,1.11,5.58,5.58,0,0,1,1.13,1.68A5,5,0,0,1,573.07,149.88Z" /><path d="M598.92,161.57a20.59,20.59,0,0,1,7.79,1.41,16.27,16.27,0,0,1,5.93,4,18.34,18.34,0,0,1,3.75,6.35,27.2,27.2,0,0,1,0,16.68,18,18,0,0,1-3.75,6.34,16.25,16.25,0,0,1-5.93,4,22.33,22.33,0,0,1-15.62,0,16.37,16.37,0,0,1-5.94-4,18,18,0,0,1-3.79-6.34,26.81,26.81,0,0,1,0-16.68,18.27,18.27,0,0,1,3.79-6.35,16.39,16.39,0,0,1,5.94-4A20.69,20.69,0,0,1,598.92,161.57Zm0,34.39q5.55,0,8.27-3.73t2.73-10.5q0-6.78-2.73-10.52t-8.27-3.75q-5.61,0-8.36,3.75t-2.76,10.52q0,6.77,2.76,10.5T598.92,196Z" /><path d="M633.08,167.61a26.46,26.46,0,0,1,2.65-2.46,16.89,16.89,0,0,1,2.95-1.91A16.4,16.4,0,0,1,642,162a16.22,16.22,0,0,1,3.83-.44,13.94,13.94,0,0,1,5.68,1.08,11.26,11.26,0,0,1,4.09,3,13,13,0,0,1,2.5,4.67,20.18,20.18,0,0,1,.85,6v24.89h-7.54V176.38a10,10,0,0,0-1.92-6.52q-1.93-2.33-5.89-2.33a11.21,11.21,0,0,0-5.41,1.37,18.29,18.29,0,0,0-4.67,3.71v28.66H626V162.19h4.5a1.83,1.83,0,0,1,2,1.5Z" /></svg>
+</a>
+<ul class="footer-links"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17197"><a href="https://okfn.org">Open Knowledge homepage</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-has-children menu-item-12596"><a href="https://blog.okfn.org/">Blog</a></li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-8980"><a href="https://blog.okfn.org/latest/">All posts</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11454"><a href="https://okfn.org/donate">Donate</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12588"><a href="https://okfn.org/about/">About us</a></li>
+</ul> </div>
+<div class="footer-secondary">
+<p>
+<a href='https://github.com/okfn/wordpress-theme/' title='Site source code'>
+Source code </a> available under the MIT license.
+</p>
+<p>
+<a class="license" rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54.95 54.95"><title>cc</title><path d="M7117.46,7140.15a26.81,26.81,0,0,1,19.63,8A26.42,26.42,0,0,1,7143,7157a29,29,0,0,1,0,21.15,25.21,25.21,0,0,1-5.86,8.71A28.23,28.23,0,0,1,7128,7193a27.35,27.35,0,0,1-10.55,2.11A26.71,26.71,0,0,1,7107,7193a28.28,28.28,0,0,1-14.94-14.94,27.44,27.44,0,0,1,0-20.93,27.57,27.57,0,0,1,6.06-9A26,26,0,0,1,7117.46,7140.15Zm0.1,5a21.29,21.29,0,0,0-15.85,6.57,23.63,23.63,0,0,0-5,7.38,21.79,21.79,0,0,0,0,17.07,23.26,23.26,0,0,0,12.29,12.22,22.29,22.29,0,0,0,17.1,0,23.7,23.7,0,0,0,7.48-5,21.11,21.11,0,0,0,6.43-15.75,22.57,22.57,0,0,0-1.67-8.64,22,22,0,0,0-4.86-7.26A21.74,21.74,0,0,0,7117.55,7145.1Zm-0.34,18-3.68,1.91a3.77,3.77,0,0,0-1.45-1.72,3.26,3.26,0,0,0-1.59-.49q-3.68,0-3.68,4.86a6,6,0,0,0,.93,3.53,3.14,3.14,0,0,0,2.75,1.33,3.44,3.44,0,0,0,3.39-2.36l3.39,1.72a8.48,8.48,0,0,1-13.15,2.06,9.76,9.76,0,0,1,0-12.51,7.77,7.77,0,0,1,5.76-2.31Q7115,7159.09,7117.21,7163.06Zm15.85,0-3.63,1.91a3.77,3.77,0,0,0-1.45-1.72,3.33,3.33,0,0,0-1.64-.49q-3.68,0-3.68,4.86a6,6,0,0,0,.93,3.53,3.14,3.14,0,0,0,2.75,1.33,3.44,3.44,0,0,0,3.39-2.36l3.43,1.72a8.44,8.44,0,0,1-3,3.16,8.63,8.63,0,0,1-10.13-1.1,9.8,9.8,0,0,1,0-12.51,7.77,7.77,0,0,1,5.77-2.31Q7130.9,7159.09,7133.06,7163.06Z" transform="translate(-7090.03 -7140.15)"></path></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54.95 54.95"><title>by</title><path d="M7117.46,7140.15a27.23,27.23,0,0,1,27.52,27.48,25.9,25.9,0,0,1-7.85,19.28,27.15,27.15,0,0,1-19.67,8.19,27.64,27.64,0,0,1-27.43-27.48,26.93,26.93,0,0,1,8.1-19.53A26.31,26.31,0,0,1,7117.46,7140.15Zm0.1,5a21.39,21.39,0,0,0-15.85,6.57,22.11,22.11,0,0,0-6.72,15.95,22.79,22.79,0,0,0,22.57,22.47,22.06,22.06,0,0,0,16-6.72,20.93,20.93,0,0,0,6.48-15.75A22.45,22.45,0,0,0,7117.55,7145.1Zm7.36,15.7V7172h-3.14v13.35h-8.54V7172h-3.14V7160.8a1.76,1.76,0,0,1,1.77-1.77h11.28a1.73,1.73,0,0,1,1.23.52A1.67,1.67,0,0,1,7124.91,7160.8Zm-11.24-7.07q0-3.88,3.83-3.88t3.83,3.88q0,3.83-3.83,3.83T7113.68,7153.74Z" transform="translate(-7090.03 -7140.15)"></path></svg>
+</a>
+Content on this site, made by <a xmlns:cc="http://creativecommons.org/ns#" href="https://okfn.org/" property="cc:attributionName" rel="cc:attributionURL">Open Knowledge Foundation</a>, is licensed under a <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+Creative Commons Attribution 4.0 International License </a>.
+</p>
+<p>
+Refer to our <a href="https://okfn.org/attribution/">
+attributions page</a> for attributions of other work on the site.
+</p>
+</div>
+</div>
+</footer>
+</div>
+<nav id="mmenu" class="menu-top-menu-container"><ul id="menu-top-menu-2" class="menu"><li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-17197"><a href="https://okfn.org">Open Knowledge homepage</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-home menu-item-has-children menu-item-12596"><a href="https://blog.okfn.org/">Blog</a>
+<ul class="sub-menu">
+<li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-12666"><a href="https://blog.okfn.org/submit/">Submit a guest post</a></li>
+</ul>
+</li>
+<li class="menu-item menu-item-type-post_type menu-item-object-page current_page_parent menu-item-8980"><a href="https://blog.okfn.org/latest/">All posts</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-11454"><a href="https://okfn.org/donate">Donate</a></li>
+<li class="menu-item menu-item-type-custom menu-item-object-custom menu-item-12588"><a href="https://okfn.org/about/">About us</a></li>
+<li class="nav-item">
+<a class="facebook nav-link" href="https://www.facebook.com/OKFNetwork">Facebook</a>
+</li>
+<li class="nav-item">
+<a class="twitter nav-link" href="https://twitter.com/okfn">Twitter</a>
+</li>
+</ul></nav> <div style="display:none">
+<div class="grofile-hash-map-0cb30ed6f4ca2207c3080e73da3027c8">
+</div>
+<div class="grofile-hash-map-ac086224f032de72d628aac1bbdb3643">
+</div>
+<div class="grofile-hash-map-9a05859ce895e24f593846e0096993d6">
+</div>
+</div>
+<script type="text/javascript">
+		window.WPCOM_sharing_counts = {"https:\/\/blog.okfn.org\/2014\/05\/22\/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data\/":17246};
+	</script>
+<div id="sharing_email" style="display: none;">
+<form action="/2014/05/22/the-right-to-be-forgotten-a-threat-to-transparency-and-open-data/" method="post">
+<label for="target_email">Send to Email Address</label>
+<input type="email" name="target_email" id="target_email" value="" />
+<label for="source_name">Your Name</label>
+<input type="text" name="source_name" id="source_name" value="" />
+<label for="source_email">Your Email Address</label>
+<input type="email" name="source_email" id="source_email" value="" />
+<input type="text" id="jetpack-source_f_name" name="source_f_name" class="input" value="" size="25" autocomplete="off" title="This field is for validation and should not be changed" />
+<img style="float: right; display: none" class="loading" src="https://blog.okfn.org/wp-content/plugins/jetpack/modules/sharedaddy/images/loading.gif" alt="loading" width="16" height="16" />
+<input type="submit" value="Send Email" class="sharing_send" />
+<a rel="nofollow" href="#cancel" class="sharing_cancel" role="button">Cancel</a>
+<div class="errors errors-1" style="display: none;">
+Post was not sent - check your email addresses! </div>
+<div class="errors errors-2" style="display: none;">
+Email check failed, please try again </div>
+<div class="errors errors-3" style="display: none;">
+Sorry, your blog cannot share posts by email. </div>
+</form>
+</div>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/okf-panel-master/assets/js/frontend.js'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/jetpack/_inc/build/photon/photon.min.js?ver=20191001'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var countVars = {"disqusShortname":"blogokfn"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/disqus-comment-system/public/js/comment_count.js?ver=3.0.17'></script>
+<script type='text/javascript' src='https://secure.gravatar.com/js/gprofiles.js?ver=202041'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var WPGroHo = {"my_hash":""};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/jetpack/modules/wpgroho.js?ver=5.3.2'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/themes/wordpress-theme/assets/js/main.min.js?ver=1.0.0'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/easy-twitter-feed-widget/js/twitter-widgets.js?ver=1.0'></script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-includes/js/wp-embed.min.js?ver=5.3.2'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var sharing_js_options = {"lang":"en","counts":"1","is_stats_active":"1"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://blog.okfn.org/wp-content/plugins/jetpack/_inc/build/sharedaddy/sharing.min.js?ver=8.5'></script>
+<script type='text/javascript'>
+var windowOpen;
+			jQuery( document.body ).on( 'click', 'a.share-twitter', function() {
+				// If there's another sharing window open, close it.
+				if ( 'undefined' !== typeof windowOpen ) {
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery( this ).attr( 'href' ), 'wpcomtwitter', 'menubar=1,resizable=1,width=600,height=350' );
+				return false;
+			});
+var windowOpen;
+			jQuery( document.body ).on( 'click', 'a.share-facebook', function() {
+				// If there's another sharing window open, close it.
+				if ( 'undefined' !== typeof windowOpen ) {
+					windowOpen.close();
+				}
+				windowOpen = window.open( jQuery( this ).attr( 'href' ), 'wpcomfacebook', 'menubar=1,resizable=1,width=600,height=400' );
+				return false;
+			});
+</script>
+<script type='text/javascript' src='https://stats.wp.com/e-202041.js' async='async' defer='defer'></script>
+<script type='text/javascript'>
+	_stq = window._stq || [];
+	_stq.push([ 'view', {v:'ext',j:'1:8.5',blog:'114721897',post:'17246',tz:'1',srv:'blog.okfn.org'} ]);
+	_stq.push([ 'clickTrackerInit', '114721897', '17246' ]);
+</script>
+<script type="text/javascript">window.NREUM||(NREUM={});NREUM.info={"beacon":"bam.nr-data.net","licenseKey":"c6fb544dc9","applicationID":"19267323","transactionName":"ZwFQYEEDXUUDAUAIXl5Lc1dHC1xYTRFdD1ZcAQ==","queueTime":0,"applicationTime":957,"atts":"S0ZTFgkZTks=","errorBeacon":"bam.nr-data.net","agent":""}</script></body>
+</html>

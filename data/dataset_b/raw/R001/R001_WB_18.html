@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<title>
+Getting Started -  Let&#39;s Encrypt
+</title>
+<meta name="description" content="Let&rsquo;s Encrypt issues certificates through an automated API based on the ACME protocol.
+In order to interact with the Let&rsquo;s Encrypt API and get a certificate, a piece of software called an &ldquo;ACME client&rdquo; is required. No part of the process for getting a certificate happens on this website, which is merely informational.
+The first question to answer for people who want to get started with Let&rsquo;s Encrypt is: will my hosting provider get and manage certificates from Let&rsquo;s Encrypt for me, or do I need to run an ACME client myself?
+" />
+
+<meta property="og:image" content="https://letsencrypt.org/images/LetsEncrypt-SocialShare.png">
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Getting Started" />
+<meta property="og:description" content="Let&rsquo;s Encrypt issues certificates through an automated API based on the ACME protocol.
+In order to interact with the Let&rsquo;s Encrypt API and get a certificate, a piece of software called an &ldquo;ACME client&rdquo; is required. No part of the process for getting a certificate happens on this website, which is merely informational.
+The first question to answer for people who want to get started with Let&rsquo;s Encrypt is: will my hosting provider get and manage certificates from Let&rsquo;s Encrypt for me, or do I need to run an ACME client myself?
+" />
+<meta property="og:url" content="https://letsencrypt.org/getting-started/" />
+<link rel="alternate" type="application/rss+xml" title="Let's Encrypt Blog" href="/feed.xml">
+
+
+  
+  <link rel="stylesheet" href="/css/le-2025-theme-output.min.6a4f197175212c377d38a283894c6a734411117f562a4be9d5c8b051b81ac23e.css" integrity="sha256-ak8ZcXUhLDd9OKKDiUxqc0QREX9WKkvp1ciwUbgawj4=">
+
+
+<link rel="stylesheet" href="/fontawesome-free-6.5.2-web/css/all.min.css" />
+
+
+      <script src="/js/le-2025-theme.baca0a37d412391799a4e5f6d58968c12b948b4c91c053a3c025ab758ffb70bc.js" integrity="sha256-usoKN9QSOReZpOX21YlowSuUi0yRwFOjwCWrdY/7cLw=" crossorigin="anonymous"></script>
+      <script src="/js/autoanchor.44783525c73cfeef565e5b8441cd42a848cb630d9f365def73edce4867e6f4c8.js" integrity="sha256-RHg1Jcc8/u9WXluEQc1CqEjLYw2fNl3vc&#43;3OSGfm9Mg=" crossorigin="anonymous"></script>
+
+
+
+
+  
+  
+  
+    
+    <script src="/js/number-animation.0f8f0388b120386f663fa926927626fdead724b1695b222899217e3b4057185c.js" integrity="sha256-D48DiLEgOG9mP6kmknYm/erXJLFpWyIomSF&#43;O0BXGFw=" crossorigin="anonymous"></script>
+  
+
+
+</head>
+<body>
+  
+
+
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+    
+  
+
+
+<header class="relative bg-white shadow-sm">
+  
+    <div class="language-section">
+      <div class="language-bar bg-gray-100 border-b border-gray-200">
+        <div class="container mx-auto px-4">
+          <div class="flex justify-end">
+            <button
+              id="language-toggle"
+              aria-expanded="false"
+              aria-controls="language-section"
+              class="flex items-center space-x-2 py-1 text-xstext-gray-600 hover:text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <span class="text-xs">Languages</span>
+              <img src="/images/language-icon128px-black.png" class="w-3 h-3" alt="" aria-hidden="true">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="language-section"
+           class="hidden h-0 opacity-0 border-b border-gray-200 bg-white"
+           role="region"
+           aria-labelledby="language-toggle">
+        <div class="container mx-auto px-4 py-4">
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-1">
+            
+            
+            <a href="/getting-started/"
+               lang=""
+               hreflang=""
+               aria-current="true"
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md bg-blue-50 text-blue-700">
+              
+                <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+              
+              <span>English</span>
+            </a>
+            
+            
+            <a href="/ca/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Català</span>
+            </a>
+            
+            
+            <a href="/cs/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Čeština</span>
+            </a>
+            
+            
+            <a href="/da/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Dansk</span>
+            </a>
+            
+            
+            <a href="/de/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Deutsch</span>
+            </a>
+            
+            
+            <a href="/el/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Greek</span>
+            </a>
+            
+            
+            <a href="/es/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Español</span>
+            </a>
+            
+            
+            <a href="/fi/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Suomi</span>
+            </a>
+            
+            
+            <a href="/fr/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Français</span>
+            </a>
+            
+            
+            <a href="/he/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>עברית</span>
+            </a>
+            
+            
+            <a href="/hu/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Hungarian</span>
+            </a>
+            
+            
+            <a href="/id/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Bahasa Indonesia</span>
+            </a>
+            
+            
+            <a href="/it/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Italiano</span>
+            </a>
+            
+            
+            <a href="/ja/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>日本語</span>
+            </a>
+            
+            
+            <a href="/ko/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>한국어</span>
+            </a>
+            
+            
+            <a href="/pl/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Polish</span>
+            </a>
+            
+            
+            <a href="/pt-br/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Português do Brasil</span>
+            </a>
+            
+            
+            <a href="/ru/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Русский</span>
+            </a>
+            
+            
+            <a href="/si/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>සිංහල</span>
+            </a>
+            
+            
+            <a href="/sr/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Srpski</span>
+            </a>
+            
+            
+            <a href="/sv/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Svenska</span>
+            </a>
+            
+            
+            <a href="/ta/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Tamil</span>
+            </a>
+            
+            
+            <a href="/th/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Thai</span>
+            </a>
+            
+            
+            <a href="/tr/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Türkçe</span>
+            </a>
+            
+            
+            <a href="/uk/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Українська</span>
+            </a>
+            
+            
+            <a href="/vi/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>Tiếng Việt</span>
+            </a>
+            
+            
+            <a href="/zh-cn/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>简体中文</span>
+            </a>
+            
+            
+            <a href="/zh-tw/getting-started/"
+               lang=""
+               hreflang=""
+               
+               class="flex items-start lg:items-center space-x-2 px-4 py-2 rounded-md text-gray-700 hover:bg-gray-50">
+              
+              <span>繁體中文</span>
+            </a>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  
+
+  <div id="main-header" class="container mx-auto px-4 py-3 md:py-4">
+    <a id="skiplink"
+       href="#main-content"
+       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-white px-4 py-2 rounded-md shadow-md">
+      Skip navigation links
+    </a>
+
+    <div class="flex items-center justify-between">
+      <a class="site-logo flex-shrink-0" href="/">
+        
+        <img src="/images/letsencrypt-logo-horizontal.svg" alt="Let's Encrypt">
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        class="md:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      <nav id="main-nav"
+           class="md:flex absolute md:!relative inset-x-0 top-full md:top-auto bg-white md:bg-transparent border-b md:border-b-0 border-gray-200 shadow-lg md:shadow-none md:flex-grow md:ml-8 z-50">
+        <div class="container mx-auto">
+          <div class="md:p-0 flex justify-center">
+            
+  <ul class="site-main-nav flex flex-col md:flex-row md:justify-center md:gap-5 py-2 md:py-0 w-full" role="menubar">
+    <li class="relative " role="none">
+        <a role="menuitem" class="nav-item" href="/docs/">
+          Documentation
+        </a>
+    </li>
+    <li class="relative " role="none">
+        <a role="menuitem" class="nav-item" href="https://community.letsencrypt.org/">
+          Get Help
+        </a>
+    </li>
+    <li class="relative " role="none">
+        <a role="menuitem" class="nav-item" href="/blog/">
+          Blog
+        </a>
+    </li>
+    <li class="relative group" role="none">
+        <div class="dropdown-container">
+          <button
+            class="nav-item flex items-center justify-between w-full md:w-auto space-x-1"
+            aria-expanded="false"
+            aria-controls="dropdown-donate"
+            role="menuitem">
+            <span>Donate</span>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <ul id="dropdown-donate"
+              class="hidden static md:absolute left-0 w-full md:w-auto py-1 bg-white md:rounded-md md:shadow-lg md:border md:border-gray-200 z-[60] mt-1"
+              role="menu">
+            <li class="relative" role="none">
+              <a href="https://www.abetterinternet.org/sponsor/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Become a Sponsor
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="https://www.abetterinternet.org/sponsors/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Current Sponsors &amp; Funders
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="/getinvolved/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Get Involved
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="/donate/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Donate
+              </a>
+            </li>
+          </ul>
+        </div>
+    </li>
+    <li class="relative group" role="none">
+        <div class="dropdown-container">
+          <button
+            class="nav-item flex items-center justify-between w-full md:w-auto space-x-1"
+            aria-expanded="false"
+            aria-controls="dropdown-about"
+            role="menuitem">
+            <span>About Us</span>
+            <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <ul id="dropdown-about"
+              class="hidden static md:absolute left-0 w-full md:w-auto py-1 bg-white md:rounded-md md:shadow-lg md:border md:border-gray-200 z-[60] mt-1"
+              role="menu">
+            <li class="relative" role="none">
+              <a href="/about/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Let&#39;s Encrypt
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="/docs/faq/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Frequently Asked Questions (FAQ)
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="/repository/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Policy and Legal Repository
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="https://letsencrypt.status.io/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Service Status
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="/stats/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Statistics
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="/contact/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Contact
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="https://www.abetterinternet.org/careers/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Careers
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="https://www.abetterinternet.org/annual-reports/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Annual reports
+              </a>
+            </li>
+            <li class="relative" role="none">
+              <a href="https://www.abetterinternet.org/about/"
+                 class="nav-dropdown-item"
+                 role="menuitem">
+                Internet Security Research Group (ISRG)
+              </a>
+            </li>
+          </ul>
+        </div>
+    </li>
+    <li class="block md:hidden pt-2.5"><a class="btn btn-yellow btn-sm" href="/donate/">Donate Now</a></li>
+  </ul>
+
+          </div>
+        </div>
+      </nav>
+
+      <a class="btn btn-yellow hidden md:block flex-shrink-0" href="/donate/">Donate Now</a>
+    </div>
+  </div>
+</header>
+
+
+
+<div id="main-content"></div>
+
+  <main>
+    
+  
+  
+  
+
+  
+
+  
+    
+    
+      
+      
+        
+      
+    
+  
+
+  
+
+  
+    
+  
+
+  
+    
+
+
+
+
+
+  
+
+
+
+
+<section class="post-hero  py-8">
+
+    <div class="narrow-container mx-auto">
+    <div class="post-hero__inner border-l border-le-yellow box-border pl-4 flex flex-col gap-2">
+      
+      <h1 class="post-hero__title mb-0">Getting Started</h1>
+      
+      
+        <div class="post-hero__last-updated text-xs text-gray-100">
+          Last updated: January 23, 2025
+          
+          
+        </div>
+      
+    </div>
+    </div>
+
+</section>
+  
+
+  
+
+  
+
+  
+    <div class="narrow-container mx-auto py-8 prose-content">
+      <p>Let&rsquo;s Encrypt issues certificates through an automated API based on the <a href="https://en.wikipedia.org/wiki/Automatic_Certificate_Management_Environment">ACME protocol</a>.</p>
+<p>In order to interact with the Let&rsquo;s Encrypt API and get a certificate, a piece of software called an &ldquo;ACME client&rdquo; is required. No part of the process for getting a certificate happens on this website, which is merely informational.</p>
+<p>The first question to answer for people who want to get started with Let&rsquo;s Encrypt is: will my hosting provider get and manage certificates from Let&rsquo;s Encrypt for me, or do I need to run an ACME client myself?</p>
+<h1 id="getting-certificates-through-your-hosting-provider">Getting certificates through your hosting provider</h1>
+<p>For many people, their <a href="https://certbot.eff.org/hosting_providers">hosting provider will get and manage certificates from Let&rsquo;s Encrypt for them</a>. If this is your situation, your provider is operating an ACME client and you don&rsquo;t need to think about getting or operating ACME client software yourself.</p>
+<p>If your provider gets and manages certificates for you, it will either happen automatically or there will be a configuration option that you will need to enable. Check your provider&rsquo;s documentation and configuration options.</p>
+<h1 id="selecting-and-operating-an-acme-client-yourself">Selecting and operating an ACME client yourself</h1>
+<p>If your hosting provider does not handle getting and managing certificates for you, and if you have the ability to run commands on your server with sufficient privileges, you can select an ACME client and run it yourself to get certificates from Let&rsquo;s Encrypt.</p>
+<p>For most people we recommend the <a href="https://certbot.eff.org/">Certbot ACME client</a>. The Certbot website has excellent documentation and instructions for operating Certbot.</p>
+<p>There are <a href="/docs/client-options/">many more options for ACME client software</a> if for some reason Certbot does not meet your needs.</p>
+<p>If your client needs to be configured with the Let&rsquo;s Encrypt ACME API endpoint, it is:</p>
+<p><code><a href="https://acme-v02.api.letsencrypt.org/directory">https://acme-v02.api.letsencrypt.org/directory</a></code></p>
+<p>We recommend running tests against our <a href="/docs/staging-environment/">staging API</a> first.</p>
+<h1 id="getting-help">Getting Help</h1>
+<p>If you have questions about selecting an ACME client, or about using a particular client, or anything else related to Let&rsquo;s Encrypt, please try our <a href="https://community.letsencrypt.org/">helpful community forums</a>.</p>
+<p>Our website also has <a href="/docs/">extensive documentation</a> if you need more details.</p>
+
+      
+
+    </div>
+  
+
+
+  </main>
+  
+
+<footer class="bg-white text-gray-800 pt-10 pb-4">
+  <div class="container">
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-24">
+      <div>
+        <img src="/images/ISRG-Logo-Blue.svg"
+             alt="Internet Security Research Group (ISRG)"
+             class="h-12 w-auto mb-6">
+        <p class="mb-6">Let's Encrypt is a free, automated, and open Certificate Authority brought to you by the nonprofit <a href="https://www.abetterinternet.org/">Internet Security Research Group (ISRG)</a>. Read all about our nonprofit work this year in our <a href="https://www.abetterinternet.org/annual-reports/">2024 Annual Report</a>.
+</p>
+        <div class="grid grid-cols-2 gap-6 mt-10">
+          <div>
+            <div class="text-eyebrow text-eyebrow-sm">Legal Address</div>
+          <div itemscope itemtype="http://schema.org/PostalAddress">
+            <span itemprop="streetAddress">548 Market St, PMB 77519</span><br />
+            <span itemprop="addressLocality">San Francisco</span>,
+            <span itemprop="addressRegion">CA</span>
+            <span itemprop="postalCode">94104-5401</span><br />
+            <span itemprop="addressCountry">USA</span>
+          </div>
+          </div>
+          <div>
+
+            <div class="text-eyebrow text-eyebrow-sm">Send all mail or inquiries to:</div>
+            <div itemscope itemtype="http://schema.org/PostalAddress">
+              <span itemprop="streetAddress">PO Box 18666</span><br />
+              <span itemprop="addressLocality">Minneapolis</span>,
+              <span itemprop="addressRegion">MN</span>
+              <span itemprop="postalCode">55418-0666</span><br />
+              <span itemprop="addressCountry">USA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="pt-0 md:pt-[70px]">
+        <div class="border border-gray-300 rounded-lg pt-3 pb-0 px-2">
+          <h6 class="text-eyebrow mb-5">Subscribe for email updates about Let&#39;s Encrypt and other ISRG projects</h6>
+          <iframe id="newsletter-iframe" src="https://outreach.abetterinternet.org/l/1011011/2025-01-14/31v6r" style="width: 100%; border: 0; overflow: hidden;"></iframe>
+<script>
+let hasResized = false;
+window.addEventListener('message', function(e) {
+    if (hasResized) return;
+    if (e.origin !== 'https://outreach.abetterinternet.org') return;
+    if (e.data && typeof e.data === 'object' && e.data.type === 'resize' && e.data.height) {
+        hasResized = true;
+        document.getElementById('newsletter-iframe').style.height = (e.data.height + 20) + 'px';
+    }
+});
+</script>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</footer>
+
+<div class="footer-copyright-bar bg-le-blue text-white py-6">
+  <div class="container">
+    <div class="flex flex-col md:flex-row md:justify-between items-center justify-center">
+      <div class="mb-4 text-center md:text-left md:mb-0">
+        &copy; 2025 <a href="https://www.abetterinternet.org" target="_blank" rel="noopener noreferrer">Internet Security Research Group</a>
+      </div>
+      <ul class="flex flex-wrap gap-4 justify-center md:justify-end">
+        
+        <li>
+          <a href="https://github.com/letsencrypt" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+          </a>
+        </li>
+        
+
+        
+        <li>
+          <a href="https://www.linkedin.com/company/lets-encrypt/" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+          </a>
+        </li>
+        
+
+        <li>
+          <a href="https://www.abetterinternet.org/terms-of-service" target="_blank" rel="noopener noreferrer">
+            <span>Terms</span>
+          </a>
+        </li>
+        <li>
+          <a href="/privacy/">
+            <span>Privacy Policy</span>
+          </a>
+        </li>
+
+        <li>
+          <a href="https://www.abetterinternet.org/trademarks" target="_blank" rel="noopener noreferrer">
+            <span>Trademark Policy</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+<script src="/js/main.a572b61495f9d8fe4e5ec075082ddfe85e5a5ff501c15c499d3f2a4bed71afb6fe89e85f3202aa8fdeebcda97645416bfc75683c2d3471485b5668a6d5f98740.js" integrity="sha512-pXK2FJX52P5OXsB1CC3f6F5aX/UBwVxJnT8qS&#43;1xr7b&#43;iehfMgKqj97rzal2RUFr/HVoPC00cUhbVmim1fmHQA=="></script>
+
+</body>
+</html>

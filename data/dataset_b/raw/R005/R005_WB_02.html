@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html >
+ <head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>URL Search</title>
+    <!-- Bootstrap -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet" media="screen">
+    <link href="/static/css/bootstrap-responsive.css" rel="stylesheet">
+    <style>
+
+      body {
+        padding-top: 60px; /* 60px to make the container go all the way to the bottom of the topbar */
+      }
+      
+      .navbar-inner{
+        background-image: url('/static/img/mini-logo.png'), -moz-linear-gradient(top, #ffffff, #f2f2f2);
+        background-image: url('/static/img/mini-logo.png'), -webkit-gradient(linear, 0 0, 0 100%, from(#ffffff), to(#f2f2f2));
+        background-image: url('/static/img/mini-logo.png'), -webkit-linear-gradient(top, #ffffff, #f2f2f2);
+        background-image: url('/static/img/mini-logo.png'), -o-linear-gradient(top, #ffffff, #f2f2f2);
+        background-image: url('/static/img/mini-logo.png'), linear-gradient(to bottom, #ffffff, #f2f2f2);
+        background-repeat: no-repeat;
+      }
+      .navbar-logo{
+        width: 300px;
+        height: 44px;
+        float:left;
+      }
+      a.dl-button{
+        font-family: sans-serif;
+        font-size: .8em;
+        display: inline-block;
+        line-height: 1em;
+        padding: 4px 8px;
+        border: 1px solid #4081af;
+        border-bottom-color: #20559a;
+        color: white !important;
+        text-align: center;
+        text-shadow: 0 -1px 0 hsla(0,0%,0%,.3);
+        text-decoration: none !important;
+        -webkit-border-radius: 15px;
+        -moz-border-radius: 15px;
+        border-radius: 15px;
+        background-color: #237fd7;
+        background: -webkit-gradient( linear, left top, left bottom, color-stop(.2, #52a8e8), color-stop(1, #2e76cf) );
+        background: -moz-linear-gradient( center top, #52a8e8 20%, #2e76cf 100% );
+      }
+      .results{
+        margin-top: 40px;
+        overflow: hidden;
+      }
+      .results li{
+        white-space:nowrap;
+      }
+      .search{
+        text-align:center;
+      }
+      
+  .CodeMirror {
+    border: 1px solid #eee;
+    height: auto;
+  }
+  .CodeMirror-scroll {
+    height: auto;
+    overflow-y: hidden;
+    overflow-x: auto;
+  }
+  
+
+    </style>  
+
+  </head>
+  <body>
+    <div class="navbar  navbar-fixed-top">
+      <div class="navbar-inner">
+        <a class="navbar-logo" href="/"></a>
+        <form class="navbar-form search">
+          <input type="text" class="span4" name="q" value="">
+          <button type="submit" class="btn">Submit</button>
+        </form>
+      </div>
+    </div>
+
+    
+  
+    <div class="container">
+      
+  <textarea id="viewer" >
+     http://www.jungekueche.de/ 188.93.10.181 20120129094032 text/html 23632
+HTTP/1.1 200 OK
+Date:Sun, 29 Jan 2012 09:41:28 GMT
+Server:Apache/2.2.21
+X-Powered-By:PHP/5.2.13
+Content-Encoding:gzip
+X-Content-Encoded-By:class.gzip_encode 0.66
+Set-Cookie:fe_typo_user=fb4092c05db28162a049abdae0630f07; path=/
+Content-Length:7241
+Connection:close
+Content-Type:text/html;charset=utf-8
+x-commoncrawl-DetectedCharset:UTF-8
+
+&lt;!DOCTYPE html
+     PUBLIC &#34;-//W3C//DTD XHTML 1.0 Transitional//EN&#34;
+     &#34;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&#34;&gt;
+&lt;?xml version=&#34;1.0&#34; encoding=&#34;utf-8&#34;?&gt;
+&lt;html xmlns=&#34;http://www.w3.org/1999/xhtml&#34; xml:lang=&#34;de&#34; lang=&#34;de&#34;&gt;
+&lt;head&gt;
+	&lt;meta http-equiv=&#34;Content-Type&#34; content=&#34;text/html; charset=utf-8&#34; /&gt;
+
+&lt;!-- 
+	This website is powered by TYPO3 - inspiring people to share!
+	TYPO3 is a free open source Content Management Framework initially created by Kasper Skaarhoj and licensed under GNU/GPL.
+	TYPO3 is copyright 1998-2006 of Kasper Skaarhoj. Extensions are copyright of their respective owners.
+	Information and contribution at http://typo3.com/ and http://typo3.org/
+--&gt;
+
+	&lt;base href=&#34;http://www.jungekueche.de/&#34; /&gt;
+	&lt;link rel=&#34;stylesheet&#34; type=&#34;text/css&#34; href=&#34;typo3temp/stylesheet_1a4b3bdf81.css&#34; /&gt;
+&lt;script type=&#34;text/javascript&#34; src=&#34;fileadmin/scripts/niftycube.js&#34;&gt;&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;
+window.onload=function(){
+Nifty(&#34;div#header&#34;,&#34;big top&#34;);
+}
+&lt;/script&gt; 
+
+&lt;link href=&#34;fileadmin/template/../css/layout_3col_fixed.css&#34; rel=&#34;stylesheet&#34; type=&#34;text/css&#34; /&gt;
+&lt;!--[if lte IE 7]&gt;
+&lt;link href=&#34;fileadmin/template/../css/explorer/iehacks_3col_fixed.css&#34; rel=&#34;stylesheet&#34; type=&#34;text/css&#34; /&gt;
+&lt;![endif]--&gt;
+&lt;script type=&#34;text/javascript&#34; src=&#34;http://partner.googleadservices.com/gampad/google_service.js&#34;&gt;
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;
+  GS_googleAddAdSenseService(&#34;ca-pub-6814676216136437&#34;);
+  GS_googleEnableAllServices();
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;
+  GA_googleAddSlot(&#34;ca-pub-6814676216136437&#34;, &#34;jk-Contentad&#34;);
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;
+  GA_googleFetchAds();
+&lt;/script&gt;&lt;link rel=&#34;canonical&#34; href=&#34;http://www.jungekueche.de/index.html&#34; /&gt;&lt;meta name=&#34;description&#34; content=&#34;Die Jungekueche bietet leckere Rezepte für junge Leute und Junggebliebene.&#34; /&gt;
+&lt;meta name=&#34;keywords&#34; content=&#34;rezepte,kochrezepte,backrezepte&#34; /&gt;
+&lt;meta http-equiv=&#34;content-language&#34; content=&#34;de&#34; /&gt;
+&lt;meta name=&#34;DC.Description&#34; content=&#34;Die Jungekueche bietet leckere Rezepte für junge Leute und Junggebliebene.&#34; /&gt;
+&lt;meta name=&#34;DC.Subject&#34; content=&#34;rezepte,kochrezepte,backrezepte&#34; /&gt;
+&lt;meta name=&#34;DC.Language&#34; scheme=&#34;NISOZ39.50&#34; content=&#34;de&#34; /&gt;
+&lt;link rel=&#34;schema.dc&#34; href=&#34;http://purl.org/metadata/dublin_core_elements&#34; /&gt;
+
+	&lt;title&gt;Kochrezepte / kostenlose Rezepte: Jungekueche&lt;/title&gt;
+	&lt;meta name=&#34;generator&#34; content=&#34;TYPO3 4.1 CMS&#34; /&gt;
+	&lt;script type=&#34;text/javascript&#34; src=&#34;typo3temp/javascript_8d985c2683.js&#34;&gt;&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34; src=&#34;typo3conf/ext/mm_forum/mm_forum.js&#34;&gt;&lt;/script&gt;
+
+
+
+&lt;/head&gt;
+&lt;body&gt;
+
+
+&lt;div id=&#34;page_margins&#34;&gt;&lt;!--###page_margins### begin --&gt;
+&lt;div id=&#34;page&#34; class=&#34;hold_floats&#34;&gt;&lt;!--###page### begin --&gt;
+&lt;div id=&#34;header&#34;&gt;&lt;div id=&#34;topnav&#34;&gt;
+&lt;a class=&#34;skip&#34; href=&#34;#navigation&#34; title=&#34;Direkt zur Navigation springen&#34;&gt;Zur Navigation springen&lt;/a&gt;
+&lt;a class=&#34;skip&#34; href=&#34;#content&#34; title=&#34;Direkt zum Content springen&#34;&gt;Zum Content springen&lt;/a&gt;&lt;/div&gt;&lt;div id=&#34;banner&#34;&gt;&lt;/div&gt;
+&lt;img src=&#34;fileadmin/img/hd_title2.gif&#34; alt=&#34;Jungekueche&#34; /&gt;&lt;/div&gt;
+
+&lt;div id=&#34;nav&#34;&gt;&lt;!--###nav### begin --&gt;
+&lt;a id=&#34;navigation&#34; name=&#34;navigation&#34;&gt;&lt;/a&gt;
+&lt;div id=&#34;nav_mainUDM&#34;&gt;&lt;ul id=&#34;udm&#34; class=&#34;udm&#34;&gt;&lt;li&gt;&lt;a href=&#34;http://www.jungekueche.de/&#34; target=&#34;_self&#34;&gt;Startseite Rezepte&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;rezept.html&#34;&gt;Rezepte&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;magazin.html&#34;&gt;Magazin&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;lexikon.html&#34;&gt;Lexikon&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;kostenlose-fotos.html&#34;&gt;Kostenlose Fotos&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;rezept-forum.html&#34;&gt;Rezept Forum&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;webtipps.html&#34;&gt;Webtipps&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;http://www.jungekueche.de/blog/&#34;&gt;Blog&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&#34;rezept-suchen.html&#34;&gt;Rezept suchen&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;!--###nav### end --&gt;&lt;/div&gt;
+&lt;div id=&#34;teaser&#34;&gt;&lt;script type=&#34;text/javascript&#34;&gt;&lt;!--
+google_ad_client = &#34;ca-pub-6814676216136437&#34;;
+/* jk-top */
+google_ad_slot = &#34;5965151170&#34;;
+google_ad_width = 728;
+google_ad_height = 90;
+//--&gt;
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34; src=&#34;http://pagead2.googlesyndication.com/pagead/show_ads.js&#34;&gt;
+&lt;/script&gt;&lt;/div&gt;
+&lt;!-- 3-Spalten-Hauptteil --&gt;
+&lt;div id=&#34;main&#34;&gt;&lt;!--###main### begin --&gt;
+&lt;a id=&#34;content&#34; name=&#34;content&#34;&gt;&lt;/a&gt;
+
+
+&lt;!-- #col1: Links Spalte des Inhaltsbereiches --&gt;
+    &lt;div id=&#34;col1&#34;&gt;&lt;!--###col1### begin --&gt;
+      &lt;div id=&#34;col1_content&#34; class=&#34;clearfix&#34;&gt;&lt;!--###col1_content### begin --&gt;
+				&lt;div id=&#34;col1_innen&#34; style=&#34;float:left;&#34;&gt;&lt;div&gt;&lt;a id=&#34;c6&#34;&gt;&lt;/a&gt;&lt;div class=&#34;csc-header csc-header-n1&#34;&gt;&lt;h1 class=&#34;csc-firstHeader&#34;&gt;Suchst Du auch neue Rezepte mit Lob-Garantie? Wenn ja, bist Du auf dieser Seite genau richtig!&lt;/h1&gt;&lt;/div&gt;&lt;p class=&#34;bodytext&#34;&gt;Alle Rezepte haben meine Freunde und ich selbst nachgekocht und aufgeschrieben, daher ist die Datenbank noch kräftig am wachsen. Und da bei mir Qualität vor Masse steht, kenne ich jedes Rezept bis ins Detail.&lt;/p&gt;&lt;a id=&#34;c678&#34;&gt;&lt;/a&gt; &lt;div class=&#34;subcolumns&#34;&gt;
+  &lt;div class=&#34;c33l&#34;&gt;&lt;a id=&#34;c2&#34;&gt;&lt;/a&gt;
+&lt;div class=&#34;news-latest-container&#34;&gt;
+	&lt;div class=&#34;header-right&#34;&gt;Rezepte der Woche&lt;/div&gt;
+	
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/kraeutersenf.html&#34; title=&#34;Kräutersenf&#34;&gt;Kräutersenf&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/orangensenf.html&#34; title=&#34;Orangensenf&#34;&gt;Orangensenf&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/suesser-honig-senf.html&#34; title=&#34;Süßer Honig-Senf&#34;&gt;Süßer Honig-Senf&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/scharfer-senf.html&#34; title=&#34;Scharfer Senf&#34;&gt;Scharfer Senf &lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/mittelscharfer-senf.html&#34; title=&#34;Mittelscharfer Senf&#34;&gt;Mittelscharfer Senf&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/oliven-feta-aufstrich.html&#34; title=&#34;Oliven-Feta-Aufstrich&#34;&gt;Oliven-Feta-Aufstrich&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/gefuellte-mini-tomaten.html&#34; title=&#34;Gefüllte Mini-Tomaten&#34;&gt;Gefüllte Mini-Tomaten&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/brennnesseltee.html&#34; title=&#34;Brennnesseltee&#34;&gt;Brennnesseltee&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/krustenfisch.html&#34; title=&#34;Krustenfisch&#34;&gt;Krustenfisch&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/gegrillter-mangold.html&#34; title=&#34;Gegrillter Mangold&#34;&gt;Gegrillter Mangold&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/gerolltes-zwiebelbrot.html&#34; title=&#34;Gerolltes Zwiebelbrot&#34;&gt;Gerolltes Zwiebelbrot&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/orangenpunsch.html&#34; title=&#34;Orangenpunsch&#34;&gt;Orangenpunsch&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/suedindisches-moehrengemuese.html&#34; title=&#34;Südindisches Möhrengemüse&#34;&gt;Südindisches Möhrengemüse&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/suedindisches-gewuerzpulver.html&#34; title=&#34;Südindisches Gewürzpulver&#34;&gt;Südindisches Gewürzpulver&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/tandorri-huhn.html&#34; title=&#34;Tandorri-Huhn&#34;&gt;Tandorri-Huhn&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+
+&lt;/div&gt;
+&lt;a id=&#34;c679&#34;&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&#34;c66r&#34;&gt;&lt;a id=&#34;c558&#34;&gt;&lt;/a&gt;&lt;div style=&#34;padding-left: 30px;&#34;&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;&lt;!--
+google_ad_client = &#34;pub-6814676216136437&#34;;
+google_ad_width = 300;
+google_ad_height = 250;
+google_ad_format = &#34;300x250_as&#34;;
+google_ad_type = &#34;text_image&#34;;
+//2007-07-23: ContentAd, startseite
+google_ad_channel = &#34;4840369575+3920617420&#34;;
+google_color_border = &#34;F7FAF6&#34;;
+google_color_bg = &#34;F7FAF6&#34;;
+google_color_link = &#34;F0584E&#34;;
+google_color_text = &#34;F0584E&#34;;
+google_color_url = &#34;40B52F&#34;;
+//--&gt;
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34; src=&#34;http://pagead2.googlesyndication.com/pagead/show_ads.js&#34;&gt;
+&lt;/script&gt;
+&lt;/div&gt;&lt;a id=&#34;c680&#34;&gt;&lt;/a&gt;&lt;/div&gt;
+&lt;/div&gt;&lt;a id=&#34;c556&#34;&gt;&lt;/a&gt;&lt;div class=&#34;csc-header csc-header-n7&#34;&gt;&lt;h1&gt;Aus dem Magazin&lt;/h1&gt;&lt;/div&gt;
+&lt;div class=&#34;news-list-container&#34;&gt;
+
+	
+			&lt;div class=&#34;news-list-item&#34;&gt;				
+			  &lt;a href=&#34;magazin/artikel/kochen/fruehlingskraeuter-die-boten-des-fruehlings.html&#34; title=&#34;Frühlingskräuter - Die Boten des Frühlings&#34;&gt;&lt;img src=&#34;typo3temp/pics/419a37edab.jpg&#34; width=&#34;120&#34; height=&#34;80&#34; border=&#34;0&#34; alt=&#34;&#34; title=&#34;&#34; /&gt;&lt;/a&gt;
+			  &lt;h3&gt;
+&lt;a href=&#34;magazin/artikel/kochen/fruehlingskraeuter-die-boten-des-fruehlings.html&#34; title=&#34;Frühlingskräuter - Die Boten des Frühlings&#34;&gt; Frühlingskräuter - Die Boten des Frühlings&lt;/a&gt;&lt;/h3&gt;
+			 
+			 &lt;p class=&#34;bodytext&#34;&gt;Viele Menschen sammeln, wenn der Frühling beginnt, allerlei Kräuter. Dabei legen sie vor allem Wert auf den wohlriechenden Duft der Frühlingskräuter. Aber auch als Heilmittel haben sich bestimmte Kräuter bestens bewährt. Sobald...&lt;/p&gt;
+			    
+			
+
+&lt;/div&gt;
+		
+			&lt;div class=&#34;news-list-item&#34;&gt;				
+			  &lt;a href=&#34;magazin/artikel/kochen/chili-chilli-oder-chile-der-tropische-scharfmacher.html&#34; title=&#34;Chili, Chilli oder Chile – Der tropische Scharfmacher&#34;&gt;&lt;img src=&#34;typo3temp/pics/9e0580a63e.jpg&#34; width=&#34;120&#34; height=&#34;80&#34; border=&#34;0&#34; alt=&#34;&#34; title=&#34;&#34; /&gt;&lt;/a&gt;
+			  &lt;h3&gt;
+&lt;a href=&#34;magazin/artikel/kochen/chili-chilli-oder-chile-der-tropische-scharfmacher.html&#34; title=&#34;Chili, Chilli oder Chile – Der tropische Scharfmacher&#34;&gt; Chili, Chilli oder Chile – Der tropische Scharfmacher&lt;/a&gt;&lt;/h3&gt;
+			 
+			 &lt;p class=&#34;bodytext&#34;&gt;So unterschiedlich, wie man Chili schreiben kann, kann man es auch benutzen. Es gibt 100 verschiedenen Chilis Sorten. Chili erfreut sich in Europa immer größerer Beliebtheit. Chili ist schärfegebend, überdeckt aber selbst feinste...&lt;/p&gt;
+			    
+			
+
+&lt;/div&gt;
+		
+			&lt;div class=&#34;news-list-item&#34;&gt;				
+			  &lt;a href=&#34;magazin/artikel/kochen/waffeln-herziges-gebaeck.html&#34; title=&#34;Waffeln, herziges Gebäck&#34;&gt;&lt;img src=&#34;typo3temp/pics/de0237e616.jpg&#34; width=&#34;120&#34; height=&#34;81&#34; border=&#34;0&#34; alt=&#34;&#34; title=&#34;&#34; /&gt;&lt;/a&gt;
+			  &lt;h3&gt;
+&lt;a href=&#34;magazin/artikel/kochen/waffeln-herziges-gebaeck.html&#34; title=&#34;Waffeln, herziges Gebäck&#34;&gt; Waffeln, herziges Gebäck&lt;/a&gt;&lt;/h3&gt;
+			 
+			 &lt;p class=&#34;bodytext&#34;&gt;Waffel kann man schnell zubereiten, die Zutaten hat man meist zu Hause, selbst wenn sich überraschend Besuch anmeldet. Besonders Kinder lieben frische Waffeln. Sie sind der Renner auf jedem Kindergeburtstag. Sie schmecken mit...&lt;/p&gt;
+			    
+			
+
+&lt;/div&gt;
+		
+			&lt;div class=&#34;news-list-item&#34;&gt;				
+			  &lt;a href=&#34;magazin/artikel/kochen/stevia-kalorienarm-suessen.html&#34; title=&#34;Stevia – kalorienarm süßen&#34;&gt;&lt;/a&gt;
+			  &lt;h3&gt;
+&lt;a href=&#34;magazin/artikel/kochen/stevia-kalorienarm-suessen.html&#34; title=&#34;Stevia – kalorienarm süßen&#34;&gt; Stevia – kalorienarm süßen&lt;/a&gt;&lt;/h3&gt;
+			 
+			 &lt;p class=&#34;bodytext&#34;&gt;Süßes schlemmen und trotzdem nicht zunehmen - das ist der Traum vieler Naschkatzen, wenn der kleine Hunger oder Schoko-Heaper über einen herfällt. Doch es geht auch ohne kalorienreichen Zucker, der nicht nur das Gewicht negativ...&lt;/p&gt;
+			    
+			
+
+&lt;/div&gt;
+		
+			&lt;div class=&#34;news-list-item&#34;&gt;				
+			  &lt;a href=&#34;magazin/artikel/kochen/geschichte-der-kerze.html&#34; title=&#34;Geschichte der Kerze&#34;&gt;&lt;img src=&#34;typo3temp/pics/7f80d196bb.jpg&#34; width=&#34;120&#34; height=&#34;82&#34; border=&#34;0&#34; alt=&#34;&#34; title=&#34;&#34; /&gt;&lt;/a&gt;
+			  &lt;h3&gt;
+&lt;a href=&#34;magazin/artikel/kochen/geschichte-der-kerze.html&#34; title=&#34;Geschichte der Kerze&#34;&gt; Geschichte der Kerze&lt;/a&gt;&lt;/h3&gt;
+			 
+			 &lt;p class=&#34;bodytext&#34;&gt;Seit etwa 600.000 Jahren kennen die Menschen die Kraft des Feuers und nutzen sie. Jedoch erst vor 40.000 Jahren gelang es den Steinzeitmenschen erstmals Feuer selber zu entfachen und um 100 vor Chr. gab es das erste tragbare...&lt;/p&gt;
+			    
+			
+
+&lt;/div&gt;
+		
+	&lt;div class=&#34;news-list-browse&#34;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;a id=&#34;c779&#34;&gt;&lt;/a&gt;&lt;div class=&#34;csc-header csc-header-n8&#34;&gt;&lt;h1&gt;Rezepte nach Kategorien&lt;/h1&gt;&lt;/div&gt;&lt;p class=&#34;bodytext&#34;&gt;&lt;a href=&#34;rezept/kochrezepte.html&#34; target=&#34;_self&#34; class=&#34;internal-link&#34;&gt;Kochrezepte&lt;/a&gt;, &lt;a href=&#34;rezept/backrezepte.html&#34; target=&#34;_self&#34; class=&#34;internal-link&#34;&gt;Backrezepte&lt;/a&gt;, &lt;a href=&#34;rezept/salate.html&#34; target=&#34;_self&#34; class=&#34;internal-link&#34;&gt;Salatrezepte&lt;/a&gt;, &lt;a href=&#34;rezept/salate.html&#34; target=&#34;_self&#34; class=&#34;internal-link&#34;&gt;Getränke&lt;/a&gt;, &lt;a href=&#34;rezept/internationales.html&#34; target=&#34;_self&#34; class=&#34;internal-link&#34;&gt;Internationales&lt;/a&gt;, &lt;a href=&#34;rezept/spezielles.html&#34; target=&#34;_self&#34; class=&#34;internal-link&#34;&gt;Spezielles&lt;/a&gt; &lt;/p&gt;&lt;a id=&#34;c768&#34;&gt;&lt;/a&gt;&lt;div class=&#34;csc-header csc-header-n9&#34;&gt;&lt;h1&gt;Aus dem jungekueche-Blog:&lt;/h1&gt;&lt;/div&gt;&lt;div id=&#34;kikrss_table&#34;&gt;&lt;div class=&#34;kikrss_bodytext&#34;&gt;&lt;a href=&#34;http://www.jungekueche.de/blog/2009/05/12/leckere-kraeutertee-aus-zitronenthymian/
+		&#34; target=&#34;_self&#34;&gt;Leckere Kräutertee aus Zitronenthymian
+		&lt;/a&gt;&lt;/div&gt;&lt;div class=&#34;kikrss_bodytext&#34;&gt;&lt;a href=&#34;http://www.jungekueche.de/blog/2009/05/11/zitronenthymian/
+		&#34; target=&#34;_self&#34;&gt;Zitronenthymian
+		&lt;/a&gt;&lt;/div&gt;&lt;div class=&#34;kikrss_bodytext&#34;&gt;&lt;a href=&#34;http://www.jungekueche.de/blog/2009/04/20/baerlauchsalz/
+		&#34; target=&#34;_self&#34;&gt;Bärlauchsalz
+		&lt;/a&gt;&lt;/div&gt;&lt;div class=&#34;kikrss_bodytext&#34;&gt;&lt;a href=&#34;http://www.jungekueche.de/blog/2009/03/16/baerlauch-spriesst/
+		&#34; target=&#34;_self&#34;&gt;Bärlauch sprießt
+		&lt;/a&gt;&lt;/div&gt;&lt;div class=&#34;kikrss_bodytext&#34;&gt;&lt;a href=&#34;http://www.jungekueche.de/blog/2008/11/24/essbare-blueten/
+		&#34; target=&#34;_self&#34;&gt;Essbare Blüten
+		&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+       &lt;!--###col1_content### end --&gt;&lt;/div&gt;
+    &lt;!--###col1### end --&gt;&lt;/div&gt;
+&lt;!-- Left - Ende --&gt;
+
+&lt;!-- Rechte Spalte des Inhalts --&gt;
+    &lt;div id=&#34;col2&#34;&gt;&lt;!--###col2### begin --&gt;
+      &lt;div id=&#34;col2_content&#34; class=&#34;clearfix&#34;&gt;&lt;a id=&#34;c117&#34;&gt;&lt;/a&gt;
+&lt;div class=&#34;news-latest-container&#34;&gt;
+	&lt;div class=&#34;header-right&#34;&gt;Weitere Rezepte&lt;/div&gt;
+	
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/kokoseis.html&#34; title=&#34;Kokoseis&#34;&gt;Kokoseis&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/japanisches-matcha-eis.html&#34; title=&#34;Japanisches Matcha-Eis&#34;&gt;Japanisches Matcha-Eis&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/lamm-curry.html&#34; title=&#34;Lamm-Curry&#34;&gt;Lamm-Curry&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/baerlauchmayonnaise.html&#34; title=&#34;Bärlauchmayonnaise&#34;&gt;Bärlauchmayonnaise&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/frittierte-kaesebaellchen.html&#34; title=&#34;Frittierte Käsebällchen&#34;&gt;Frittierte Käsebällchen&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/baerlauchrisotto.html&#34; title=&#34;Bärlauchrisotto&#34;&gt;Bärlauchrisotto&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/indischer-kokoskuchen.html&#34; title=&#34;Indischer Kokoskuchen&#34;&gt;Indischer Kokoskuchen&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/linsen-curry.html&#34; title=&#34;Linsen-Curry&#34;&gt;Linsen-Curry&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/koriander-chutney.html&#34; title=&#34;Koriander-Chutney&#34;&gt;Koriander-Chutney&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/raita.html&#34; title=&#34;Raita&#34;&gt;Raita&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/kokos-chutney.html&#34; title=&#34;Kokos-Chutney&#34;&gt;Kokos-Chutney &lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/garam-masala.html&#34; title=&#34;Garam Masala&#34;&gt;Garam Masala&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/brombeerlikoer-1.html&#34; title=&#34;Brombeerlikör&#34;&gt;Brombeerlikör&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/rosenkohl-mit-parmesan.html&#34; title=&#34;Rosenkohl mit Parmesan&#34;&gt;Rosenkohl mit Parmesan&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+			  
+
+				
+				&lt;p&gt;&lt;a href=&#34;rezepte/kochen/suesser-serviettenknoedel.html&#34; title=&#34;Süßer Serviettenknödel&#34;&gt;Süßer Serviettenknödel&lt;/a&gt;&lt;/p&gt;
+				
+
+		
+
+&lt;/div&gt;
+&lt;a id=&#34;c612&#34;&gt;&lt;/a&gt;&lt;div class=&#34;frame-1&#34; style=&#34;margin-top: 10px;&#34;&gt;
+&lt;div class=&#34;header_left&#34;&gt;Werbung&lt;/div&gt;
+&lt;div style=&#34;text-align: center;&#34;&gt;
+
+&lt;!-- BEGIN PARTNER PROGRAM - DO NOT CHANGE THE PARAMETERS OF THE HYPERLINK --&gt;
+&lt;script language=&#34;JavaScript&#34; type=&#34;text/javascript&#34;&gt;
+  //&lt;!--&lt;[CDATA[
+    am_referrer = &#39;234236&#39;;
+    am_template = &#39;14&#39;;
+
+    am_color_text = &#39;000000&#39;;
+    am_color_title = &#39;000000&#39;;
+    am_color_border = &#39;FFFFFF&#39;;
+    am_color_background = &#39;FFFFFF&#39;;
+    am_color_price = &#39;FF0000&#39;;
+    am_color_link = &#39;3333FF&#39;;
+
+    am_stmo = &#39;1&#39;;
+  // ]]&gt; --&gt;
+&lt;/script&gt;
+&lt;script language=&#34;JavaScript&#34; type=&#34;text/javascript&#34; src=&#34;http://banners.affilimatch.de/show_ads.js&#34;&gt;&lt;/script&gt;
+&lt;!-- END PARTNER PROGRAM --&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;a id=&#34;c766&#34;&gt;&lt;/a&gt;&lt;div class=&#34;csc-frame csc-frame-frame1&#34;&gt;&lt;div class=&#34;csc-header csc-header-n3&#34;&gt;&lt;h1&gt;Webtipps&lt;/h1&gt;&lt;/div&gt;&lt;div class=&#34;tx-ablinklist-pi1&#34;&gt;
+		
+
+	&lt;div class=&#34;tx_ablinklist_topView_links&#34;&gt;
+		&lt;b&gt;TOP5: Aktuellste Einträge&lt;/b&gt;
+	
+		
+		&lt;div class=&#34;tx_ablinklist_topView_link&#34;&gt;&lt;a href=&#34;webtipps/aktion/linkdetails/linkkategorie/allgemeine-ernaehrungsinfos/link/fit-im-alter.html&#34; class=&#34;tx_ablinklist_topView_linkLabel&#34;&gt;Fit im Alter&lt;/a&gt; (November 18, 2007)&lt;/div&gt;
+		
+		&lt;div class=&#34;tx_ablinklist_topView_link&#34;&gt;&lt;a href=&#34;webtipps/aktion/linkdetails/linkkategorie/thematische-rezepte/link/advent-ist-im-dezember.html&#34; class=&#34;tx_ablinklist_topView_linkLabel&#34;&gt;Advent ist im Dezember &lt;/a&gt; (Oktober 18, 2007)&lt;/div&gt;
+		
+		&lt;div class=&#34;tx_ablinklist_topView_link&#34;&gt;&lt;a href=&#34;webtipps/aktion/linkdetails/linkkategorie/rezepte-aus-aller-welt/link/traditionelle-kanarische-rezepte-kochen.html&#34; class=&#34;tx_ablinklist_topView_linkLabel&#34;&gt;traditionelle kanarische Rezepte kochen&lt;/a&gt; (Juli 12, 2007)&lt;/div&gt;
+		
+		&lt;div class=&#34;tx_ablinklist_topView_link&#34;&gt;&lt;a href=&#34;webtipps/aktion/linkdetails/linkkategorie/deutschsprachige-blogs/link/genussblog-eine-sammlung-von-blogs-zum-thema-genuss-und-essen.html&#34; class=&#34;tx_ablinklist_topView_linkLabel&#34;&gt;Genussblog - Eine Sammlung von Blogs zum Thema Genuss und Essen&lt;/a&gt; (März 19, 2007)&lt;/div&gt;
+		
+		&lt;div class=&#34;tx_ablinklist_topView_link&#34;&gt;&lt;a href=&#34;webtipps/aktion/linkdetails/linkkategorie/molekular-kochen/link/meisterkoeche-zwischen-labor-und-herd.html&#34; class=&#34;tx_ablinklist_topView_linkLabel&#34;&gt;Meisterköche zwischen Labor und Herd&lt;/a&gt; (März 13, 2007)&lt;/div&gt;
+		
+	&lt;/div&gt;
+
+
+	&lt;/div&gt;
+	&lt;/div&gt;&lt;/div&gt;
+    &lt;!--###col2### end --&gt;&lt;/div&gt;
+
+&lt;!-- Hauptteil des Inhaltes --&gt;
+    &lt;div id=&#34;col3&#34;&gt;&lt;!--###col3### begin --&gt;
+      &lt;div id=&#34;col3_content&#34; class=&#34;clearfix&#34;&gt;&lt;div class=&#34;frame-1&#34;&gt;&lt;div class=&#34;header_left&#34;&gt;Werbung&lt;/div&gt;&lt;div style=&#34;text-align: center;&#34;&gt;
+
+&lt;script type=&#34;text/javascript&#34;&gt;&lt;!--
+google_ad_client = &#34;pub-6814676216136437&#34;;
+google_ad_width = 120;
+google_ad_height = 90;
+google_ad_format = &#34;120x90_0ads_al_s&#34;;
+//2007-03-27: linkblock-links
+google_ad_channel = &#34;2241081853&#34;;
+google_color_border = &#34;F7FAF6&#34;;
+google_color_bg = &#34;F7FAF6&#34;;
+google_color_link = &#34;F0584E&#34;;
+google_color_text = &#34;F0584E&#34;;
+google_color_url = &#34;40B52F&#34;;
+//--&gt;
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34; src=&#34;http://pagead2.googlesyndication.com/pagead/show_ads.js&#34;&gt;
+&lt;/script&gt;&lt;/div&gt;&lt;/div&gt;&lt;a id=&#34;c672&#34;&gt;&lt;/a&gt;&lt;div class=&#34;tx-mmforum-pi1&#34;&gt;
+		
+&lt;div class=&#34;news-latest-container&#34;&gt;
+&lt;div class=&#34;frame-1&#34;&gt;
+	&lt;div class=&#34;header_left&#34;&gt;
+	Aus dem Forum:
+	&lt;/div&gt;
+	
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/ungewoehnliche_zutaten/fleur_de_sel.html&#34;&gt;Fleur de Sel?&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kuchen/schokoladenkuchen.html&#34;&gt;Schokoladenkuchen&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kekse_plaetzchen/schokowurst.html&#34;&gt;Schokowurst&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/torten/linzer_torte-1.html&#34;&gt;Linzer Torte&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kuchen/zwetschkenschnitten_mit_quark.html&#34;&gt;Zwetschkenschnitten mit Quark&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kuchen/bananenschnitten.html&#34;&gt;Bananenschnitten&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kuchen/joghurt_griess_kuchen.html&#34;&gt;Joghurt-Grieß-Kuchen&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/torten/schokoladetorte.html&#34;&gt;Schokoladetorte&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kuchen/kirschkuchen-1.html&#34;&gt;Kirschkuchen&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+        
+	&lt;p&gt;&lt;a href=&#34;rezept-forum/beitraege/kuchen/mandelgugelhupf.html&#34;&gt;Mandelgugelhupf&lt;/a&gt;&lt;/p&gt;
+	   
+  
+    
+&lt;/div&gt;
+&lt;/div&gt;
+  
+        &lt;br /&gt;
+        
+    
+	&lt;/div&gt;
+	&lt;div class=&#34;frame-1&#34;&gt;
+&lt;div class=&#34;header_left&#34;&gt;
+Rezept suchen
+&lt;/div&gt;
+&lt;div class=&#34;news-search-form&#34;&gt;
+&lt;form action=&#34;nc/rezept-suchen.html&#34; method=&#34;post&#34;&gt;
+&lt;input type=&#34;text&#34; value=&#34;&#34; name=&#34;tx_ttnews[swords]&#34; maxlength=&#34;100&#34; size=&#34;15&#34; /&gt;
+&lt;span class=&#34;news-search-form-submit&#34;&gt;
+&lt;input type=&#34;submit&#34; value=&#34;Suchen&#34; name=&#34;search&#34; /&gt;
+&lt;/span&gt;
+&lt;/form&gt;
+&lt;/div&gt;
+&lt;div class=&#34;news-search-emptyMsg&#34;&gt;
+Bitte geben Sie einen Suchbegriff ein.
+&lt;/div&gt;
+&lt;/div&gt;&lt;div class=&#34;frame-1&#34;&gt;
+&lt;div class=&#34;header_left&#34;&gt;
+Newsletter
+&lt;/div&gt;
+
+&lt;form enctype=&#34;multipart/form-data&#34; action=&#34;index.php?id=60&amp;amp;type=0&#34; method=&#34;post&#34; name=&#34;tt_address_form&#34;&gt;
+&lt;p&gt;
+Hier Email eintragen:
+
+&lt;input type=&#34;text&#34; size=&#34;15&#34; name=&#34;FE[tt_address][email]&#34; /&gt;
+&lt;!-- ###SUB_INCLUDED_FIELD_module_sys_dmail_html### --&gt;
+&lt;div class=&#34;tx-sremailsubscribe-pi1-checkbox&#34;&gt;
+&lt;input type=&#34;hidden&#34; value=&#34;1&#34; name=&#34;FE[tt_address][module_sys_dmail_html]&#34; checked=&#34;checked&#34; /&gt;
+&lt;/div&gt;
+&lt;input type=&#34;hidden&#34; value=&#34;&#34; name=&#34;FE[tt_address][zone]&#34; /&gt;
+&lt;input type=&#34;submit&#34; value=&#34;Abonnieren&#34; name=&#34;tx_sremailsubscribe_pi2[submit]&#34; style=&#34;margin-bottom: 10px; margin-left: 30px;&#34; /&gt;
+&lt;/p&gt;
+&lt;/form&gt;
+
+&lt;/div&gt;&lt;/div&gt;
+      &lt;hr class=&#34;clear_columns&#34; /&gt;
+    &lt;!--###col3### end --&gt;&lt;/div&gt;
+&lt;!-- Content - Ende --&gt;
+&lt;!--###main### end --&gt;&lt;/div&gt;
+&lt;!-- Footer Start--&gt;
+&lt;div id=&#34;footer&#34;&gt;&lt;a id=&#34;c757&#34;&gt;&lt;/a&gt;&lt;div class=&#34;csc-menu csc-menu-def&#34;&gt;&lt;span&gt;&lt;a href=&#34;rezept/backrezepte/kekse-plaetzchen/weihnachtsplaetzchen.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Weihnachtsplätzchen&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/spezielles/partyrezepte.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Leckere Partyrezepte - diese Rezepte sind der Hit auf jeder Party&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/salate/kartoffel.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Kartoffel&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/kochrezepte/auflauf.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Auflauf&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/kochrezepte/pasta.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Pasta&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/kochrezepte/suppen.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Suppen&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/getraenke/cocktails/alkoholfreie-cocktails.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Alkoholfreie Cocktails&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;span&gt;&lt;a href=&#34;rezept/internationales/europa/italien.html&#34; onfocus=&#34;blurLink(this);&#34;&gt;Italien&lt;/a&gt;&amp;nbsp; &lt;/span&gt;&lt;/div&gt;&lt;a href=&#34;z-seiten/rezepte-1.html&#34;&gt;1-100&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/rezepte-2.html&#34;&gt;101-200&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/rezepte-3.html&#34;&gt;201-300&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/rezepte-4.html&#34;&gt;301-400&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/rezepte-5.html&#34;&gt;401-500&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/rezepte-6.html&#34;&gt;501-600&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/rezepte-7.html&#34;&gt;601-700&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/magazin.html&#34;&gt;Magazin-1&lt;/a&gt;&amp;nbsp;&lt;a href=&#34;z-seiten/kategorien.html&#34;&gt;Kategorien&lt;/a&gt;&amp;nbsp;&lt;div&gt;&lt;a href=&#34;http://www.jungekueche.de&#34;&gt;&amp;copy; Jungekueche: Leckere Rezepte&lt;/a&gt;&lt;br /&gt;
+&lt;strong&gt;&lt;a href=&#34;http://www.jungekueche.de/kontakt.html&#34;&gt;Impressum&lt;/a&gt;&lt;/strong&gt;
+
+
+&lt;br /&gt;Weitere Rezeptseiten: &lt;a href=&#34;http://www.jungekueche.de/blog/&#34;&gt;Kochblog&lt;/a&gt;|&lt;a href=&#34;http://www.jungekueche.de/rezept-forum.html&#34;&gt;Forum&lt;/a&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;!-- Footer Ende --&gt;
+&lt;!--###page### end --&gt;&lt;/div&gt;
+&lt;!--###page_margins### end --&gt;&lt;/div&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;
+var gaJsHost = ((&#34;https:&#34; == document.location.protocol) ? &#34;https://ssl.&#34; : &#34;http://www.&#34;);
+document.write(unescape(&#34;%3Cscript src=&#39;&#34; + gaJsHost + &#34;google-analytics.com/ga.js&#39; type=&#39;text/javascript&#39;%3E%3C/script%3E&#34;));
+&lt;/script&gt;
+&lt;script type=&#34;text/javascript&#34;&gt;
+try {
+var pageTracker = _gat._getTracker(&#34;UA-294887-2&#34;);
+pageTracker._trackPageview();
+} catch(err) {}&lt;/script&gt;&lt;script type=&#34;text/javascript&#34; src=&#34;http://view.binlayer.com/ad-26498.js&#34;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+  </textarea>
+
+    </div>
+    
+    <script src="http://code.jquery.com/jquery-latest.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+    <script>
+      $.get('count?q=', function(data){
+        $('#count').text(data)
+      });
+    </script>
+    
+    
+<script src="/static/codemirror-3.1/lib/codemirror.js"></script>
+<link rel="stylesheet" href="/static/codemirror-3.1/lib/codemirror.css">
+<script src="/static/codemirror-3.1/mode/htmlmixed/htmlmixed.js"></script>
+<script src="/static/codemirror-3.1/mode/css/css.js"></script>
+<script src="/static/codemirror-3.1/mode/javascript/javascript.js"></script>
+<script src="/static/codemirror-3.1/mode/vbscript/vbscript.js"></script>
+<script src="/static/codemirror-3.1/mode/xml/xml.js"></script>
+
+<script>
+  var myCodeMirror = CodeMirror.fromTextArea($('#viewer')[0],
+  {
+    lineNumbers: true,
+    readOnly: true
+  });
+  myCodeMirror.setSize("100%", "100%")
+</script>
+
+
+    
+  </body>
+</html>
+

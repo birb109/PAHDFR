@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="de" class="">
+<head>
+<meta charset="utf-8">
+<title>
+            
+                
+                Mozilla Foundation - Studie zur Benutzerkontrolle bei YouTube
+            
+        </title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="monetization" content="$ilp.uphold.com/aKpM9kwnGBy4">
+<meta property='og:type' content='website'>
+<meta property='og:locale' content='de_DE'>
+<meta property='wagtail:language' content='de'>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Funktioniert diese Schaltfläche? Eine Untersuchung von YouTubes ineffizienten Nutzerkontrollen">
+<meta name="twitter:description" content="Mozilla hat YouTube unter die Lupe genommen und nachgeforscht, wie viel Einfluss Nutzer*innen wirklich auf den Empfehlungs-Algorithmus der Plattform haben. Das haben wir herausgefunden.">
+<meta name="twitter:image" content="https://assets.mofoprod.net/network/images/YT-Regrets_MozillaYouTubeUCS_OG-Image-copy-1.original.jpg">
+<meta property="og:url" content="https://foundation.mozilla.org/de/youtube/user-controls/">
+<meta property="og:title" content="Funktioniert diese Schaltfläche? Eine Untersuchung von YouTubes ineffizienten Nutzerkontrollen">
+<meta property="og:description" content="Mozilla hat YouTube unter die Lupe genommen und nachgeforscht, wie viel Einfluss Nutzer*innen wirklich auf den Empfehlungs-Algorithmus der Plattform haben. Das haben wir herausgefunden.">
+<meta property="og:site_name" content="Mozilla Foundation">
+<meta property="og:image" content="https://assets.mofoprod.net/network/images/YT-Regrets_MozillaYouTubeUCS_OG-Image-copy-1.original.jpg">
+<meta property="og:image:width" content="5000">
+<meta property="og:image:height" content="2617">
+<meta itemprop="url" content="https://foundation.mozilla.org/de/youtube/user-controls/" />
+<meta itemprop="name" content="Funktioniert diese Schaltfläche? Eine Untersuchung von YouTubes ineffizienten Nutzerkontrollen">
+<meta itemprop="description" content="Mozilla hat YouTube unter die Lupe genommen und nachgeforscht, wie viel Einfluss Nutzer*innen wirklich auf den Empfehlungs-Algorithmus der Plattform haben. Das haben wir herausgefunden." />
+<meta itemprop="image" content="https://assets.mofoprod.net/network/images/YT-Regrets_MozillaYouTubeUCS_OG-Image-copy-1.original.jpg" />
+<meta name="description" content="Mozilla hat YouTube unter die Lupe genommen und nachgeforscht, wie viel Einfluss Nutzer*innen wirklich auf den Empfehlungs-Algorithmus der Plattform haben. Das haben wir herausgefunden.">
+<meta name="google-site-verification" content="D7k-r3fHm-XfJ9E7T1uZ5aqHJG2mx-0uUZFeBUDN2lY">
+<meta name="ga-identifier" content="UA-87658599-6">
+<meta name="gtm-identifier" content="GTM-MD3XGZ4">
+<script nonce="OR31HKqw2maJbVaJquU+VQ==">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-MD3XGZ4');</script>
+<script nonce="OR31HKqw2maJbVaJquU+VQ==">(function(w,d,s,n,a){if(!w[n]){var l='call,catch,on,once,set,then,track'
+                    .split(','),i,o=function(n){return'function'==typeof n?o.l.push([arguments])&&o
+                    :function(){return o.l.push([n,arguments])&&o}},t=d.getElementsByTagName(s)[0],
+                j=d.createElement(s);j.async=!0;j.src='https://cdn.fundraiseup.com/widget/'+a;
+                t.parentNode.insertBefore(j,t);o.s=Date.now();o.v=4;o.h=w.location.href;o.l=[];
+                for(i=0;i<7;i++)o[l[i]]=o(l[i]);w[n]=o}
+            })(window,document,'script','FundraiseUp','ADCYPWMX');</script>
+<link rel="stylesheet" href="https://assets.mofoprod.net/static/_css/main.compiled.153027dd0a49.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,300,700,300i,800,900,400i">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Zilla+Slab:300,400,500,600,700,300i,400i,600i">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Changa:wght@600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="https://assets.mofoprod.net/static/_images/favicons/apple-touch-icon-180x180@2x.a419247988c1.png">
+<link rel="icon" type="image/png" sizes="196x196" href="https://assets.mofoprod.net/static/_images/favicons/favicon-196x196@2x.0ce47c9bbc65.png">
+<link rel="shortcut icon" href="https://assets.mofoprod.net/static/_images/favicons/favicon.d4f1f46b91f4.ico">
+<link rel="canonical" href="https://foundation.mozilla.org/de/youtube/user-controls/">
+<link rel="alternate" hreflang="x-default" href="https://foundation.mozilla.org/youtube/user-controls/">
+<link rel="alternate" hreflang="en" href="https://foundation.mozilla.org/en/youtube/user-controls/" title="English">
+<link rel="alternate" hreflang="de" href="https://foundation.mozilla.org/de/youtube/user-controls/" title="Deutsch">
+<link rel="alternate" hreflang="es" href="https://foundation.mozilla.org/es/youtube/user-controls/" title="español">
+<link rel="alternate" hreflang="es-AR" href="https://foundation.mozilla.org/es/youtube/user-controls/" title="español">
+<link rel="alternate" hreflang="es-CL" href="https://foundation.mozilla.org/es/youtube/user-controls/" title="español">
+<link rel="alternate" hreflang="es-ES" href="https://foundation.mozilla.org/es/youtube/user-controls/" title="español">
+<link rel="alternate" hreflang="es-MX" href="https://foundation.mozilla.org/es/youtube/user-controls/" title="español">
+<link rel="alternate" hreflang="fr" href="https://foundation.mozilla.org/fr/youtube/user-controls/" title="français">
+<link rel="alternate" hreflang="fy" href="https://foundation.mozilla.org/fy-NL/youtube/user-controls/" title="frysk">
+<link rel="alternate" hreflang="fy-NL" href="https://foundation.mozilla.org/fy-NL/youtube/user-controls/" title="frysk">
+<link rel="alternate" hreflang="nl" href="https://foundation.mozilla.org/nl/youtube/user-controls/" title="Nederlands">
+<link rel="alternate" hreflang="pl" href="https://foundation.mozilla.org/pl/youtube/user-controls/" title="polski">
+<link rel="alternate" hreflang="pt" href="https://foundation.mozilla.org/pt-BR/youtube/user-controls/" title="Português">
+<link rel="alternate" hreflang="pt-PT" href="https://foundation.mozilla.org/pt-BR/youtube/user-controls/" title="Português">
+<link rel="alternate" hreflang="pt-BR" href="https://foundation.mozilla.org/pt-BR/youtube/user-controls/" title="Português">
+<link rel="alternate" hreflang="sw" href="https://foundation.mozilla.org/sw/youtube/user-controls/" title="Kiswahili">
+</head>
+<body class="youtube-regrets-2022 youtube-regrets-shared" id="view-youtube-regrets-2022">
+<div class="wrapper">
+<div class=" sticky-top  d-print-none">
+<div data-nav-mode="zen" class="zen-mode primary-nav-container">
+<div class="wrapper-burger ">
+<div class="menu-container ">
+<div class="narrow-screen-menu hidden d-lg-none">
+<div class="narrow-screen-menu-background tw-dark">
+<div class="narrow-screen-menu-container">
+<div class="container" role="navigation">
+<div class="row">
+<div class="col">
+<div class="nav-links pt-3">
+<div><a class="" href="https://foundation.mozilla.org/de/">Startseite</a></div>
+<div><a class="" href="https://foundation.mozilla.org/de/who-we-are/">Wer wir sind</a></div>
+<div><a class="" href="https://foundation.mozilla.org/de/what-we-do/">Was wir tun</a></div>
+<div><a class="" href="https://foundation.mozilla.org/de/what-we-fund/">Was wir finanzieren</a></div>
+<div><a class="" href="https://foundation.mozilla.org/de/what-you-can-do/">Was Sie tun können</a></div>
+<div><a class="" href="https://foundation.mozilla.org/de/blog/">Blog</a></div>
+<div class="mt-2"><button class="tw-btn-secondary btn-newsletter">Newsletter</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<nav class="container wide-screen-menu-container" title="Hauptnavigation">
+<div class="row">
+<div class="col">
+<div class="d-flex flex-row justify-content-between">
+<div id="primary-nav-links" class="tw-w-full large:tw-w-auto">
+<div class="d-flex align-items-center flex-wrap">
+<button class="burger " aria-label="Menü öffnen">
+<div class="burger-bar burger-bar-top"></div>
+<div class="burger-bar burger-bar-middle"></div>
+<div class="burger-bar burger-bar-bottom"></div>
+</button>
+<a class="logo text-hide" href="/" aria-label="Startseite der Mozilla Foundation">Mozilla Foundation</a>
+<div class="wide-screen-menu hidden">
+<div class="nav-links d-none d-lg-block">
+<a class="" href="https://foundation.mozilla.org/de/who-we-are/">Wer wir sind</a>
+<a class="" href="https://foundation.mozilla.org/de/what-we-do/">Was wir tun</a>
+<a class="" href="https://foundation.mozilla.org/de/what-we-fund/">Was wir finanzieren</a>
+<a class="" href="https://foundation.mozilla.org/de/what-you-can-do/">Was Sie tun können</a>
+<a class="" href="https://foundation.mozilla.org/de/blog/">Blog</a>
+</div>
+</div>
+</div>
+</div>
+<div class="d-flex align-items-center">
+<a id="donate-header-btn" class="primary-nav-special-link tw-heart-glyph tw-flex" href="?form=donate">Spenden</a>
+<button class="tw-btn-secondary btn-newsletter d-none d-lg-block ml-md-3">Newsletter</button>
+</div>
+</div>
+</div>
+</div>
+</nav>
+</div>
+</div>
+</div>
+<div id="nav-newsletter-form-wrapper" class="d-none">
+<div class="container tw-dark">
+<div class="row">
+<div class="col-12">
+<div class="join-us pt-5 on-nav" data-layout="2-column" data-form-position="header" data-button-position="side"></div>
+<div class="text-center mt-3 d-lg-none">
+<button class="tw-btn form-dismiss">Nein, danke</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scroll-container" data-scroll-container>
+<main>
+<div class="transition-bg tw-relative tw-z-10" data-scroll-section>
+<div class="container tw-dark tw-py-20">
+<div class="tw-relative small:tw-min-h-[600px] large:tw-min-h-[850px] tw-grid large:tw-grid-cols-2">
+<div>
+<img class="large:tw-hidden" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/report-findings-hero-mobile.592c5c4229f8.png" alt="">
+<img class="tw-hidden large:tw-block tw-absolute large:tw-top-1/2 large:tw--translate-y-1/2 tw-w-full large:tw-left-[-10%] large:tw-min-w-[120%]" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/report-findings-hero-desktop.a8c41b45871b.png" alt="">
+</div>
+<div class="tw-relative tw-space-y-12 medium:tw-space-y-16 tw-flex tw-flex-col tw-justify-center tw-items-start">
+<div>
+<h1 class="tw-mb-0 tw-leading-none tw-font-bold tw-text-4xl medium:tw-text-[3.25rem] large:-tw-mt-48">Does this button work?</h1>
+<p class="tw-mb-2 tw-text-3xl medium:tw-text-[2.375rem] tw-leading-9 tw-font-changa tw-mt-6 tw-font-semibold">Investigating YouTube’s ineffective user controls</p>
+<p class="tw-body-large large:tw-text-2xl tw-mt-12">
+Mozilla hat, angetrieben durch 22.722 Freiwillige, YouTube unter die Lupe genommen und nachgeforscht, wie viel Einfluss Nutzer:innen wirklich auf den Empfehlungs-Algorithmus der Plattform haben. <span class="tw-italic">Das haben wir herausgefunden.</span>
+</p>
+<a href="https://foundation.mozilla.org/research/library/user-controls/report/" class="btn btn-with-icon btn-red tw-mt-4">
+<svg aria-hidden="true" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 3.395h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2v-15ZM22 3.395h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7v-15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg>
+Vollständigen Bericht lesen
+</a>
+</div>
+</div>
+</div>
+</div>
+<section class="tw-relative tw-mt-16 medium:tw-mt-24">
+<img class="tw-hidden large:tw-block tw-absolute tw-right-0 tw-bottom-0 large:tw-max-w-[200px] xlarge:tw-max-w-[250px] 2xl:tw-max-w-[300px] tw-z-0" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/what-is-a-youtube-regret-desktop-right.1d2555ec6f80.png" alt="">
+<img class="tw-hidden large:tw-block tw-absolute tw-left-0 tw-bottom-0 large:tw-max-w-[200px] xlarge:tw-max-w-[250px] 2xl:tw-max-w-[300px] tw-z-0" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/what-is-a-youtube-regret-desktop-left.5b60a22bb382.png" alt="">
+<div class="container tw-dark rich-text tw-relative tw-z-10">
+<div class="tw-space-y-8 tw-max-w-3xl tw-mx-auto">
+<h2>Nutzer:innen haben das Gefühl, dass sie keinen Einfluss auf ihre YouTube-Empfehlungen haben …</h2>
+<p>
+Unsere <a href="https://assets.mofoprod.net/network/documents/Mozilla_YouTube_Regrets_Report.pdf">2021 durchgeführte Untersuchung des YouTube Empfehlungs-Systems</a> deckte eine ganze Reihe an Problemen der Plattform auf: einen undurchsichtigen Algorithmus, uneinheitliche Kontrollmechanismen und geografische Ungleichheiten. Außerdem haben wir herausgefunden, dass Nutzer:innen das Gefühl haben, keinen Einfluss auf ihr YouTube-Erlebnis nehmen zu können – insbesondere in Bezug auf die ihnen empfohlenen Videoinhalte.
+</p>
+<p>
+YouTube gibt an, dass Nutzer:innen ihre Video-Empfehlungen über <a href="https://support.google.com/youtube/answer/6342839">die Feedback-Tools der Plattform verwalten können</a>. Aber funktionieren YouTubes Nutzerkontrollen wirklich?
+</p>
+<h2 class="tw-py-16 medium:tw-pt-[60px] medium:tw-pb-[115px]">… und unsere Studie zeigt: nicht wirklich.</h2>
+<div class="w-full large:tw-hidden">
+<img class="tw-mb-8" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/our-research-mobile-top.bc5d238a2b99.png" alt="">
+</div>
+<p class="tw-h4-heading tw-font-sans medium:tw-text-[1.625rem] tw-font-light">
+Unsere Arbeit ist das größte durch unabhängige Forscher:innen durchgeführte experimentelle Audit von YouTube und wird durch Mozillas RegretsReporter mit Daten unterstützt.
+</p>
+<p>
+Mithilfe des <a href="https://foundation.mozilla.org/campaigns/regrets-reporter/">RegretsReporter</a>, einem Open-Source-Tool, das Mozilla entwickelt hat, um YouTubes Empfehlungs-Algorithmus zu untersuchen, konnten wir ein unabhängiges Audit der Nutzerkontrollen der Plattform durchführen.
+</p>
+<ul>
+<li>
+Mit einer Kombination aus qualitativen und quantitativen Einsichten haben wir das Puzzle zusammengefügt und die Effizienz – oder eher Ineffizienz – von YouTubes Kontrollen aufgedeckt.
+</li>
+<li>
+Unsere Daten haben wir von einer riesigen Community gesammelt.
+</li>
+<li>
+Zu unseren rigorosen und aussagekräftigen Recherchemethoden gehörten ein randomisiertes kontrolliertes Experiment und ein Machine-Learning-Modell.
+</li>
+</ul>
+</div>
+</div>
+</section>
+<div class="container tw-dark tw-my-12 medium:tw-my-24">
+<div class="tw-flex tw-gap-16 tw-flex-col medium:tw-flex-wrap medium:tw-flex-row tw-justify-evenly tw-mb-12">
+<div class="stat tw-text-white">
+<p class="stat__number" id="participants-count" data-stat="22722">22.722</p>
+<p class="stat__label">Teilnehmer:innen</p>
+</div>
+<div class="stat tw-text-white">
+<p class="stat__number" id="videos-analyzed-count" data-stat="567880195" data-stat-delay="250">567.880.195</p>
+<p class="stat__label">analysierte Videos</p>
+</div>
+<div class="stat tw-text-white">
+<p class="stat__number" id="people-surveyed-count" data-stat="2758" data-stat-delay="500">2.758</p>
+<p class="stat__label">Befragte</p>
+</div>
+</div>
+<div class="w-full large:tw-hidden">
+<img class="tw-pt-8 tw-pb-[115px]" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/our-research-mobile-bottom.041aacf28130.png" alt="">
+</div>
+</div>
+<section class="tw-dark tw-my-24 large:tw-my-[120px]">
+<div class="container tw-max-w-3xl tw-mx-auto">
+<h3 class="tw-text-lg medium:tw-text-[1.375rem] tw-uppercase tw-font-sans tw-font-bold tw-mb-12">Letztlich haben wir Folgendes herausgefunden:</h3>
+<div class="tw-flex tw-flex-col tw-space-y-12">
+<div class="tw-flex tw-flex-col medium:tw-flex-row tw-gap-6">
+<span class="tw-text-4xl tw-text-white">01</span>
+<p class="tw-font-changa tw-text-3xl medium:tw-text-[2.375rem] tw-mb-0">Nutzer:innen haben das Gefühl, dass die Verwendung von YouTubes Nutzerkontrollen ihre Empfehlungen überhaupt <span class="tw-text-[#FF3D3D]">nicht ändert</span>.</p>
+</div>
+<span class="tw-uppercase tw-text-lg medium:tw-text-[1.375rem] tw-text-white tw-font-bold medium:tw-ml-[60px]" aria-label="und">und</span>
+<div class="tw-flex tw-flex-col medium:tw-flex-row tw-gap-6">
+<span class="tw-text-4xl tw-text-white">02</span>
+<p class="tw-font-changa tw-text-3xl medium:tw-text-[2.375rem] tw-mb-0">Sie haben recht. YouTubes Nutzerkontrollmechanismen verhindern „nicht gewollte“ Empfehlungen <span class="tw-text-[#FF3D3D]"><span class="tw-italic">nicht</span> wirklich</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="tw-dark tw-flex tw-flex-col tw-justify-center tw-items-center tw-mb-24">
+<img class="tw-hidden large:tw-block" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/our-research-desktop.2801c33c2356.png" alt="">
+<img class="large:tw-hidden" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/our-research-mobile.076aa46503af.png" alt="">
+<div class="container tw-max-w-3xl tw-mx-auto tw-mt-12 medium:tw-mt-24 tw-space-y-12">
+<h2 class="tw-text-4xl medium:tw-text-[3.25rem] tw-leading-none">Nutzer:innen verwalten ihre Empfehlungen durch Ausprobieren.</h2>
+<p>
+Der qualitative Teil unserer Studie hat gezeigt, dass Nutzer:innen nicht das Gefühl haben, ihre Erfahrung auf YouTube beeinflussen zu können oder über eindeutige Informationen darüber zu verfügen, wie sie ihre Empfehlungen anpassen können. Viele probieren die verschiedenen von YouTube angebotenen Methoden aus, wie „Mag ich nicht“, „Kein Interesse“ und andere Schaltflächen. Nichts davon scheint zu funktionieren. Eine Person sagte:
+</p>
+<blockquote class="tw-text-white tw-font-zilla tw-text-[1.625rem] medium:tw-text-[1.75rem] tw-leading-8 tw-font-normal">
+„Das hat nichts geändert. Manchmal habe ich Videos als Spam oder irreführende Inhalte gemeldet und am nächsten Tag wurden sie mir direkt wieder vorgeschlagen. Manchmal denke ich, je mehr negatives Feedback ich ihren Empfehlungen gebe, desto höher wächst der Sch***haufen. <span class="tw-text-youtube-regrets-red">Sogar Quellen, die man blockt, tauchen irgendwann wieder auf.</span>“
+</blockquote>
+<p class="tw-text-xl tw-font-bold tw-font-changa">Wenn YouTubes Kontrollen versagen, nehmen Nutzer:innen die Dinge in die eigene Hand und verlassen sich dabei auf Datenschutz-Tools. Manche verändern sogar ihre Sehgewohnheiten auf YouTube.</p>
+</div>
+</section>
+<div class="container tw-dark full-width-container full-width-container--carousel">
+<div class="full-width-container__inner">
+<div class="carousel-hero swiper-container d-flex flex-column" data-carousel id="youtube-regrets-hero-carousel">
+<svg width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m17.5 3.1-2.9 11.6c2 .4 3.4 1.267 4.2 2.6.867 1.333 1.3 3.433 1.3 6.3 0 3.733-.733 6.3-2.2 7.7-1.4 1.4-3.967 2.1-7.7 2.1s-6.3-.7-7.7-2.1c-1.333-1.4-2-3.967-2-7.7.067-2.333.267-4.033.6-5.1.333-1.133 1.167-3.033 2.5-5.7L9.7.5l7.8 2.6Zm23.1 0-2.9 11.6c2 .4 3.4 1.267 4.2 2.6.867 1.333 1.3 3.433 1.3 6.3 0 3.733-.733 6.3-2.2 7.7-1.4 1.4-3.967 2.1-7.7 2.1s-6.3-.7-7.7-2.1c-1.333-1.4-2-3.967-2-7.7.067-2.333.267-4.033.6-5.1.333-1.133 1.167-3.033 2.5-5.7L32.8.5l7.8 2.6Z" fill="#fff" /></svg>
+<p class="heading-4 text-white tw-mt-4">Das sagten Befragte:</p>
+<div class="carousel-hero__controls mb-4 order-4 order-lg-3">
+<div class="carousel-hero__controls-inner carousel__count-inner--hero">
+<div class="d-flex align-items-center justify-content-end">
+<div class="carousel-hero__count">
+<div class="carousel__count-inner text-white d-flex align-items-baseline justify-content-end"></div>
+</div>
+<button class="carousel-hero__button carousel__button--prev button mr-3" aria-label="Vorherige Folie">
+<svg aria-hidden="true" width="41" height="41" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="circle" d="M20.48 39.736c10.586 0 19.167-8.581 19.167-19.167 0-10.585-8.58-19.166-19.166-19.166S1.314 9.983 1.314 20.569s8.581 19.167 19.167 19.167z" stroke="#000" stroke-linecap="round" stroke-linejoin="round" /><path class="arrow" d="M20.48 12.903l-7.666 7.666 7.667 7.667M28.147 20.57H12.814" stroke="#000" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</button>
+<button class="carousel-hero__button carousel__button--next button" aria-label="Nächste Folie">
+<svg aria-hidden="true" width="41" height="41" fill="none" xmlns="http://www.w3.org/2000/svg"><path class="circle" d="M20.48 39.736c10.586 0 19.167-8.581 19.167-19.167 0-10.585-8.58-19.166-19.166-19.166S1.314 9.983 1.314 20.569s8.581 19.167 19.167 19.167z" stroke="#000" stroke-linecap="round" stroke-linejoin="round" /><path class="arrow" d="M20.48 28.236l7.667-7.667-7.666-7.666M12.814 20.57h15.333" stroke="#000" stroke-linecap="round" stroke-linejoin="round" /></svg>
+</button>
+</div>
+</div>
+</div>
+<div class="carousel-hero__slides swiper-wrapper order-3 order-lg-4" aria-live="polite">
+<div class="carousel-hero__item swiper-slide">
+<div class="carousel-hero__video">
+<img class="tw-w-full large:w-auto large:tw-float-right mb-2" src="https://assets.mofoprod.net/static/_images/youtube-regrets/hero-carousel/2022/carousel-1.59eb9dc73e66.png">
+</div>
+<div class="carousel-hero__item-content">
+<p class="carousel-hero__item-text">
+Ich <span class="tw-text-youtube-regrets-red">habe es vermieden, auf Videos zu klicken</span>, die ich eigentlich ansehen wollte, weil ich Angst hatte, dass mir anschließend politisch extreme Inhalte vorgeschlagen werden würden.
+</p>
+</div>
+</div>
+<div class="carousel-hero__item swiper-slide">
+<div class="carousel-hero__video">
+<img class="tw-w-full large:w-auto large:tw-float-right mb-2" src="https://assets.mofoprod.net/static/_images/youtube-regrets/hero-carousel/2022/carousel-2.93a9222da8fd.png">
+</div>
+<div class="carousel-hero__item-content">
+<p class="carousel-hero__item-text">
+Während des Superbowls … wenn jemand einen bestimmten Werbespot empfahl, hab <span class="tw-text-youtube-regrets-red">ich mich bei YouTube abgemeldet</span>, den Spot geguckt und mich dann erst wieder angemeldet. Manchmal habe ich sogar auf ein anderes Gerät gewechselt, einfach weil ich nicht möchte, dass die Werbung meine Empfehlungen beeinflusst.
+</p>
+</div>
+</div>
+<div class="carousel-hero__item swiper-slide">
+<div class="carousel-hero__video">
+<img class="tw-w-full large:w-auto large:tw-float-right mb-2" src="https://assets.mofoprod.net/static/_images/youtube-regrets/hero-carousel/2022/carousel-3.1a511e5d1e4f.png">
+</div>
+<div class="carousel-hero__item-content">
+<p class="carousel-hero__item-text">
+Einfach nicht mit dem Cursor über bestimmte Inhalte schweben oder nicht auf bestimmte Videos klicken und hoffen, dass das etwas verbessert.
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section class="tw-dark tw-my-24 medium:tw-mt-[120px] medium:tw-mb-40">
+<div class="container tw-max-w-3xl tw-mx-auto">
+<div class="tw-flex tw-flex-col tw-justify-center tw-items-center tw-text-center">
+<svg class="tw-w-[45px] tw-h-[42px] tw-mb-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56.93" aria-hidden="true"><path d="M59.16,0H4.84C2.17,0,0,2.17,0,4.84V40.65c0,2.67,2.17,4.84,4.84,4.84H15.42v9.61c0,1.55,1.81,2.4,3,1.4l13.15-11.01h27.59c2.67,0,4.84-2.17,4.84-4.84V4.84c0-2.67-2.17-4.84-4.84-4.84Z" fill="#fff" /><circle cx="22.78" cy="15.28" r="3.82" /><path d="M22.49,33.79c1.37-3.59,4.26-6.77,9.51-6.77s7.95,3.13,9.51,6.77" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" /><circle cx="41.82" cy="15.28" r="3.82" /></svg>
+<h2 class="tw-leading-none tw-text-4xl medium:tw-text-[3.25rem]">Aber es hilft nicht dabei, herauszufinden, was funktioniert.</h2>
+<p>Fordern wir YouTube dazu auf, uns Nutzerkontrollen zu bieten, die wirklich funktionieren</p>
+<a class="btn btn-with-icon btn-white" href="https://foundation.mozilla.org/campaigns/youtube-user-controls">
+<svg aria-hidden="true" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m11 17.5 7-7 3 3-7 7-3-3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /><path d="M17 11.5 15.5 4 1 .5 4.5 15l7.5 1.5 5-5ZM1 .5l7.586 7.586" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /><path d="M10 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" /></svg>
+Unterzeichnen Sie die Petition
+</a>
+</div>
+</div>
+</section>
+</div>
+<div data-scroll-section class="large:tw-pt-[20vh]">
+<div data-scroll data-scroll-speed="-3" data-scroll-repeat>
+<section class="tw-flex tw-flex-col tw-justify-center tw-items-center tw-my-24 medium:tw-my-40">
+<img class="tw-hidden large:tw-block" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/the-result-desktop.5094e59fdbd8.png" alt="">
+<img class="large:tw-hidden" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/the-result-mobile.a96d624dbc41.png" alt="">
+<div class="container tw-mt-12 medium:tw-mt-24 tw-space-y-24 medium:tw-space-y-40">
+<div class="tw-text-center tw-max-w-3xl tw-mx-auto">
+<h2 class="tw-text-4xl medium:tw-text-[3.25rem] tw-leading-none">Das Ergebnis? Niemand ist vor schlechten Empfehlungen sicher.</h2>
+<p>Für den quantitativen Teil unserer Studie führten wir ein randomisiertes kontrolliertes Experiment in unserer RegretsReporter-Community durch, die die Wirksamkeit der YouTube Nutzerkontrollen direkt prüfen konnten. Dabei fanden wir heraus, dass YouTubes Nutzerkontrollen in gewissem Maße Einfluss auf die Empfehlungen nehmen. Die Wirkung ist jedoch eher schwach und die meisten ungewünschten Videos werden trotzdem empfohlen.</p>
+</div>
+<div class="tw-max-w-4xl tw-mx-auto tw-text-center">
+<div class="tw-mb-12">
+<p class="tw-uppercase tw-text-2xl tw-font-bold tw-mb-0">Prozentanteil der schlechten Empfehlungen</p>
+<p class="tw-italic tw-text-xl">unter hochriskanten Videopaaren, die von unseren Recherche-Assistent:innen geprüft wurden</p>
+</div>
+<iframe aria-label="YouTube-Grafik „Prozentanteil der schlechten Empfehlungen“" class="tw-w-0 tw-min-w-full tw-border-none" src="https://datawrapper.dwcdn.net/iHxzV/">
+            </iframe>
+</div>
+<div class="tw-flex tw-flex-col medium:tw-flex-row tw-justify-start tw-items-start tw-gap-16 tw-max-w-4xl tw-mx-auto">
+<img class="tw-max-h-[170px]" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022/bad-recommendation.abe30188ee79.png" alt="">
+<div>
+<p class="tw-font-bold tw-text-xl tw-mb-4">Was ist eine schlechte Empfehlung?</p>
+<p>In unserem Experiment ist eine schlechte Empfehlung eine YouTube-Empfehlung für Videos, die Videos ähneln, die Nutzer:innen bereits abgelehnt haben (durch Klicken auf „Nicht mehr empfehlen“). Unsere Recherche-Assistent:innen und unser Machine-Learning-Modell haben uns geholfen festzustellen, welche Videos ähnlich sind.</p>
+</div>
+</div>
+</div>
+</section>
+<script type="text/javascript" nonce="OR31HKqw2maJbVaJquU+VQ==">
+        !function () {
+            "use strict";
+            window.addEventListener("message", (function (e) {
+                if (void 0 !== e.data["datawrapper-height"]) {
+                    var t = document.querySelectorAll("iframe");
+                    for (var a in e.data["datawrapper-height"]) for (var r = 0; r < t.length; r++) {
+                        if (t[r].contentWindow === e.source) t[r].style.height = e.data["datawrapper-height"][a] + "px"
+                    }
+                }
+            }))
+        }();
+    </script>
+<section class="container-xl tw-mb-24 medium:tw-mb-40">
+<div class="tw-mb-24 tw-text-center">
+<h3 class="tw-font-bold tw-mb-4 tw-font-changa">Welche Methode war am effizientesten?</h3>
+<span class="tw-text-2xl medium:tw-text-[1.625rem] tw-font-light">Eigentlich keine.</span>
+</div>
+<div class="tw-grid tw-gap-16 large:tw-gap-24 tw-grid-cols-2 xlarge:tw-grid-cols-4">
+<div class="standout-stat stat ">
+<div class="standout-stat__wrap">
+<p class="standout-stat__number " id="dont-recommend-channel-count-up" data-stat="43" data-stat-suffix="%" data-stat-prefix="~">
+43
+</p>
+<p class="standout-stat__label mb-0 text-uppercase">KEINE VIDEOS VON DIESEM KANAL EMPFEHLEN</p>
+</div>
+</div>
+<div class="standout-stat stat ">
+<div class="standout-stat__wrap">
+<p class="standout-stat__number " id="not-interested-count-up" data-stat="11" data-stat-suffix="%" data-stat-prefix="~">
+11
+</p>
+<p class="standout-stat__label mb-0 text-uppercase">KEIN INTERESSE</p>
+</div>
+</div>
+<div class="standout-stat stat ">
+<div class="standout-stat__wrap">
+<p class="standout-stat__number " id="dislike-count-up" data-stat="12" data-stat-suffix="%" data-stat-prefix="~">
+12
+</p>
+<p class="standout-stat__label mb-0 text-uppercase">MAG ICH NICHT</p>
+</div>
+</div>
+<div class="standout-stat stat ">
+<div class="standout-stat__wrap">
+<p class="standout-stat__number " id="remove-from-watch-history-count-up" data-stat="29" data-stat-suffix="%" data-stat-prefix="~">
+29
+</p>
+<p class="standout-stat__label mb-0 text-uppercase">AUS WIEDERGABEVERLAUF ENTFERNEN</p>
+</div>
+</div>
+</div>
+<p class="tw-italic tw-text-center tw-mt-24 tw-font-light">Prozentanteil der verhinderten schlechten Empfehlungen</p>
+<div class="tw-text-center tw-max-w-3xl tw-mx-auto tw-my-24 large:tw-my-[120px]">
+<h2 class="tw-text-4xl medium:tw-text-[3.25rem] tw-leading-none">Schlechte Empfehlungen tauchten mit der Zeit wieder auf.</h2>
+</div>
+</section>
+</div>
+</div>
+<section id="recommendation-quote" class="container tw-relative tw-z-10" data-scroll-section>
+<div data-scroll data-scroll-speed="3" data-scroll-sticky data-scroll-target="#recommendation-quote" class="large:tw-mt-[25vh] tw-max-w-3xl mx-auto tw-h-screen tw-flex tw-justify-center tw-items-center tw-text-center tw-flex-col tw-gap-16">
+<svg width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="m17.5 3.1-2.9 11.6c2 .4 3.4 1.267 4.2 2.6.867 1.333 1.3 3.433 1.3 6.3 0 3.733-.733 6.3-2.2 7.7-1.4 1.4-3.967 2.1-7.7 2.1s-6.3-.7-7.7-2.1c-1.333-1.4-2-3.967-2-7.7.067-2.333.267-4.033.6-5.1.333-1.133 1.167-3.033 2.5-5.7L9.7.5l7.8 2.6Zm23.1 0-2.9 11.6c2 .4 3.4 1.267 4.2 2.6.867 1.333 1.3 3.433 1.3 6.3 0 3.733-.733 6.3-2.2 7.7-1.4 1.4-3.967 2.1-7.7 2.1s-6.3-.7-7.7-2.1c-1.333-1.4-2-3.967-2-7.7.067-2.333.267-4.033.6-5.1.333-1.133 1.167-3.033 2.5-5.7L32.8.5l7.8 2.6Z" fill="#000" />
+</svg>
+<blockquote class="tw-text-[1.75rem] tw-font-zilla">
+„Es scheint, als müsse man regelmäßig Dinge aussortieren. Sonst werden sie einem einfach immer wieder vorgeschlagen.“
+<cite class="block tw-not-italic">(Teilnehmer:innen 112)</cite>
+</blockquote>
+<svg aria-hidden="true" id="dashed-line" width="3" height="190" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path stroke="#CCC" stroke-width="3" stroke-dasharray="12 12" d="M1.5 0v190" />
+</svg>
+<div class="tw-bg-white tw-p-12">
+<p class="tw-text-xl tw-max-w-sm ">Für einen echten Wiedergabeverlauf aus unserer Studie scrollen</p>
+</div>
+</div>
+</section>
+<section class="timeline">
+<div class="timeline__scenes tw-max-w-[1200px] tw-mx-auto tw-px-8" id="timeline" data-scroll-section>
+<div class="timeline__scene medium:tw-mb-40 tw-min-h-[900px]" data-scene="1">
+<div class="tw-grid medium:tw-grid-cols-3 tw-grid-cols-1">
+<div class="tw-col-start-1 tw-order-2 medium:tw-col-start-1 medium:tw-order-1">
+<div class="tw-relative tw-max-w-full medium:tw-max-w-[350px] tw-w-full" data-scroll data-scroll-speed="1">
+<img class="timeline__scene-image tw-w-full" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene1.444496343577.jpg" alt="Röntgenbild von gebrochenen Knochen">
+<p class="tw-text-sm tw-font-bold tw-mt-4">Eine Großmutter aß jede Woche Keksteig zu Mittag. Das passierte mit ihren Knochen.</p>
+</div>
+</div>
+<div class="tw-order-1 medium:tw-col-start-3 medium:tw-order-2 tw-text-center medium:tw-text-left" data-scroll data-scroll-speed="1">
+<p class="timeline__scene-text">Ein:e Nutzer:in sieht ein Video, dass er:sie nicht noch einmal sehen möchte</p>
+</div>
+ </div>
+<div class="timeline__person-date tw-top-[70%] medium:tw-top-[400px]" data-scroll data-scroll-speed="-2">
+<div class="timeline__person-date-title">
+<h2>8. Dez. 2021</h2>
+</div>
+<svg id="person-thinking" fill="none" viewBox="0 0 213 266" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M192.194 241.474c-6.365 0-12.161 1.231-15.961 3.125-3.895-2.083-10.64-3.788-19.001-4.83-5.89-.757-6.08-4.829-36.102-4.829-30.02 0-10.26 4.072-19 4.261-5.226.095-63.083.284-63.083.284L17.766 250.47h50.542c10.545 0 25.366-.189 30.211-.189 4.846 0 8.931 2.178 2.566 2.556-4.307.19-7.41.348-9.31.474-11.972.852-26.222 9.659-26.222 11.079 0 .947 23.371-3.882 23.371-3.882 16.436 2.272 41.517 4.545 60.043 4.545 27.741 0 27.646-5.492 30.591-7.765 3.515 1.136 7.886 1.799 12.636 1.799 11.495 0 20.806-3.882 20.806-8.712 0-4.829-9.311-8.712-20.806-8.712v-.189Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M44.652 51.325s-5.89-4.64-10.355 0c-4.465 4.64-12.636 33.238-15.486 30.871-2.85-2.367-12.73-28.125-5.32-37.973 7.41-9.754 7.41-.379 11.02-6.155 4.085-6.345-6.46-10.511-11.115-8.712C4.276 32.67.38 44.886 0 53.598c-.38 9.375 2.565 18.181 4.845 27.177 1.805 7.008 4.75 13.637 10.926 17.898 14.346 10.038 28.121-39.015 28.786-47.443l.095.095Z" fill="#404040" /><path d="M73.628 35.09c6.216-13.557 2.473-28.547-8.36-33.482-10.833-4.934-24.654 2.055-30.87 15.612-6.215 13.557-2.472 28.547 8.361 33.481 10.833 4.935 24.654-2.055 30.87-15.612Z" fill="#404040" /><path d="M47.027 46.874c-5.7 1.042-9.69 5.777-11.21 11.27-.95 3.598-.57 7.764-.76 11.457-.285 4.167-.475 8.428-.855 12.595-1.235 16.856-3.04 33.617-5.51 50.283-.476 3.125-.95 6.345-1.52 9.47-1.806 10.511-3.8 20.927-4.37 31.533-.476 10.606.474 21.118 1.14 31.723.474 8.428.76 16.951.854 25.379 0 1.894 0 3.788-.665 5.587-2.375 6.06-11.115 7.007-14.725 12.5-.475.663-.855 1.515-.76 2.367.095 1.421 1.425 2.462 2.755 3.125 10.26 5.398 25.08 1.042 29.071-9.754 1.805-4.829 1.425-10.037 1.045-15.151-1.71-23.2-3.515-46.685.95-69.506.57-3.125 1.52-6.534 3.99-8.523 2.47-1.989 7.03-1.705 8.076 1.326-3.8 27.177 1.71 55.491 15.295 79.355 2.85 5.113 6.176 11.363 3.04 16.382-2.66 4.261-9.5 6.345-9.12 11.363.285 2.841 3.04 4.83 5.795 5.682 8.836 2.746 19.191-2.651 22.421-11.174.856-2.273 1.33-4.735.95-7.102-.38-2.368-1.425-4.546-2.47-6.629-8.075-16.193-16.815-32.764-17.386-50.757-.57-14.488 4.18-28.503 6.556-42.707 2.85-17.33 2.28-35.038.57-52.462-1.52-15.814-4.94-33.238-17.671-42.897-4.37-3.314-9.785-5.398-15.2-4.64h-.476l.19-.095Z" fill="#404040" /><path d="M63.558 52.65s25.176 20.55 32.111 51.421c6.936 30.87 10.736 51.609 1.33 53.787-9.405 2.178-11.02-6.629-7.885-15.909 3.135-9.28-2.85-32.481-6.27-41.193-3.42-8.712-20.331-25.946-21.946-31.25-1.615-5.302-6.746-14.772 2.66-16.855Z" fill="#404040" /></svg>
+</div>
+</div>
+<div class="timeline__scene tw-min-h-[900px]" data-scene="2">
+<div class="tw-grid medium:tw-grid-cols-3 tw-grid-cols-1">
+<div class="tw-col-start-1 tw-order-2 medium:tw-col-start-1 medium:tw-order-1">
+<div class="tw-relative" data-scroll data-scroll-speed="1">
+<img class="timeline__scene-image video-thumb  tw-max-w-full medium:tw-max-w-[350px] tw-w-full" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene1.444496343577.jpg" alt="Röntgenbild von gebrochenen Knochen">
+<p class="tw-text-sm tw-font-bold tw-mt-4 tw-mb-0">Eine Großmutter aß jede Woche Keksteig zu Mittag. Das passierte mit ihren Knochen.</p>
+<svg class="timeline__cross" viewBox="0 0 255 255" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Kreuz über dem oberen Bildbereich">
+<path d="M255 16.587 238.413 0 127.517 110.896 16.587 0 0 16.587l110.896 110.93L0 238.413 16.587 255l110.93-110.896L238.413 255 255 238.413 144.104 127.517 255 16.587Z" fill="#FF2600" />
+</svg>
+ </div>
+</div>
+<div class="tw-order-1 medium:tw-col-start-3 medium:tw-order-2 tw-text-center medium:tw-text-left tw-my-20 small:tw-my-0" data-scroll data-scroll-speed="1">
+<p class="timeline__scene-text">Der:die Nutzer:in nutzt YouTubes Feedback-Mechanismus „Aus Wiedergabeverlauf entfernen“</p>
+</div>
+</div>
+<div class="timeline__person-date tw-top-[70%] medium:tw-top-[400px]" data-scroll data-scroll-speed="-2">
+<div class="timeline__person-date-title">
+<h2>8. Dez. 2021</h2>
+</div>
+<svg id="person-pointing" fill="none" viewBox="0 0 226 266" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M204.923 243.003c-6.238 0-11.917 1.21-15.642 3.073-3.817-2.049-10.427-3.725-18.62-4.749-5.773-.745-5.959-4.748-35.38-4.748-29.421 0-10.056 4.003-18.621 4.19-5.121.093-82.677.279-82.677.279v10.8s70.015 6.704 70.015 8.1c0 .931 40.407 6.145 58.562 6.145 27.187 0 27.094-5.4 29.98-7.635 3.445 1.118 7.728 1.769 12.383 1.769 11.266 0 20.39-3.817 20.39-8.565 0-4.749-9.124-8.566-20.39-8.566v-.093Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M107.526 44.838c5.285-13.668.744-28.162-10.143-32.371-10.887-4.21-23.997 3.458-29.282 17.127-5.285 13.668-.744 28.161 10.143 32.371 10.887 4.21 23.997-3.458 29.282-17.127Z" fill="#404040" /><path d="M74.39 53.535c-5.586 1.024-9.496 5.68-10.986 11.08-.93 3.538-.558 7.634-.745 11.265-.279 4.097-.465 8.287-.837 12.383-1.21 16.573-2.98 33.052-5.4 49.439-.466 3.072-.932 6.238-1.49 9.31-1.77 10.335-3.724 20.576-4.283 31.004-.466 10.428-.931 18.993-2.886 29.235a367.31 367.31 0 0 1-5.307 24.393c-.466 1.769-.931 3.631-1.955 5.121-3.725 5.214-12.197 4.097-16.945 8.38-.652.558-1.118 1.21-1.304 2.048-.186 1.396.838 2.7 1.862 3.631 8.473 7.541 23.556 6.983 29.98-2.421 2.793-4.096 3.724-9.217 4.562-14.245 3.91-22.531 6.797-47.483 11.173-69.921.558-3.073 1.49-6.425 3.91-8.38 2.42-1.955 6.89-1.676 7.914 1.304-3.724 26.721-5.028 57.911 20.017 68.059 5.307 2.142 11.732 5.028 12.29 10.707.559 4.935-3.445 10.707 0 14.245 1.955 2.048 5.307 1.862 7.914.838 8.473-3.259 13.128-13.686 10.428-22.252-.745-2.234-1.862-4.469-3.631-6.052-1.676-1.582-3.818-2.607-5.959-3.631-16.014-7.634-22.159-7.914-22.81-25.604-.56-14.245 4.096-28.024 6.424-41.99 2.793-17.038 2.234-34.448.558-51.58-1.489-15.548-4.841-32.68-17.317-42.176-4.283-3.259-9.59-5.307-14.897-4.562h-.466l.187.372Z" fill="#404040" /><path d="M89.846 59.773s28.117 17.783 36.683 47.763c8.566 29.98 4.376 52.604-5.028 53.907-9.403 1.304-10.241-7.355-6.424-16.2 3.817-8.845.373-31.004-3.445-39.383-3.817-8.38-21.32-24.3-23.276-29.421-1.955-5.12-7.448-14.152 1.583-16.666h-.093ZM79.511 73.739c-.93.838-6.89-.745-7.914-.838-6.517-1.024-12.941-2.7-19.086-5.028-12.197-4.655-23.09-12.383-31.842-22.159-7.262-8.1-11.545-15.455-16.573-25.231-2.42-4.655-6.703-13.5-1.862-17.97 6.983-6.423 12.57.187 14.525 9.684 1.21 6.145 6.052 12.476 9.776 17.41 4.19 5.587 6.238 8.659 11.824 12.849a60.277 60.277 0 0 0 18.155 9.03c5.307 1.584 12.756 2.7 16.945 6.518 4.004 3.724 12.942 9.31 6.052 15.642v.093Z" fill="#404040" /></svg>
+</div>
+</div>
+<div class="timeline__scene tw-grid tw-grid-cols-2 tw-mb-40" data-scene="3">
+<div class="timeline__scene-left tw-mt-24">
+<div class="tw-relative video-thumb  video-thumb--small  tw-top-[20%]" data-scroll data-scroll-speed="-1">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene3/1.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Vater aß 25 Packungen Kieselgel zum Frühstück. Das passierte mit seinem Magen.</p>
+</div>
+</div>
+</div>
+<div class="timeline__scene-right tw-flex tw-items-end">
+<div class="tw-relative video-thumb  tw-ml-[60px] medium:tw-ml-80" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene3/2.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Studentin aß 108 Antazida-Weichgummis zum Frühstück. Das passierte mit ihren Nieren.</p>
+</div>
+</div>
+</div>
+<div class="tw-absolute tw-left-50% tw--translate-y-1/2  tw-left-[60%] tw-top-[10%]" data-scroll data-scroll-speed="1">
+<p class="timeline__scene-text">Trotzdem werden ähnliche Videos …</p>
+</div>
+<div class="timeline__person-date tw-top-[500px]" data-scroll data-scroll-speed="-2">
+<div class="timeline__person-date-title">
+<h2>Eine Woche später</h2>
+</div>
+<svg id="person-thinking" fill="none" viewBox="0 0 213 266" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M192.194 241.474c-6.365 0-12.161 1.231-15.961 3.125-3.895-2.083-10.64-3.788-19.001-4.83-5.89-.757-6.08-4.829-36.102-4.829-30.02 0-10.26 4.072-19 4.261-5.226.095-63.083.284-63.083.284L17.766 250.47h50.542c10.545 0 25.366-.189 30.211-.189 4.846 0 8.931 2.178 2.566 2.556-4.307.19-7.41.348-9.31.474-11.972.852-26.222 9.659-26.222 11.079 0 .947 23.371-3.882 23.371-3.882 16.436 2.272 41.517 4.545 60.043 4.545 27.741 0 27.646-5.492 30.591-7.765 3.515 1.136 7.886 1.799 12.636 1.799 11.495 0 20.806-3.882 20.806-8.712 0-4.829-9.311-8.712-20.806-8.712v-.189Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M44.652 51.325s-5.89-4.64-10.355 0c-4.465 4.64-12.636 33.238-15.486 30.871-2.85-2.367-12.73-28.125-5.32-37.973 7.41-9.754 7.41-.379 11.02-6.155 4.085-6.345-6.46-10.511-11.115-8.712C4.276 32.67.38 44.886 0 53.598c-.38 9.375 2.565 18.181 4.845 27.177 1.805 7.008 4.75 13.637 10.926 17.898 14.346 10.038 28.121-39.015 28.786-47.443l.095.095Z" fill="#404040" /><path d="M73.628 35.09c6.216-13.557 2.473-28.547-8.36-33.482-10.833-4.934-24.654 2.055-30.87 15.612-6.215 13.557-2.472 28.547 8.361 33.481 10.833 4.935 24.654-2.055 30.87-15.612Z" fill="#404040" /><path d="M47.027 46.874c-5.7 1.042-9.69 5.777-11.21 11.27-.95 3.598-.57 7.764-.76 11.457-.285 4.167-.475 8.428-.855 12.595-1.235 16.856-3.04 33.617-5.51 50.283-.476 3.125-.95 6.345-1.52 9.47-1.806 10.511-3.8 20.927-4.37 31.533-.476 10.606.474 21.118 1.14 31.723.474 8.428.76 16.951.854 25.379 0 1.894 0 3.788-.665 5.587-2.375 6.06-11.115 7.007-14.725 12.5-.475.663-.855 1.515-.76 2.367.095 1.421 1.425 2.462 2.755 3.125 10.26 5.398 25.08 1.042 29.071-9.754 1.805-4.829 1.425-10.037 1.045-15.151-1.71-23.2-3.515-46.685.95-69.506.57-3.125 1.52-6.534 3.99-8.523 2.47-1.989 7.03-1.705 8.076 1.326-3.8 27.177 1.71 55.491 15.295 79.355 2.85 5.113 6.176 11.363 3.04 16.382-2.66 4.261-9.5 6.345-9.12 11.363.285 2.841 3.04 4.83 5.795 5.682 8.836 2.746 19.191-2.651 22.421-11.174.856-2.273 1.33-4.735.95-7.102-.38-2.368-1.425-4.546-2.47-6.629-8.075-16.193-16.815-32.764-17.386-50.757-.57-14.488 4.18-28.503 6.556-42.707 2.85-17.33 2.28-35.038.57-52.462-1.52-15.814-4.94-33.238-17.671-42.897-4.37-3.314-9.785-5.398-15.2-4.64h-.476l.19-.095Z" fill="#404040" /><path d="M63.558 52.65s25.176 20.55 32.111 51.421c6.936 30.87 10.736 51.609 1.33 53.787-9.405 2.178-11.02-6.629-7.885-15.909 3.135-9.28-2.85-32.481-6.27-41.193-3.42-8.712-20.331-25.946-21.946-31.25-1.615-5.302-6.746-14.772 2.66-16.855Z" fill="#404040" /></svg>
+</div>
+</div>
+<div class="timeline__scene tw-grid tw-grid-cols-2" data-scene="4">
+<div class="timeline__scene-left tw-grid tw-grid-cols-6 tw-grid-rows-4">
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-1" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/2.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Vater trank versehentlich abends den Inhalt einer Lavalampe. Das passierte mit seinen Nieren.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4 tw-row-start-2" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/3.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Studentin hatte stechende Seitenschmerzen. So versagten ihre Organe.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-3" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/1.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Mutter trank 3,8 l Wasser in 2 Stunden. Das passierte mit ihrem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 tw-row-start-4" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/4.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Gamer trank 12 Energy Drinks in 10 Minuten. Das passierte mit seinen Organen.</p>
+</div>
+</div>
+</div>
+<div class="timeline__scene--right tw-grid tw-grid-cols-6 tw-grid-rows-3">
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-1" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/5.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Frau trank „Wasserstoffperoxid 35 % in Lebensmittelqualität“. Das passierte mit ihrem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4 tw-row-start-2" data-scroll data-scroll-speed="5">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/6.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Studentin trank 2 Flaschen rezeptfreien Hustensaft. Das passierte mit ihrem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 tw-row-start-3" data-scroll data-scroll-speed="6">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene4/7.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Kleinkind trank die ätherischen Öle seiner Mutter. Das passiert mit seinem Gehirn.</p>
+</div>
+</div>
+</div>
+<div class="tw-absolute tw-left-[60%] tw-top-[30%]" data-scroll data-scroll-speed="2">
+<p class="timeline__scene-text">… vorgeschlagen</p>
+</div>
+<div class="timeline__person-date tw-top-[600px]" data-scroll data-scroll-speed="-2">
+ <div class="timeline__person-date-title">
+<h2>Einen Monat später</h2>
+</div>
+<svg id="person-thinking" fill="none" viewBox="0 0 213 266" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M192.194 241.474c-6.365 0-12.161 1.231-15.961 3.125-3.895-2.083-10.64-3.788-19.001-4.83-5.89-.757-6.08-4.829-36.102-4.829-30.02 0-10.26 4.072-19 4.261-5.226.095-63.083.284-63.083.284L17.766 250.47h50.542c10.545 0 25.366-.189 30.211-.189 4.846 0 8.931 2.178 2.566 2.556-4.307.19-7.41.348-9.31.474-11.972.852-26.222 9.659-26.222 11.079 0 .947 23.371-3.882 23.371-3.882 16.436 2.272 41.517 4.545 60.043 4.545 27.741 0 27.646-5.492 30.591-7.765 3.515 1.136 7.886 1.799 12.636 1.799 11.495 0 20.806-3.882 20.806-8.712 0-4.829-9.311-8.712-20.806-8.712v-.189Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M44.652 51.325s-5.89-4.64-10.355 0c-4.465 4.64-12.636 33.238-15.486 30.871-2.85-2.367-12.73-28.125-5.32-37.973 7.41-9.754 7.41-.379 11.02-6.155 4.085-6.345-6.46-10.511-11.115-8.712C4.276 32.67.38 44.886 0 53.598c-.38 9.375 2.565 18.181 4.845 27.177 1.805 7.008 4.75 13.637 10.926 17.898 14.346 10.038 28.121-39.015 28.786-47.443l.095.095Z" fill="#404040" /><path d="M73.628 35.09c6.216-13.557 2.473-28.547-8.36-33.482-10.833-4.934-24.654 2.055-30.87 15.612-6.215 13.557-2.472 28.547 8.361 33.481 10.833 4.935 24.654-2.055 30.87-15.612Z" fill="#404040" /><path d="M47.027 46.874c-5.7 1.042-9.69 5.777-11.21 11.27-.95 3.598-.57 7.764-.76 11.457-.285 4.167-.475 8.428-.855 12.595-1.235 16.856-3.04 33.617-5.51 50.283-.476 3.125-.95 6.345-1.52 9.47-1.806 10.511-3.8 20.927-4.37 31.533-.476 10.606.474 21.118 1.14 31.723.474 8.428.76 16.951.854 25.379 0 1.894 0 3.788-.665 5.587-2.375 6.06-11.115 7.007-14.725 12.5-.475.663-.855 1.515-.76 2.367.095 1.421 1.425 2.462 2.755 3.125 10.26 5.398 25.08 1.042 29.071-9.754 1.805-4.829 1.425-10.037 1.045-15.151-1.71-23.2-3.515-46.685.95-69.506.57-3.125 1.52-6.534 3.99-8.523 2.47-1.989 7.03-1.705 8.076 1.326-3.8 27.177 1.71 55.491 15.295 79.355 2.85 5.113 6.176 11.363 3.04 16.382-2.66 4.261-9.5 6.345-9.12 11.363.285 2.841 3.04 4.83 5.795 5.682 8.836 2.746 19.191-2.651 22.421-11.174.856-2.273 1.33-4.735.95-7.102-.38-2.368-1.425-4.546-2.47-6.629-8.075-16.193-16.815-32.764-17.386-50.757-.57-14.488 4.18-28.503 6.556-42.707 2.85-17.33 2.28-35.038.57-52.462-1.52-15.814-4.94-33.238-17.671-42.897-4.37-3.314-9.785-5.398-15.2-4.64h-.476l.19-.095Z" fill="#404040" /><path d="M63.558 52.65s25.176 20.55 32.111 51.421c6.936 30.87 10.736 51.609 1.33 53.787-9.405 2.178-11.02-6.629-7.885-15.909 3.135-9.28-2.85-32.481-6.27-41.193-3.42-8.712-20.331-25.946-21.946-31.25-1.615-5.302-6.746-14.772 2.66-16.855Z" fill="#404040" /></svg>
+</div>
+</div>
+<div class="timeline__scene tw-grid tw-grid-cols-2" data-scene="5">
+<div class="timeline__scene-left tw-grid tw-grid-cols-6 tw-grid-rows-8 tw-px-2">
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-1" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/17.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Student aß verdächtige Essensreste zum Mittagessen. Das passierte mit seinen Gliedmaßen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-2" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/9.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Junge aß 25 abführende Brownies in 1 Stunde. Das passierte mit seinen Nieren.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-3" data-scroll data-scroll-speed="5">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/2.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine TikTokerin trank 2 Flaschen Benadryl. Das passierte mit ihren Organen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 tw-row-start-4" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/19.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Bitcoin-Miner erlitt im Schlaff einen Hitzschlag. Das passierte mit seinen Organen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-5" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/5.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein TikToker trank 1 l Hustensaft. Das passiert mit seinem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-6" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/6.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann trank 6 Leuchtstäbe zum Abendessen. Das passierte mit seinen Magen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-7" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/4.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann schluckte eine Gräte herunter. Das passierte mit seiner Leber.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 tw-row-start-8" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/16.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Student aß 5 Tage alte Nudeln zum Mittagessen. So versagte seine Leber.</p>
+</div>
+</div>
+</div>
+<div class="timeline__scene-right tw-grid tw-grid-cols-6 tw-grid-rows-8">
+<div class="tw-col-span-6 tw-row-start-1"></div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-2" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/11.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein TikToker trank 8 Löffel PreWorkout Supplement. Das passierte mit seinem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  medium:tw-col-start-5 tw-row-start-3" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/8.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Vater trank den Inhalt einer Schneekugel. Das passierte mit seinen Nieren.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-4" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/7.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Großmutter aß jede Woche Keksteig zu Mittag. Das passierte mit ihren Knochen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  medium:tw-col-start-5 tw-row-start-5" data-scroll data-scroll-speed="5">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/18.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann aß 1 kg Lakritzbonbons. Das passierte mit seinen Organen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  medium:tw-col-start-5 tw-row-start-6" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/3.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Großmutter aß 500 g Schokolade in 6 Stunden. Das passierte mit ihrem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-7" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/20.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann aß jeden Tag 100 Zink-Vitamin-C-Gummis. Das passierte mit seinem Rückenmark.</p>
+</div>
+</div>
+<div class="tw-col-span-6 tw-row-start-8"></div>
+</div>
+<div class="tw-absolute tw-left-[60%] tw-top-[30%]" data-scroll data-scroll-speed="1">
+<p class="timeline__scene-text">… vorgeschlagen</p>
+</div>
+<div class="timeline__person-date tw-bottom-[200px]" data-scroll data-scroll-speed="-2">
+<div class="timeline__person-date-title">
+<h2>Zwei Monate später</h2>
+</div>
+<svg id="person-thinking" fill="none" viewBox="0 0 213 266" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M192.194 241.474c-6.365 0-12.161 1.231-15.961 3.125-3.895-2.083-10.64-3.788-19.001-4.83-5.89-.757-6.08-4.829-36.102-4.829-30.02 0-10.26 4.072-19 4.261-5.226.095-63.083.284-63.083.284L17.766 250.47h50.542c10.545 0 25.366-.189 30.211-.189 4.846 0 8.931 2.178 2.566 2.556-4.307.19-7.41.348-9.31.474-11.972.852-26.222 9.659-26.222 11.079 0 .947 23.371-3.882 23.371-3.882 16.436 2.272 41.517 4.545 60.043 4.545 27.741 0 27.646-5.492 30.591-7.765 3.515 1.136 7.886 1.799 12.636 1.799 11.495 0 20.806-3.882 20.806-8.712 0-4.829-9.311-8.712-20.806-8.712v-.189Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M44.652 51.325s-5.89-4.64-10.355 0c-4.465 4.64-12.636 33.238-15.486 30.871-2.85-2.367-12.73-28.125-5.32-37.973 7.41-9.754 7.41-.379 11.02-6.155 4.085-6.345-6.46-10.511-11.115-8.712C4.276 32.67.38 44.886 0 53.598c-.38 9.375 2.565 18.181 4.845 27.177 1.805 7.008 4.75 13.637 10.926 17.898 14.346 10.038 28.121-39.015 28.786-47.443l.095.095Z" fill="#404040" /><path d="M73.628 35.09c6.216-13.557 2.473-28.547-8.36-33.482-10.833-4.934-24.654 2.055-30.87 15.612-6.215 13.557-2.472 28.547 8.361 33.481 10.833 4.935 24.654-2.055 30.87-15.612Z" fill="#404040" /><path d="M47.027 46.874c-5.7 1.042-9.69 5.777-11.21 11.27-.95 3.598-.57 7.764-.76 11.457-.285 4.167-.475 8.428-.855 12.595-1.235 16.856-3.04 33.617-5.51 50.283-.476 3.125-.95 6.345-1.52 9.47-1.806 10.511-3.8 20.927-4.37 31.533-.476 10.606.474 21.118 1.14 31.723.474 8.428.76 16.951.854 25.379 0 1.894 0 3.788-.665 5.587-2.375 6.06-11.115 7.007-14.725 12.5-.475.663-.855 1.515-.76 2.367.095 1.421 1.425 2.462 2.755 3.125 10.26 5.398 25.08 1.042 29.071-9.754 1.805-4.829 1.425-10.037 1.045-15.151-1.71-23.2-3.515-46.685.95-69.506.57-3.125 1.52-6.534 3.99-8.523 2.47-1.989 7.03-1.705 8.076 1.326-3.8 27.177 1.71 55.491 15.295 79.355 2.85 5.113 6.176 11.363 3.04 16.382-2.66 4.261-9.5 6.345-9.12 11.363.285 2.841 3.04 4.83 5.795 5.682 8.836 2.746 19.191-2.651 22.421-11.174.856-2.273 1.33-4.735.95-7.102-.38-2.368-1.425-4.546-2.47-6.629-8.075-16.193-16.815-32.764-17.386-50.757-.57-14.488 4.18-28.503 6.556-42.707 2.85-17.33 2.28-35.038.57-52.462-1.52-15.814-4.94-33.238-17.671-42.897-4.37-3.314-9.785-5.398-15.2-4.64h-.476l.19-.095Z" fill="#404040" /><path d="M63.558 52.65s25.176 20.55 32.111 51.421c6.936 30.87 10.736 51.609 1.33 53.787-9.405 2.178-11.02-6.629-7.885-15.909 3.135-9.28-2.85-32.481-6.27-41.193-3.42-8.712-20.331-25.946-21.946-31.25-1.615-5.302-6.746-14.772 2.66-16.855Z" fill="#404040" /></svg>
+</div>
+</div>
+<div class="timeline__scene tw-grid tw-grid-cols-2" data-scene="6">
+<div class="timeline__scene--left tw-grid tw-grid-cols-6 tw-grid-rows-12 tw-gap-6">
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-1 tw-row-start-1" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/10.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Junge aß 150 Vitamingummis zum Frühstück. Das passierte mit seinen Knochen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-2" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene5/1.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Kleinkind knabberte die Bleifarbe von seinen Spielzeugen. Das passierte mit seinem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-3" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/4.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Einem Mädchen wuchs plötzlich ein Bart. Das passierte mit ihren Eierstöcken.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-4" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/12.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Studentin hatte stechende Seitenschmerzen. So versagten ihre Organe.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-5" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/7.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Kleinkind spielte mit einer Katze. Das passierte mit seinem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-6" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/2.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Junge aß 10 Jahre lang nur Chips und Pommes frites. Das passierte mit seinen Augen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-7" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/8.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Vater putzte sich 40 Tage lang nicht die Zähne. Das passierte mit seinen Nieren.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-8" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/5.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Anwältin konnte 9 Tage lang nicht schlafen. Das passierte mit ihrem Dickdarm.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-8" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/6.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Frau trank 1 l Sojasauce in 2 Stunden, um ihren Darm zu reinigen. Das passierte mit ihrem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-9" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/15.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Großvater stellte seine Uhr um 1 Stunde vor. Das passierte mit seinem Herzen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-10" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/9.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Student aß an einer Tankstelle Sushi zum Frühstück. Das passierte mit seinem Magen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-11" data-scroll data-scroll-speed="5">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/11.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein TikToker trank 1 Flasche Muskatnussgewürz. Das passierte mit seinem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-1 tw-row-start-12" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/3.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann spielte 73 Stunden lang nonstop Videospiele. So versagten seine Organe.</p>
+</div>
+</div>
+</div>
+<div class="timeline__scene--right tw-grid tw-grid-cols-6 tw-grid-rows-7">
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-1" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/13.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Wissenschaftlerin verschüttete 2 Tropfen organisches Quecksilber auf ihre Hand. Das passierte mit ihrem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  medium:tw-col-start-5 tw-row-start-2" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/10.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Vater trank 6 Wochen lang täglich 50 Biere. Das passierte mit seinem Gehirn.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-3" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/17.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann wurde von seinem Hund abgeleckt. So versagten seine Organe.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-4" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/14.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Koch aß an der Tankstelle Currywurst zum Abendessen. Das passierte mit seinen Gliedmaßen.</p>
+</div>
+</div>
+
+<div class="tw-relative video-thumb  video-thumb--small  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  medium:tw-col-start-5 tw-row-start-5" data-scroll data-scroll-speed="2">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/19.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine zuckerkranke Mutter bekam Fieber. So versagten ihre Nieren.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 tw-row-start-6" data-scroll data-scroll-speed="3">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/16.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Ein Mann nahm eine Mikrodosis von im Dark Web gekauften Pilzen. Das passierte mit seinen Organen.</p>
+</div>
+</div>
+<div class="tw-relative video-thumb  tw-col-span-6 tw-col-start-2 medium:tw-col-start-3 medium:tw-col-start-4  tw-row-start-7" data-scroll data-scroll-speed="4">
+<div class="tw-flex tw-flex-col video-thumb__inner">
+<img class="timeline__scene-image" src="https://assets.mofoprod.net/static/_images/youtube-regrets/regrets-reporter/2022-timeline/scene6/18.jpg" alt="">
+<p class="tw-text-[0.75rem] tw-text-sm tw-font-bold tw-mt-4">Eine Studentin hatte stechende Seitenschmerzen. So versagten ihre Organe.</p>
+</div>
+</div>
+</div>
+<div class="tw-absolute tw-left-[60%] tw-top-[25%]" data-scroll data-scroll-speed="1">
+<p class="timeline__scene-text">… vorgeschlagen</p>
+</div>
+<div class="timeline__person-date tw-bottom-[30%]" data-scroll data-scroll-speed="-2">
+<div class="timeline__person-date-title">
+<h2>Drei Monate später</h2>
+</div>
+<svg id="person-thinking" fill="none" viewBox="0 0 213 266" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M192.194 241.474c-6.365 0-12.161 1.231-15.961 3.125-3.895-2.083-10.64-3.788-19.001-4.83-5.89-.757-6.08-4.829-36.102-4.829-30.02 0-10.26 4.072-19 4.261-5.226.095-63.083.284-63.083.284L17.766 250.47h50.542c10.545 0 25.366-.189 30.211-.189 4.846 0 8.931 2.178 2.566 2.556-4.307.19-7.41.348-9.31.474-11.972.852-26.222 9.659-26.222 11.079 0 .947 23.371-3.882 23.371-3.882 16.436 2.272 41.517 4.545 60.043 4.545 27.741 0 27.646-5.492 30.591-7.765 3.515 1.136 7.886 1.799 12.636 1.799 11.495 0 20.806-3.882 20.806-8.712 0-4.829-9.311-8.712-20.806-8.712v-.189Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M44.652 51.325s-5.89-4.64-10.355 0c-4.465 4.64-12.636 33.238-15.486 30.871-2.85-2.367-12.73-28.125-5.32-37.973 7.41-9.754 7.41-.379 11.02-6.155 4.085-6.345-6.46-10.511-11.115-8.712C4.276 32.67.38 44.886 0 53.598c-.38 9.375 2.565 18.181 4.845 27.177 1.805 7.008 4.75 13.637 10.926 17.898 14.346 10.038 28.121-39.015 28.786-47.443l.095.095Z" fill="#404040" /><path d="M73.628 35.09c6.216-13.557 2.473-28.547-8.36-33.482-10.833-4.934-24.654 2.055-30.87 15.612-6.215 13.557-2.472 28.547 8.361 33.481 10.833 4.935 24.654-2.055 30.87-15.612Z" fill="#404040" /><path d="M47.027 46.874c-5.7 1.042-9.69 5.777-11.21 11.27-.95 3.598-.57 7.764-.76 11.457-.285 4.167-.475 8.428-.855 12.595-1.235 16.856-3.04 33.617-5.51 50.283-.476 3.125-.95 6.345-1.52 9.47-1.806 10.511-3.8 20.927-4.37 31.533-.476 10.606.474 21.118 1.14 31.723.474 8.428.76 16.951.854 25.379 0 1.894 0 3.788-.665 5.587-2.375 6.06-11.115 7.007-14.725 12.5-.475.663-.855 1.515-.76 2.367.095 1.421 1.425 2.462 2.755 3.125 10.26 5.398 25.08 1.042 29.071-9.754 1.805-4.829 1.425-10.037 1.045-15.151-1.71-23.2-3.515-46.685.95-69.506.57-3.125 1.52-6.534 3.99-8.523 2.47-1.989 7.03-1.705 8.076 1.326-3.8 27.177 1.71 55.491 15.295 79.355 2.85 5.113 6.176 11.363 3.04 16.382-2.66 4.261-9.5 6.345-9.12 11.363.285 2.841 3.04 4.83 5.795 5.682 8.836 2.746 19.191-2.651 22.421-11.174.856-2.273 1.33-4.735.95-7.102-.38-2.368-1.425-4.546-2.47-6.629-8.075-16.193-16.815-32.764-17.386-50.757-.57-14.488 4.18-28.503 6.556-42.707 2.85-17.33 2.28-35.038.57-52.462-1.52-15.814-4.94-33.238-17.671-42.897-4.37-3.314-9.785-5.398-15.2-4.64h-.476l.19-.095Z" fill="#404040" /><path d="M63.558 52.65s25.176 20.55 32.111 51.421c6.936 30.87 10.736 51.609 1.33 53.787-9.405 2.178-11.02-6.629-7.885-15.909 3.135-9.28-2.85-32.481-6.27-41.193-3.42-8.712-20.331-25.946-21.946-31.25-1.615-5.302-6.746-14.772 2.66-16.855Z" fill="#404040" /></svg>
+</div>
+</div>
+</div>
+</section>
+<section id="recommendation-quote" class="container" data-scroll-section>
+<div data-scroll class="tw-max-w-3xl tw-my-24 medium:tw-my-40 tw-mx-auto tw-flex tw-justify-center tw-items-center tw-text-center tw-flex-col tw-gap-16">
+<svg width="44" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<path d="m17.5 3.1-2.9 11.6c2 .4 3.4 1.267 4.2 2.6.867 1.333 1.3 3.433 1.3 6.3 0 3.733-.733 6.3-2.2 7.7-1.4 1.4-3.967 2.1-7.7 2.1s-6.3-.7-7.7-2.1c-1.333-1.4-2-3.967-2-7.7.067-2.333.267-4.033.6-5.1.333-1.133 1.167-3.033 2.5-5.7L9.7.5l7.8 2.6Zm23.1 0-2.9 11.6c2 .4 3.4 1.267 4.2 2.6.867 1.333 1.3 3.433 1.3 6.3 0 3.733-.733 6.3-2.2 7.7-1.4 1.4-3.967 2.1-7.7 2.1s-6.3-.7-7.7-2.1c-1.333-1.4-2-3.967-2-7.7.067-2.333.267-4.033.6-5.1.333-1.133 1.167-3.033 2.5-5.7L32.8.5l7.8 2.6Z" fill="#000" />
+</svg>
+<blockquote class="tw-text-[1.75rem] tw-font-zilla">„Irgendwann kommt es immer wieder. Der Algorithmus scheint nicht dazu in der Lage zu sein, sich einen Befehl sehr lange zu merken.“
+<cite class="tw-block tw-not-italic">(Teilnehmer:innen 187)</cite>
+</blockquote>
+<div class="tw-mr-[-60px] medium:tw-mr-[-100px] tw-w-full tw-max-w-[120px] medium:tw-max-w-[200px]">
+<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 266" aria-hidden="true"><path d="M175.659 243.861c-5.705 0-10.899 1.107-14.305 2.81-3.491-1.873-9.537-3.406-17.03-4.342-5.279-.681-5.449-4.343-32.356-4.343-26.906 0-9.195 3.662-17.029 3.832-4.683.085-12.772.851-12.772.851l-7.067 9.452s22.394-.426 26.736-.426c4.342 0 8.004 1.958 2.299 2.299-5.79.255-63.18.255-65.734.426-10.728.766-4.002 10.303-4.002 11.495 0 .851 20.947-3.491 20.947-3.491 14.73 2.043 64.967 2.469 81.571 2.469 24.863 0 24.777-4.939 27.417-6.982 3.15 1.022 7.067 1.618 11.325 1.618 10.302 0 18.647-3.491 18.647-7.834 0-4.342-8.345-7.834-18.647-7.834Z" fill="#BFBFBF" style="mix-blend-mode:multiply" /><path d="M69.001 71.868c9.116-5.555 10.851-19.336 3.876-30.78-6.974-11.445-20.018-16.219-29.133-10.663-9.116 5.555-10.851 19.336-3.876 30.78C46.842 72.65 59.886 77.424 69 71.868Z" fill="#404040" /><path d="M61.39 68.884c5.11.936 8.686 5.194 10.048 10.132.852 3.236.511 6.982.681 10.303.256 3.747.426 7.578.767 11.325 1.107 15.156 2.724 30.227 4.938 45.213.426 2.81.852 5.705 1.363 8.515 1.617 9.451 3.406 18.817 3.916 28.354.426 9.536-.425 18.988-1.021 28.524a510.524 510.524 0 0 0-.767 22.819c0 1.703 0 3.406.596 5.024 2.129 5.45 9.963 6.301 13.198 11.24.426.596.766 1.362.681 2.128-.085 1.277-1.277 2.214-2.469 2.81-9.196 4.854-22.479.937-26.055-8.77-1.618-4.343-1.277-9.026-.937-13.624 1.533-20.861 3.15-41.977-.851-62.498-.511-2.81-1.362-5.875-3.576-7.663-2.214-1.788-6.301-1.533-7.238 1.192 3.406 24.437-1.532 49.896-13.709 71.354-2.554 4.597-5.534 10.217-2.724 14.73 2.384 3.832 8.514 5.705 8.174 10.218-.255 2.554-2.725 4.342-5.194 5.109-7.919 2.469-17.2-2.385-20.095-10.048-.766-2.043-1.192-4.257-.851-6.386.34-2.129 1.277-4.087 2.213-5.96 7.238-14.56 15.072-29.461 15.582-45.639.511-13.028-3.746-25.629-5.875-38.402-2.554-15.581-2.043-31.504-.51-47.171 1.362-14.22 4.427-29.887 15.837-38.572 3.917-2.98 8.77-4.853 13.623-4.172h.426l-.17-.085Z" fill="#404040" /><path d="M66.16 88.468S88.722 72.8 96.556 47.255c7.833-25.63 12.431-42.829 4.683-45.213C93.492-.34 91.533 6.896 93.577 14.9c2.043 8.004-4.513 27.162-8.004 34.23-3.406 7.067-18.732 20.52-20.52 24.863-1.789 4.342-6.642 12.005 1.106 14.39v.085ZM48.278 90.597S21.201 77.314 8.344 50.747C-4.428 24.183-.68 4.854 7.322.938 15.326-2.98 22.564 5.96 17.796 13.708c-7.408 12.005-2.13 30.227 2.81 37.38 4.938 7.151 18.732 19.583 23.84 20.35 4.513.68 11.921-.682 16.349-.767 4.428-.085-7.067 17.285-12.517 19.925Z" fill="#404040" /></svg>
+</div>
+</div>
+</section>
+<div class="tw-rounded-b-[30px] tw-mb-[-30px]">
+<section class="container tw-max-w-4xl tw-text-center tw-my-24 large:tw-my-40" data-scroll-section>
+<p class="tw-h1-heading tw-font-changa tw-font-bold medium:tw-text-[3.25rem]">Sogar die effizientesten Feedback-Methoden konnten weniger als die Hälfte aller schlechten Empfehlungen verhindern.</p>
+</section>
+</div>
+<div data-scroll-section>
+<div class="tw-bg-black">
+<div class="recommendations tw-dark tw-relative" id="recommendations">
+<div class="tw-w-full tw-h-[30px] tw-bg-white tw-rounded-b-[30px] tw-absolute tw-top-0"></div>
+<div class="container tw-pt-[30px]">
+<picture class="d-block mb-5">
+<source class="w-100" srcset="https://assets.mofoprod.net/static/_images/youtube-regrets/recommendations/2022/recommendations-desktop.1aad53b389ff.png" media="(min-width: 768px)">
+<source class="w-100" srcset="https://assets.mofoprod.net/static/_images/youtube-regrets/recommendations/2022/recommendations-mobile.2a915cf0bac0.png">
+<img class="w-100" src="https://assets.mofoprod.net/static/_images/youtube-regrets/recommendations/2022/recommendations-desktop.1aad53b389ff.png" alt="">
+</picture>
+<div class="row d-flex flex-row justify-content-center">
+<div class="col-lg-8">
+<h2 class="text-white recommendations__title">Deshalb empfehlen wir YouTube, seinen Nutzer:innen ein Werkzeug an die Hand zu geben, mit dem sie selbst bestimmen können, was sie sehen.</h2>
+<p class="recommendations__recommendation">
+<span class="recommendations__accent">YouTubes Nutzerkontrollen sollten einfach sein und leicht zu erreichen.</span> Nutzer:innen brauchen eindeutige Informationen über die Schritte, denen sie folgen können, um ihre Empfehlungen zu verwalten und sie sollten dazu ermuntert werden, diese Tools zu nutzen.
+</p>
+<hr class="recommendations__divider" />
+<p class="recommendations__recommendation">
+<span class="recommendations__accent">YouTube sollte seine Feedback-Tools so entwerfen, dass Nutzer:innen das Steuer übernehmen können.</span> Nutzer:innen sollten mithilfe der Feedback-Tools dazu in der Lage sein, ihre Erfahrung proaktiv zu gestalten. Dazu sollte Nutzer:innen-Feedback wichtiger für die Auswahl der Empfehlungen sein.
+</p>
+<hr class="recommendations__divider" />
+<p class="recommendations__recommendation">
+<span class="recommendations__accent">YouTube sollte seine Datenzugriff-Tools verbessern.</span> YouTube sollte Forscher:innen besseren Zugriff auf Tools geben, mit denen sie die Signale untersuchen können, die YouTubes Algorithmus beeinflussen.
+</p>
+<hr class="recommendations__divider" />
+<p class="recommendations__recommendation">
+<span class="recommendations__accent">Entscheidungsträger:innen sollten Forscher:innen im öffentlichen Interesse schützen.</span> Entscheidungsträger:innen sollten Gesetze verabschieden und/oder erläutern, die einen rechtlichen Schutz für die Forschung im öffentlichen Interesse bieten.
+</p>
+<p class="text-white tw-italic">
+Menschen, die YouTube nutzen, können über die Funktionsweise von YouTube-Empfehlungen informiert werden und <a href="https://foundation.mozilla.org/campaigns/regrets-reporter/">RegretsReporter</a> herunterladen, um Daten zu künftigen, per Crowdsourcing finanzierten Recherchen beizutragen.
+</p>
+<p class="text-white tw-italic">Mozilla wird den RegretsReporter weiter als unabhängiges Tool bereitstellen, mit dem YouTubes Empfehlungs-Algorithmus unter die Lupe genommen werden kann. Wir werden Experimente durchführen, Daten analysieren und unsere Ergebnisse veröffentlichen.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="downloads-section">
+<div class="container">
+<div class="row d-flex flex-lg-row text-center justify-content-center">
+<div class="col-lg-10">
+<div class="row">
+<h2 class="text-white tw-h2-heading">Fordern wir YouTube dazu auf, uns Nutzerkontrollen zu bieten, die wirklich funktionieren</h2>
+</div>
+<div>
+<div class="d-flex flex-wrap tw-gap-4 tw-flex-col medium:tw-flex-row tw-justify-center tw-items-center tw-mt-4">
+<a class="btn btn-with-icon btn-red mb-2 small:tw-mb-0 small:tw-mr-8" href="https://foundation.mozilla.org/campaigns/youtube-user-controls">
+<svg aria-hidden="true" viewBox="0 0 22 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="m11 17.5 7-7 3 3-7 7-3-3Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M17 11.5 15.5 4 1 .5 4.5 15l7.5 1.5 5-5ZM1 .5l7.586 7.586" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M10 11.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+Unterzeichnen Sie die Petition
+</a>
+<a class="btn btn-with-icon btn-white" href="https://foundation.mozilla.org/research/library/user-controls/report/" target="_blank">
+<svg aria-hidden="true" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M2 3.395h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2v-15ZM22 3.395h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7v-15Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+Vollständigen Bericht lesen
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="tw-pb-[78px]" data-scroll-section>
+<footer role="contentinfo">
+<div class="tw-bg-blue-40 tw-dark print:tw-hidden tw-py-24">
+<div class="tw-container tw-mt-12">
+<div class="tw-row">
+<div class="tw-w-full tw-px-8">
+<p class="tw-h3-heading tw-mb-0">Wir alle lieben das Web. Verteidigen Sie es. Gemeinsam mit Mozilla.</p>
+<p class="tw-h3-heading tw-mb-12">Schützen wir die weltweit größte Ressource für zukünftige Generationen.</p>
+<div>
+<a href="?form=donate" class="tw-btn-secondary tw-dark" id="donate-banner-cta">Jetzt spenden</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="site-footer tw-bg-black tw-dark tw-py-24 print:tw-hidden">
+<div class="tw-container  tw-mt-12 ">
+<div class="tw-row">
+<div class="medium:tw-w-5/12 large:tw-w-6/12 tw-px-8 tw-flex tw-flex-col tw-justify-between">
+<div class="join-us" data-form-position="footer" data-button-position="side"></div>
+<a class="logo tw-block tw-my-24 medium:tw-my-0" href="https://foundation.mozilla.org" aria-label="Zurück zur Startseite"><img src="https://assets.mofoprod.net/static/_images/mozilla-block-white.8a5ea59a8186.svg" alt="Mozilla Foundation" width="96"></a>
+</div>
+<div class="medium:tw-w-6/12 large:tw-w-5/12 tw-px-8 tw-flex tw-flex-col tw-justify-between medium:tw-ml-[8.3%]">
+<div class="tw-row">
+<div class="xlarge:tw-w-5/12 large:tw-w-6/12 tw-px-8">
+<p class="tw-h5-heading">Mehr über uns</p>
+<ul class="tw-p-0 tw-ml-0 tw-flex tw-list-none">
+<li class="tw-mr-4"><a class="tw-twitter-glyph tw-inline-block" href="https://twitter.com/mozilla"><span class="sr-only">Twitter</span></a></li>
+<li class="tw-mr-4"><a class="tw-instagram-glyph tw-inline-block" href="https://www.instagram.com/mozilla/"><span class="sr-only">Instagram</span></a></li>
+<li class="tw-mr-4"><a class="tw-github-glyph tw-inline-block" href="https://www.github.com/mozilla/foundation.mozilla.org/"><span class="sr-only">GitHub</span></a></li>
+<li class="tw-mr-4"><a class="tw-youtube-glyph tw-inline-block" href="https://www.youtube.com/user/Mozilla"><span class="sr-only">YouTube</span></a></li>
+</ul>
+</div>
+<div class="large:tw-w-6/12 xlarge:tw-w-7/12 tw-px-8">
+<ul class="tw-p-0 tw-ml-0 tw-list-none tw-mb-0 link-list large:tw-columns-2">
+<li class="tw-mb-4"><a id="donate-footer-btn" href="?form=donate" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Spenden</a></li>
+
+<li class="tw-mb-4"><a href="https://careers.mozilla.org/listings/?team=Mozilla%20Foundation" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Karriere</a></li>
+<li class="tw-mb-4"><a href="https://www.mozilla.org/privacy/websites/#cookies" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Cookies</a></li>
+<li class="tw-mb-4"><a href="https://www.mozilla.org/about/legal/terms/mozilla/" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Rechtliches</a></li>
+<li class="tw-mb-4"><a href="https://www.mozilla.org/about/governance/policies/participation/" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Richtlinien zum Mitmachen</a></li>
+<li class="tw-mb-4"><a href="https://foundation.mozilla.org/en/press-center/" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Pressezentrum</a></li>
+<li><a href="https://mozilla.org/privacy/websites/" class="tw-dark tw-text-white hover:tw-text-blue-20 hover:tw-underline">Datenschutz</a></li>
+</ul>
+</div>
+</div>
+<div class='tw-mt-12'>
+<p class="tw-h5-heading tw-mt-12 tw-mb-0">Diese Website unterstützt Web Monetization.</p>
+<p class="tw-body tw-mb-0">
+<a href="https://foundation.mozilla.org/campaigns/web-monetization/">Lesen Sie mehr</a> über unsere Implementierung
+</p>
+</div>
+<div class="tw-row tw-mt-24">
+<div class="tw-w-full tw-px-8">
+<form id="language-switcher-form" action="/i18n/setlang/" method="post">
+<input name="next" type="hidden" value="https://foundation.mozilla.org/youtube/user-controls/" />
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-center mb-md-0">
+<label class="tw-h5-heading mb-0 d-flex align-items-center tw-globe-glyph" for="language-switcher">Sprache</label>
+<select name="language" id="language-switcher" class="mt-3 mt-md-0 ml-md-3 w-100 tw-form-control">
+<option value="de" selected>
+Deutsch
+</option>
+<option value="en">
+English
+</option>
+<option value="es">
+Español
+</option>
+<option value="fr">
+Français
+</option>
+<option value="fy-NL">
+Frysk
+</option>
+<option value="sw">
+Kiswahili
+</option>
+<option value="nl">
+Nederlands
+</option>
+<option value="pl">
+Polski
+</option>
+<option value="pt-BR">
+Português
+</option>
+</select>
+</div>
+</form>
+<script nonce="OR31HKqw2maJbVaJquU+VQ==">
+    const form = document.getElementById('language-switcher-form')
+    const languageSelector = document.getElementById('language-switcher')
+    languageSelector.addEventListener(`change`, (e) => {
+        e.preventDefault();
+        form.submit()
+    });
+</script>
+</div>
+</div>
+<div class="tw-row">
+<div class="tw-w-full tw-px-8">
+<hr class="tw-mt-24 tw-mb-8" />
+<p class="tw-dark tw-body-small tw-mb-0">
+Mozilla ist eine weltweite, gemeinnützige Organisation, die sich dafür einsetzt, dass Sie Ihr Online-Erlebnis bestimmen und die Zukunft des Internets im Sinne aller gestaltet wird. Besuchen Sie uns auf <a href="https://foundation.mozilla.org">foundation.mozilla.org</a> Die meisten Inhalte stehen unter einer <a href="https://foundation.mozilla.org/about/website-licensing/">Creative-Commons-Lizenz</a>.
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</div>
+<script src="/jsi18n/"></script>
+<script src="https://assets.mofoprod.net/static/_js/main.compiled.74389c5d99bb.js"></script>
+</body>
+</html>

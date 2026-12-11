@@ -1,0 +1,233 @@
+<html>
+  <head>
+    <title>CommonCrawl - About</title>
+    <style type="text/css">
+    body{
+      background-image: url(background.jpg); 
+      background-color: #dedede;
+      background-repeat: repeat-x;
+      margin: 0px 0px 0px 0px;
+    }
+    table{
+      border-spacing: 0px;
+      border-style: none;
+      border-width: 0px;
+    }
+    tr{
+      padding: 0px 0px 0px 0px;
+    }    
+    tr.header{
+      background-image: url(01.jpg);
+      background-repeat: repeat-x;
+    }
+    td{
+      padding: 0px 0px 0px 0px;
+    }
+    td.header{
+      vertical-align: top;
+      text-align: left;
+    }
+    a.menu{
+      font-family: verdana, helvetica;
+      font-size: 14;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    a.mailto{
+      color: #00f;
+    }
+    td.menu_off{
+      background: #373737;
+      width: 100px;
+      height: 24px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    td.menu_on{
+      background: #f58e14;    
+      width: 100px;
+      height: 24px;
+      text-align: center;
+      vertical-align: middle;
+      font-family: verdana, helvetica;
+      font-size: 14;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    td.menu_off:hover{
+      background: #f16c09;
+    }
+    td.copyright{
+      padding-left:20px;
+      background: #959592;      
+      color: #fff;
+      font-family: verdana, helvetica;
+      font-size: 12;
+    }
+    td.whoarewe{
+      line-height: 2;
+      vertical-align: top;
+      padding: 40px 40px 0px 40px;    
+      color: #000;
+      font-family: verdana, helvetica;
+      font-size: 12;
+    }
+    td.mission{
+      line-height: 1.75;
+      background: #defefb;
+      color: #000;
+      font-family: verdana, helvetica;
+      font-size: 18;      
+    }
+    td.faq{
+      padding: 40px 200px 40px 40px;
+      font-size: 12;
+      font-family: verdana, helvetica;
+      color: #000;
+      font-weight: regular;
+    }
+    h1{
+      font-family: verdana, helvetica;
+      color: #000;
+      font-size: 14;
+      font-weight: bold;
+    }
+    h2{
+      font-family: verdana, helvetica;
+      color: #000;
+      font-size: 12;
+      font-weight: bold;
+    }
+    </style>
+  </head>
+  <body>
+    <table width="100%" height="100%" border="0" cellspacing="0">
+      <tr class="header" cellpadding="0">
+        <td width="222px" height="77px" cellpadding="0">
+	  &nbsp;
+	</td>
+
+	<td width="223px" height="77px" valign="top" align="center">
+	  <img src="logo-on-black.jpg">
+	</td>
+
+        <td width="*" height="77px">
+	  <img src="light_effects.png" valign="top" align="right">
+	</td>
+
+      </tr>
+
+      <tr height="24px">
+        <td colspan="3">
+        <!-- menu -->
+	  <table>
+	    <tr>
+	      <td class="menu_off">
+	        <a class="menu" href="http://www.commoncrawl.org/">About</a>
+	      </td>
+
+	      <td>
+	        <img src="menu_divider.jpg">
+	      </td>
+
+	      <td class="menu_on">
+	        ccBot
+	      </td>
+
+	      <td>
+	        <img src="menu_divider.jpg">
+	      </td>	  
+	    </tr>
+
+	  </table>
+        </td>
+
+      </tr>
+
+      <tr height="*">
+        <td colspan="3" class="faq">
+        <!-- content -->
+
+<h1>ccBot</h1>
+<text>ccBot is CommonCrawl's crawler.  ccBot is under active development and has an extensive feature roadmap for the next 12 months.</text>
+<br/></br>
+<text>The following is a list of answers to Frequently Asked Questions.</text>
+
+</text>
+<br/>
+<hr>
+<h2>How does the bot identify itself?</h2>
+<text>Our bot will identify itself with the following User-Agent string: CCBot/1.0 (+http://www.commoncrawl.org/bot.html)</text>
+<br/><br/>
+<h2>How often does the bot access pages?</h2>
+
+<text>We aim to build a system that can maintain a fresh crawl of the web, but, for now, our crawling aims are more modest, and we intend not to overtax anyone's servers. </text>
+<br/><br/>
+<h2>How can I ask for a slower crawl if the bot is taking up too much bandwidth?</h2>
+
+<text>We obey the crawl-delay the robots.txt convention, so by increasing that number, you will indicate to ccBot to slow down the rate of crawling.</text>
+<br/><br/>
+<h2>How can I block this bot?</h2>
+
+<text>You configure your robots.txt file which uses the Robots Exclusion Protocol to block the crawler. Our bot's Exclusion User-Agent string is: ccbot.</text>
+<br/><br/>
+<h2>How can I ensure this bot can crawl my site effectively?</h2>
+
+<text>We are working hard to add features to the crawl system and hope to support the sitemap protocol in the future.</text>
+<br/><br/>
+<h2>Does the bot support conditional get/compression?</h2>
+
+<text>Although we currently do not support conditional get requests, we will be adding this support in a subsequent release of the crawler.  We do currently support the gzip encoding format.</text>
+<br/><br/>
+<h2>Why is the bot crawling pages I don't have links to?</h2>
+
+<text>The bot may have found your pages by following links from other sites.</text>
+<br/><br/>
+<h2>What is the IP range of the bot?</h2>
+
+<text>38.103.63.16 through 38.103.63.18</text>
+<br/><br/>
+<h2>Does the bot support nofollow?</h2>
+
+<text>As per the Wikipedia: The nofollow attribute value is not meant for blocking access to content or preventing content to be indexed by search engines. Instead,  the nofollow attribute is primarily used by site authors to prevent Search Engines such as Google from having the source page's PageRank impact the PageRank of linked targets. We plan to ignore the nofollow for the purposes of restricting the crawler's ability to follow link targets. The proper methods for blocking search engine spiders to access content on a website or for preventing them to include the content of a page in their index are the Robots Exclusion Protocol (robots.txt).</text>
+<br/><br/>
+<h2>What parts of robots.txt does the bot support?</h2>
+
+<text>We support Disallow as well as Disallow / Allow combinations. We also support the crawl-delay directive. We plan to support the sitemap directive in a future release.
+<br/><br/>
+<h2>What robots meta tags does the bot support?</h2>
+
+<text>We plan to support the NOINDEX, and NOFOLLOW meta-tags. NOINDEX will restrict our crawler from caching a copy of your web page in our archive, while NOFOLLOW will prevent our crawler from following link targets contained within the content of your web page.</text>
+
+<br/><br/>
+<h2>What is the history of the ccBot crawler?</h2>
+
+<text>The ccBot crawler is a distributed crawling infrastructure that makes use of the Apache Hadoop and Nutch projects.  We use Map-Reduce (via the open source Hadoop project) to process and extract crawl candidates from our crawl database. This candidate list is sorted by host (domain name) and then distributed via RPC to a set of spider (bot) servers. The resulting crawl data is then post processed (for the purposes of link extraction and deduplication) and then reintegrated into the crawl database.</text>
+	
+
+        </td>
+      </tr>
+
+      <tr>
+        <td width="222px" height="37px">
+	  &nbsp;
+	</td>
+	<td width="223px" height="37px" valign="top" align="center">
+	  <img src="logo-no-bg.png">
+	</td>
+        <td width="*" height="37px">
+	  &nbsp;
+	</td>
+      </tr>
+      
+      <tr height="75px">
+        <td colspan="3" class="copyright">
+        <!-- footer -->
+	&copy; Copyright info 2008 | Legal notices, etc.</text>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>
