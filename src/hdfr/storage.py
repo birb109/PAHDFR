@@ -17,6 +17,8 @@ class ArtifactStorage:
         "warc_offset": "INTEGER",
         "warc_length": "INTEGER",
         "warc_record_id": "TEXT",
+        "source_content_hash": "TEXT",
+        "source_collection_time": "TEXT",
     }
     
     RUN_EXTRA_COLUMNS = {

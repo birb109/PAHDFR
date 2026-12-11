@@ -127,6 +127,8 @@ py -u scripts/collect_dataset_b.py
 
 The default target is 135 Wayback captures and 75 Common Crawl captures. Actual counts depend on archive availability and successful retrieval; the collector records raw index manifests, WARC locators, collection timestamps, SHA-256 hashes, and retrieval errors.
 
+Import Dataset B from the Algorithm 1 tab using **Import local Dataset B archival benchmark**. If a local file hash differs from the manifest hash, the importer records the actual local-file hash in `content_hash`, preserves the declared manifest hash in `source_content_hash`, and displays a warning. A mismatch means that local payload does not match its declared source hash and must be reviewed before it is treated as verified evidence.
+
 Validate and run the HDFR pipeline:
 
 ```powershell

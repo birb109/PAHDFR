@@ -60,6 +60,8 @@ def main() -> int:
         "dataset": str(dataset_dir),
         "database": str(database),
         "dataset_b_artifacts_imported": imported["collected_count"],
+        "manifest_hash_mismatch_count": len(imported.get("integrity_warnings", [])),
+        "manifest_hash_mismatch_examples": imported.get("integrity_warnings", [])[:10],
         "algorithm2": {
             "run_id": result2.run_id,
             "artifacts": result2.artifact_count,

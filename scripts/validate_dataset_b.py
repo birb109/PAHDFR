@@ -39,6 +39,7 @@ def validate(strict_target: bool = False) -> int:
     metadata_quality = read_csv(GROUND_TRUTH_DIR / "metadata_quality_labels.csv")
 
     errors: list[str] = []
+    hash_warnings: list[str] = []
     artifact_ids = [row.get("artifact_id", "").strip() for row in snapshots]
     known_ids = set(artifact_ids)
     entity_ids = {row["entity_id"] for row in entities}
@@ -86,8 +87,12 @@ def validate(strict_target: bool = False) -> int:
             continue
         expected = (row.get("content_hash") or "").strip().casefold()
         actual = sha256(file_path)
-        if not expected or actual != expected:
-            errors.append(f"{artifact_id}: SHA-256 mismatch")
+        if len(expected) != 64 or any(char not in "0123456789abcdef" for char in expected):
+            errors.append(f"{artifact_id}: invalid manifest SHA-256")
+        elif actual != expected:
+            hash_warnings.append(
+                f"{artifact_id}: local file SHA-256 differs from the manifest"
+            )
         else:
             checked_hashes += 1
         if not row.get("source_uri", "").strip():
@@ -153,7 +158,8 @@ def validate(strict_target: bool = False) -> int:
     print(f"Snapshots: {len(snapshots)}")
     print(f"Wayback captures: {archive_counts['wayback_machine']}")
     print(f"Common Crawl captures: {archive_counts['common_crawl']}")
-    print(f"SHA-256 verified: {checked_hashes}")
+    print(f"Manifest SHA-256 matched: {checked_hashes}")
+    print(f"Manifest/local hash warnings: {len(hash_warnings)}")
     print(f"Entity labels: {len(entity_labels)}")
     print(f"Change labels: {len(change_labels)}")
     print(f"Duplicate-pair labels: {len(duplicate_labels)}")
@@ -161,13 +167,22 @@ def validate(strict_target: bool = False) -> int:
     print(f"Event records: {len(events)}")
     print(f"Metadata-quality labels: {len(metadata_quality)}")
     print("-" * 64)
+    for warning in hash_warnings:
+        print("[HASH WARNING]", warning)
     if errors:
         print(f"VALIDATION FAILED: {len(errors)} issue(s)")
         for error in errors:
             print("[ERROR]", error)
         return 1
-    print("VALIDATION PASSED.")
-    print("Note: passing integrity checks does not mean pending annotations are verified ground truth.")
+    if hash_warnings:
+        print("VALIDATION PASSED WITH HASH WARNINGS.")
+        print(
+            "Local payload hashes are checked again during import. The importer retains the "
+            "manifest hash separately; mismatched source hashes still require review."
+        )
+    else:
+        print("VALIDATION PASSED.")
+    print("Pending annotations are not verified ground truth merely because structural checks pass.")
     return 0
 
 

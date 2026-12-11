@@ -27,8 +27,8 @@ py -u scripts/run_dataset_b_pipeline.py
 ```
 
 The runner:
-1. Verifies each local HTML path and SHA-256 hash.
-2. Imports artifacts into the same SQLite store as Algorithm 1.
+1. Checks each local HTML path and SHA-256 manifest value. If a local payload differs from its manifest hash, it preserves the manifest hash separately, records the actual local-file hash for later payload checks, and reports a warning rather than aborting the entire import.
+2. Imports artifacts into the same SQLite store as Algorithm 1, sets `collection_time` to the current import run for Algorithm 2's latest-run filter, and preserves the original Dataset B collection timestamp in `source_collection_time`.
 3. Extracts entity annotations and runs Algorithm 2.
 4. Passes the new Algorithm 2 run ID to Algorithm 3.
 5. Prints run IDs, counts, and errors as JSON.
@@ -40,7 +40,7 @@ py -u scripts/run_dataset_b_pipeline.py --threshold 0.30 --half-life-days 3650 -
 py -u scripts/run_dataset_b_pipeline.py --dataset-dir data\dataset_b --database data\hdfr.db
 ```
 
-Ground-truth CSV files are never passed as inputs to Algorithms 2 or 3. Use them separately to calculate evaluation metrics after expert annotation.
+Ground-truth CSV files are never passed as inputs to Algorithms 2 or 3. Use them separately to calculate evaluation metrics after expert annotation. A manifest/local hash warning means that the local payload differs from its declared source hash and must be reviewed before it is described as verified archive evidence.
 
 ## 4. Streamlit
 

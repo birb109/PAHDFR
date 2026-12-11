@@ -158,8 +158,9 @@ with collection_tab:
         dataset_b_dir = PROJECT_ROOT / "data" / "dataset_b"
         st.write(
             "Dataset B contains real public-archive captures collected from the Wayback Machine "
-            "and Common Crawl. Run scripts/collect_dataset_b.py first; this action verifies "
-            "local files and imports them into the shared artifact store."
+            "and Common Crawl. Run scripts/collect_dataset_b.py first; this action checks local "
+            "files and imports them into the shared artifact store. If the manifest hash differs "
+            "from the local file, both hashes are retained and the mismatch is reported."
         )
         st.caption(f"Dataset directory: `{dataset_b_dir}`")
         if st.button("Import Dataset B into artifact storage", key="import_dataset_b"):
@@ -175,8 +176,18 @@ with collection_tab:
                 ).import_dataset()
                 st.session_state["algorithm1_result"] = dataset_result
                 st.success(
-                    f"Imported and verified {dataset_result['collected_count']} Dataset B HTML artifacts."
+                    f"Imported {dataset_result['collected_count']} Dataset B HTML artifacts."
                 )
+                hash_warnings = dataset_result.get("integrity_warnings", [])
+                if hash_warnings:
+                    st.warning(
+                        f"{len(hash_warnings)} local file(s) did not match the Dataset B manifest hash. "
+                        "The importer recorded each local file hash separately from the manifest "
+                        "hash. Review these mismatches; they mean the local bytes differ from the "
+                        "manifest's recorded payload hash."
+                    )
+                    with st.expander("Dataset B manifest hash mismatches"):
+                        st.dataframe(hash_warnings, use_container_width=True, hide_index=True)
             except (OSError, ValueError, sqlite3.Error) as exc:
                 st.error(f"Dataset B import failed: {exc}")
 

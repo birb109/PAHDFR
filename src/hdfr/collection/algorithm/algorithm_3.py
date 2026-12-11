@@ -127,6 +127,7 @@ def validate_artifact(artifact: Mapping[str, Any]) -> dict[str, Any]:
         if not str(artifact.get(name) or "").strip()
     ]
     stored_hash = str(artifact.get("content_hash") or "").strip().lower()
+    source_hash = str(artifact.get("source_content_hash") or "").strip().lower()
     storage_path = artifact.get("storage_path")
     integrity_status = "unavailable"
     calculated_hash = None
@@ -151,11 +152,23 @@ def validate_artifact(artifact: Mapping[str, Any]) -> dict[str, Any]:
         integrity_message = "No content hash is recorded"
     else:
         integrity_message = "No storage path is recorded"
+    if source_hash and stored_hash and source_hash != stored_hash and not integrity_message:
+        integrity_message = (
+            "Local payload matches its stored hash, but differs from the source manifest hash"
+        )
     return {
         "artifact_id": artifact_id,
         "valid_provenance": len(missing_fields) == 0,
         "missing_fields": missing_fields,
         "integrity_status": integrity_status,
+        "source_hash_status": (
+            "matches_local_payload"
+            if source_hash and source_hash == stored_hash
+            else "differs_from_local_payload"
+            if source_hash and stored_hash
+            else "not_recorded"
+        ),
+        "source_content_hash": source_hash or None,
         "stored_hash": stored_hash or None,
         "calculated_hash": calculated_hash,
         "message": integrity_message,
@@ -496,6 +509,9 @@ def reconstruct_historical_timeline(
                 "publication_time": _iso(publication_time),
                 "modification_time": _iso(modification_time),
                 "collection_time": _iso(collection_time),
+                "source_collection_time": _iso(_parse_datetime(
+                    artifact.get("source_collection_time")
+                )),
                 "event_time": _iso(_parse_datetime(
                     event_time_value
                 )),
@@ -541,6 +557,9 @@ def reconstruct_historical_timeline(
                     "publication_time": _iso(publication_time),
                     "modification_time": _iso(modification_time),
                     "collection_time": _iso(collection_time),
+                    "source_collection_time": _iso(_parse_datetime(
+                        artifact.get("source_collection_time")
+                    )),
                     "evidence_confidence": base_confidence,
                     "provenance": {
                         "source": artifact.get("source"),
@@ -623,6 +642,7 @@ def reconstruct_historical_timeline(
                     "capture_time": artifact.get("capture_time"),
                     "publication_time": artifact.get("publication_time"),
                     "collection_time": artifact.get("collection_time"),
+                    "source_collection_time": artifact.get("source_collection_time"),
                     "content_hash": artifact.get("content_hash"),
                 }
                 for artifact in event_artifacts

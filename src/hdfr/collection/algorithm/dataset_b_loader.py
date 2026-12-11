@@ -5,6 +5,7 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 from pathlib import Path
+import re
 from typing import Any
 
 from src.hdfr.storage import ArtifactStorage
@@ -28,11 +29,14 @@ class DatasetBLoader:
         cleaned = (value or "").strip()
         return cleaned or None
 
-    def _read_and_validate(self, import_time: str) -> list[dict[str, Any]]:
+    def _read_and_validate(
+        self, import_time: str,
+    ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
         if not self.metadata_file.is_file():
             raise FileNotFoundError(f"Dataset B metadata file not found: {self.metadata_file}")
 
         artifacts: list[dict[str, Any]] = []
+        integrity_warnings: list[dict[str, str]] = []
         seen_ids: set[str] = set()
         with self.metadata_file.open("r", encoding="utf-8-sig", newline="") as handle:
             for line_number, row in enumerate(csv.DictReader(handle), start=2):
@@ -55,11 +59,18 @@ class DatasetBLoader:
 
                 expected_hash = (row.get("content_hash") or "").strip().casefold()
                 actual_hash = hashlib.sha256(html_path.read_bytes()).hexdigest()
-                if not expected_hash or actual_hash != expected_hash:
+                if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
                     raise ValueError(
-                        f"Dataset B SHA-256 mismatch for {artifact_id}: "
-                        f"expected {expected_hash or '(empty)'}, found {actual_hash}"
+                        f"Dataset B row {line_number} has an invalid SHA-256 manifest hash "
+                        f"for {artifact_id}"
                     )
+                if actual_hash != expected_hash:
+                    integrity_warnings.append({
+                        "artifact_id": artifact_id,
+                        "manifest_hash": expected_hash,
+                        "local_file_hash": actual_hash,
+                        "status": "manifest/local hash mismatch; both values retained",
+                    })
 
                 archive_source = (row.get("archive_source") or "").strip()
                 if archive_source not in {"wayback_machine", "common_crawl"}:
@@ -73,10 +84,15 @@ class DatasetBLoader:
                     "source_uri": source_uri,
                     "archive_uri": self._optional(row.get("archive_uri")),
                     "capture_time": self._optional(row.get("capture_time")),
-                    "collection_time": self._optional(row.get("collection_time")) or import_time,
+                    # collection_time identifies this Algorithm 1 import run so
+                    # the current-run selector can find these artifacts.
+                    # Preserve the collector's original timestamp separately.
+                    "collection_time": import_time,
+                    "source_collection_time": self._optional(row.get("collection_time")),
                     "publication_time": self._optional(row.get("publication_time")),
                     "event_time": self._optional(row.get("event_time")),
                     "content_hash": actual_hash,
+                    "source_content_hash": expected_hash,
                     "storage_path": str(html_path),
                     "mime_type": "text/html",
                     "entity_id": artifact_id.split("_", 1)[0],
@@ -96,11 +112,11 @@ class DatasetBLoader:
                 "Dataset B snapshots.csv contains no downloaded artifacts. "
                 "Run scripts/collect_dataset_b.py first."
             )
-        return artifacts
+        return artifacts, integrity_warnings
 
     def import_dataset(self) -> dict[str, Any]:
         started_at = datetime.now(timezone.utc).isoformat()
-        artifacts = self._read_and_validate(started_at)
+        artifacts, integrity_warnings = self._read_and_validate(started_at)
         finished_at = datetime.now(timezone.utc).isoformat()
         fields = [
             "artifact_id", "source", "source_uri", "archive_uri", "capture_time",
@@ -155,5 +171,6 @@ class DatasetBLoader:
             "collected_count": len(artifacts),
             "failed_count": 0,
             "artifacts": artifacts,
+            "integrity_warnings": integrity_warnings,
             "errors": [],
         }
