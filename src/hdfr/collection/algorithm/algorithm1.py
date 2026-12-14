@@ -119,14 +119,34 @@ def ensure_directory(directory: str | Path) -> Path:
 
 
 def validate_url(value: str) -> str:
-    """Validate and normalize an HTTP(S) URL."""
+    """Validate and canonicalize an HTTP(S) URL for repeatable archive queries.
+
+    Fragments are removed because they are client-side locations rather than
+    independently retrievable HTTP resources. Query parameters are retained.
+    """
     if not isinstance(value, str):
         raise ValueError("target_url must be a string")
     value = value.strip()
     parsed = urlparse(value)
-    if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+    scheme = parsed.scheme.casefold()
+    if scheme not in {"http", "https"} or not parsed.hostname:
         raise ValueError("target_url must be a valid HTTP or HTTPS URL")
-    return value
+    if parsed.username or parsed.password:
+        raise ValueError("target_url must not contain embedded credentials")
+    try:
+        port = parsed.port
+    except ValueError as exc:
+        raise ValueError("target_url contains an invalid port") from exc
+    host = parsed.hostname.encode("idna").decode("ascii").casefold()
+    if ":" in host and not host.startswith("["):
+        host = f"[{host}]"
+    if port is not None and not (
+        (scheme == "http" and port == 80) or
+        (scheme == "https" and port == 443)
+    ):
+        host = f"{host}:{port}"
+    path = parsed.path or "/"
+    return urlunparse((scheme, host, path, "", parsed.query, ""))
 
 
 def validate_date(value: str | None, field_name: str) -> None:
@@ -517,10 +537,9 @@ class HistoricalArtifactCollector:
                         "warc_record_id": record.get("warc-record-id"),
                     })
 
-                # One usable index is enough for this run. Try another index
-                # only when this index returned no matching captures.
-                if all_artifacts:
-                    break
+                # Query every selected index. A single index only represents
+                # one crawl; stopping after its first hit hides older/newer
+                # captures and underestimates Common Crawl coverage.
 
             except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
                 last_error = exc
@@ -610,8 +629,13 @@ class HistoricalArtifactCollector:
                 raise ValueError("Artifact content is empty")
 
             content_hash = calculate_sha256(content)
-            source_uri = artifact["source_uri"]
-            artifact_id = create_artifact_id(source_uri=source_uri, content_hash=content_hash, capture_time=artifact.get("capture_time") or "", archive_uri=artifact.get("archive_uri") or "",)
+            source_uri = validate_url(artifact["source_uri"])
+            artifact_id = create_artifact_id(
+                source_uri=source_uri,
+                content_hash=content_hash,
+                capture_time=artifact.get("capture_time") or "",
+                archive_uri=artifact.get("archive_uri") or "",
+            )
             artifact_dir = self.storage_dir / artifact_id
             artifact_dir.mkdir(parents=True, exist_ok=True)
 
@@ -630,6 +654,27 @@ class HistoricalArtifactCollector:
                 "event_time": None,
                 "content_hash": content_hash,
                 "hash_algorithm": "SHA-256",
+                "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+                "source_manifest_hash": artifact.get("archive_digest"),
+                "integrity_status": "locally_hashed_not_independently_verified",
+                "verification_status": "not_independently_verified",
+                "authenticity_status": "not_assessed",
+                "reliability_status": "not_assessed",
+                "acquisition_log": {
+                    "source": artifact.get("source"),
+                    "source_uri": source_uri,
+                    "archive_uri": artifact.get("archive_uri"),
+                    "retrieved_at": get_current_time(),
+                    "payload_bytes": len(content),
+                    "mime_type_reported": artifact.get("mime_type"),
+                },
+                "processing_history": [{
+                    "activity": "archive_retrieval_and_storage",
+                    "timestamp": get_current_time(),
+                    "input_representation": "retrieved_payload_bytes",
+                    "output_representation": "content.bin",
+                    "transformations": [],
+                }],
                 "storage_path": str(content_path.resolve()),
                 "mime_type": artifact.get("mime_type"),
                 "entity_id": None,
@@ -720,10 +765,16 @@ class HistoricalArtifactCollector:
         seen = set()
 
         for item in discovered:
+            try:
+                normalized_source_uri = validate_url(str(item.get("source_uri") or ""))
+            except ValueError:
+                normalized_source_uri = str(item.get("source_uri") or "").strip()
             key = (
-                item.get("source"),
-                item.get("source_uri"),
-                item.get("capture_time"),
+                str(item.get("source") or "").casefold(),
+                normalized_source_uri,
+                str(item.get("capture_time") or ""),
+                # Keep distinct archive records from the same source where
+                # their WARC location or archive URI differs.
                 item.get("archive_uri"),
                 item.get("filename"),
                 item.get("offset"),

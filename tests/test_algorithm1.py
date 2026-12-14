@@ -27,8 +27,69 @@ class Algorithm1Tests(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def test_validate_url_accepts_http_and_https(self):
-        self.assertEqual(validate_url(" https://example.com "), "https://example.com")
-        self.assertEqual(validate_url("http://example.com"), "http://example.com")
+        self.assertEqual(validate_url(" https://example.com "), "https://example.com/")
+        self.assertEqual(validate_url("http://example.com"), "http://example.com/")
+
+    def test_validate_url_canonicalizes_scheme_host_port_and_fragment(self):
+        self.assertEqual(
+            validate_url(" HTTPS://Example.COM:443/a#section "),
+            "https://example.com/a",
+        )
+        self.assertEqual(
+            validate_url("http://Example.com:8080/a?q=1#top"),
+            "http://example.com:8080/a?q=1",
+        )
+
+    def test_store_artifact_records_hash_scope_and_unverified_status(self):
+        artifact = {
+            "source": "wayback",
+            "source_uri": "https://example.com/",
+            "archive_uri": "https://web.archive.org/web/20200101000000id_/https://example.com/",
+            "capture_time": "20200101000000",
+            "mime_type": "text/html",
+            "archive_digest": "archive-specific-digest",
+        }
+        metadata = self.collector.store_artifact(artifact, b"<html>evidence</html>")
+        self.assertEqual(
+            metadata["hash_scope"],
+            "retrieved_payload_bytes_before_decoding_or_preprocessing",
+        )
+        self.assertEqual(
+            metadata["verification_status"],
+            "not_independently_verified",
+        )
+        self.assertEqual(
+            metadata["source_manifest_hash"],
+            "archive-specific-digest",
+        )
+        self.assertEqual(metadata["processing_history"][0]["transformations"], [])
+
+    def test_common_crawl_collects_matches_from_all_indexes(self):
+        first = Mock()
+        first.text = (
+            '{"timestamp":"20200101000000","url":"https://example.com/",'
+            '"filename":"crawl-data/one.warc.gz","offset":"10","length":"100","mime":"text/html"}'
+        )
+        second = Mock()
+        second.text = (
+            '{"timestamp":"20210101000000","url":"https://example.com/",'
+            '"filename":"crawl-data/two.warc.gz","offset":"20","length":"120","mime":"text/html"}'
+        )
+        with patch.object(
+            self.collector, "_get_common_crawl_indexes",
+            return_value=["CC-ONE", "CC-TWO"],
+        ), patch.object(
+            self.collector, "_get_with_retry",
+            side_effect=[first, second],
+        ):
+            artifacts = self.collector.discover_common_crawl(
+                "https://example.com/", "CC-ONE"
+            )
+        self.assertEqual(len(artifacts), 2)
+        self.assertEqual(
+            {item["index_name"] for item in artifacts},
+            {"CC-ONE", "CC-TWO"},
+        )
 
     def test_validate_url_rejects_invalid_url(self):
         with self.assertRaises(ValueError):

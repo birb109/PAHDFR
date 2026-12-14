@@ -682,6 +682,8 @@ with algorithm3_tab:
         if recent_algorithm3_runs:
             with st.expander("Recent Algorithm 3 runs"):
                 st.dataframe(recent_algorithm3_runs, use_container_width=True, hide_index=True)
+    except Exception as exc:
+        st.error(f"Algorithm 3 could not be loaded: {exc}")
 
 with change_tab:
     st.header("Content-Aware Change Detection")
@@ -726,8 +728,7 @@ with change_tab:
             st.metric("Change class", change_result["classification"])
             st.write(change_result["rationale"])
             st.json(change_result)
-    except (sqlite3.Error, ValueError, OSError) as exc:
-        st.error(f"Algorithm 3 could not load or run: {exc}")
+
 
 st.divider()
 st.caption(
