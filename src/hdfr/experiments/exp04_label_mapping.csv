@@ -1,0 +1,2 @@
+event_id,entity_cluster_id,event_description,event_time,event_time_end,source_reference,adjudication_status,split
+# Only independently verified event IDs/times. event_id must match explicit event_identity_key or stable source event ID. Never copy capture_time into event_time.

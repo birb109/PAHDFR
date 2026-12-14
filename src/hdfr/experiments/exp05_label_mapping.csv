@@ -1,0 +1,2 @@
+artifact_id,expected_integrity_status,expected_provenance_status,adjudication_status,notes
+# Optional controlled test cases only. Keep original artifacts immutable; do not edit payloads in place.

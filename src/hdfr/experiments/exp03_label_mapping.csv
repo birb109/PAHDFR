@@ -1,0 +1,2 @@
+artifact_id_a,artifact_id_b,label,split,scenario_type,notes
+# Prefer generate from Dataset A entity_match_labels.csv + entity_labels.csv + snapshots.csv using --prepare-dataset-a. label=same/different/ambiguous; scenario_type may be rename/domain_change/other when explicitly annotated.
