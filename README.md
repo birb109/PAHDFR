@@ -88,7 +88,7 @@ Starting a new Algorithm 1 or Algorithm 2 run clears the currently displayed dow
 
 ## Run Dataset A through Algorithm 1 storage → Algorithm 2 → Algorithm 3
 
-Dataset A contains 240 local HTML snapshots, metadata at `data/dataset_a/metadata/snapshots.csv`, and separate ground-truth files under `data/dataset_a/ground_truth`. Algorithm 1's online collectors do not read this directory. The Dataset A importer validates each path and SHA-256 hash, then registers the local files as Algorithm 1 artifacts without contacting archive services.
+Dataset A contains 720 local HTML snapshots across 30 simulated entities, metadata at `data/dataset_a/metadata/snapshots.csv`, and separate ground-truth files under `data/dataset_a/ground_truth`. Algorithm 1's online collectors do not read this directory. The Dataset A importer validates each path and SHA-256 hash, then registers the local files as Algorithm 1 artifacts without contacting archive services.
 
 ### One-command run
 
@@ -130,6 +130,17 @@ To check Dataset A files and annotations independently:
 ```powershell
 python scripts\validate_dataset_a.py
 ```
+
+To reproducibly regenerate the expanded synthetic benchmark and validate it:
+
+```powershell
+python scripts\generate_dataset_a.py --seed 42
+python scripts\validate_dataset_a.py
+```
+
+The generator seed and label distributions are recorded in
+`data/dataset_a/manifest.json`. Dataset A is controlled synthetic evidence;
+evaluate it separately from the real-world Dataset B case studies.
 
 ## Dataset B — Real-World Archival Case Studies
 

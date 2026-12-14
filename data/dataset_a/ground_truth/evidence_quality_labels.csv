@@ -1,0 +1,21 @@
+﻿evidence_label_id,artifact_id,evidence_issue,evidence_fields,ground_truth,notes
+EQ_E003_S10,E003_S10,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E013_S03,E013_S03,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E013_S07,E013_S07,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E023_S05,E023_S05,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E023_S15,E023_S15,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E023_S19,E023_S19,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E009_S08,E009_S08,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E011_S11,E011_S11,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E026_S10,E026_S10,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E019_S18,E019_S18,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E014_S01,E014_S01,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E016_S20,E016_S20,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E001_S02,E001_S02,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E007_S11,E007_S11,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E020_S20,E020_S20,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E027_S15,E027_S15,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E010_S12,E010_S12,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E030_S09,E030_S09,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.
+EQ_E006_S20,E006_S20,incomplete_evidence,organization_name,TRUE,The page intentionally omits its organization heading.
+EQ_E017_S03,E017_S03,contradictory_evidence,organization_name,TRUE,An ownership claim names a different same-industry entity.

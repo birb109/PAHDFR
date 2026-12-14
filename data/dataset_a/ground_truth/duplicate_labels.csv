@@ -1,3 +1,55 @@
 ﻿duplicate_id,artifact_id_1,artifact_id_2,is_duplicate,duplicate_type,notes
-DUP_E011_S10,E011_S09,E011_S10,TRUE,exact,Identical HTML content
-DUP_E012_S10,E012_S09,E012_S10,TRUE,exact,Identical HTML content
+DUP_EXACT_E015,E015_S21,E015_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E013,E013_S21,E013_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E023,E023_S21,E023_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E014,E014_S21,E014_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E016,E016_S21,E016_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E018,E018_S21,E018_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E002,E002_S21,E002_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E011,E011_S21,E011_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E026,E026_S21,E026_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E003,E003_S21,E003_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E019,E019_S21,E019_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_EXACT_E009,E009_S21,E009_S22,TRUE,exact,Same-entity snapshots with byte-identical HTML.
+DUP_NEAR_E005,E005_S22,E005_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E027,E027_S22,E027_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E028,E028_S22,E028_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E029,E029_S22,E029_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E012,E012_S22,E012_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E008,E008_S22,E008_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E010,E010_S22,E010_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E020,E020_S22,E020_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E022,E022_S22,E022_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E024,E024_S22,E024_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E001,E001_S22,E001_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_NEAR_E007,E007_S22,E007_S23,TRUE,near_duplicate,Same content with a minor capture-wrapper difference.
+DUP_HARDNEG_001,E028_S21,E030_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_002,E004_S21,E005_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_003,E021_S21,E022_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_004,E008_S21,E010_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_005,E002_S21,E005_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_006,E024_S21,E025_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_007,E007_S21,E009_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_008,E006_S21,E008_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_009,E001_S21,E003_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_010,E015_S21,E018_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_011,E015_S21,E019_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_012,E016_S21,E017_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_013,E015_S21,E016_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_014,E008_S21,E009_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_015,E006_S21,E007_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_016,E029_S21,E030_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_017,E001_S21,E002_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_018,E020_S21,E021_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_019,E028_S21,E029_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_020,E023_S21,E025_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_021,E012_S21,E014_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_022,E011_S21,E014_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_023,E006_S21,E009_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_024,E001_S21,E004_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_025,E009_S21,E010_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_026,E006_S21,E010_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_027,E011_S21,E013_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_028,E023_S21,E024_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_029,E017_S21,E018_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.
+DUP_HARDNEG_030,E011_S21,E012_S21,FALSE,hard_negative,Different same-industry entities with similar page structure.

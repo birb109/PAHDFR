@@ -1,4 +1,75 @@
 ﻿match_id,artifact_id_1,artifact_id_2,same_entity,match_type,notes
-MATCH_001,E003_S15,E007_S15,FALSE,ambiguous,Different entities with potentially similar context
-MATCH_002,E007_S15,E010_S15,FALSE,ambiguous,Different entities with potentially similar context
-MATCH_003,E010_S15,E012_S15,FALSE,ambiguous,Different entities with potentially similar context
+MATCH_0001,E003_S02,E003_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0002,E015_S02,E015_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0003,E013_S02,E013_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0004,E023_S02,E023_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0005,E009_S02,E009_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0006,E011_S02,E011_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0007,E018_S02,E018_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0008,E026_S02,E026_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0009,E019_S02,E019_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0010,E014_S02,E014_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0011,E002_S02,E002_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0012,E016_S02,E016_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0013,E008_S02,E008_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0014,E022_S02,E022_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0015,E024_S02,E024_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0016,E001_S02,E001_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0017,E028_S02,E028_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0018,E012_S02,E012_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0019,E005_S02,E005_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0020,E007_S02,E007_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0021,E020_S02,E020_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0022,E027_S02,E027_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0023,E029_S02,E029_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0024,E010_S02,E010_S22,TRUE,positive,"Same entity across historical snapshots, including possible identity changes."
+MATCH_0025,E028_S21,E030_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0026,E004_S21,E005_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0027,E021_S21,E022_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0028,E008_S21,E010_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0029,E002_S21,E005_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0030,E024_S21,E025_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0031,E007_S21,E009_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0032,E006_S21,E008_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0033,E001_S21,E003_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0034,E015_S21,E018_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0035,E015_S21,E019_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0036,E016_S21,E017_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0037,E015_S21,E016_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0038,E008_S21,E009_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0039,E006_S21,E007_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0040,E029_S21,E030_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0041,E001_S21,E002_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0042,E020_S21,E021_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0043,E028_S21,E029_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0044,E023_S21,E025_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0045,E012_S21,E014_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0046,E011_S21,E014_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0047,E006_S21,E009_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0048,E001_S21,E004_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0049,E009_S21,E010_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0050,E006_S21,E010_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0051,E011_S21,E013_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0052,E023_S21,E024_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0053,E017_S21,E018_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0054,E011_S21,E012_S21,FALSE,hard_negative,Different entities sharing an industry and similar contextual vocabulary.
+MATCH_0055,E006_S20,E009_S20,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0056,E007_S11,E009_S11,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0057,E009_S08,E008_S08,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0058,E010_S12,E009_S12,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0059,E013_S07,E011_S07,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0060,E014_S01,E013_S01,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0061,E019_S18,E015_S18,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0062,E023_S19,E024_S19,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0063,E026_S10,E027_S10,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0064,E027_S15,E026_S15,FALSE,ambiguous,Incomplete page evidence; known different entities.
+MATCH_0065,E001_S02,E001_S03,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0066,E003_S10,E003_S11,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0067,E011_S11,E011_S12,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0068,E013_S03,E013_S04,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0069,E016_S20,E016_S21,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0070,E017_S03,E017_S04,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0071,E020_S20,E020_S21,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0072,E023_S05,E023_S06,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0073,E023_S15,E023_S16,TRUE,ambiguous,Conflicting ownership claim; same known entity.
+MATCH_0074,E030_S09,E030_S10,TRUE,ambiguous,Conflicting ownership claim; same known entity.

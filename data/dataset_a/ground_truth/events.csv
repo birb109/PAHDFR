@@ -1,9 +1,29 @@
-﻿event_id,entity_id,event_type,event_date,previous_value,new_value,description
-EV_E001_RENAME,E001,rename,2022-03-21T00:00:00Z,GreenFuture Foundation,GreenFuture Foundation International,Organization name changed
-EV_E002_DOMAIN,E002,domain_change,2022-09-17T00:00:00Z,edubridge-project.org,edubridge-project-global.org,Website domain changed
-EV_E003_RENAME,E003,rename,2022-03-21T00:00:00Z,HealthConnect,HealthConnect International,Organization name changed
-EV_E004_DOMAIN,E004,domain_change,2022-09-17T00:00:00Z,smartcity-initiative.org,smartcity-initiative-global.org,Website domain changed
-EV_E005_RENAME,E005,rename,2022-03-21T00:00:00Z,OceanGuard,OceanGuard International,Organization name changed
-EV_E006_DOMAIN,E006,domain_change,2022-09-17T00:00:00Z,futureskills.org,futureskills-global.org,Website domain changed
-EV_E008_RENAME,E008,rename,2022-03-21T00:00:00Z,SolarNext,SolarNext International,Organization name changed
-EV_E009_DOMAIN,E009,domain_change,2022-09-17T00:00:00Z,saferoad-project.org,saferoad-project-global.org,Website domain changed
+﻿event_id,entity_id,event_type,event_date,previous_value,new_value,description,evidence_status
+EV_E003_RENAME,E003,rename,2021-12-21T00:00:00Z,OceanGuard,OceanGuard International,Organization name changed,controlled
+EV_E003_DOMAIN_MIGRATION,E003,domain_migration,2023-12-11T00:00:00Z,oceanguard.org,oceanguard-global.org,Website domain migrated,controlled
+EV_E015_RENAME,E015,rename,2022-03-21T00:00:00Z,SmartCity Initiative,SmartCity Initiative International,Organization name changed,controlled
+EV_E013_RENAME,E013,rename,2023-03-16T00:00:00Z,WellnessPath Initiative,WellnessPath Initiative International,Organization name changed,controlled
+EV_E023_RENAME,E023,rename,2021-09-22T00:00:00Z,SolarNext,SolarNext International,Organization name changed,controlled
+EV_E011_RENAME,E011,rename,2022-06-19T00:00:00Z,HealthConnect,HealthConnect International,Organization name changed,controlled
+EV_E018_DOMAIN_MIGRATION,E018,domain_migration,2022-03-21T00:00:00Z,digitalcommons-project.org,digitalcommons-project-global.org,Website domain migrated,controlled
+EV_E018_RENAME,E018,rename,2023-12-11T00:00:00Z,DigitalCommons Project,DigitalCommons Project International,Organization name changed,controlled
+EV_E026_DOMAIN_MIGRATION,E026,domain_migration,2022-12-16T00:00:00Z,youthspark.org,youthspark-global.org,Website domain migrated,controlled
+EV_E019_DOMAIN_MIGRATION,E019,domain_migration,2022-06-19T00:00:00Z,futuregrid-labs.org,futuregrid-labs-global.org,Website domain migrated,controlled
+EV_E019_RENAME,E019,rename,2023-09-12T00:00:00Z,FutureGrid Labs,FutureGrid Labs International,Organization name changed,controlled
+EV_E014_DOMAIN_MIGRATION,E014,domain_migration,2022-12-16T00:00:00Z,openclinic-alliance.org,openclinic-alliance-global.org,Website domain migrated,controlled
+EV_E014_RENAME,E014,rename,2023-06-14T00:00:00Z,OpenClinic Alliance,OpenClinic Alliance International,Organization name changed,controlled
+EV_E002_RENAME,E002,rename,2022-06-19T00:00:00Z,ForestWatch Network,ForestWatch Network International,Organization name changed,controlled
+EV_E002_DOMAIN_MIGRATION,E002,domain_migration,2022-12-16T00:00:00Z,forestwatch-network.org,forestwatch-network-global.org,Website domain migrated,controlled
+EV_E016_DOMAIN_MIGRATION,E016,domain_migration,2022-06-19T00:00:00Z,opendata-lab.org,opendata-lab-global.org,Website domain migrated,controlled
+EV_E022_DOMAIN_MIGRATION,E022,domain_migration,2021-09-22T00:00:00Z,soilhealth-initiative.org,soilhealth-initiative-global.org,Website domain migrated,controlled
+EV_E028_DOMAIN_MIGRATION,E028,domain_migration,2023-06-14T00:00:00Z,saferoad-project.org,saferoad-project-global.org,Website domain migrated,controlled
+EV_E012_DOMAIN_MIGRATION,E012,domain_migration,2022-06-19T00:00:00Z,communitycare-network.org,communitycare-network-global.org,Website domain migrated,controlled
+EV_E007_RENAME,E007,rename,2023-06-14T00:00:00Z,FutureClass Network,FutureClass Network International,Organization name changed,controlled
+EV_E020_RENAME,E020,rename,2023-06-14T00:00:00Z,AgriTech Solutions,AgriTech Solutions International,Organization name changed,controlled
+EV_E027_RENAME,E027,rename,2022-06-19T00:00:00Z,Neighbourhood Voices,Neighbourhood Voices International,Organization name changed,controlled
+EV_E029_RENAME,E029,rename,2022-03-21T00:00:00Z,TransitAccess Network,TransitAccess Network International,Organization name changed,controlled
+EV_E029_DOMAIN_MIGRATION,E029,domain_migration,2022-09-17T00:00:00Z,transitaccess-network.org,transitaccess-network-global.org,Website domain migrated,controlled
+EV_E010_DOMAIN_MIGRATION,E010,domain_migration,2021-12-21T00:00:00Z,readtogether-foundation.org,readtogether-foundation-global.org,Website domain migrated,controlled
+EV_E030_DOMAIN_MIGRATION,E030,domain_migration,2022-06-19T00:00:00Z,movegreen-initiative.org,movegreen-initiative-global.org,Website domain migrated,controlled
+EV_E006_RENAME,E006,rename,2022-09-17T00:00:00Z,EduBridge Project,EduBridge Project International,Organization name changed,controlled
+EV_E017_DOMAIN_MIGRATION,E017,domain_migration,2021-12-21T00:00:00Z,civiccode-foundation.org,civiccode-foundation-global.org,Website domain migrated,controlled

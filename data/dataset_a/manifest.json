@@ -1,0 +1,52 @@
+{
+  "dataset": "Dataset A - Controlled Historical Benchmark",
+  "generator_version": "2.0",
+  "seed": 42,
+  "entity_count": 30,
+  "snapshots_per_entity": 24,
+  "snapshot_count": 720,
+  "counts": {
+    "entity_labels": 720,
+    "change_labels": 316,
+    "events": 28,
+    "duplicate_labels": 54,
+    "entity_match_labels": 74,
+    "metadata_quality_labels": 64,
+    "evidence_quality_labels": 20
+  },
+  "label_distributions": {
+    "event_types": {
+      "domain_migration": 14,
+      "rename": 14
+    },
+    "duplicate_types": {
+      "exact": 12,
+      "hard_negative": 30,
+      "near_duplicate": 12
+    },
+    "match_types": {
+      "ambiguous": 20,
+      "hard_negative": 30,
+      "positive": 24
+    },
+    "metadata_issues": {
+      "missing_metadata": 20,
+      "missing_timestamp": 24,
+      "timestamp_conflict": 20
+    },
+    "evidence_issues": {
+      "contradictory_evidence": 10,
+      "incomplete_evidence": 10
+    },
+    "change_types": {
+      "content_addition": 142,
+      "content_deletion": 9,
+      "domain_migration": 14,
+      "exact_duplicate": 12,
+      "formatting_only": 113,
+      "near_duplicate": 12,
+      "organization_rename": 14
+    }
+  },
+  "generation_policy": "Seeded, balanced scenario assignment independent of any evaluated method; all labels are synthetic controlled ground truth."
+}

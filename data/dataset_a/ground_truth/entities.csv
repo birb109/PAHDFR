@@ -1,13 +1,31 @@
 entity_id,canonical_name,entity_type,industry,description
 E001,GreenFuture Foundation,Organization,Environment,Environmental protection organization
-E002,EduBridge Project,Project,Education,Educational support and scholarship project
-E003,HealthConnect,Organization,Healthcare,Public health information organization
-E004,SmartCity Initiative,Project,Technology,Smart urban development project
-E005,OceanGuard,Organization,Environment,Marine environmental protection organization
-E006,FutureSkills,Organization,Education,Professional skills development organization
-E007,AgriTech Solutions,Organization,Agriculture,Agricultural technology organization
-E008,SolarNext,Organization,Energy,Solar energy development organization
-E009,SafeRoad Project,Project,Transportation,Road safety improvement project
-E010,OpenData Lab,Organization,Technology,Open data research organization
-E011,YouthSpark,Organization,Community,Youth development organization
-E012,CleanWater Alliance,Organization,Environment,Clean water access organization
+E002,ForestWatch Network,Organization,Environment,Forest conservation and restoration organization
+E003,OceanGuard,Organization,Environment,Marine environmental protection organization
+E004,CleanWater Alliance,Organization,Environment,Clean water access and watershed organization
+E005,ClimateAction Hub,Organization,Environment,Community climate resilience organization
+E006,EduBridge Project,Project,Education,Educational support and scholarship project
+E007,FutureClass Network,Organization,Education,Digital learning access and teacher support organization
+E008,OpenSchool Initiative,Project,Education,Open educational resources and school improvement project
+E009,SkillsForward,Organization,Education,Professional skills development organization
+E010,ReadTogether Foundation,Organization,Education,Community literacy and reading organization
+E011,HealthConnect,Organization,Healthcare,Public health information organization
+E012,CommunityCare Network,Organization,Healthcare,Community health access and outreach organization
+E013,WellnessPath Initiative,Project,Healthcare,Preventive health and wellness education project
+E014,OpenClinic Alliance,Organization,Healthcare,Primary care coordination organization
+E015,SmartCity Initiative,Project,Technology,Smart urban development project
+E016,OpenData Lab,Organization,Technology,Open data research organization
+E017,CivicCode Foundation,Organization,Technology,Civic technology and public-interest software organization
+E018,DigitalCommons Project,Project,Technology,Digital inclusion and community technology project
+E019,FutureGrid Labs,Organization,Technology,Energy data and technology research organization
+E020,AgriTech Solutions,Organization,Agriculture,Agricultural technology organization
+E021,HarvestLink Network,Organization,Agriculture,Sustainable farming and agricultural market organization
+E022,SoilHealth Initiative,Project,Agriculture,Soil conservation and regenerative agriculture project
+E023,SolarNext,Organization,Energy,Solar energy development organization
+E024,CommunityPower Alliance,Organization,Energy,Renewable energy access organization
+E025,WindWorks Cooperative,Organization,Energy,Community wind energy cooperative
+E026,YouthSpark,Organization,Community,Youth development organization
+E027,Neighbourhood Voices,Organization,Community,Community participation and local engagement organization
+E028,SafeRoad Project,Project,Transportation,Road safety improvement project
+E029,TransitAccess Network,Organization,Transportation,Accessible public transportation organization
+E030,MoveGreen Initiative,Project,Transportation,Low-emission mobility and active transport project
