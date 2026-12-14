@@ -12,6 +12,7 @@ import hashlib
 import json
 import re
 import time
+import uuid
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -31,13 +32,21 @@ ENTITIES_FILE = GROUND_TRUTH_DIR / "entities.csv"
 SNAPSHOTS_FILE = METADATA_DIR / "snapshots.csv"
 WAYBACK_MANIFEST = METADATA_DIR / "wayback_cdx_raw.jsonl"
 CC_MANIFEST = METADATA_DIR / "commoncrawl_index_raw.jsonl"
+TRANSFORMATION_HISTORY = METADATA_DIR / "payload_transformations.jsonl"
+COLLECTION_RUNS_LOG = METADATA_DIR / "collection_runs.jsonl"
+COLLECTION_SUMMARY = METADATA_DIR / "collection_summary.json"
 USER_AGENT = "HDFR-DatasetB-Research/1.0 (public archival research; respectful rate limiting)"
 CC_ONLINE_ENABLED = True
+WAYBACK_ONLINE_ENABLED = True
 SNAPSHOT_FIELDS = [
     "artifact_id", "source_uri", "archive_uri", "source_name", "archive_source",
     "capture_time", "publication_time", "event_time", "collection_time",
     "html_path", "content_hash", "archive_digest", "index_name",
     "warc_filename", "warc_offset", "warc_length", "warc_record_id",
+    "source_payload_path", "source_payload_hash", "source_payload_format",
+    "content_hash_scope", "source_last_modified_time",
+    "publication_time_candidate", "publication_time_source",
+    "publication_time_status",
 ]
 
 
@@ -104,14 +113,20 @@ def evenly_sample(rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]
     return [values[index] for index in indexes]
 
 
-def load_entities() -> list[dict[str, str]]:
+def load_entities() -> list[dict[str, Any]]:
     entities = read_csv(ENTITIES_FILE)
     for entity in entities:
         entity["domains"] = [d.strip() for d in entity["target_domains"].split(";") if d.strip()]
+        entity["wayback_enabled"] = (
+            entity.get("wayback_enabled", "true").strip().casefold() == "true"
+        )
+        entity["commoncrawl_enabled"] = (
+            entity.get("commoncrawl_enabled", "true").strip().casefold() == "true"
+        )
     return entities
 
 
-def target_patterns(target: str) -> list[str]:
+def target_patterns(target: str, include_host_variants: bool = True) -> list[str]:
     """Generate archive search patterns for apex, www and subdomains."""
     target = target.strip()
     host, separator, path = target.partition("/")
@@ -122,11 +137,12 @@ def target_patterns(target: str) -> list[str]:
     else:
         suffix = "/*"
 
-    patterns = [
-        f"{host}{suffix}",
-        f"www.{host}{suffix}",
-        f"*.{host}{suffix}",
-    ]
+    patterns = [f"{host}{suffix}"]
+    if include_host_variants:
+        patterns.extend([
+            f"www.{host}{suffix}",
+            f"*.{host}{suffix}",
+        ])
 
     return list(dict.fromkeys(patterns))
 
@@ -138,12 +154,14 @@ def query_wayback(
     delay: float
 ) -> list[dict[str, Any]]:
     """Query Wayback CDX in smaller time windows to avoid timeouts."""
-
+    global WAYBACK_ONLINE_ENABLED
     all_records: list[dict[str, Any]] = []
     start_year = int(start[:4])
     end_year = int(end[:4])
 
     for year_start in range(start_year, end_year + 1, 2):
+        if not WAYBACK_ONLINE_ENABLED:
+            break
         year_end = min(year_start + 1, end_year)
 
         params = {
@@ -186,8 +204,17 @@ def query_wayback(
                 flush=True,
             )
 
+        except HTTPError as exc:
+            if exc.code in {429, 503}:
+                WAYBACK_ONLINE_ENABLED = False
+            raise
+            print(
+                f"  [WAYBACK ERROR] {pattern} "
+                f"{year_start}-{year_end}: {exc}",
+                flush=True,
+            )
         except (
-            HTTPError, URLError, TimeoutError,
+            URLError, TimeoutError,
             IncompleteRead, RemoteDisconnected,
             ValueError, json.JSONDecodeError
         ) as exc:
@@ -388,33 +415,81 @@ def query_commoncrawl(pattern: str, index: dict[str, Any], delay: float, start: 
 class _MetaParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
-        self.dates: list[str] = []
+        self.dates: list[tuple[str, str]] = []
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.casefold() != "meta":
             return
         values = {str(k).casefold(): (v or "") for k, v in attrs}
-        key = (values.get("property") or values.get("name") or values.get("http-equiv")).casefold()
+        key = (
+            values.get("property")
+            or values.get("name")
+            or values.get("http-equiv")
+            or values.get("itemprop")
+            or ""
+        ).casefold()
         if key in {"article:published_time", "datepublished", "dc.date", "date"}:
             value = values.get("content", "").strip()
             if value:
-                self.dates.append(value)
+                self.dates.append((f"meta:{key}", value))
+
+
+_MONTHS = {
+    "january": 1, "janvier": 1, "enero": 1,
+    "february": 2, "février": 2, "febrero": 2,
+    "march": 3, "mars": 3, "marzo": 3,
+    "april": 4, "avril": 4, "abril": 4,
+    "may": 5, "mai": 5, "mayo": 5,
+    "june": 6, "juin": 6, "junio": 6,
+    "july": 7, "juillet": 7, "julio": 7,
+    "august": 8, "août": 8, "agosto": 8,
+    "september": 9, "septembre": 9, "septiembre": 9,
+    "october": 10, "octobre": 10, "octubre": 10,
+    "november": 11, "novembre": 11, "noviembre": 11,
+    "december": 12, "décembre": 12, "diciembre": 12,
+}
+
+
+def _normalize_publication_date(value: str) -> str:
+    value = value.strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}(?:$|[T ])", value):
+        try:
+            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return ""
+    else:
+        french = re.fullmatch(r"(\d{1,2})\s+([a-zéû]+)\s+(\d{4})", value, re.I)
+        spanish = re.fullmatch(
+            r"(\d{1,2})\s+de\s+([a-z]+)\s+de\s+(\d{4})", value, re.I
+        )
+        match = french or spanish
+        if not match:
+            return ""
+        day, month_name, year = match.groups()
+        month = _MONTHS.get(month_name.casefold())
+        if month is None:
+            return ""
+        try:
+            parsed = datetime(int(year), month, int(day), tzinfo=timezone.utc)
+        except ValueError:
+            return ""
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
+def extract_publication_time_metadata(html_bytes: bytes) -> tuple[str, str, str]:
+    parser = _MetaParser()
+    parser.feed(html_bytes.decode("utf-8", errors="replace"))
+    for source, raw_value in parser.dates:
+        normalized = _normalize_publication_date(raw_value)
+        if normalized:
+            return normalized, source, raw_value
+    return "", "", ""
 
 
 def extract_publication_time(html_bytes: bytes) -> str:
-    parser = _MetaParser()
-    try:
-        parser.feed(html_bytes.decode("utf-8", errors="replace"))
-    except Exception:
-        return ""
-    for value in parser.dates:
-        try:
-            parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
-            if parsed.tzinfo is None:
-                parsed = parsed.replace(tzinfo=timezone.utc)
-            return parsed.astimezone(timezone.utc).isoformat()
-        except ValueError:
-            continue
-    return ""
+    return extract_publication_time_metadata(html_bytes)[0]
 
 
 def parse_http_date(value: str) -> str:
@@ -489,6 +564,56 @@ def extract_warc_payload(gzipped_record: bytes) -> tuple[bytes, str, str]:
     return body, warc_id, last_modified
 
 
+def extract_arc_payload(gzipped_record: bytes) -> tuple[bytes, str]:
+    """Extract the HTTP body from a legacy Common Crawl ARC gzip record."""
+    raw = gzip.decompress(gzipped_record)
+    header_end = raw.find(b"\n")
+    if header_end < 0:
+        raise ValueError("Malformed ARC record: missing ARC header line")
+    arc_header = raw[:header_end].decode("latin-1", errors="replace").strip()
+    fields = arc_header.split()
+    if len(fields) < 5:
+        raise ValueError("Malformed ARC record: incomplete ARC header")
+    try:
+        record_length = int(fields[-1])
+    except ValueError as exc:
+        raise ValueError("Malformed ARC record: invalid payload length") from exc
+    record_payload = raw[header_end + 1:header_end + 1 + record_length]
+    if len(record_payload) != record_length:
+        raise ValueError("Malformed ARC record: truncated archived response")
+    http_end = record_payload.find(b"\r\n\r\n")
+    if not record_payload.startswith(b"HTTP/") or http_end < 0:
+        raise ValueError("Malformed ARC record: missing HTTP response")
+    http_headers = record_payload[:http_end].decode(
+        "latin-1",
+        errors="replace",
+    )
+    status_match = re.match(r"HTTP/\S+\s+(\d+)", http_headers)
+    if not status_match or status_match.group(1) != "200":
+        raise ValueError("ARC record is not an HTTP 200 response")
+    last_modified_match = re.search(
+        r"(?im)^Last-Modified:\s*(.+)$",
+        http_headers,
+    )
+    last_modified = (
+        parse_http_date(last_modified_match.group(1).strip())
+        if last_modified_match
+        else ""
+    )
+    body = record_payload[http_end + 4:]
+    transfer_encoding = re.search(
+        r"(?im)^(?:X-Crawler-Transfer-Encoding|Transfer-Encoding):\s*(.+)$",
+        http_headers,
+    )
+    if transfer_encoding and transfer_encoding.group(1).strip().lower() == "chunked":
+        first_line = body.split(b"\r\n", 1)[0].split(b";", 1)[0]
+        if re.fullmatch(rb"[0-9a-fA-F]+", first_line):
+            body = decode_chunked(body)
+    if not body:
+        raise ValueError("ARC record contains an empty HTTP body")
+    return body, last_modified
+
+
 def decode_chunked(data: bytes) -> bytes:
     output = bytearray()
     cursor = 0
@@ -515,7 +640,7 @@ def fetch_wayback(record: dict[str, Any]) -> tuple[bytes, str]:
     return http_get(url)
 
 
-def fetch_commoncrawl(record: dict[str, Any],) -> tuple[bytes, str, str]:
+def fetch_commoncrawl(record: dict[str, Any],) -> tuple[bytes, str, str, bytes]:
     filename = str(record["filename"])
     offset = int(record["offset"])
     length = int(record["length"])
@@ -527,17 +652,23 @@ def fetch_commoncrawl(record: dict[str, Any],) -> tuple[bytes, str, str]:
         },
         timeout=20,
     )
-    body, record_id, last_modified = extract_warc_payload(payload)
+    if filename.casefold().endswith(".arc.gz"):
+        body, last_modified = extract_arc_payload(payload)
+        record_id = ""
+    else:
+        body, record_id, last_modified = extract_warc_payload(payload)
     if not body or not body.strip():
         raise ValueError(
             f"Invalid or empty WARC response: "
             f"{filename}, offset={offset}, length={length}"
         )
-    return body, record_id, last_modified
+    return body, record_id, last_modified, payload
 
 
 def write_artifact(entity_id: str, archive_code: str, sequence: int, record: dict[str, Any],
-                   body: bytes, record_id: str = "", response_last_modified: str = "") -> dict[str, Any]:
+                   body: bytes, source_payload: bytes, source_payload_format: str,
+                   processing_steps: list[str],
+                   response_last_modified: str = "") -> dict[str, Any]:
     if not body or not body.strip():
         raise ValueError("Archive returned an empty response body")
     if b"<html" not in body[:4096].lower() and b"<!doctype html" not in body[:4096].lower():
@@ -548,9 +679,31 @@ def write_artifact(entity_id: str, archive_code: str, sequence: int, record: dic
     ext = ".html"
     relative = Path("raw") / entity_id / f"{artifact_id}{ext}"
     output = DATASET_DIR / relative
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite existing payload: {output}")
     output.parent.mkdir(parents=True, exist_ok=True)
+    source_extension = (
+        ".arc.gz"
+        if archive_code == "CC" and source_payload_format == "commoncrawl_arc_gzip_range"
+        else ".warc.gz"
+        if archive_code == "CC"
+        else ".replay-body"
+    )
+    source_relative = (
+        Path("source_payloads")
+        / entity_id
+        / f"{artifact_id}{source_extension}"
+    )
+    source_output = DATASET_DIR / source_relative
+    if source_output.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite existing source payload: {source_output}"
+        )
     output.write_bytes(body)
     digest = hashlib.sha256(body).hexdigest()
+    source_output.parent.mkdir(parents=True, exist_ok=True)
+    source_output.write_bytes(source_payload)
+    source_digest = hashlib.sha256(source_payload).hexdigest()
     timestamp = str(record.get("timestamp", ""))
     original = str(record.get("original", record.get("url", "")))
     archive_source = "wayback_machine" if archive_code == "WB" else "common_crawl"
@@ -572,6 +725,11 @@ def write_artifact(entity_id: str, archive_code: str, sequence: int, record: dic
         index_name = str(record.get("index_name", ""))
         archive_digest = str(record.get("digest", ""))
     capture_time = parse_capture_time(timestamp)
+    (
+        publication_time,
+        publication_time_source,
+        _,
+    ) = extract_publication_time_metadata(body)
     row = {
         "artifact_id": artifact_id,
         "source_uri": original,
@@ -579,7 +737,7 @@ def write_artifact(entity_id: str, archive_code: str, sequence: int, record: dic
         "source_name": "Dataset B real-world archival case study",
         "archive_source": archive_source,
         "capture_time": capture_time,
-        "publication_time": response_last_modified or extract_publication_time(body),
+        "publication_time": publication_time,
         "event_time": "",
         "collection_time": utc_now(),
         "html_path": relative.as_posix(),
@@ -589,242 +747,410 @@ def write_artifact(entity_id: str, archive_code: str, sequence: int, record: dic
         "warc_filename": warc_filename,
         "warc_offset": warc_offset,
         "warc_length": warc_length,
+        "source_payload_path": source_relative.as_posix(),
+        "source_payload_hash": source_digest,
+        "source_payload_format": source_payload_format,
+        "content_hash_scope": "exact bytes written to html_path",
+        "source_last_modified_time": response_last_modified,
+        "publication_time_candidate": publication_time,
+        "publication_time_source": publication_time_source,
+        "publication_time_status": (
+            "unverified_candidate" if publication_time else "missing"
+        ),
     }
+    append_jsonl(TRANSFORMATION_HISTORY, {
+        "recorded_at": utc_now(),
+        "artifact_id": artifact_id,
+        "archive_source": archive_source,
+        "archive_uri": archive_uri,
+        "source_payload_path": source_relative.as_posix(),
+        "source_payload_format": source_payload_format,
+        "source_payload_sha256": source_digest,
+        "source_payload_bytes": len(source_payload),
+        "derived_html_path": relative.as_posix(),
+        "derived_html_sha256": digest,
+        "derived_html_bytes": len(body),
+        "processing_steps": processing_steps,
+    })
     return row
 
 
 def collect(args: argparse.Namespace) -> int:
+    global CC_ONLINE_ENABLED, WAYBACK_ONLINE_ENABLED
     for path in [RAW_DIR, METADATA_DIR, GROUND_TRUTH_DIR]:
         path.mkdir(parents=True, exist_ok=True)
+    run_id = str(uuid.uuid4())
+    started_at = utc_now()
+    errors: list[dict[str, Any]] = []
     entities = load_entities()
+    if args.entity_id:
+        requested_ids = set(args.entity_id)
+        known_ids = {entity["entity_id"] for entity in entities}
+        missing_ids = requested_ids - known_ids
+        if missing_ids:
+            raise ValueError(
+                f"Unknown entity IDs: {', '.join(sorted(missing_ids))}"
+            )
+        entities = [
+            entity for entity in entities if entity["entity_id"] in requested_ids
+        ]
+    if not entities:
+        raise ValueError("No Dataset B entities are enabled for collection.")
+
     existing = read_csv(SNAPSHOTS_FILE) if SNAPSHOTS_FILE.exists() else []
-    existing_ids = {row["artifact_id"] for row in existing}
     rows = list(existing)
-    errors: list[dict[str, str]] = []
-    indexes = get_commoncrawl_indexes(args.cc_index_limit) if args.commoncrawl_total > 0 else []
-    wb_base, wb_extra = divmod(args.wayback_total, len(entities))
-    cc_base, cc_extra = divmod(args.commoncrawl_total, len(entities))
-    for entity_index, entity in enumerate(entities):
-        wb_limit = wb_base + (1 if entity_index < wb_extra else 0)
-        cc_limit = cc_base + (1 if entity_index < cc_extra else 0)
+    existing_archive_uris = {
+        row.get("archive_uri", "").strip()
+        for row in existing
+        if row.get("archive_uri", "").strip()
+    }
+
+    def report_error(
+        entity_id: str,
+        archive: str,
+        stage: str,
+        exc: BaseException,
+        **context: Any,
+    ) -> None:
+        http_status = exc.code if isinstance(exc, HTTPError) else ""
+        errors.append({
+            "run_id": run_id,
+            "timestamp": utc_now(),
+            "entity_id": entity_id,
+            "archive": archive,
+            "stage": stage,
+            "status": "http_error" if http_status else "request_or_parse_error",
+            "http_status": http_status,
+            "retry_after": (
+                exc.headers.get("Retry-After", "")
+                if isinstance(exc, HTTPError)
+                else ""
+            ),
+            "error_type": type(exc).__name__,
+            "error": str(exc),
+            **context,
+        })
+
+    wayback_entities = [
+        entity for entity in entities if entity["wayback_enabled"]
+    ]
+    commoncrawl_entities = [
+        entity for entity in entities if entity["commoncrawl_enabled"]
+    ]
+
+    def allocate(total: int, selected_entities: list[dict[str, Any]]) -> dict[str, int]:
+        if not selected_entities:
+            return {}
+        base, extra = divmod(total, len(selected_entities))
+        return {
+            entity["entity_id"]: base + (index < extra)
+            for index, entity in enumerate(selected_entities)
+        }
+
+    wayback_limits = allocate(args.wayback_total, wayback_entities)
+    commoncrawl_limits = allocate(args.commoncrawl_total, commoncrawl_entities)
+    indexes: list[dict[str, Any]] = []
+    if any(commoncrawl_limits.values()):
+        try:
+            indexes = get_commoncrawl_indexes(args.cc_index_limit)
+        except (
+            HTTPError, URLError, TimeoutError, IncompleteRead,
+            RemoteDisconnected, OSError, ValueError, json.JSONDecodeError,
+        ) as exc:
+            report_error("*", "common_crawl", "index_catalog", exc)
+
+    discovered_counts: dict[str, dict[str, int]] = {}
+    added_counts = {"wayback_machine": 0, "common_crawl": 0}
+    added_by_entity: dict[str, dict[str, int]] = {}
+    skipped_duplicates = 0
+
+    def archive_uri_for(code: str, record: dict[str, Any]) -> str:
+        if code == "WB":
+            return (
+                f"https://web.archive.org/web/{record['timestamp']}/"
+                f"{record.get('original', record.get('url', ''))}"
+            )
+        return (
+            f"https://data.commoncrawl.org/{str(record['filename']).lstrip('/')}"
+            f"#offset={record['offset']}&length={record['length']}"
+        )
+
+    def next_sequence(entity_id: str, code: str) -> int:
+        prefix = f"{entity_id}_{code}_"
+        used = [
+            int(match.group(1))
+            for row in rows
+            if (match := re.fullmatch(
+                re.escape(prefix) + r"(\d+)",
+                row.get("artifact_id", ""),
+            ))
+        ]
+        return max(used, default=0) + 1
+
+    def candidate_records(
+        candidates: list[dict[str, Any]],
+        code: str,
+        limit: int,
+    ) -> list[dict[str, Any]]:
+        nonlocal skipped_duplicates
+        unique = evenly_sample(candidates, len(candidates)) if candidates else []
+        unseen = []
+        local_uris: set[str] = set()
+        for record in unique:
+            uri = archive_uri_for(code, record)
+            if uri in existing_archive_uris or uri in local_uris:
+                skipped_duplicates += 1
+                continue
+            local_uris.add(uri)
+            unseen.append(record)
+        return evenly_sample(unseen, limit) if unseen and limit else []
+
+    collectable_exceptions = (
+        HTTPError, URLError, TimeoutError, IncompleteRead, RemoteDisconnected,
+        OSError, ValueError, json.JSONDecodeError, KeyError,
+    )
+    for entity in entities:
         entity_id = entity["entity_id"]
         start, end = entity["observation_start"], entity["observation_end"]
-        wb_candidates: list[dict[str, Any]] = []
-        cc_candidates: list[dict[str, Any]] = []
+        wayback_limit = wayback_limits.get(entity_id, 0)
+        commoncrawl_limit = commoncrawl_limits.get(entity_id, 0)
+        wayback_candidates: list[dict[str, Any]] = []
+        commoncrawl_candidates: list[dict[str, Any]] = []
         for target in entity["domains"]:
-            for pattern in target_patterns(target):
-                if wb_limit > 0:
+            for pattern in target_patterns(
+                target,
+                include_host_variants=not args.canonical_target_only,
+            ):
+                if wayback_limit and WAYBACK_ONLINE_ENABLED:
                     try:
-                        wb_candidates.extend(query_wayback(pattern, start, end, args.delay))
-                    except (HTTPError, URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ValueError, json.JSONDecodeError) as exc:
-                        errors.append({"entity_id": entity_id, "archive": "wayback_machine", "url_pattern": pattern, "error": str(exc)})
-                if cc_limit > 0:
+                        wayback_candidates.extend(
+                            query_wayback(pattern, start, end, args.delay)
+                        )
+                    except collectable_exceptions as exc:
+                        report_error(
+                            entity_id, "wayback_machine", "index_query", exc,
+                            url_pattern=pattern,
+                        )
+                        if isinstance(exc, HTTPError) and exc.code == 429:
+                            WAYBACK_ONLINE_ENABLED = False
+                if commoncrawl_limit:
                     for index in indexes:
                         try:
-                            cc_candidates.extend(
+                            commoncrawl_candidates.extend(
                                 query_commoncrawl(
-                                    pattern,
-                                    index,
-                                    args.delay,
-                                    start,
-                                    end,
+                                    pattern, index, args.delay, start, end
                                 )
                             )
-                        except (HTTPError, URLError, TimeoutError, IncompleteRead, RemoteDisconnected, ValueError, json.JSONDecodeError) as exc:
-                            errors.append({"entity_id": entity_id, "archive": "common_crawl", "url_pattern": pattern, "index": str(index.get("id", "")), "error": str(exc)})
-        # Remove repeated captures before stratified sampling.
-        wb_selected = evenly_sample(wb_candidates, wb_limit)
-        cc_selected = evenly_sample(cc_candidates, cc_limit)
-        print(f"{entity_id}: discovered Wayback={len(wb_candidates)}, CommonCrawl={len(cc_candidates)}; selected={len(wb_selected)+len(cc_selected)}")
-        for archive_code, selected in [("WB", wb_selected), ("CC", cc_selected)]:
-            if archive_code == "WB":
-                for sequence, record in enumerate(selected, start=1):
-                    artifact_id = f"{entity_id}_WB_{sequence:02d}"
-                    if artifact_id in existing_ids:
-                        continue
-                    try:
+                        except collectable_exceptions as exc:
+                            report_error(
+                                entity_id, "common_crawl", "index_query", exc,
+                                url_pattern=pattern,
+                                index_name=str(index.get("id", "")),
+                            )
+                            if isinstance(exc, HTTPError) and exc.code in {429, 503}:
+                                CC_ONLINE_ENABLED = False
+                            break
+
+        discovered_counts[entity_id] = {
+            "wayback_machine": len(wayback_candidates),
+            "common_crawl": len(commoncrawl_candidates),
+        }
+        selected_by_source = {
+            "WB": candidate_records(
+                wayback_candidates, "WB", wayback_limit
+            ),
+            "CC": candidate_records(
+                commoncrawl_candidates, "CC", commoncrawl_limit
+            ),
+        }
+        print(
+            f"{entity_id}: discovered Wayback={len(wayback_candidates)}, "
+            f"Common Crawl={len(commoncrawl_candidates)}; "
+            f"selected={sum(len(items) for items in selected_by_source.values())}",
+            flush=True,
+        )
+        added_by_entity[entity_id] = {
+            "wayback_machine": 0,
+            "common_crawl": 0,
+        }
+        for code, selected in selected_by_source.items():
+            archive_name = (
+                "wayback_machine" if code == "WB" else "common_crawl"
+            )
+            sequence = next_sequence(entity_id, code)
+            for record in selected:
+                artifact_id = f"{entity_id}_{code}_{sequence:02d}"
+                try:
+                    if code == "WB":
                         body, response_headers = fetch_wayback(record)
-                        record["original"] = record.get("original", "")
                         response_last_modified = parse_http_date(
                             response_headers.get("X-Archive-Orig-Last-Modified", "")
                             or response_headers.get("Last-Modified", "")
                         )
                         row = write_artifact(
-                            entity_id, archive_code, sequence, record,
-                            body, "", response_last_modified,
+                            entity_id,
+                            code,
+                            sequence,
+                            record,
+                            body,
+                            body,
+                            "wayback_replay_response_body",
+                            [
+                                "HTTP transfer framing handled by urllib.",
+                                "Replay response body retained and copied to derived HTML unchanged.",
+                            ],
+                            response_last_modified,
                         )
                         row["warc_record_id"] = ""
-                        rows.append(row)
-                        existing_ids.add(artifact_id)
-                        rows.sort(key=lambda item: item["artifact_id"])
-                        write_csv(SNAPSHOTS_FILE, SNAPSHOT_FIELDS, rows)
-                        print(f"  saved {artifact_id}", flush=True)
-                    except Exception as exc:
-                        errors.append({
-                            "entity_id": entity_id,
-                            "archive": archive_code,
-                            "artifact_id": artifact_id,
-                            "error": str(exc),
-                        })
-                        print(f"  failed {artifact_id}: {exc}", flush=True)
-                    time.sleep(args.delay)
-            
-            else:
-                # Find missing artifact sequence numbers.
-                missing_sequences = [
-                    sequence
-                    for sequence in range(1, cc_limit + 1)
-                    if f"{entity_id}_CC_{sequence:02d}" not in existing_ids
-                ]
-
-                # Exclude already saved URLs.
-                saved_urls = {
-                    row["source_uri"]
-                    for row in rows
-                    if row["artifact_id"].startswith(f"{entity_id}_CC_")
-                }
-
-                # Read URLs that failed in previous runs.
-                failed_urls = set()
-                error_path = METADATA_DIR / "collection_errors.jsonl"
-
-                if error_path.exists():
-                    with error_path.open("r", encoding="utf-8") as file:
-                        for line in file:
-                            try:
-                                item = json.loads(line)
-                                if item.get("entity_id") == entity_id:
-                                    failed_url = item.get("record_url", "")
-                                    if failed_url:
-                                        failed_urls.add(failed_url)
-                            except json.JSONDecodeError:
-                                continue
-
-                # Exclude the original selected records.
-                original_selected_keys = {
-                    (
-                        str(record.get("timestamp", "")),
-                        str(record.get("url", "")),
-                        str(record.get("filename", "")),
-                        str(record.get("offset", "")),
-                    )
-                    for record in selected
-                }
-
-                available_candidates = []
-
-                for record in evenly_sample(
-                    cc_candidates, len(cc_candidates)
-                ):
-                    record_key = (
-                        str(record.get("timestamp", "")),
-                        str(record.get("url", "")),
-                        str(record.get("filename", "")),
-                        str(record.get("offset", "")),
-                    )
-
-                    if record.get("url", "") in saved_urls:
-                        continue
-
-                    if record.get("url", "") in failed_urls:
-                        continue
-
-                    if record_key in original_selected_keys:
-                        continue
-
-                    available_candidates.append(record)
-
-                candidate_position = 0
-
-                # Try at most 2 different records for each missing artifact.
-                for sequence in missing_sequences:
-                    artifact_id = f"{entity_id}_CC_{sequence:02d}"
-                    saved = False
-
-                    for attempt in range(2):
-                        if candidate_position >= len(available_candidates):
-                            break
-
-                        record = available_candidates[candidate_position]
-                        candidate_position += 1
-
-                        try:
-                            body, record_id, response_last_modified = (
-                                fetch_commoncrawl(record)
-                            )
-
-                            row = write_artifact(
-                                entity_id,
-                                archive_code,
-                                sequence,
-                                record,
-                                body,
-                                record_id,
-                                response_last_modified,
-                            )
-
-                            row["warc_record_id"] = record_id
-                            rows.append(row)
-                            existing_ids.add(artifact_id)
-
-                            rows.sort(
-                                key=lambda item: item["artifact_id"]
-                            )
-                            write_csv(
-                                SNAPSHOTS_FILE,
-                                SNAPSHOT_FIELDS,
-                                rows,
-                            )
-
-                            print(f"  saved {artifact_id}", flush=True)
-                            saved = True
-                            break
-
-                        except Exception as exc:
-                            errors.append({
-                                "entity_id": entity_id,
-                                "archive": archive_code,
-                                "artifact_id": artifact_id,
-                                "record_url": record.get("url", ""),
-                                "error": str(exc),
-                            })
-
-                            print(
-                                f"  attempt {attempt + 1}/2 failed "
-                                f"for {artifact_id}: {exc}",
-                                flush=True,
-                            )
-
-                        time.sleep(args.delay)
-
-                    if not saved:
-                        print(
-                            f"  unable to save {artifact_id}",
-                            flush=True,
+                    else:
+                        body, record_id, response_last_modified, source_payload = (
+                            fetch_commoncrawl(record)
                         )
-    rows.sort(key=lambda row: row["artifact_id"])
+                        is_arc = str(record["filename"]).casefold().endswith(".arc.gz")
+                        row = write_artifact(
+                            entity_id,
+                            code,
+                            sequence,
+                            record,
+                            body,
+                            source_payload,
+                            (
+                                "commoncrawl_arc_gzip_range"
+                                if is_arc else "commoncrawl_warc_gzip_range"
+                            ),
+                            (
+                                [
+                                    "Fetched indexed ARC byte range.",
+                                    "Decompressed ARC gzip and removed ARC/HTTP headers.",
+                                    "Decoded chunked transfer encoding only when detected.",
+                                    "Did not decode character encoding or HTTP Content-Encoding.",
+                                ]
+                                if is_arc
+                                else [
+                                    "Fetched indexed WARC byte range.",
+                                    "Decompressed WARC gzip and removed WARC/HTTP headers.",
+                                    "Decoded chunked transfer encoding only when detected.",
+                                    "Did not decode character encoding or HTTP Content-Encoding.",
+                                ]
+                            ),
+                            response_last_modified,
+                        )
+                        row["warc_record_id"] = record_id
+                    rows.append(row)
+                    existing_archive_uris.add(row["archive_uri"])
+                    added_counts[archive_name] += 1
+                    added_by_entity[entity_id][archive_name] += 1
+                    sequence += 1
+                    rows.sort(key=lambda item: item["artifact_id"])
+                    write_csv(SNAPSHOTS_FILE, SNAPSHOT_FIELDS, rows)
+                    print(f"  saved {row['artifact_id']}", flush=True)
+                except collectable_exceptions as exc:
+                    report_error(
+                        entity_id,
+                        archive_name,
+                        "artifact_download_or_write",
+                        exc,
+                        artifact_id=artifact_id,
+                        source_uri=record.get("original", record.get("url", "")),
+                        archive_uri=archive_uri_for(code, record),
+                    )
+                    print(f"  failed {artifact_id}: {exc}", flush=True)
+                time.sleep(max(args.delay, 0))
+
+    source_status_by_entity: dict[str, dict[str, str]] = {}
+    source_config = {
+        entity["entity_id"]: entity for entity in entities
+    }
+    for entity in entities:
+        entity_id = entity["entity_id"]
+        source_status_by_entity[entity_id] = {}
+        for source_name, enabled_field in (
+            ("wayback_machine", "wayback_enabled"),
+            ("common_crawl", "commoncrawl_enabled"),
+        ):
+            discovered = discovered_counts.get(entity_id, {}).get(source_name, 0)
+            added = added_by_entity.get(entity_id, {}).get(source_name, 0)
+            had_error = any(
+                item["entity_id"] in {entity_id, "*"}
+                and item["archive"] == source_name
+                for item in errors
+            )
+            if not source_config[entity_id][enabled_field]:
+                state = "disabled"
+            elif added:
+                state = "captures_collected"
+            elif discovered:
+                state = (
+                    "download_failed" if had_error
+                    else "no_new_captures"
+                )
+            else:
+                state = "archive_unavailable" if had_error else "no_matching_captures"
+            source_status_by_entity[entity_id][source_name] = state
+
+    rows.sort(key=lambda row: row.get("artifact_id", ""))
     write_csv(SNAPSHOTS_FILE, SNAPSHOT_FIELDS, rows)
-    error_path = METADATA_DIR / "collection_errors.jsonl"
-    if errors:
-        for error in errors:
-            append_jsonl(error_path, {"timestamp": utc_now(), **error})
+    errors_path = METADATA_DIR / "collection_errors.jsonl"
+    for error in errors:
+        append_jsonl(errors_path, error)
+    summary = {
+        "run_id": run_id,
+        "started_at": started_at,
+        "finished_at": utc_now(),
+        "entity_ids": [entity["entity_id"] for entity in entities],
+        "targets_for_new_artifacts": {
+            "wayback_machine": args.wayback_total,
+            "common_crawl": args.commoncrawl_total,
+        },
+        "discovered_by_entity": discovered_counts,
+        "source_status_by_entity": source_status_by_entity,
+        "added_by_entity": added_by_entity,
+        "added_by_source": added_counts,
+        "skipped_duplicate_archive_locators": skipped_duplicates,
+        "existing_snapshot_count": len(existing),
+        "final_snapshot_count": len(rows),
+        "failure_count": len(errors),
+        "errors": errors,
+        "online_sources": {
+            "wayback_machine": WAYBACK_ONLINE_ENABLED,
+            "common_crawl": CC_ONLINE_ENABLED,
+        },
+        "manifest_hashes_overwritten": False,
+    }
+    append_jsonl(COLLECTION_RUNS_LOG, summary)
+    COLLECTION_SUMMARY.write_text(
+        json.dumps(summary, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
     print("\nDataset B collection finished.")
+    print(f"New Wayback captures: {added_counts['wayback_machine']}")
+    print(f"New Common Crawl captures: {added_counts['common_crawl']}")
     print(f"Artifacts recorded: {len(rows)}")
-    print(f"Target artifacts: {args.wayback_total + args.commoncrawl_total}")
     print(f"Collection errors this run: {len(errors)}")
-    print(f"Metadata: {SNAPSHOTS_FILE}")
-    print("Ground-truth annotations are separate and must be manually verified.")
-    return 0
+    print(f"Run summary: {COLLECTION_SUMMARY}")
+    print("Ground-truth annotations are separate and require human review.")
+    return 1 if errors else 0
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Collect real-world Dataset B snapshots from Wayback Machine and Common Crawl.")
     parser.add_argument("--wayback-total", type=int, default=135,
-                        help="Target number of Wayback captures across all seven entities.")
+                        help="Target number of Wayback captures across the selected entities.")
     parser.add_argument("--commoncrawl-total", type=int, default=75,
-                        help="Target number of Common Crawl captures across all seven entities.")
+                        help="Target number of Common Crawl captures across the selected entities.")
     parser.add_argument("--cc-index-limit", type=int, default=12)
+    parser.add_argument(
+        "--entity-id",
+        action="append",
+        default=[],
+        help="Limit collection to this entity ID; may be supplied more than once.",
+    )
     parser.add_argument("--delay", type=float, default=1.0, help="Delay in seconds between archive requests.")
+    parser.add_argument(
+        "--canonical-target-only",
+        action="store_true",
+        help="Query only the exact configured host/path instead of apex/www/subdomain variants.",
+    )
     parser.add_argument("--commoncrawl-only", action="store_true")
     parser.add_argument("--wayback-only", action="store_true")
     return parser.parse_args()

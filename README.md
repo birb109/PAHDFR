@@ -154,6 +154,8 @@ py -u scripts/collect_dataset_b.py
 
 The default target is 135 Wayback captures and 75 Common Crawl captures. Actual counts depend on archive availability and successful retrieval; the collector records raw index manifests, WARC locators, collection timestamps, SHA-256 hashes, and retrieval errors.
 
+The checked-in case studies currently contain 199 snapshots (134 Wayback and 65 Common Crawl) across seven entities. `events.csv` has no verified event records yet; empty `event_time` values are not interpreted as "no event." No independent event decisions have been entered, so Cohen's kappa is not computable. The time audit has 10 HTML-metadata publication candidates, 8 unresolved conflicts, 28 legacy values with unknown provenance, and 153 missing publication times; none is silently promoted to verified truth. Four byte-identical duplicate-pair candidates are recorded as pending in `duplicate_labels.csv`; they are not adjudicated ground truth. Three additional case studies are proposed in `data/dataset_b/metadata/proposed_case_studies.csv` but are not included because archive-index access was rate-limited or timed out and no snapshots could be verified.
+
 Import Dataset B from the Algorithm 1 tab using **Import local Dataset B archival benchmark**. If a local file hash differs from the manifest hash, the importer records the actual local-file hash in `content_hash`, preserves the declared manifest hash in `source_content_hash`, and displays a warning. A mismatch means that local payload does not match its declared source hash and must be reviewed before it is treated as verified evidence.
 
 Validate and run the HDFR pipeline:
@@ -161,6 +163,30 @@ Validate and run the HDFR pipeline:
 ```powershell
 py -u scripts/validate_dataset_b.py
 py -u scripts/run_dataset_b_pipeline.py
+```
+
+Audit manifest/local hashes without rewriting either value:
+
+```powershell
+py -u scripts/audit_dataset_b_integrity.py
+py -u scripts/report_dataset_b_agreement.py
+```
+
+The current audit finds 166 local/manifest mismatches: 42 separately
+reacquired archive-derived HTML payloads match the declared manifest hashes,
+97 local files match only after CRLF-to-LF normalization, and 27 remain
+unresolved by those checks. Two additional ARC re-fetches produced derived
+payload hashes that do not match their manifest hashes, despite the local
+files matching after line-ending normalization; those causes remain
+unresolved. Normalization is not source verification, and none of these
+differences alone implies tampering. See the per-artifact audit before making
+integrity claims.
+
+Reacquire a selected mismatch without changing its manifest hash or original
+payload:
+
+```powershell
+py -u scripts/reacquire_dataset_b_artifacts.py --artifact-id R001_CC_01
 ```
 
 The optional `--strict-target` validation flag requires exactly 210 snapshots (135/75). Ground-truth labels and historical event citations require manual verification and are not fabricated by the collector. See `data/dataset_b/README.md` and `DATASET_B_PIPELINE.md` for details.

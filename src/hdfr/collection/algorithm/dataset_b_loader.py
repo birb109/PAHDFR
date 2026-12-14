@@ -22,6 +22,7 @@ class DatasetBLoader:
     ) -> None:
         self.dataset_dir = Path(dataset_dir).resolve()
         self.raw_dir = (self.dataset_dir / "raw").resolve()
+        self.source_payload_dir = (self.dataset_dir / "source_payloads").resolve()
         self.metadata_file = self.dataset_dir / "metadata" / "snapshots.csv"
         self.storage = ArtifactStorage(str(database_path))
 
@@ -73,6 +74,39 @@ class DatasetBLoader:
                         "status": "manifest/local hash mismatch; both values retained",
                     })
 
+                source_payload_relative = self._optional(
+                    row.get("source_payload_path")
+                )
+                source_payload_path = None
+                source_payload_hash = self._optional(row.get("source_payload_hash"))
+                if source_payload_relative:
+                    source_payload_path = (
+                        self.dataset_dir / source_payload_relative
+                    ).resolve()
+                    if not source_payload_path.is_relative_to(self.source_payload_dir):
+                        raise ValueError(
+                            f"Dataset B source payload path escapes source_payloads/: "
+                            f"{source_payload_relative}"
+                        )
+                    if not source_payload_path.is_file():
+                        raise FileNotFoundError(
+                            f"Dataset B source payload is missing: {source_payload_path}"
+                        )
+                    if not source_payload_hash or not re.fullmatch(
+                        r"[0-9a-f]{64}", source_payload_hash.casefold()
+                    ):
+                        raise ValueError(
+                            f"Dataset B row {line_number} has an invalid source-payload "
+                            f"SHA-256 for {artifact_id}"
+                        )
+                    actual_source_hash = hashlib.sha256(
+                        source_payload_path.read_bytes()
+                    ).hexdigest()
+                    if actual_source_hash != source_payload_hash.casefold():
+                        raise ValueError(
+                            f"Dataset B source-payload SHA-256 mismatch for {artifact_id}"
+                        )
+
                 archive_source = (row.get("archive_source") or "").strip()
                 if archive_source not in {"wayback_machine", "common_crawl"}:
                     raise ValueError(
@@ -107,6 +141,21 @@ class DatasetBLoader:
                     "warc_offset": int(row["warc_offset"]) if self._optional(row.get("warc_offset")) else None,
                     "warc_length": int(row["warc_length"]) if self._optional(row.get("warc_length")) else None,
                     "warc_record_id": self._optional(row.get("warc_record_id")),
+                    "source_payload_path": (
+                        str(source_payload_path) if source_payload_path else None
+                    ),
+                    "source_payload_hash": source_payload_hash,
+                    "source_payload_format": self._optional(row.get("source_payload_format")),
+                    "content_hash_scope": self._optional(row.get("content_hash_scope")),
+                    "source_last_modified_time": self._optional(
+                        row.get("source_last_modified_time")
+                    ),
+                    "publication_time_source": self._optional(
+                        row.get("publication_time_source")
+                    ),
+                    "publication_time_status": self._optional(
+                        row.get("publication_time_status")
+                    ),
                 })
 
         if not artifacts:
@@ -175,7 +224,11 @@ class DatasetBLoader:
                                   "artifact_id", "source", "source_uri", "archive_uri",
                                   "capture_time", "publication_time", "modification_time",
                                   "event_time", "collection_time", "source_collection_time",
-                                  "content_hash", "source_content_hash", "storage_path")})
+                                  "content_hash", "source_content_hash", "storage_path",
+                                  "source_payload_path", "source_payload_hash",
+                                  "source_payload_format", "content_hash_scope",
+                                  "source_last_modified_time", "publication_time_source",
+                                  "publication_time_status")})
             record_activity(connection, activity_id, "dataset_import", agent_id="agent:hdfr",
                             used_entities=["dataset:dataset-b"],
                             generated_entities=[f"artifact:{item['artifact_id']}" for item in artifacts],

@@ -26,6 +26,13 @@ class ArtifactStorage:
         "source_content_hash": "TEXT",
         "source_collection_time": "TEXT",
         "modification_time": "TEXT",
+        "source_payload_path": "TEXT",
+        "source_payload_hash": "TEXT",
+        "source_payload_format": "TEXT",
+        "content_hash_scope": "TEXT",
+        "source_last_modified_time": "TEXT",
+        "publication_time_source": "TEXT",
+        "publication_time_status": "TEXT",
     }
     
     RUN_EXTRA_COLUMNS = {

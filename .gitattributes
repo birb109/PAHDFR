@@ -1,1 +1,6 @@
 data/dataset_a/raw/** -text
+data/dataset_b/raw/** -text
+data/dataset_b/source_payloads/** -text
+data/dataset_b/reacquired_payloads/** -text
+data/dataset_b/raw/** -text
+data/dataset_b/source_payloads/** -text

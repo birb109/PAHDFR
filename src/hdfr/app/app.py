@@ -28,6 +28,7 @@ from src.hdfr.collection.algorithm.algorithm_3 import Algorithm3Pipeline
 from src.hdfr.collection.algorithm.content_change import ContentChangeDetector
 from src.hdfr.collection.algorithm.dataset_a_loader import DatasetALoader
 from src.hdfr.collection.algorithm.dataset_b_loader import DatasetBLoader
+from src.hdfr.app.dataset_b_review import render_dataset_b_review_tab
 from src.hdfr.storage import ArtifactStorage
 
 DATABASE_PATH = Path(os.getenv("HDFR_DATABASE_PATH", str(PROJECT_ROOT / "data" / "hdfr.db")))
@@ -119,12 +120,13 @@ def _latest_collection_started_at() -> str | None:
 with st.container():
     st.markdown(_html_fragment("hero"), unsafe_allow_html=True)
 
-collection_tab, algorithm2_tab, artifact_tab, algorithm3_tab, change_tab = st.tabs([
+collection_tab, algorithm2_tab, artifact_tab, algorithm3_tab, change_tab, dataset_b_review_tab = st.tabs([
     "Algorithm 1 · Collect artifacts",
     "Algorithm 2 · Correlate entities",
     "Algorithm 1 · Stored artifacts",
     "Algorithm 3 · Reconstruct timeline",
     "Content change detection",
+    "Dataset B · Review & integrity",
 ])
 
 with collection_tab:
@@ -729,6 +731,11 @@ with change_tab:
             st.write(change_result["rationale"])
             st.json(change_result)
 
+with dataset_b_review_tab:
+    render_dataset_b_review_tab(
+        PROJECT_ROOT / "data" / "dataset_b",
+        DATABASE_PATH,
+    )
 
 st.divider()
 st.caption(

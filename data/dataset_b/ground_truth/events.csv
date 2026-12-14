@@ -1,1 +1,1 @@
-event_id,entity_id,event_type,event_date,event_end_date,previous_value,new_value,description,citation_uri,verification_status
+event_id,candidate_id,entity_id,event_type,event_date,event_end_date,temporal_precision,previous_value,new_value,description,citation_uri,source_title,source_publication_date,evidence_quote,reviewer_1_id,reviewer_2_id,adjudicator_id,adjudication_status,verification_status
