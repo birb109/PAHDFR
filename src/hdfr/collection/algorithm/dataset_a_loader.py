@@ -98,33 +98,98 @@ class DatasetALoader:
         ]
         placeholders = ", ".join("?" for _ in fields)
         columns = ", ".join(fields)
-        values = [
-            tuple(artifact.get(field) for field in fields)
-            for artifact in artifacts
-        ]
 
         with self.storage.connect() as connection:
+            connection.execute(
+                """CREATE TABLE IF NOT EXISTS dataset_a_import_record_history (
+                       history_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                       import_run_id INTEGER NOT NULL,
+                       artifact_id TEXT NOT NULL,
+                       previous_source_uri TEXT,
+                       imported_source_uri TEXT,
+                       previous_capture_time TEXT,
+                       imported_capture_time TEXT,
+                       previous_hash TEXT,
+                       imported_hash TEXT,
+                       storage_path TEXT NOT NULL,
+                       recorded_at TEXT NOT NULL,
+                       UNIQUE(import_run_id, artifact_id)
+                   )"""
+            )
+            connection.execute(
+                """CREATE TABLE IF NOT EXISTS dataset_a_import_hash_history (
+                       history_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                       import_run_id INTEGER NOT NULL,
+                       artifact_id TEXT NOT NULL,
+                       previous_hash TEXT NOT NULL,
+                       imported_hash TEXT NOT NULL,
+                       storage_path TEXT NOT NULL,
+                       recorded_at TEXT NOT NULL,
+                       UNIQUE(import_run_id, artifact_id)
+                   )"""
+            )
             existing_rows = connection.execute(
-                "SELECT artifact_id, source_uri, content_hash FROM artifacts "
+                "SELECT artifact_id, source, source_uri, archive_uri, capture_time, "
+                "content_hash, storage_path FROM artifacts "
                 "WHERE artifact_id IN (" + ",".join("?" for _ in artifacts) + ")",
                 [artifact["artifact_id"] for artifact in artifacts],
             ).fetchall()
             incoming = {row["artifact_id"]: row for row in artifacts}
+            refreshed_hashes: list[dict[str, str]] = []
+            updated_records: list[dict[str, Any]] = []
             for existing in existing_rows:
                 candidate = incoming[existing["artifact_id"]]
-                if (existing["source_uri"], existing["content_hash"]) != (
-                    candidate["source_uri"], candidate["content_hash"]
-                ):
+                # Dataset A intentionally changes domains over time. Its
+                # stable capture URI plus the manifest-resolved local payload
+                # path identify the snapshot; source URI and capture metadata
+                # may legitimately be revised in the manifest.
+                same_snapshot = (
+                    existing["source"] == candidate["source"]
+                    and existing["archive_uri"] == candidate["archive_uri"]
+                    and existing["storage_path"]
+                    and Path(existing["storage_path"]).resolve()
+                    == Path(candidate["storage_path"]).resolve()
+                )
+                if not same_snapshot:
                     raise ValueError(
                         f"Artifact ID collision in database for {existing['artifact_id']}; "
-                        "refusing to overwrite a different artifact"
+                        "Dataset A source, archive capture URI, or local payload path conflicts"
                     )
 
-            connection.executemany(
-                f"INSERT OR REPLACE INTO artifacts ({columns}) VALUES ({placeholders})",
-                values,
-            )
-            connection.execute(
+                # A blank manifest value means unknown, not a contradiction.
+                # Preserve prior metadata when the current manifest omits it.
+                if not candidate["source_uri"] and existing["source_uri"]:
+                    candidate["source_uri"] = existing["source_uri"]
+                if not candidate["capture_time"] and existing["capture_time"]:
+                    candidate["capture_time"] = existing["capture_time"]
+
+                old_hash = str(existing["content_hash"] or "").casefold()
+                new_hash = str(candidate["content_hash"] or "").casefold()
+                changed_metadata = any((
+                    existing["source_uri"] != candidate["source_uri"],
+                    existing["capture_time"] != candidate["capture_time"],
+                    old_hash != new_hash,
+                ))
+                if changed_metadata:
+                    updated_records.append({
+                        "artifact_id": str(existing["artifact_id"]),
+                        "previous_source_uri": existing["source_uri"],
+                        "imported_source_uri": candidate["source_uri"],
+                        "previous_capture_time": existing["capture_time"],
+                        "imported_capture_time": candidate["capture_time"],
+                        "previous_hash": old_hash or None,
+                        "imported_hash": new_hash or None,
+                        "storage_path": str(candidate["storage_path"]),
+                    })
+                if old_hash and old_hash != new_hash:
+                    refreshed_hashes.append({
+                        "artifact_id": str(existing["artifact_id"]),
+                        "previous_hash": old_hash,
+                        "imported_hash": new_hash,
+                        "storage_path": str(candidate["storage_path"]),
+                    })
+
+            cursor = connection.execute(
                 """INSERT INTO collection_runs (
                        target_url, started_at, finished_at, discovered_count,
                        selected_count, sampling_method, collected_count, failed_count
@@ -133,6 +198,37 @@ class DatasetALoader:
                     "dataset_a://local", started_at, finished_at,
                     len(artifacts), len(artifacts), "dataset_a_import", len(artifacts),
                 ),
+            )
+            import_run_id = int(cursor.lastrowid)
+            for item in refreshed_hashes:
+                connection.execute(
+                    """INSERT INTO dataset_a_import_hash_history (
+                           import_run_id, artifact_id, previous_hash,
+                           imported_hash, storage_path, recorded_at
+                       ) VALUES (?, ?, ?, ?, ?, ?)""",
+                    (import_run_id, item["artifact_id"], item["previous_hash"],
+                     item["imported_hash"], item["storage_path"], started_at),
+                )
+            for item in updated_records:
+                connection.execute(
+                    """INSERT INTO dataset_a_import_record_history (
+                           import_run_id, artifact_id, previous_source_uri,
+                           imported_source_uri, previous_capture_time,
+                           imported_capture_time, previous_hash, imported_hash,
+                           storage_path, recorded_at
+                       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (import_run_id, item["artifact_id"], item["previous_source_uri"],
+                     item["imported_source_uri"], item["previous_capture_time"],
+                     item["imported_capture_time"], item["previous_hash"],
+                     item["imported_hash"], item["storage_path"], started_at),
+                )
+            values = [
+                tuple(artifact.get(field) for field in fields)
+                for artifact in artifacts
+            ]
+            connection.executemany(
+                f"INSERT OR REPLACE INTO artifacts ({columns}) VALUES ({placeholders})",
+                values,
             )
             record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
             record_agent(connection, "agent:dataset-a", "prov:Organization", "Dataset A benchmark")
@@ -165,6 +261,8 @@ class DatasetALoader:
             "selected_count": len(artifacts),
             "collected_count": len(artifacts),
             "failed_count": 0,
+            "refreshed_hashes": refreshed_hashes,
+            "updated_records": updated_records,
             "artifacts": artifacts,
             "errors": [],
         }

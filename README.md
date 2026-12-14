@@ -20,6 +20,7 @@ The current application provides a Streamlit interface and a shared SQLite store
 - Algorithm 3 does not treat archive capture time as event time. When an explicit event date is unavailable, the claim is retained as unresolved rather than assigning the capture date as the event date.
 - Confidence values are heuristic scores, not calibrated probabilities.
 - Algorithm 3 distinguishes supported-by-evidence, conflicting-evidence, insufficient-evidence, and event-time-unknown claims. SHA-256 checks byte integrity against a reference hash; it does not establish source authenticity or factual reliability.
+- Algorithm 3 accepts optional `evidence_polarity` or `claim_polarity` values (`supports`, `contradicts`, `mentions`) in observation attributes. Missing polarity defaults to `mentions`, so unclassified observations are not silently treated as confirmation. Event grouping remains an exact-description/date baseline, so semantic grouping ambiguity requires review.
 - Content-change labels are rule-based; the TF-IDF score is a review signal, not a calibrated probability.
 - Dataset A ground-truth labels are available for evaluation, but the main UI and sequential runner do not yet calculate benchmark precision/recall or run ablation studies automatically.
 - Algorithm 2 sensitivity analysis reports a full parameter grid and does not choose a best setting. Keep held-out test labels out of parameter selection.
@@ -88,7 +89,7 @@ Starting a new Algorithm 1 or Algorithm 2 run clears the currently displayed dow
 
 ## Run Dataset A through Algorithm 1 storage → Algorithm 2 → Algorithm 3
 
-Dataset A contains 720 local HTML snapshots across 30 simulated entities, metadata at `data/dataset_a/metadata/snapshots.csv`, and separate ground-truth files under `data/dataset_a/ground_truth`. Algorithm 1's online collectors do not read this directory. The Dataset A importer validates each path and SHA-256 hash, then registers the local files as Algorithm 1 artifacts without contacting archive services.
+Dataset A contains 720 local HTML snapshots across 30 simulated entities, metadata at `data/dataset_a/metadata/snapshots.csv`, and separate ground-truth files under `data/dataset_a/ground_truth`. Algorithm 1's online collectors do not read this directory. The Dataset A importer validates each path and SHA-256 hash, then registers the local files as Algorithm 1 artifacts without contacting archive services. Re-imports identify the same snapshot by Dataset A source, archive capture URI, and resolved local payload path; the original source URI may change across simulated domain transitions. When the verified manifest updates source URI, capture time, or payload hash, the database row is refreshed and prior/current values are recorded in `dataset_a_import_record_history`. Missing manifest timestamps or source URIs do not erase previously recorded values. A conflicting dataset source, archive capture URI, or local path still causes an error. The importer never edits Dataset A files.
 
 ### One-command run
 
@@ -110,7 +111,7 @@ The runner defaults (`threshold=0.30`, `half-life-days=3650`, `temporal-weight=0
 Run the full sensitivity grid on pair-level development labels:
 
 ```powershell
-py -u scripts/analyze_algorithm2_sensitivity.py --labels data\dataset_a\ground_truth\entity_match_labels.csv
+py -u scripts/analyze_algorithm2_sensitivity.py --labels data\dataset_a\ground_truth\entity_labels.csv
 ```
 
 Compare two stored Algorithm 1 artifacts:

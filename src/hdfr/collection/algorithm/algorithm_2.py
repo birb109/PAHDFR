@@ -9,6 +9,7 @@ capture time separate from an inferred historical event time.
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from difflib import SequenceMatcher
 import math
 import re
 import unicodedata
@@ -123,6 +124,16 @@ def _attribute_similarity(left: Any, right: Any) -> float | None:
     return max((score for score in scores if score is not None), default=None)
 
 
+def _exact_attribute_similarity(left: Any, right: Any) -> float | None:
+    left_values = {_normalize(value) for value in _values(left)}
+    right_values = {_normalize(value) for value in _values(right)}
+    left_values.discard(None)
+    right_values.discard(None)
+    if not left_values or not right_values:
+        return None
+    return 1.0 if left_values.intersection(right_values) else 0.0
+
+
 
 def _build_candidate_pairs(
     valid: list[
@@ -185,24 +196,61 @@ def _build_candidate_pairs(
                 for right in indexes[pos + 1:]:
                     pair = (min(left, right), max(left, right))
                     reasons.setdefault(pair, set()).add(key.split(":", 1)[0])
-        # Fuzzy name blocks capture modest spelling changes. They generate
-        # candidates only; the final decision uses all available evidence.
+        # Fuzzy name blocks capture modest spelling changes. Use an inverted
+        # character-gram/token index instead of comparing every observation
+        # pair: the old nested scan was quadratic even for unrelated names.
+        names_by_index: dict[int, set[str]] = {}
+        fuzzy_postings: dict[str, set[int]] = {}
         indexes = groups[entity_type]
-        for pos, left in enumerate(indexes):
-            attrs_l = valid[left][0].attributes
-            names_l = [v for f in ("name", "canonical_name", "alias", "aliases", "former_name", "former_names") for v in _values(attrs_l.get(f))]
-            for right in indexes[pos + 1:]:
-                pair = (min(left, right), max(left, right))
-                if pair in reasons:
-                    continue
-                attrs_r = valid[right][0].attributes
-                names_r = [v for f in ("name", "canonical_name", "alias", "aliases", "former_name", "former_names") for v in _values(attrs_r.get(f))]
-                if any((_similarity(a, b) or 0.0) >= 0.34 for a in names_l for b in names_r):
-                    reasons.setdefault(pair, set()).add("fuzzy_name")
+        for index in indexes:
+            attrs = valid[index][0].attributes
+            names = {
+                normalized
+                for field in ("name", "canonical_name", "alias", "aliases", "former_name", "former_names")
+                for value in _values(attrs.get(field))
+                if (normalized := _normalize(value))
+            }
+            names_by_index[index] = names
+            block_keys: set[str] = set()
+            for name in names:
+                if len(name) >= 4:
+                    block_keys.update(f"gram:{name[pos:pos + 3]}" for pos in range(len(name) - 2))
+                elif len(name) == 3:
+                    block_keys.update(f"gram:{name[pos:pos + 2]}" for pos in range(2))
+                # Shared informative tokens also find multiword aliases and
+                # names whose spelling changes outside a single character gram.
+                block_keys.update(
+                    f"token:{token}"
+                    for token in re.findall(r"[\w]+", name)
+                    if len(token) >= 4
+                )
+            for key in block_keys:
+                fuzzy_postings.setdefault(key, set()).add(index)
+
+        fuzzy_candidates: set[tuple[int, int]] = set()
+        max_fuzzy_block_size = 64
+        for members in fuzzy_postings.values():
+            if len(members) < 2 or len(members) > max_fuzzy_block_size:
+                continue
+            ordered = sorted(members)
+            for pos, left in enumerate(ordered):
+                fuzzy_candidates.update((left, right) for right in ordered[pos + 1:])
+
+        for left, right in fuzzy_candidates:
+            pair = (left, right)
+            if pair in reasons:
+                continue
+            if any(
+                (_similarity(name_a, name_b) or 0.0) >= 0.34
+                for name_a in names_by_index[left]
+                for name_b in names_by_index[right]
+            ):
+                reasons.setdefault(pair, set()).add("fuzzy_name")
     return sorted(reasons), {pair: sorted(value) for pair, value in reasons.items()}
 
 
 def _similarity(left: Any, right: Any) -> float | None:
+    """Return the stronger of token Jaccard and character sequence similarity."""
     a, b = _normalize(left), _normalize(right)
     if a is None or b is None:
         return None
@@ -210,9 +258,12 @@ def _similarity(left: Any, right: Any) -> float | None:
         return 1.0
     tokens_a = set(re.findall(r"[\w]+", a))
     tokens_b = set(re.findall(r"[\w]+", b))
-    if not tokens_a or not tokens_b:
-        return 0.0
-    return len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
+    token_score = (len(tokens_a & tokens_b) / len(tokens_a | tokens_b)
+                   if tokens_a and tokens_b else 0.0)
+    # Character similarity helps discover modest spelling/format changes;
+    # name-only candidates remain review-only in the decision layer.
+    character_score = SequenceMatcher(None, a, b, autojunk=False).ratio()
+    return max(token_score, character_score)
 
 
 def _temporal_evidence(a: EntityObservation, b: EntityObservation,
@@ -327,9 +378,25 @@ def correlate_archived_entities(
         evidence: list[tuple[str, float, float]] = []
         weight_evidence: dict[str, float] = {}
         invalid_weight = False
-        for key in sorted(set(a.attributes) & set(b.attributes)):
+        grouped_fields = {
+            "name_identity": ("name", "canonical_name", "alias", "aliases", "former_name", "former_names"),
+            "domain_identity": ("domain", "domains", "domain_aliases", "former_domain", "former_domains",
+                                "url", "urls", "previous_url"),
+        }
+        consumed_fields = {field for fields in grouped_fields.values() for field in fields}
+        comparisons: list[tuple[str, Any, Any, Any]] = []
+        for feature, fields in grouped_fields.items():
+            left_values = [value for field in fields for value in _values(a.attributes.get(field))]
+            right_values = [value for field in fields for value in _values(b.attributes.get(field))]
+            if left_values and right_values:
+                comparisons.append((feature, left_values, right_values,
+                                    weights.get(feature, weights.get("name" if feature == "name_identity" else "domain", 1.0))))
+        for key in sorted((set(a.attributes) & set(b.attributes)) - consumed_fields):
+            comparisons.append((key, a.attributes[key], b.attributes[key], weights.get(key, 1.0)))
+
+        for key, left_value, right_value, raw_weight in comparisons:
             try:
-                weight = float(weights.get(key, 1.0))
+                weight = float(raw_weight)
             except (TypeError, ValueError):
                 weight = math.nan
             if not math.isfinite(weight) or weight < 0:
@@ -339,7 +406,11 @@ def correlate_archived_entities(
                 })
                 invalid_weight = True
                 break
-            similarity = _attribute_similarity(a.attributes[key], b.attributes[key])
+            similarity = (
+                _exact_attribute_similarity(left_value, right_value)
+                if key in {"id", "identifier", "registration_id", "email"}
+                else _attribute_similarity(left_value, right_value)
+            )
             if similarity is not None and weight > 0:
                 evidence.append((key, similarity, weight))
                 weight_evidence[key] = weight
@@ -377,17 +448,23 @@ def correlate_archived_entities(
         )
         conflict_keys = ("id", "identifier", "registration_id", "email")
         contradictions = []
+        compared_stable_identifiers = []
         for key in conflict_keys:
-            left_value = _attribute_similarity(a.attributes.get(key), b.attributes.get(key))
+            left_value = _exact_attribute_similarity(a.attributes.get(key), b.attributes.get(key))
             left_values, right_values = _values(a.attributes.get(key)), _values(b.attributes.get(key))
-            if left_values and right_values and left_value == 0.0:
-                contradictions.append(key)
+            if left_values and right_values:
+                compared_stable_identifiers.append(key)
+                if left_value == 0.0:
+                    contradictions.append(key)
         if contradictions:
             decision = "review"
             decision_reason = "conflicting_stable_identifiers"
         elif temporal_reason == "explicit_event_intervals_conflict":
             decision = "review"
             decision_reason = "explicit_event_time_conflict"
+        elif set(weight_evidence) <= {"name_identity"}:
+            decision = "review"
+            decision_reason = "name_only_ambiguous"
         elif final_score >= threshold:
             decision = "correlate"
             decision_reason = "score_above_match_threshold"
@@ -419,6 +496,14 @@ def correlate_archived_entities(
             "temporal_weight": temporal_weight if available_temporal else 0.0,
             "decision_reason": decision_reason,
             "contradictory_attributes": contradictions,
+            "compared_stable_identifiers": compared_stable_identifiers,
+            "contradiction_assessment": (
+                f"Conflicting values: {', '.join(contradictions)}"
+                if contradictions
+                else f"No conflict in compared identifiers: {', '.join(compared_stable_identifiers)}"
+                if compared_stable_identifiers
+                else "Not assessable: no shared stable identifier values"
+            ),
             "attribute_evidence": {
                 key: round(score, 4)
                 for key, score, _ in evidence
@@ -465,6 +550,14 @@ def correlate_archived_entities(
                     row = score_by_pair.get(key) or score_by_pair.get(reverse)
                     if row is not None:
                         cross_evidence.append(row)
+                    elif cluster_strategy == "contradiction_aware":
+                        cross_evidence.append({
+                            "observation_a": member_a,
+                            "observation_b": member_b,
+                            "decision": "unscored",
+                            "decision_reason": "no_direct_candidate_pair_evidence",
+                            "contradictory_attributes": [],
+                        })
             bridge_conflicts = [
                 {"observation_a": row["observation_a"],
                  "observation_b": row["observation_b"],

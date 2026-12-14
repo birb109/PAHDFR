@@ -136,7 +136,7 @@ with collection_tab:
     with st.expander("Import local Dataset A benchmark"):
         dataset_a_dir = PROJECT_ROOT / "data" / "dataset_a"
         st.write(
-            "Dataset A contains local HTML snapshots and CSV metadata. This imports the 240 "
+            "Dataset A contains local HTML snapshots and CSV metadata. This imports the 720 "
             "benchmark artifacts into the shared database; it does not call archive APIs."
         )
         st.caption(f"Dataset directory: `{dataset_a_dir}`")
@@ -155,6 +155,13 @@ with collection_tab:
                 st.success(
                     f"Imported and verified {dataset_result['collected_count']} Dataset A HTML artifacts."
                 )
+                refreshed = dataset_result.get("updated_records", [])
+                if refreshed:
+                    st.warning(
+                        f"Updated {len(refreshed)} existing Dataset A database record(s) using the same "
+                        "verified archive capture URI and local payload path. Previous and imported metadata "
+                        "and hashes were recorded in the database. Dataset files were not changed."
+                    )
             except (OSError, ValueError, sqlite3.Error) as exc:
                 st.error(f"Dataset A import failed: {exc}")
     
@@ -163,8 +170,9 @@ with collection_tab:
         st.write(
             "Dataset B contains real public-archive captures collected from the Wayback Machine "
             "and Common Crawl. Run scripts/collect_dataset_b.py first; this action checks local "
-            "files and imports them into the shared artifact store. If the manifest hash differs "
-            "from the local file, both hashes are retained and the mismatch is reported."
+            "files and imports them into the shared artifact store. Exact local and manifest "
+            "hashes are always retained. CRLF/LF-only differences are identified separately "
+            "when they can be verified; unresolved differences remain warnings."
         )
         st.caption(f"Dataset directory: `{dataset_b_dir}`")
         if st.button("Import Dataset B into artifact storage", key="import_dataset_b"):
@@ -183,14 +191,22 @@ with collection_tab:
                     f"Imported {dataset_result['collected_count']} Dataset B HTML artifacts."
                 )
                 hash_warnings = dataset_result.get("integrity_warnings", [])
+                integrity_notes = dataset_result.get("integrity_notes", [])
+                if integrity_notes:
+                    st.info(
+                        f"{len(integrity_notes)} file(s) have verified line-ending-only "
+                        "differences. Their exact local hashes and manifest hashes are both "
+                        "preserved; these files were not modified."
+                    )
+                    with st.expander("Dataset B verified line-ending differences"):
+                        st.dataframe(integrity_notes, use_container_width=True, hide_index=True)
                 if hash_warnings:
                     st.warning(
-                        f"{len(hash_warnings)} local file(s) did not match the Dataset B manifest hash. "
-                        "The importer recorded each local file hash separately from the manifest "
-                        "hash. Review these mismatches; they mean the local bytes differ from the "
-                        "manifest's recorded payload hash."
+                        f"{len(hash_warnings)} file(s) still have an unresolved difference from "
+                        "the Dataset B manifest hash. They were imported with both hashes "
+                        "preserved; review these records before relying on their integrity."
                     )
-                    with st.expander("Dataset B manifest hash mismatches"):
+                    with st.expander("Unresolved Dataset B integrity differences"):
                         st.dataframe(hash_warnings, use_container_width=True, hide_index=True)
             except (OSError, ValueError, sqlite3.Error) as exc:
                 st.error(f"Dataset B import failed: {exc}")
@@ -423,12 +439,25 @@ with algorithm2_tab:
             default=[],
             key="algorithm2_selected_artifacts",
         )
+        if st.session_state.get("algorithm2_page_preview_selection") != list(selected_ids):
+            st.session_state["algorithm2_page_preview_selection"] = list(selected_ids)
+            st.session_state["algorithm2_show_all_page_previews"] = False
         st.caption(
             "Algorithm 2 can extract candidate entities from the saved HTML using structured "
             "metadata and headings. Review the candidates before correlation; this lightweight "
             "extractor may miss entities mentioned only in page prose."
         )
-        for artifact_id in selected_ids:
+        show_all_pages_key = "algorithm2_show_all_page_previews"
+        show_all_pages = bool(st.session_state.get(show_all_pages_key, False))
+        if len(selected_ids) > 10:
+            page_button_label = "Show 10" if show_all_pages else f"Show all {len(selected_ids)} stored contents"
+            if st.button(page_button_label, key="algorithm2_toggle_all_page_previews"):
+                show_all_pages = not show_all_pages
+                st.session_state[show_all_pages_key] = show_all_pages
+        visible_page_ids = selected_ids if show_all_pages else selected_ids[:10]
+        if selected_ids:
+            st.caption(f"Showing {len(visible_page_ids)} of {len(selected_ids)} selected stored page contents.")
+        for artifact_id in visible_page_ids:
             with st.expander(f"Review stored page content · {artifact_id[:16]}"):
                 try:
                     st.text(pipeline.artifact_text_preview(artifact_id))
@@ -509,13 +538,16 @@ with algorithm2_tab:
                         "Annotations must reference only the selected Algorithm 1 artifacts: "
                         + ", ".join(sorted(unknown_selected))
                     )
-                run = pipeline.run(
-                    annotations,
-                    threshold=float(threshold),
-                    half_life_days=float(half_life_days),
-                    temporal_weight=float(temporal_weight),
-                    cluster_strategy=str(cluster_strategy),
-                )
+                with st.spinner(
+                    f"Correlating entities from {len(selected_ids)} artifacts and saving evidence..."
+                ):
+                    run = pipeline.run(
+                        annotations,
+                        threshold=float(threshold),
+                        half_life_days=float(half_life_days),
+                        temporal_weight=float(temporal_weight),
+                        cluster_strategy=str(cluster_strategy),
+                    )
                 st.session_state.pop("algorithm3_result", None)
                 st.session_state["algorithm3_source_run_id"] = run.run_id
                 st.session_state["algorithm2_result"] = {
@@ -550,11 +582,54 @@ with algorithm2_tab:
             )
         st.markdown("#### Candidate entity clusters")
         st.json(algorithm2_result["clusters"])
-        st.markdown("#### Pair-level evidence")
-        if algorithm2_result["pair_evidence"]:
-            st.dataframe(algorithm2_result["pair_evidence"], use_container_width=True, hide_index=True)
+        review_pairs = [
+            row for row in algorithm2_result["pair_evidence"]
+            if row.get("decision") == "review"
+        ]
+        st.markdown(f"#### Review pairs ({len(review_pairs)})")
+        if review_pairs:
+            with st.expander("How the correlation score is calculated"):
+                st.markdown(
+                    "When temporal evidence is available: "
+                    "`extraction confidence × ((1 − temporal weight) × identity score + "
+                    "temporal weight × temporal score)`."
+                )
+                st.markdown(
+                    "When temporal evidence is unavailable: "
+                    "`extraction confidence × identity score`."
+                )
+                st.caption(
+                    "The raw formula remains stored with each pair for reproducibility; "
+                    "it is omitted from this table to keep the review rows readable."
+                )
+            show_all_key = f"algorithm2_show_all_reviews_{algorithm2_result['run_id']}"
+            show_all_reviews = bool(st.session_state.get(show_all_key, False))
+            if len(review_pairs) > 10:
+                button_label = "Show 10" if show_all_reviews else f"See all {len(review_pairs)} review pairs"
+                if st.button(button_label, key=f"{show_all_key}_toggle"):
+                    show_all_reviews = not show_all_reviews
+                    st.session_state[show_all_key] = show_all_reviews
+            visible_review_pairs = review_pairs if show_all_reviews else review_pairs[:10]
+            st.caption(
+                f"Showing {len(visible_review_pairs)} of {len(review_pairs)} review pairs."
+            )
+            review_table_rows = []
+            for row in visible_review_pairs:
+                display_row = {
+                    key: value for key, value in row.items() if key != "score_formula"
+                }
+                # The empty list alone is ambiguous: it can mean no conflict
+                # was found, or that older saved runs did not record which
+                # stable identifiers were actually comparable.
+                display_row["contradictory_attributes"] = row.get(
+                    "contradiction_assessment",
+                    ", ".join(row.get("contradictory_attributes") or [])
+                    or "Not assessed in this saved run",
+                )
+                review_table_rows.append(display_row)
+            st.dataframe(review_table_rows, use_container_width=True, hide_index=True)
         else:
-            st.info("No comparable entity pairs were available in this run.")
+            st.info("No entity pairs require review in this run.")
         if algorithm2_result["errors"]:
             with st.expander("Annotation and processing errors"):
                 st.dataframe(algorithm2_result["errors"], use_container_width=True, hide_index=True)
@@ -675,7 +750,87 @@ with algorithm3_tab:
             with st.expander("Unresolved temporal claims"):
                 st.json(algorithm3_result["unresolved_claims"])
             with st.expander("Evidence validation"):
-                st.dataframe(algorithm3_result["validation_report"], use_container_width=True, hide_index=True)
+                validation_rows = algorithm3_result.get("validation_report") or []
+                # Artifact-integrity checks and timeline checks have different
+                # schemas. Combining them into one dataframe makes the fields
+                # for the other record types appear as misleading `None`s.
+                artifact_checks = [
+                    row for row in validation_rows
+                    if row.get("validation_type") == "artifact_integrity"
+                    or (not row.get("validation_type") and row.get("artifact_id"))
+                ]
+                event_checks = [
+                    row for row in validation_rows
+                    if row.get("validation_type") == "timeline_event"
+                ]
+                order_checks = [
+                    row for row in validation_rows
+                    if row.get("validation_type") == "timeline_order"
+                ]
+                unresolved_checks = [
+                    row for row in validation_rows
+                    if row.get("validation_type") == "unresolved_claim"
+                ]
+                known_types = {
+                    "artifact_integrity", "timeline_event", "timeline_order", "unresolved_claim"
+                }
+                other_checks = [
+                    row for row in validation_rows
+                    if row.get("validation_type") not in known_types
+                    and not (not row.get("validation_type") and row.get("artifact_id"))
+                ]
+
+                st.caption(
+                    "Validation records are separated by type. Dataset A artifacts do not "
+                    "contain timeline-validation columns; those checks are generated by Algorithm 3."
+                )
+                if artifact_checks:
+                    st.markdown(f"**Artifact integrity ({len(artifact_checks)})**")
+                    artifact_columns = [
+                        "artifact_id", "valid_provenance", "missing_fields", "integrity_status",
+                        "source_hash_status", "stored_hash", "calculated_hash", "message",
+                    ]
+                    st.dataframe(
+                        [{key: row.get(key) for key in artifact_columns} for row in artifact_checks],
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                if event_checks:
+                    st.markdown(f"**Event validation ({len(event_checks)})**")
+                    event_columns = [
+                        "event_id", "entity_cluster_id", "validation_status", "checks",
+                        "issues", "interpretation",
+                    ]
+                    st.dataframe(
+                        [{key: row.get(key) for key in event_columns} for row in event_checks],
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                if order_checks:
+                    st.markdown(f"**Timeline-order validation ({len(order_checks)})**")
+                    order_columns = [
+                        "entity_cluster_id", "validation_status", "basis", "known_event_count", "issues",
+                    ]
+                    st.dataframe(
+                        [{key: row.get(key) for key in order_columns} for row in order_checks],
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                if unresolved_checks:
+                    st.markdown(f"**Unresolved-claim validation ({len(unresolved_checks)})**")
+                    claim_columns = [
+                        "claim_id", "validation_status", "checks", "issues", "interpretation",
+                    ]
+                    st.dataframe(
+                        [{key: row.get(key) for key in claim_columns} for row in unresolved_checks],
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                if other_checks:
+                    st.markdown(f"**Other validation records ({len(other_checks)})**")
+                    st.dataframe(other_checks, use_container_width=True, hide_index=True)
+                if not validation_rows:
+                    st.info("This saved run has no validation records. Rerun Algorithm 3 to generate them.")
             if algorithm3_result["errors"]:
                 with st.expander("Algorithm 3 errors"):
                     st.dataframe(algorithm3_result["errors"], use_container_width=True, hide_index=True)
@@ -684,8 +839,8 @@ with algorithm3_tab:
         if recent_algorithm3_runs:
             with st.expander("Recent Algorithm 3 runs"):
                 st.dataframe(recent_algorithm3_runs, use_container_width=True, hide_index=True)
-    except Exception as exc:
-        st.error(f"Algorithm 3 could not be loaded: {exc}")
+    except (sqlite3.Error, ValueError, OSError) as exc:
+        st.error(f"Algorithm 3 could not load or run: {exc}")
 
 with change_tab:
     st.header("Content-Aware Change Detection")
@@ -729,6 +884,8 @@ with change_tab:
             st.caption(f"Saved content comparison run: `{change_result.get('run_id')}`")
             st.metric("Change class", change_result["classification"])
             st.write(change_result["rationale"])
+            if change_result.get("resource_lineage_status") == "cross_host_lineage_not_verified":
+                st.warning(change_result["resource_lineage_note"])
             st.json(change_result)
 
 with dataset_b_review_tab:

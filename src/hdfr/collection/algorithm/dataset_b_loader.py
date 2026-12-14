@@ -4,6 +4,7 @@ from __future__ import annotations
 import csv
 from datetime import datetime, timezone
 import hashlib
+import json
 from pathlib import Path
 import re
 from typing import Any
@@ -33,12 +34,60 @@ class DatasetBLoader:
 
     def _read_and_validate(
         self, import_time: str,
-    ) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    ) -> tuple[list[dict[str, Any]], list[dict[str, str]], list[dict[str, str]]]:
         if not self.metadata_file.is_file():
             raise FileNotFoundError(f"Dataset B metadata file not found: {self.metadata_file}")
 
         artifacts: list[dict[str, Any]] = []
         integrity_warnings: list[dict[str, str]] = []
+        integrity_notes: list[dict[str, str]] = []
+        reacquisitions: dict[str, list[dict[str, Any]]] = {}
+        reacquisition_log = self.dataset_dir / "metadata" / "reacquisition_log.jsonl"
+        if reacquisition_log.is_file():
+            with reacquisition_log.open("r", encoding="utf-8") as handle:
+                for line in handle:
+                    if not line.strip():
+                        continue
+                    try:
+                        record = json.loads(line)
+                    except json.JSONDecodeError:
+                        # A malformed optional audit record cannot verify a
+                        # payload; the normal manifest/local checks still run.
+                        continue
+                    artifact_key = str(record.get("artifact_id") or "").strip()
+                    if artifact_key:
+                        reacquisitions.setdefault(artifact_key, []).append(record)
+
+        def newline_normalized(payload: bytes) -> bytes:
+            # Canonicalize only CRLF versus LF. Do not trim whitespace or
+            # decode/re-encode content, which could conceal substantive edits.
+            return payload.replace(b"\r\n", b"\n")
+
+        def matches_verified_reacquisition(
+            artifact_id: str, local_payload: bytes, expected_hash: str,
+        ) -> bool:
+            for record in reacquisitions.get(artifact_id, []):
+                reacquired_relative = self._optional(record.get("reacquired_html_path"))
+                recorded_hash = str(record.get("reacquired_html_sha256") or "").casefold()
+                original_hash = str(record.get("manifest_sha256_original") or "").casefold()
+                if recorded_hash != expected_hash or original_hash != expected_hash:
+                    continue
+                reacquired_path = (self.dataset_dir / reacquired_relative).resolve()
+                if not reacquired_path.is_relative_to(
+                    (self.dataset_dir / "reacquired_payloads").resolve()
+                ) or not reacquired_path.is_file():
+                    continue
+                reacquired_payload = reacquired_path.read_bytes()
+                if hashlib.sha256(reacquired_payload).hexdigest() != expected_hash:
+                    continue
+                if (
+                    local_payload != reacquired_payload
+                    and newline_normalized(local_payload)
+                    == newline_normalized(reacquired_payload)
+                ):
+                    return True
+            return False
+
         seen_ids: set[str] = set()
         with self.metadata_file.open("r", encoding="utf-8-sig", newline="") as handle:
             for line_number, row in enumerate(csv.DictReader(handle), start=2):
@@ -60,19 +109,54 @@ class DatasetBLoader:
                     raise FileNotFoundError(f"Dataset B HTML file is missing: {html_path}")
 
                 expected_hash = (row.get("content_hash") or "").strip().casefold()
-                actual_hash = hashlib.sha256(html_path.read_bytes()).hexdigest()
+                local_payload = html_path.read_bytes()
+                actual_hash = hashlib.sha256(local_payload).hexdigest()
                 if not re.fullmatch(r"[0-9a-f]{64}", expected_hash):
                     raise ValueError(
                         f"Dataset B row {line_number} has an invalid SHA-256 manifest hash "
                         f"for {artifact_id}"
                     )
                 if actual_hash != expected_hash:
-                    integrity_warnings.append({
-                        "artifact_id": artifact_id,
-                        "manifest_hash": expected_hash,
-                        "local_file_hash": actual_hash,
-                        "status": "manifest/local hash mismatch; both values retained",
-                    })
+                    normalized_hash = hashlib.sha256(
+                        newline_normalized(local_payload)
+                    ).hexdigest()
+                    if normalized_hash == expected_hash:
+                        integrity_notes.append({
+                            "artifact_id": artifact_id,
+                            "status": "line-ending-only normalization matches manifest",
+                            "manifest_hash": expected_hash,
+                            "local_file_hash": actual_hash,
+                            "detail": (
+                                "Exact local bytes are retained and hashed separately; "
+                                "only CRLF/LF normalization matches the manifest hash."
+                            ),
+                        })
+                    elif matches_verified_reacquisition(
+                        artifact_id, local_payload, expected_hash
+                    ):
+                        integrity_notes.append({
+                            "artifact_id": artifact_id,
+                            "status": "verified line-ending conversion",
+                            "manifest_hash": expected_hash,
+                            "local_file_hash": actual_hash,
+                            "detail": (
+                                "A re-fetched payload independently matches the manifest, "
+                                "and its content matches the local file after CRLF/LF "
+                                "normalization. Exact local and manifest hashes are retained."
+                            ),
+                        })
+                    else:
+                        integrity_warnings.append({
+                            "artifact_id": artifact_id,
+                            "manifest_hash": expected_hash,
+                            "local_file_hash": actual_hash,
+                            "status": "unresolved manifest/local hash mismatch",
+                            "detail": (
+                                "Local bytes do not match the manifest, a CRLF/LF-only "
+                                "comparison does not resolve the difference, and no "
+                                "verified equivalent reacquisition is available."
+                            ),
+                        })
 
                 source_payload_relative = self._optional(
                     row.get("source_payload_path")
@@ -163,11 +247,11 @@ class DatasetBLoader:
                 "Dataset B snapshots.csv contains no downloaded artifacts. "
                 "Run scripts/collect_dataset_b.py first."
             )
-        return artifacts, integrity_warnings
+        return artifacts, integrity_warnings, integrity_notes
 
     def import_dataset(self) -> dict[str, Any]:
         started_at = datetime.now(timezone.utc).isoformat()
-        artifacts, integrity_warnings = self._read_and_validate(started_at)
+        artifacts, integrity_warnings, integrity_notes = self._read_and_validate(started_at)
         finished_at = datetime.now(timezone.utc).isoformat()
         fields = [
             "artifact_id", "source", "source_uri", "archive_uri", "capture_time",
@@ -235,7 +319,8 @@ class DatasetBLoader:
                             derived_from_by_generated={f"artifact:{item['artifact_id']}": ["dataset:dataset-b"] for item in artifacts},
                             started_at=started_at, ended_at=finished_at,
                             attributes={"dataset": "Dataset B", "artifact_count": len(artifacts),
-                                        "manifest_hash_mismatch_count": len(integrity_warnings)})
+                                        "manifest_hash_mismatch_count": len(integrity_warnings),
+                                        "line_ending_normalization_count": len(integrity_notes)})
 
         return {
             "algorithm": "Dataset B import into Algorithm 1 artifact storage",
@@ -249,5 +334,6 @@ class DatasetBLoader:
             "failed_count": 0,
             "artifacts": artifacts,
             "integrity_warnings": integrity_warnings,
+            "integrity_notes": integrity_notes,
             "errors": [],
         }

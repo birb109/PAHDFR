@@ -18,6 +18,7 @@ from pathlib import Path
 import re
 import sqlite3
 import unicodedata
+from urllib.parse import urlparse
 from typing import Any
 from uuid import uuid4
 
@@ -214,6 +215,22 @@ class ContentChangeDetector:
                                      "publication_time", "modification_time", "collection_time",
                                      "source_collection_time", "content_hash", "source_content_hash",
                                      "storage_path")})
+        source_uri_a = str(row_a.get("source_uri") or "")
+        source_uri_b = str(row_b.get("source_uri") or "")
+        host_a = (urlparse(source_uri_a).hostname or "").casefold()
+        host_b = (urlparse(source_uri_b).hostname or "").casefold()
+        result["resource_lineage_status"] = (
+            "same_source_uri"
+            if source_uri_a and source_uri_a == source_uri_b
+            else "same_host_different_uri"
+            if host_a and host_a == host_b
+            else "cross_host_lineage_not_verified"
+        )
+        result["resource_lineage_note"] = (
+            "Content differences are descriptive; different hosts require separate evidence that these captures represent the same resource lineage."
+            if result["resource_lineage_status"] == "cross_host_lineage_not_verified"
+            else "URI similarity is not proof of identity; verify resource continuity from evidence."
+        )
         for suffix, row in (("a", row_a), ("b", row_b)):
             stored_hash = str(row.get("content_hash") or "").casefold()
             declared_hash = str(row.get("source_content_hash") or "").casefold()
@@ -243,6 +260,17 @@ class ContentChangeDetector:
                                     result["classification"], json.dumps(result, sort_keys=True)))
                 record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
                 record_agent(connection, "agent:content-change", "prov:SoftwareAgent", "Content Change Detector")
+                for artifact_id, row in ((artifact_a, row_a), (artifact_b, row_b)):
+                    record_entity(
+                        connection, f"artifact:{artifact_id}", "archived_artifact",
+                        uri=row.get("archive_uri") or row.get("source_uri"),
+                        sha256=row.get("content_hash"),
+                        attributes={key: row.get(key) for key in (
+                            "artifact_id", "source", "source_uri", "archive_uri",
+                            "capture_time", "publication_time", "modification_time",
+                            "event_time", "collection_time", "source_collection_time",
+                            "content_hash", "source_content_hash", "storage_path")},
+                    )
                 output_id = f"change:{result['change_id']}"
                 record_entity(connection, output_id, "content_change_result", attributes=result)
                 record_activity(connection, f"activity:content-change:{run_id}", "content_comparison",
