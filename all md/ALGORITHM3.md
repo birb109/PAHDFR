@@ -1,330 +1,147 @@
 # Algorithm 3: Provenance-Aware Temporal Reconstruction and Evidence Validation
 
-## Integration with Algorithm 1 and Algorithm 2
+## Purpose and implementation status
 
-Algorithm 3 is the temporal reconstruction and evidence validation component of the HDFR framework. It is designed to operate after historical artifacts have been collected and preserved by Algorithm 1 and entity observations have been correlated by Algorithm 2.
+Algorithm 3 consumes one Algorithm 2 run and the corresponding Algorithm 1 artifacts. It creates candidate event timelines, retains claims that cannot be resolved, and validates artifact references, hashes, and provenance. It must not treat archive capture time or system collection time as the date of the described event.
 
-Algorithm 1 stores artifact metadata in the shared SQLite database, `data/hdfr.db`, through the `ArtifactStorage` class. The `artifacts` table contains fields such as `artifact_id`, `source`, `source_uri`, `archive_uri`, `capture_time`, `collection_time`, `publication_time`, `event_time`, `content_hash`, `storage_path`, `entity_id`, `evidence_confidence`, and `supporting_artifacts`.
+The current implementation is `src/hdfr/collection/algorithm/algorithm_3.py`. It stores results in the `algorithm3_*` SQLite tables and already distinguishes capture, publication, modification (when supplied in annotation data), event, collection, and source collection timestamps in its output. However, `modification_time` is not a column in the current `artifacts` schema; it is read only if present in an artifact mapping or annotation attributes. The current event grouping is based on exact normalized description plus event start date. Conflicts are detected when the same case-folded description has multiple dates. These are initial prototype rules, not a complete event-identification or independent corroboration method.
 
-Algorithm 2 reads the preserved artifacts and generates entity observations, pair-level correlation evidence, and candidate entity clusters. Its results are stored in the `algorithm2_observations`, `algorithm2_pair_evidence`, and `algorithm2_cluster_members` tables.
+The method below strengthens the research specification. Features marked as proposed require implementation and evaluation before they can be reported as completed prototype capabilities.
 
-Algorithm 3 uses these existing records as its evidence foundation. It does not repeat artifact collection or entity matching. Instead, it associates relevant artifacts with candidate entities, examines their temporal metadata, validates evidence references, and constructs provenance-linked historical timelines.
+## Input and output
 
-The proposed integration follows this data flow:
+### Input
 
-```text
-Algorithm 1
-    |
-    | Preserved artifacts and provenance metadata
-    v
-Algorithm 2
-    |
-    | Entity observations, pair evidence, and clusters
-    v
-Algorithm 3
-    |
-    | Reconstructed timelines and evidence validation
-    v
-Historical Reconstruction Results
-```
+- An `algorithm2_run_id` identifying a specific correlation run.
+- Algorithm 2 observations, candidate cluster memberships, pair-level evidence, and any human review decisions.
+- Algorithm 1 artifacts with original source URI, archive URI, archive service, capture time, collection time, content hash, storage path, and optional publication/event metadata.
+- Optional content-change results, domain/entity history, and manually annotated event evidence, each linked to source artifact IDs.
+- A versioned reconstruction configuration: event grouping policy, minimum evidence threshold, conflict policy, source reliability assumptions, and confidence weights.
 
-Algorithm 3 must not modify the original artifact records or treat an archive capture timestamp as the date of the historical event described by an artifact.
+### Output
 
-## Role in the HDFR Framework
+Each event claim should include a stable claim/event identifier, entity cluster, event description, event-time point or interval if supported, temporal status, supporting and contradicting artifacts, provenance links, component scores, review rationale, Algorithm 2 run ID, Algorithm 3 run ID, algorithm/configuration versions, and processing time. Unresolved claims remain queryable; they are not dropped to make the timeline appear complete.
 
-Algorithm 3 addresses the temporal reconstruction and evidence validation stages of the HDFR methodology.
-Its primary objective is to reconstruct candidate historical timelines from preserved web artifacts while maintaining traceability between each reconstructed event and its supporting evidence.
-The algorithm focuses on four requirements:
-1. **Temporal distinction:** Maintain separate representations of archive capture time, publication time, event time, and collection time.
-2. **Evidence correlation:** Associate candidate historical events with relevant artifacts and entity clusters produced by the preceding algorithms.
-3. **Provenance preservation:** Retain references to the original artifacts, source URLs, archive URIs, content hashes, and supporting evidence.
-4. **Uncertainty handling:** Preserve missing, incomplete, or conflicting temporal information rather than assigning unsupported event dates.
-The algorithm produces candidate historical timelines. It does not automatically establish that every inferred event is a verified real-world fact.
+## Event identification and grouping
 
-## Input
+An event is a described occurrence, state transition, or action associated with a candidate entity. Event identification must be kept separate from entity resolution: an entity cluster can contain several distinct events, and an event may have evidence from multiple artifacts.
 
-The proposed input to Algorithm 3 consists of preserved artifact records from Algorithm 1 and entity correlation results from Algorithm 2.
+Proposed grouping procedure:
 
-### 1. Artifact records
+1. Extract an event proposition from each observation (actor/entity, action or state change, object, place, and time expression where available) while retaining the original text span and artifact reference.
+2. Normalize only formatting and documented lexical variants. Use explicit event/action predicates and entity references as discriminators; do not group claims solely because their descriptions share generic words.
+3. Generate candidate same-event groups using compatible entity cluster, event/action similarity, object/place compatibility, and overlapping or plausibly related event intervals.
+4. Preserve one claim per source observation before grouping. Add artifacts as supporting or contradicting evidence rather than overwriting the original claim.
+5. Require a recorded rationale for each merge. If event identity remains ambiguous, leave claims separate or mark them for review.
 
-Each artifact record is obtained from the existing `artifacts` table and may contain:
-- `artifact_id`: Unique identifier of the preserved artifact.
-- `source`: Name of the archive or source service.
-- `source_uri`: Original URL of the web resource.
-- `archive_uri`: URI identifying the archived capture.
-- `capture_time`: Time when the archive captured the resource.
-- `collection_time`: Time when the HDFR system retrieved or collected the artifact.
-- `publication_time`: Publication timestamp associated with the artifact, when available.
-- `event_time`: Event date extracted or associated with the artifact, when available.
-- `content_hash`: Hash used to identify and verify the preserved content.
-- `storage_path`: Location of the preserved artifact.
-- `entity_id`: Entity identifier, when available.
-- `evidence_confidence`: Existing confidence value associated with the artifact.
-- `supporting_artifacts`: References to other artifacts supporting the record.
-Not every artifact contains all temporal fields. Missing values must remain explicitly unavailable rather than being inferred from unrelated timestamps.
+The current implementation groups exact case-folded descriptions and dates. It does not yet perform semantic event matching, resolve copied-source dependence, or expose a reviewer event-grouping interface.
 
-### 2. Entity correlation results
+## Temporal model and conflict states
 
-Algorithm 3 uses the outputs of Algorithm 2:
-- `run_id`: Identifier of the Algorithm 2 execution.
-- `observation_id`: Identifier of an entity observation.
-- `artifact_id`: Identifier of the artifact containing the observation.
-- `entity_type`: Type of the observed entity.
-- `attributes`: Entity attributes used during correlation.
-- `event_time` and `event_time_end`: Optional event date or interval extracted from the artifact.
-- `clusters`: Candidate groups of correlated entity observations.
-- `pair_evidence`: Evidence and scores supporting or questioning entity relationships.
-A cluster represents a candidate entity history, not a guaranteed real-world identity. Algorithm 3 therefore retains the original observation and artifact references when constructing a timeline.
+Store each temporal assertion with its type, raw value, normalized interval, precision, source artifact, extraction method, and assertion confidence. The following values are distinct:
 
-### 3. Configuration parameters
-
-The proposed reconstruction procedure may use the following parameters:
-- `entity_cluster_id`: Identifier of the candidate entity cluster being reconstructed.
-- `algorithm2_run_id`: Identifier of the Algorithm 2 run whose results are used.
-- `minimum_evidence_confidence`: Minimum evidence confidence required for a finding to be considered sufficiently supported.
-- `temporal_conflict_policy`: Policy for retaining and reporting conflicting date evidence.
-- `require_content_hash`: Whether an artifact must have a content hash to pass integrity validation.
-Parameter values should be recorded for reproducibility. The implementation must distinguish configurable thresholds from facts obtained directly from source artifacts.
-## Output
-
-Algorithm 3 produces a reconstruction result containing the following components.
-
-### 1. Reconstructed timeline
-
-A chronological collection of candidate historical events. Each timeline item should contain:
-- `event_id`: Unique identifier of the reconstructed event.
-- `entity_cluster_id`: Candidate entity cluster associated with the event.
-- `event_description`: Description of the event supported by the evidence.
-- `event_time`: Inferred or extracted event date, if available.
-- `event_time_end`: End of the event interval, if applicable.
-- `temporal_status`: Status indicating whether the event time is known, uncertain, conflicting, or unavailable.
-- `supporting_artifacts`: Artifact identifiers supporting the event.
-- `evidence_confidence`: Confidence score associated with the event.
-- `provenance`: References to the original sources and preserved artifacts.
-
-### 2. Evidence validation report
-
-A report describing the validation status of the evidence used in reconstruction. It includes:
-- Artifact existence and reference validation.
-- Content hash verification, when a stored artifact and hash are available.
-- Provenance completeness.
-- Temporal metadata consistency.
-- Supporting artifact availability.
-- Missing or conflicting evidence.
-- Validation errors and warnings.
-
-### 3. Unresolved temporal claims
-
-Claims that cannot be assigned a sufficiently supported event date are retained separately. Examples include:
-- An artifact contains an event description but no explicit event date.
-- Different artifacts provide conflicting event dates.
-- The only available timestamp is an archive capture timestamp.
-- Supporting artifacts cannot be retrieved or validated.
-
-These claims are not discarded. They remain available for subsequent review and evaluation.
-
-## Evidence and Temporal Model
-
-### 1. Temporal dimensions
-
-Algorithm 3 distinguishes the following temporal dimensions:
-| Temporal dimension | Symbol | Meaning |
+| Time type | Meaning | Current storage status |
 |---|---|---|
-| Archive capture time | \(T_{arc}\) | Time when an archive captured a web resource |
-| Publication time | \(T_{pub}\) | Time when the content was published |
-| Event time | \(T_{evt}\) | Time when the described real-world event occurred |
-| Collection time | \(T_{col}\) | Time when the HDFR system retrieved the artifact |
-These timestamps represent different events in the evidence lifecycle and must not be treated as interchangeable.
-In particular:
-\[
-T_{arc} \not\Rightarrow T_{evt}
-\]
-An archive capture timestamp only establishes that a resource was captured at a particular time. It does not prove that the event described in the resource occurred at that time.
-Similarly, collection time records the system's retrieval activity and must not be interpreted as a publication or event date.
-The current repository's `artifacts` table stores these four timestamp fields. A separate modification-time field is not currently defined in that schema. If modification time is introduced in a future version, it should be represented as an additional temporal dimension rather than being substituted for another timestamp.
+| Capture time | When an archive captured the page | `artifacts.capture_time` |
+| Publication time | When the page/content was published, if evidenced | `artifacts.publication_time` |
+| Modification time | A page/content modification date, if evidenced | Not currently a declared `artifacts` column; may appear in observation attributes/output |
+| Event time | When the described real-world event occurred | `artifacts.event_time` and/or Algorithm 2 observation `event_time` / interval |
+| Collection time | When the HDFR system retrieved/imported the artifact | `artifacts.collection_time` |
+| Source collection time | A source dataset/collector's reported collection time | `artifacts.source_collection_time` extension |
 
-### 2. Evidence Data Model
+Never infer `event_time = capture_time`, `publication_time`, `modification_time`, or `collection_time` by default. A capture proves that the archive held a representation at that capture time; it does not establish when the event occurred. If the only available date is a capture date, classify event time as **unknown**, while retaining the capture time as a separate archival bound/context.
 
-Each preserved artifact can be represented using the following evidence tuple:
-\[
-A_i =
-(id_{art}, uri_{src}, uri_{arc}, T_{arc}, T_{pub},
-T_{evt}, h_{cnt}, id_{ent}, c_{evd}, \mathcal{S}_{sup})
-\]
-Where:
-- \(id_{art}\): Artifact identifier.
-- \(uri_{src}\): Original source URI.
-- \(uri_{arc}\): Archive capture URI.
-- \(T_{arc}\): Archive capture time.
-- \(T_{pub}\): Publication time.
-- \(T_{evt}\): Event time.
-- \(h_{cnt}\): Content hash.
-- \(id_{ent}\): Associated entity identifier.
-- \(c_{evd}\): Evidence confidence.
-- \(\mathcal{S}_{sup}\): Set of supporting artifact references.
-Collection time \(T_{col}\) is retained as operational metadata in the artifact record.
-The tuple is a conceptual representation of the evidence used by the reconstruction process. It does not imply that every field is available for every artifact.
+Use explicit claim states:
 
-## Processing Steps
+- **Supported event:** event identity and event-time claim have sufficient, traceable evidence under the predeclared protocol and no unresolved material conflict.
+- **Conflicting evidence:** sources support incompatible event descriptions, dates, or intervals, or a supporting artifact contradicts the claim. Preserve all alternatives and identify the conflict.
+- **Insufficient evidence:** a candidate event/time exists, but evidence quantity, specificity, provenance, or corroboration is below the predeclared standard.
+- **Event time unknown:** a claim may be represented, but no defensible event-time value is available. Retain other timestamp types separately.
 
-Algorithm 3 follows the steps below.
+These states describe evidence status, not truth. “Supported” means supported by the collected evidence and protocol, not independently proven true.
 
-### Step 1. Load and validate input records
+Temporal conflict detection should compare intervals with their precision. A year-level assertion should not be treated as an exact day. Disjoint explicit event intervals for the same event are a conflict candidate; an interval overlap is compatible but does not by itself prove that claims refer to the same event. Do not resolve conflicts by selecting whichever date is closest to an archive capture.
 
-Retrieve the selected artifact records from Algorithm 1 and the corresponding entity observations and clusters from Algorithm 2.
+## Evidence corroboration and dependence
 
-Validate that:
-- Each artifact has a non-empty and unique `artifact_id`.
-- Each referenced artifact exists in the Algorithm 1 artifact store.
-- Entity observations refer to existing artifact identifiers.
-- The selected Algorithm 2 run and cluster references are valid.
-- Available timestamps can be parsed.
-- Confidence values are within the range from 0 to 1.
-Invalid records are reported and excluded from the affected reconstruction operation. Valid records continue to be processed.
+For a candidate event, assemble both supporting and contradicting evidence. Track whether sources are independent. Multiple archive captures of the same page, mirrors of the same source, or pages repeating a common press release are not automatically independent corroboration. Use source lineage, content similarity/change results, and citation/attribution links to flag likely dependence. Report the number of artifacts and the number of independent source families separately.
 
-### Step 2. Associate artifacts with candidate entity clusters
+Corroboration rules should be explicit and task-specific. For example, a strong event-time claim may require at least one explicit event-date assertion with traceable provenance and either an independent corroborating source or a documented high-specificity primary source. If this rule is not met, classify the claim as insufficient or time unknown rather than promoting capture time.
 
-Use the `algorithm2_cluster_members` and `algorithm2_observations` records to identify the artifacts associated with each candidate entity cluster.
-For each cluster:
-1. Retrieve its observation identifiers.
-2. Resolve each observation to its original `artifact_id`.
-3. Retrieve the corresponding artifact metadata.
-4. Preserve the relationship between the cluster, observations, and artifacts.
-Artifacts without a valid cluster association may be retained as unassigned evidence rather than being assigned to an entity without supporting information.
+## Evidence confidence and uncertainty
 
-### Step 3. Normalize temporal metadata
+The current `calculate_event_confidence` function produces a transparent heuristic in `[0,1]` using source reliability, metadata completeness, content integrity, temporal corroboration, and observation-level confidence. These values are not calibrated probabilities. The default source score and default equal component weights are modeling choices and need empirical justification. Missing evidence must be represented explicitly; it must not silently receive a perfect component score.
 
-Parse available timestamps into a consistent datetime representation, preferably UTC.
-Keep the four temporal dimensions separate:
-- Archive capture time.
-- Publication time.
-- Event time.
-- Collection time.
-Do not replace a missing event date with a capture or collection timestamp.
-When an event date is represented as an interval, retain both its start and end values. When only partial temporal information is available, preserve its original precision and uncertainty.
+For every claim, persist component values and missingness, supporting/contradicting evidence, source dependence, confidence version, and uncertainty interval/status. Report confidence as a **heuristic evidence score** until it has been calibrated and externally validated.
 
-### Step 4. Generate candidate historical event records
+To test usefulness, evaluate score ranking against adjudicated claim support labels on development data and report discrimination/ranking metrics. If the paper interprets values as probabilities, fit a calibration method using development data only and report Brier score, log loss, reliability plots, and expected calibration error on held-out data. Do not fit thresholds or calibration on the test set. If there is not enough labeled data for calibration, preserve the heuristic label and report subgroup analysis and uncertainty qualitatively.
 
-Examine the temporal and descriptive information associated with each artifact and its entity observations.
-Create candidate event records using available event descriptions, event dates, entity references, and supporting artifact relationships.
-When multiple artifacts refer to the same candidate event, associate them as supporting evidence rather than automatically creating duplicate events.
-A candidate event must retain the artifact identifiers from which its information was obtained.
+## Forensic timeline validation
 
-### Step 5. Correlate supporting temporal evidence
+For each generated event/timeline claim, validate:
 
-Compare temporal information across artifacts associated with the same candidate entity or event.
-The comparison considers:
-- Agreement between explicit event dates.
-- Overlap between event intervals.
-- Agreement between publication dates.
-- The chronological relationship between archive captures.
-- Conflicting or missing temporal information.
-Archive capture times can help establish when evidence was available in an archive. However, they must not independently establish the date of the real-world event.
-When different artifacts provide incompatible event dates, preserve the competing values and mark the temporal claim as conflicting or requiring review.
+1. the event and entity references resolve to the selected Algorithm 2 run;
+2. every observation resolves to its Algorithm 1 artifact;
+3. original source URI, archive URI, archive service, artifact ID, capture/collection times, storage path, and hash are preserved when available;
+4. the payload exists and its calculated SHA-256 matches the locally recorded content hash;
+5. a source/manifest hash is compared and reported separately from the local payload hash;
+6. temporal values parse, interval starts precede ends, and time types have not been conflated;
+7. supporting and contradicting evidence and content-change references are available;
+8. any ordering of events is defensible from event-time evidence and precision. Unknown/conflicting events remain unplaced or interval-positioned, not arbitrarily sorted as facts;
+9. the output records Algorithm 2 run ID, Algorithm 3 run ID, code/version, configuration, execution time, and validation status.
 
-### Step 6. Validate artifact provenance and integrity
+A valid hash establishes byte-level integrity relative to the reference hash. It does not prove source authenticity, authorship, factual correctness, or source reliability.
 
-For each candidate event, inspect its supporting artifact references.
-Validation includes:
-1. Confirming that referenced artifact identifiers exist.
-2. Checking that original source URIs and archive URIs are available.
-3. Comparing the stored content hash with the hash of the preserved content, when the content is accessible.
-4. Checking whether the supporting artifact references resolve to valid records.
-5. Recording missing or incomplete provenance information.
-An artifact that cannot be validated must not be silently treated as verified evidence. Its validation status should be retained in the report.
+## Provenance model aligned with W3C PROV-O
 
-### Step 7. Assess evidence confidence and uncertainty
+Use the following conceptual mapping:
 
-Assess the strength of each candidate event using the available evidence.
-The assessment may consider:
-- Source reliability.
-- Metadata completeness.
-- Content integrity.
-- Temporal consistency.
-- Cross-artifact corroboration.
-A conceptual evidence confidence model is:
-\[
-C_{event} =
-w_s C_s +
-w_m C_m +
-w_i C_i +
-w_t C_t
-\]
-Subject to:
-\[
-w_s+w_m+w_i+w_t=1
-\]
-Where:
-- \(C_s\): Source reliability score.
-- \(C_m\): Metadata completeness score.
-- \(C_i\): Content integrity score.
-- \(C_t\): Temporal corroboration score.
-- \(w_s,w_m,w_i,w_t\): Configurable weights.
-Each component is normalized to the range \([0,1]\).
-This equation is a proposed heuristic for organizing evidence quality. Its weights and scoring rules must be explicitly defined and evaluated before the score is interpreted as a calibrated probability.
-If required evidence is missing, the corresponding component must be marked unavailable or handled according to a documented scoring policy. Missing evidence must not automatically receive a perfect score.
+| HDFR object | PROV-O concept | Example |
+|---|---|---|
+| Archived HTML/payload and its metadata record | `prov:Entity` | artifact ID, original/archive URI, capture time, content hash |
+| Retrieval, local import, parsing, comparison, correlation, reconstruction, validation | `prov:Activity` | activity ID, start/end time, software/version, parameters, status |
+| Archive service, dataset publisher, HDFR software, operator/reviewer | `prov:Agent` | named source/provider, software agent/version, reviewer ID where permitted |
+| Activity reads archived artifact | `prov:used` | retrieval/parser/correlation activity used input entity |
+| Activity creates normalized artifact, observation, change result, match, or event claim | `prov:wasGeneratedBy` | derived entity generated by versioned activity |
+| Derived result traces to its input evidence | `prov:wasDerivedFrom` | observation/event claim derived from archived artifact(s) |
+| Software/operator participated in an activity | `prov:wasAssociatedWith` | activity associated with software agent/operator |
 
-### Step 8. Resolve temporal conflicts and preserve unresolved claims
+The provenance graph must be append-only/versioned for analysis activities: corrections create a new review or reconstruction activity linked to the prior records rather than silently rewriting the source artifact. Sensitive reviewer identifiers should follow the study's data-minimization plan.
 
-Classify each candidate event according to its temporal evidence:
-- **Supported:** The event date has sufficient supporting evidence.
-- **Uncertain:** A possible date exists, but the available evidence is incomplete.
-- **Conflicting:** Different supporting artifacts provide incompatible dates.
-- **Unavailable:** No defensible event date can be established.
-The algorithm must not force all candidate events into a fully ordered timeline when their temporal relationships cannot be established.
-Unresolved claims and conflicting dates are retained for review.
+## Current SQLite mapping and required alignment
 
-### Step 9. Construct the historical timeline
+The existing database currently stores artifact metadata in `artifacts`, collection executions in `collection_runs`, and errors in `collection_errors`. Algorithm 2 stores run metadata, observations, pair evidence, cluster members, and errors. Algorithm 3 stores runs, JSON timeline records, unresolved claims, validation entries, and errors. This is a relational implementation of selected provenance links, not a complete normalized PROV-O graph.
 
-Group candidate events by entity cluster and arrange events chronologically when their event dates or intervals support that ordering.
-Each timeline item retains:
-- Event information.
-- Temporal values and status.
-- Supporting artifact identifiers.
-- Provenance references.
-- Evidence confidence.
-- Validation results.
-Events with unknown or conflicting dates are retained in a separate unresolved section or marked as temporally unplaced.
+Before claiming complete PROV-O conformance, add and document explicit activity/agent/entity linkage (or an equivalent versioned provenance table/model), record collection/retrieval and processing activities, and ensure derived entities reference their generation activity and source entities. Do not claim that an undeclared column exists.
 
-### Step 10. Generate reconstruction and validation results
+Required timestamp/schema reconciliation:
 
-Return the reconstructed timelines, unresolved temporal claims, validation report, and processing errors.
-The output should preserve enough information to reproduce the reconstruction process, including:
-- Algorithm 2 run identifier.
-- Entity cluster identifier.
-- Artifact identifiers.
-- Evidence references.
-- Algorithm version.
-- Configuration parameters.
-- Processing timestamp.
+- `capture_time`, `publication_time`, `event_time`, and `collection_time` exist in the artifact schema and remain separate.
+- `source_collection_time` is an added artifact metadata column used by Dataset B provenance.
+- `modification_time` is currently absent from the declared `artifacts` schema. Add it only through a documented migration, preserve its source and precision, and keep old database compatibility; until then, describe it as optional annotation/output data rather than a persisted artifact field.
+- The conceptual evidence record, database column names, Algorithm 1 metadata, Algorithm 2 observations, and Algorithm 3 output must use the same definitions and traceable field mapping.
 
-## Error Handling
+## Error and unresolved-claim management
 
-Algorithm 3 applies the following error-handling rules:
-- Missing or duplicate artifact identifiers are reported.
-- References to artifacts that do not exist are rejected for the affected operation.
-- Invalid or malformed timestamps are reported without inventing replacement values.
-- Missing event dates do not prevent an artifact from contributing other forms of evidence.
-- Archive capture time and collection time are never automatically substituted for event time.
-- Missing content files or hash mismatches are recorded as validation failures or warnings, depending on the validation condition.
-- Missing provenance fields reduce the completeness of the evidence record and are explicitly reported.
-- Conflicting event dates are retained as unresolved temporal claims.
-- Invalid confidence values are rejected.
-- A candidate event without sufficient supporting evidence is not presented as a verified historical event.
+- Missing, duplicate, or unknown artifact/observation/cluster references are recorded and excluded only from the affected operation.
+- Missing payloads, missing hashes, and hash mismatches receive distinct validation statuses. Do not label unavailable integrity as verified.
+- Malformed timestamps are reported with the original raw value. Do not manufacture a replacement event date.
+- Conflicting temporal assertions retain every source value and source link.
+- Claims without explicit event time remain as event-time-unknown claims; capture, publication, modification, and collection times remain contextual evidence only.
+- Insufficiently corroborated or low-confidence claims are marked for review, not deleted.
+- Duplicate captures or dependent sources are not counted as independent corroboration without a documented independence assessment.
+- Processing errors do not erase the successfully reconstructed claims or source provenance from the same run.
 
-## Reference Implementation
+## Evaluation
 
-The Python implementation is provided in:
+Evaluate event grouping and timeline reconstruction against adjudicated ground truth. Report event-group pairwise precision/recall/F1, event-time exact/interval accuracy at the annotated precision, conflict detection precision/recall, unresolved/abstention rate, provenance completeness, hash-validation outcomes, and ordering accuracy only where a ground-truth order is defined. Include separate results for supported, conflicting, insufficient, and event-time-unknown cases. Report inter-annotator agreement and adjudication procedures.
 
-`src/hdfr/collection/algorithm/algorithm_3.py`
+Use baseline comparisons such as: exact description/date grouping; description-only grouping; explicit event-date chronological sorting; and provenance-aware reconstruction with conflict and uncertainty states. Ablate source-dependence checks, temporal conflict detection, confidence thresholding, and provenance validation one at a time. Do not use capture-time sorting as event-time ground truth.
 
-The implementation is intended to provide the temporal reconstruction and evidence validation logic using the artifact records produced by Algorithm 1 and the entity correlation results produced by Algorithm 2.
-The implementation should preserve the existing SQLite database structure unless an additional persistence requirement is identified. Any new database tables or changes to the existing schema should be documented separately.
+## Relationship to contributions
 
-## Relationship to the Research Contributions
+- **C1 — Provenance-Aware Historical Reconstruction:** preserves traceability and integrity status from each event claim to original and archived evidence and to the processing activity.
+- **C2 — Uncertainty-Aware Temporal and Entity Correlation:** keeps time dimensions distinct and reports supported, conflicting, insufficient, and unknown-time claims.
+- **C3 — Reproducible Experimental Evaluation:** records run IDs, parameters, versions, data splits, and validation outcomes for repeatable evaluation.
 
-Algorithm 3 contributes to the central research objectives of the HDFR framework:
-- **C1 — Provenance-Aware Historical Reconstruction:** Maintains traceable links between reconstructed findings and their original artifacts.
-- **C2 — Uncertainty-Aware Temporal and Entity Correlation:** Preserves distinct timestamp types, temporal conflicts, incomplete evidence, and uncertainty during timeline reconstruction.
-- **C3 — Reproducible Experimental Evaluation:** Retains algorithm versions, input references, configuration parameters, and validation results to support repeatable experiments.
-Together, Algorithm 1, Algorithm 2, and Algorithm 3 provide an integrated workflow for collecting historical web evidence, correlating candidate entities, and reconstructing provenance-aware historical timelines.
+See [ALGORITHM2.md](ALGORITHM2.md) for revised entity correlation and [CONTENT_CHANGE_DETECTION.md](CONTENT_CHANGE_DETECTION.md) for the proposed change-analysis module.

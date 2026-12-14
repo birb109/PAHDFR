@@ -23,6 +23,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--threshold", type=float, default=0.30)
     parser.add_argument("--half-life-days", type=float, default=3650.0)
     parser.add_argument("--minimum-evidence-confidence", type=float, default=0.5)
+    parser.add_argument("--temporal-weight", type=float, default=0.15)
+    parser.add_argument("--cluster-strategy", choices=["contradiction_aware", "connected_components"], default="contradiction_aware")
     return parser.parse_args()
 
 
@@ -50,7 +52,8 @@ def main() -> int:
     algorithm2 = Algorithm2Pipeline(database)
     annotations, extraction_errors = algorithm2.extract_entity_annotations(artifact_ids)
     result2 = algorithm2.run(
-        annotations, threshold=args.threshold, half_life_days=args.half_life_days
+        annotations, threshold=args.threshold, half_life_days=args.half_life_days,
+        temporal_weight=args.temporal_weight, cluster_strategy=args.cluster_strategy,
     )
     result3 = Algorithm3Pipeline(database).run(
         result2.run_id,
@@ -75,6 +78,8 @@ def main() -> int:
         "configuration": {
             "algorithm2_threshold": args.threshold,
             "algorithm2_half_life_days": args.half_life_days,
+            "algorithm2_temporal_weight": args.temporal_weight,
+            "algorithm2_cluster_strategy": args.cluster_strategy,
             "algorithm3_minimum_evidence_confidence": args.minimum_evidence_confidence,
         },
         "ground_truth_used_as_input": False,

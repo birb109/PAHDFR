@@ -25,6 +25,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.hdfr.collection.algorithm.algorithm1 import HistoricalArtifactCollector
 from src.hdfr.collection.algorithm.algorithm2_pipeline import Algorithm2Pipeline
 from src.hdfr.collection.algorithm.algorithm_3 import Algorithm3Pipeline
+from src.hdfr.collection.algorithm.content_change import ContentChangeDetector
 from src.hdfr.collection.algorithm.dataset_a_loader import DatasetALoader
 from src.hdfr.collection.algorithm.dataset_b_loader import DatasetBLoader
 from src.hdfr.storage import ArtifactStorage
@@ -118,11 +119,12 @@ def _latest_collection_started_at() -> str | None:
 with st.container():
     st.markdown(_html_fragment("hero"), unsafe_allow_html=True)
 
-collection_tab, algorithm2_tab, artifact_tab, algorithm3_tab = st.tabs([
+collection_tab, algorithm2_tab, artifact_tab, algorithm3_tab, change_tab = st.tabs([
     "Algorithm 1 · Collect artifacts",
     "Algorithm 2 · Correlate entities",
     "Algorithm 1 · Stored artifacts",
     "Algorithm 3 · Reconstruct timeline",
+    "Content change detection",
 ])
 
 with collection_tab:
@@ -463,12 +465,28 @@ with algorithm2_tab:
                 '"attributes":{"name":"..."},"event_time":null,"extraction_confidence":0.9}]}'
             ),
         )
-        col1, col2 = st.columns([1, 3])
-        threshold = col1.number_input(
+        setting_cols = st.columns([1, 1, 1, 1, 2])
+        threshold = setting_cols[0].number_input(
             "Correlation threshold", min_value=0.0, max_value=1.0,
             value=0.72, step=0.01,
+            help="Exploratory UI operating point, not test-set optimized. Pairs near the threshold are sent for review.",
         )
-        with col2.container(key="algorithm2_run_button"):
+        half_life_days = setting_cols[1].number_input(
+            "Temporal half-life (days)", min_value=1, max_value=36500,
+            value=365, step=30,
+            help="Controls the weak capture-time context feature. It never replaces event time.",
+        )
+        temporal_weight = setting_cols[2].number_input(
+            "Temporal feature weight", min_value=0.0, max_value=0.5,
+            value=0.15, step=0.05,
+            help="Maximum share of the pair score contributed by available temporal evidence; missing time is omitted.",
+        )
+        cluster_strategy = setting_cols[3].selectbox(
+            "Cluster strategy", ["contradiction_aware", "connected_components"],
+            help="Contradiction-aware merging rejects bridge merges when known cross-cluster evidence is ambiguous or conflicting. Connected components is retained as a baseline.",
+        )
+        setting_cols[4].caption("UI defaults are exploratory. Compare parameter settings on development labels; do not choose them from held-out test performance.")
+        with st.container(key="algorithm2_run_button"):
             run_algorithm2 = st.button(
                 "Run Algorithm 2 on Algorithm 1 data",
                 type="primary",
@@ -489,7 +507,13 @@ with algorithm2_tab:
                         "Annotations must reference only the selected Algorithm 1 artifacts: "
                         + ", ".join(sorted(unknown_selected))
                     )
-                run = pipeline.run(annotations, threshold=float(threshold))
+                run = pipeline.run(
+                    annotations,
+                    threshold=float(threshold),
+                    half_life_days=float(half_life_days),
+                    temporal_weight=float(temporal_weight),
+                    cluster_strategy=str(cluster_strategy),
+                )
                 st.session_state.pop("algorithm3_result", None)
                 st.session_state["algorithm3_source_run_id"] = run.run_id
                 st.session_state["algorithm2_result"] = {
@@ -499,6 +523,12 @@ with algorithm2_tab:
                     "clusters": run.result.clusters,
                     "pair_evidence": run.result.pair_evidence,
                     "errors": run.result.errors,
+                    "configuration": {
+                        "threshold": float(threshold),
+                        "half_life_days": float(half_life_days),
+                        "temporal_weight": float(temporal_weight),
+                        "cluster_strategy": str(cluster_strategy),
+                    },
                 }
             except (ValueError, TypeError, sqlite3.Error) as exc:
                 st.error(f"Algorithm 2 could not complete: {exc}")
@@ -652,6 +682,50 @@ with algorithm3_tab:
         if recent_algorithm3_runs:
             with st.expander("Recent Algorithm 3 runs"):
                 st.dataframe(recent_algorithm3_runs, use_container_width=True, hide_index=True)
+
+with change_tab:
+    st.header("Content-Aware Change Detection")
+    st.caption(
+        "Compare two stored Algorithm 1 captures. Hash equality checks byte integrity; "
+        "text and DOM comparisons classify visible changes. A hash does not prove authenticity or factual reliability."
+    )
+    available_change_artifacts = Algorithm2Pipeline(DATABASE_PATH).available_artifacts()
+    if len(available_change_artifacts) < 2:
+        st.info("Collect or import at least two successful Algorithm 1 artifacts to compare versions.")
+    else:
+        change_options = {
+            f"{item.get('capture_time') or 'undated'} · {item.get('source_uri') or item['artifact_id']} · {item['artifact_id']}": str(item["artifact_id"])
+            for item in available_change_artifacts
+        }
+        change_cols = st.columns(2)
+        labels = list(change_options)
+        earlier_label = change_cols[0].selectbox("Earlier / left artifact", labels, key="change_artifact_a")
+        later_label = change_cols[1].selectbox(
+            "Later / right artifact", labels,
+            index=1 if len(labels) > 1 else 0, key="change_artifact_b",
+        )
+        similarity_threshold = st.number_input(
+            "TF-IDF review threshold", min_value=0.0, max_value=1.0,
+            value=0.92, step=0.01,
+            help="Flags a high-similarity pair that still has text changes for manual review; it does not override span-based class rules.",
+        )
+        if st.button("Compare selected captures", type="primary", key="compare_content_changes"):
+            artifact_a, artifact_b = change_options[earlier_label], change_options[later_label]
+            if artifact_a == artifact_b:
+                st.error("Choose two different artifact records.")
+            else:
+                try:
+                    st.session_state["content_change_result"] = ContentChangeDetector(DATABASE_PATH).compare_artifacts(
+                        artifact_a, artifact_b, similarity_threshold=float(similarity_threshold)
+                    )
+                except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+                    st.error(f"Content comparison failed: {exc}")
+        change_result = st.session_state.get("content_change_result")
+        if change_result:
+            st.caption(f"Saved content comparison run: `{change_result.get('run_id')}`")
+            st.metric("Change class", change_result["classification"])
+            st.write(change_result["rationale"])
+            st.json(change_result)
     except (sqlite3.Error, ValueError, OSError) as exc:
         st.error(f"Algorithm 3 could not load or run: {exc}")
 

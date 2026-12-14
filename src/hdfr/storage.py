@@ -5,6 +5,12 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
+from src.hdfr.provenance import (
+    initialize_provenance_schema,
+    record_activity,
+    record_agent,
+    record_entity,
+)
 
 
 class ArtifactStorage:
@@ -19,6 +25,7 @@ class ArtifactStorage:
         "warc_record_id": "TEXT",
         "source_content_hash": "TEXT",
         "source_collection_time": "TEXT",
+        "modification_time": "TEXT",
     }
     
     RUN_EXTRA_COLUMNS = {
@@ -111,6 +118,7 @@ class ArtifactStorage:
                         f"ALTER TABLE collection_runs "
                         f"ADD COLUMN {column} {sql_type}"
                     )
+            initialize_provenance_schema(connection)
 
     def save_artifact(self, metadata: dict[str, Any]):
         fields = [
@@ -135,6 +143,50 @@ class ArtifactStorage:
                 f"VALUES ({placeholders})",
                 values,
             )
+            artifact_id = str(metadata.get("artifact_id") or "")
+            source_uri = str(metadata.get("source_uri") or "")
+            archive_uri = str(metadata.get("archive_uri") or "")
+            source = str(metadata.get("source") or "unknown")
+            if artifact_id:
+                record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
+                record_agent(connection, f"agent:archive:{source}", "prov:Organization", source)
+                record_entity(
+                    connection, f"artifact:{artifact_id}", "archived_artifact",
+                    uri=archive_uri or source_uri,
+                    sha256=metadata.get("content_hash"),
+                    attributes={
+                        "artifact_id": artifact_id,
+                        "original_source_uri": source_uri,
+                        "archive_uri": archive_uri,
+                        "capture_time": metadata.get("capture_time"),
+                        "publication_time": metadata.get("publication_time"),
+                        "modification_time": metadata.get("modification_time"),
+                        "event_time": metadata.get("event_time"),
+                        "collection_time": metadata.get("collection_time"),
+                        "source_collection_time": metadata.get("source_collection_time"),
+                        "content_hash": metadata.get("content_hash"),
+                        "source_content_hash": metadata.get("source_content_hash"),
+                        "storage_path": metadata.get("storage_path"),
+                    },
+                )
+                if source_uri:
+                    record_entity(connection, f"source:{source_uri}", "source_resource", uri=source_uri)
+                activity_id = f"activity:artifact-ingest:{artifact_id}"
+                record_activity(
+                    connection, activity_id, "artifact_collection_or_import",
+                    agent_id="agent:hdfr",
+                    used_entities=([f"source:{source_uri}"] if source_uri else []),
+                    generated_entities=[f"artifact:{artifact_id}"],
+                    started_at=str(metadata.get("collection_time") or "") or None,
+                    ended_at=str(metadata.get("collection_time") or "") or None,
+                    attributes={"source": source, "archive_uri": archive_uri,
+                                "capture_time": metadata.get("capture_time")},
+                )
+                connection.execute(
+                    "INSERT OR IGNORE INTO prov_relations "
+                    "(subject_id,predicate,object_id,activity_id,attributes_json) VALUES (?,?,?,?,?)",
+                    (f"artifact:{artifact_id}", "prov:wasAttributedTo", f"agent:archive:{source}", activity_id, "{}"),
+                )
 
     def save_error(self, error: dict[str, Any]):
         with self.connect() as connection:
@@ -172,6 +224,28 @@ class ArtifactStorage:
                 result.get("collected_count", 0),
                 result.get("failed_count", 0),
             ))
+            run_id = str(cursor.lastrowid)
+            target_url = str(result.get("target_url") or "")
+            record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
+            record_entity(connection, f"collection-run:{run_id}", "collection_run",
+                          attributes={"run_id": run_id, **result})
+            used = []
+            if target_url:
+                source_id = f"source:{target_url}"
+                record_entity(connection, source_id, "source_resource", uri=target_url)
+                used.append(source_id)
+            record_activity(connection, f"activity:collection-run:{run_id}",
+                            "historical_artifact_discovery", agent_id="agent:hdfr",
+                            used_entities=used,
+                            generated_entities=[f"collection-run:{run_id}"],
+                            derived_from_by_generated={f"collection-run:{run_id}": used},
+                            started_at=str(result.get("started_at") or "") or None,
+                            ended_at=str(result.get("finished_at") or "") or None,
+                            attributes={"collection_run_id": run_id,
+                                        "discovered_count": result.get("discovered_count", 0),
+                                        "selected_count": result.get("selected_count", 0),
+                                        "collected_count": result.get("collected_count", 0),
+                                        "failed_count": result.get("failed_count", 0)})
             return cursor.lastrowid
 
     def get_artifacts(self):

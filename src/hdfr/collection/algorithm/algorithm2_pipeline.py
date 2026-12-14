@@ -27,6 +27,7 @@ from src.hdfr.collection.algorithm.algorithm_2 import (
 )
 from src.hdfr.collection.algorithm.entity_extraction import extract_entity_candidates
 from src.hdfr.storage import ArtifactStorage
+from src.hdfr.provenance import record_activity, record_agent, record_entity
 
 
 @dataclass
@@ -257,6 +258,8 @@ class Algorithm2Pipeline:
         threshold: float = 0.72,
         half_life_days: float = 365.0,
         attribute_weights: Mapping[str, float] | None = None,
+        temporal_weight: float = 0.15,
+        cluster_strategy: str = "contradiction_aware",
     ) -> Algorithm2Run:
         observations, observation_artifact, annotation_errors = self.build_observations(
             entity_annotations
@@ -266,12 +269,15 @@ class Algorithm2Pipeline:
             threshold=threshold,
             half_life_days=half_life_days,
             attribute_weights=attribute_weights,
+            temporal_weight=temporal_weight,
+            cluster_strategy=cluster_strategy,
         )
         result.errors[:0] = annotation_errors
         run_id = str(uuid4())
         self._save_run(
             run_id, observations, observation_artifact, result,
             threshold, half_life_days, attribute_weights,
+            temporal_weight, cluster_strategy,
         )
         artifact_ids = set(observation_artifact.values())
         return Algorithm2Run(
@@ -297,7 +303,10 @@ class Algorithm2Pipeline:
                     half_life_days REAL NOT NULL,
                     attribute_weights_json TEXT NOT NULL,
                     artifact_count INTEGER NOT NULL,
-                    observation_count INTEGER NOT NULL
+                    observation_count INTEGER NOT NULL,
+                    temporal_weight REAL NOT NULL DEFAULT 0.15,
+                    cluster_strategy TEXT NOT NULL DEFAULT 'contradiction_aware',
+                    score_version TEXT NOT NULL DEFAULT '2.0.0'
                 );
                 CREATE TABLE IF NOT EXISTS algorithm2_observations (
                     run_id TEXT NOT NULL,
@@ -347,6 +356,14 @@ class Algorithm2Pipeline:
                     ON algorithm2_observations(artifact_id);
                 """
             )
+            columns = {row[1] for row in connection.execute("PRAGMA table_info(algorithm2_runs)")}
+            for column, sql_type in {
+                "temporal_weight": "REAL NOT NULL DEFAULT 0.15",
+                "cluster_strategy": "TEXT NOT NULL DEFAULT 'contradiction_aware'",
+                "score_version": "TEXT NOT NULL DEFAULT '2.0.0'",
+            }.items():
+                if column not in columns:
+                    connection.execute(f"ALTER TABLE algorithm2_runs ADD COLUMN {column} {sql_type}")
 
     def _save_run(
         self,
@@ -357,15 +374,22 @@ class Algorithm2Pipeline:
         threshold: float,
         half_life_days: float,
         attribute_weights: Mapping[str, float] | None,
+        temporal_weight: float,
+        cluster_strategy: str,
     ) -> None:
         artifact_ids = set(observation_artifact.values())
         weights_json = json.dumps(attribute_weights or {}, sort_keys=True, default=str)
         with closing(self._connect()) as connection:
             with connection:
                 connection.execute(
-                    "INSERT INTO algorithm2_runs VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    """INSERT INTO algorithm2_runs (
+                           run_id, created_at, threshold, half_life_days,
+                           attribute_weights_json, artifact_count, observation_count,
+                           temporal_weight, cluster_strategy, score_version
+                       ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                     (run_id, datetime.now(timezone.utc).isoformat(), threshold,
-                     half_life_days, weights_json, len(artifact_ids), len(observations)),
+                     half_life_days, weights_json, len(artifact_ids), len(observations),
+                     temporal_weight, cluster_strategy, "2.0.0"),
                 )
                 for observation in observations:
                     p = observation.provenance
@@ -397,6 +421,73 @@ class Algorithm2Pipeline:
                     "INSERT INTO algorithm2_errors VALUES (?, ?, ?, ?)",
                     [(run_id, index, error.get("observation_id"), error["error"])
                      for index, error in enumerate(result.errors, start=1)],
+                )
+                # PROV-O-style activity graph for reproducible derivations.
+                record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
+                record_agent(connection, "agent:algorithm2", "prov:SoftwareAgent", "Algorithm 2")
+                input_ids = [f"artifact:{artifact_id}" for artifact_id in sorted(artifact_ids)]
+                artifact_lookup = {
+                    observation.provenance.artifact_id: observation.provenance
+                    for observation in observations
+                }
+                for artifact_id, provenance in artifact_lookup.items():
+                    record_entity(connection, f"artifact:{artifact_id}", "archived_artifact",
+                                  uri=provenance.capture_uri or provenance.original_url,
+                                  sha256=provenance.content_hash,
+                                  attributes={"artifact_id": artifact_id,
+                                              "source": provenance.archive_service,
+                                              "original_source_uri": provenance.original_url,
+                                              "archive_uri": provenance.capture_uri,
+                                              "capture_time": provenance.capture_timestamp,
+                                              "content_hash": provenance.content_hash})
+                for observation in observations:
+                    record_entity(
+                        connection, f"observation:{run_id}:{observation.observation_id}",
+                        "entity_observation",
+                        attributes={"artifact_id": observation_artifact[observation.observation_id],
+                                    "entity_type": observation.entity_type,
+                                    "attributes": observation.attributes,
+                                    "extraction_confidence": observation.extraction_confidence},
+                    )
+                generated_ids = [f"observation:{run_id}:{item.observation_id}" for item in observations]
+                derived_sources = {
+                    f"observation:{run_id}:{item.observation_id}":
+                    [f"artifact:{observation_artifact[item.observation_id]}"]
+                    for item in observations
+                }
+                for index, pair in enumerate(result.pair_evidence, start=1):
+                    pair_id = f"pair-evidence:{run_id}:{index}"
+                    record_entity(connection, pair_id, "entity_pair_evidence", attributes=pair)
+                    generated_ids.append(pair_id)
+                    derived_sources[pair_id] = [f"artifact:{pair['artifact_a']}", f"artifact:{pair['artifact_b']}"]
+                for cluster_index, members in enumerate(result.clusters, start=1):
+                    cluster_id = f"cluster:{run_id}:{cluster_index}"
+                    record_entity(connection, cluster_id, "candidate_entity_cluster",
+                                  attributes={"observation_ids": members})
+                    generated_ids.append(cluster_id)
+                    cluster_artifacts = sorted({observation_artifact[item] for item in members
+                                                if item in observation_artifact})
+                    derived_sources[cluster_id] = [f"artifact:{item}" for item in cluster_artifacts]
+                algorithm_run_entity = f"algorithm2-run:{run_id}"
+                record_entity(connection, algorithm_run_entity, "algorithm_run",
+                              attributes={"run_id": run_id, "threshold": threshold,
+                                          "half_life_days": half_life_days,
+                                          "temporal_weight": temporal_weight,
+                                          "cluster_strategy": cluster_strategy,
+                                          "score_version": "2.0.0"})
+                generated_ids.append(algorithm_run_entity)
+                derived_sources[algorithm_run_entity] = input_ids
+                record_activity(
+                    connection, f"activity:algorithm2:{run_id}", "entity_correlation",
+                    agent_id="agent:algorithm2", used_entities=input_ids,
+                    generated_entities=generated_ids,
+                    derived_from_by_generated=derived_sources,
+                    attributes={"run_id": run_id, "threshold": threshold,
+                                "half_life_days": half_life_days,
+                                "temporal_weight": temporal_weight,
+                                "cluster_strategy": cluster_strategy,
+                                "attribute_weights": attribute_weights or {},
+                                "score_version": "2.0.0"},
                 )
 
     def recent_runs(self, limit: int = 20) -> list[dict[str, Any]]:

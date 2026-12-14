@@ -19,8 +19,10 @@ import math
 from pathlib import Path
 import sqlite3
 from typing import Any, Iterable, Mapping
+from urllib.parse import urlparse
 from uuid import uuid4
 from src.hdfr.storage import ArtifactStorage
+from src.hdfr.provenance import record_activity, record_agent, record_entity
 
 
 ALGORITHM_VERSION = "1.0.0"
@@ -112,6 +114,10 @@ def _event_description(attributes: Mapping[str, Any]) -> str:
         return f"Observation of {str(name).strip()}"
     return "Entity observation in an archived artifact"
 
+
+def _normalized_event_description(value: str) -> str:
+    return " ".join(str(value).casefold().split())
+
 # Artifact provenance and integrity validation
 
 def validate_artifact(artifact: Mapping[str, Any]) -> dict[str, Any]:
@@ -161,6 +167,9 @@ def validate_artifact(artifact: Mapping[str, Any]) -> dict[str, Any]:
         "valid_provenance": len(missing_fields) == 0,
         "missing_fields": missing_fields,
         "integrity_status": integrity_status,
+        "integrity_meaning": "byte-level match against the recorded local hash; this does not establish source authenticity or factual correctness",
+        "authenticity_status": "not_assessed_by_hash_validation",
+        "reliability_status": "not_assessed_by_hash_validation",
         "source_hash_status": (
             "matches_local_payload"
             if source_hash and source_hash == stored_hash
@@ -515,11 +524,7 @@ def reconstruct_historical_timeline(
                 "event_time": _iso(_parse_datetime(
                     event_time_value
                 )),
-                "temporal_basis": (
-                    "event_time"
-                    if event_start is not None
-                    else "archive_capture_time"
-                ),
+                "temporal_basis": "event_time" if event_start is not None else "event_time_unknown",
                 "integrity_status": validation["integrity_status"],
                 "extraction_confidence": _safe_confidence(
                     observation.get("extraction_confidence")
@@ -548,7 +553,8 @@ def reconstruct_historical_timeline(
                     "event_description": description,
                     "event_time": None,
                     "event_time_end": _iso(event_end),
-                    "temporal_status": "unavailable",
+                    "temporal_status": "event_time_unknown",
+                    "evidence_status": "event_time_unknown",
                     "reason": (
                         "No explicit event date is available. Archive capture, "
                         "publication, and collection timestamps were not substituted."
@@ -578,7 +584,8 @@ def reconstruct_historical_timeline(
                     "event_description": description,
                     "event_time": _iso(event_start),
                     "event_time_end": _iso(event_end),
-                    "temporal_status": "supported",
+                    "temporal_status": "supported_by_evidence",
+                    "evidence_status": "supported_by_evidence",
                     "supporting_artifacts": [],
                     "supporting_observations": [],
                     "_artifact_rows": [],
@@ -598,15 +605,16 @@ def reconstruct_historical_timeline(
         descriptions_to_dates: dict[str, set[str]] = {}
         for candidate in candidate_events.values():
             descriptions_to_dates.setdefault(
-                candidate["event_description"].casefold(), set()
+                _normalized_event_description(candidate["event_description"]), set()
             ).add(str(candidate["event_time"]))
         conflicting_descriptions = {
             description for description, dates in descriptions_to_dates.items()
             if len(dates) > 1
         }
         for event in candidate_events.values():
-            if event["event_description"].casefold() in conflicting_descriptions:
-                event["temporal_status"] = "conflicting"
+            if _normalized_event_description(event["event_description"]) in conflicting_descriptions:
+                event["temporal_status"] = "conflicting_evidence"
+                event["evidence_status"] = "conflicting_evidence"
                 event["review_reason"] = (
                     "Supporting observations provide different event dates "
                     "for the same event description"
@@ -631,7 +639,9 @@ def reconstruct_historical_timeline(
                 "interpretation": "heuristic, not a calibrated probability",
             }
             if confidence < minimum_evidence_confidence:
-                event["temporal_status"] = "uncertain"
+                if event.get("temporal_status") != "conflicting_evidence":
+                    event["temporal_status"] = "insufficient_evidence"
+                    event["evidence_status"] = "insufficient_evidence"
                 event["review_reason"] = "Evidence confidence is below the configured threshold"
             event["provenance"] = [
                 {
@@ -641,12 +651,29 @@ def reconstruct_historical_timeline(
                     "archive_uri": artifact.get("archive_uri"),
                     "capture_time": artifact.get("capture_time"),
                     "publication_time": artifact.get("publication_time"),
+                    "modification_time": artifact.get("modification_time"),
                     "collection_time": artifact.get("collection_time"),
                     "source_collection_time": artifact.get("source_collection_time"),
                     "content_hash": artifact.get("content_hash"),
+                    "storage_path": artifact.get("storage_path"),
+                    "integrity_status": next((v.get("integrity_status") for v in validations
+                                               if v.get("artifact_id") == artifact.get("artifact_id")), "unavailable"),
+                    "authenticity_status": "not_assessed_by_hash_validation",
+                    "reliability_status": "not_assessed_by_hash_validation",
                 }
                 for artifact in event_artifacts
             ]
+            source_hosts = sorted({
+                urlparse(str(artifact.get("source_uri") or "")).hostname
+                for artifact in event_artifacts
+                if urlparse(str(artifact.get("source_uri") or "")).hostname
+            })
+            event["corroboration"] = {
+                "supporting_artifact_count": len(event["supporting_artifacts"]),
+                "distinct_source_host_count": len(source_hosts),
+                "source_hosts": source_hosts,
+                "independence_status": "not_verified; distinct hosts are a proxy only",
+            }
             timeline_by_cluster.setdefault(cluster_id, []).append(event)
     # Combine historical observations and reconstructed events.
     all_cluster_ids = set(observation_timeline_by_cluster)
@@ -689,6 +716,12 @@ def reconstruct_historical_timeline(
         "minimum_evidence_confidence": minimum_evidence_confidence,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "temporal_rule": "Archive capture time does not imply event time",
+        "confidence_interpretation": "heuristic evidence score; not a calibrated probability",
+        "integrity_authenticity_reliability": {
+            "integrity": "payload bytes compared with the recorded SHA-256 reference",
+            "authenticity": "source identity/authorship not established by SHA-256",
+            "reliability": "factual reliability not established by SHA-256",
+        },
     }
     return result
 
@@ -841,6 +874,22 @@ class Algorithm3Pipeline:
         result.metadata["cluster_count"] = len({row["cluster_id"] for row in cluster_rows})
         algorithm3_run_id = str(uuid4())
         result.metadata["algorithm3_run_id"] = algorithm3_run_id
+        result.metadata["reconstruction_run_id"] = algorithm3_run_id
+        for timeline in result.timelines:
+            for event in timeline.get("events", []):
+                event["algorithm2_run_id"] = run_id
+                event["algorithm3_run_id"] = algorithm3_run_id
+                event["processing_history"] = [
+                    {"activity": "entity_correlation", "run_id": run_id},
+                    {"activity": "temporal_reconstruction_and_validation", "run_id": algorithm3_run_id},
+                ]
+        for claim in result.unresolved_claims:
+            claim["algorithm2_run_id"] = run_id
+            claim["algorithm3_run_id"] = algorithm3_run_id
+            claim["processing_history"] = [
+                {"activity": "entity_correlation", "run_id": run_id},
+                {"activity": "temporal_reconstruction_and_validation", "run_id": algorithm3_run_id},
+            ]
         self._save_result(
             algorithm3_run_id,
             run_id,
@@ -889,6 +938,68 @@ class Algorithm3Pipeline:
                         )
                         for index, timeline in enumerate(result.timelines, start=1)
                     ],
+                )
+                record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
+                record_agent(connection, "agent:algorithm3", "prov:SoftwareAgent", "Algorithm 3")
+                used_ids: set[str] = set()
+                generated_ids: list[str] = []
+                derived_sources: dict[str, list[str]] = {}
+                for timeline in result.timelines:
+                    cluster_id = str(timeline.get("entity_cluster_id") or "")
+                    for observation in timeline.get("observations", []):
+                        artifact_id = observation.get("artifact_id")
+                        if artifact_id:
+                            used_ids.add(f"artifact:{artifact_id}")
+                    for event in timeline.get("events", []):
+                        event_id = f"event-claim:{run_id}:{event.get('event_id')}"
+                        for item in event.get("provenance", []):
+                            artifact_id = str(item.get("artifact_id") or "")
+                            if artifact_id:
+                                record_entity(connection, f"artifact:{artifact_id}", "archived_artifact",
+                                              uri=item.get("archive_uri") or item.get("source_uri"),
+                                              sha256=item.get("content_hash"), attributes=item)
+                        record_entity(connection, event_id, "reconstructed_event_claim",
+                                      attributes={**event, "algorithm2_run_id": algorithm2_run_id,
+                                                  "algorithm3_run_id": run_id})
+                        generated_ids.append(event_id)
+                        used_ids.update(f"artifact:{aid}" for aid in event.get("supporting_artifacts", []))
+                        derived_sources[event_id] = [f"artifact:{aid}" for aid in event.get("supporting_artifacts", [])]
+                for claim_index, claim in enumerate(result.unresolved_claims, start=1):
+                    claim_id = f"unresolved-claim:{run_id}:{claim_index}"
+                    if claim.get("artifact_id"):
+                        record_entity(connection, f"artifact:{claim['artifact_id']}", "archived_artifact",
+                                      uri=claim.get("provenance", {}).get("archive_uri") or claim.get("provenance", {}).get("source_uri"),
+                                      sha256=claim.get("provenance", {}).get("content_hash"),
+                                      attributes=claim.get("provenance", {}))
+                    record_entity(connection, claim_id, "unresolved_event_claim",
+                                  attributes={**claim, "algorithm2_run_id": algorithm2_run_id,
+                                              "algorithm3_run_id": run_id})
+                    generated_ids.append(claim_id)
+                    if claim.get("artifact_id"):
+                        used_ids.add(f"artifact:{claim['artifact_id']}")
+                        derived_sources[claim_id] = [f"artifact:{claim['artifact_id']}"]
+                run_entity_id = f"algorithm3-run:{run_id}"
+                record_entity(connection, f"algorithm2-run:{algorithm2_run_id}", "algorithm_run",
+                              attributes={"run_id": algorithm2_run_id})
+                record_entity(connection, run_entity_id, "reconstruction_run",
+                              attributes={"algorithm2_run_id": algorithm2_run_id,
+                                          "algorithm3_run_id": run_id,
+                                          "configuration": metadata})
+                generated_ids.append(run_entity_id)
+                used_ids.add(f"algorithm2-run:{algorithm2_run_id}")
+                derived_sources[run_entity_id] = sorted(used_ids)
+                record_activity(
+                    connection, f"activity:algorithm3:{run_id}", "temporal_reconstruction_and_validation",
+                    agent_id="agent:algorithm3", used_entities=sorted(used_ids),
+                    generated_entities=generated_ids,
+                    derived_from_by_generated=derived_sources,
+                    started_at=str(metadata.get("generated_at") or datetime.now(timezone.utc).isoformat()),
+                    ended_at=datetime.now(timezone.utc).isoformat(),
+                    attributes={"algorithm3_run_id": run_id,
+                                "algorithm2_run_id": algorithm2_run_id,
+                                "algorithm_version": metadata.get("algorithm_version"),
+                                "minimum_evidence_confidence": minimum_evidence_confidence,
+                                "confidence_interpretation": "heuristic, not calibrated probability"},
                 )
                 connection.executemany(
                     "INSERT INTO algorithm3_unresolved_claims VALUES (?, ?, ?, ?, ?)",

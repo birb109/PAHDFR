@@ -10,6 +10,7 @@ import sqlite3
 from typing import Any
 
 from src.hdfr.storage import ArtifactStorage
+from src.hdfr.provenance import record_activity, record_agent, record_entity
 
 
 class DatasetALoader:
@@ -68,6 +69,7 @@ class DatasetALoader:
                     "capture_time": self._optional(row.get("capture_time")),
                     "collection_time": import_time,
                     "publication_time": self._optional(row.get("publication_time")),
+                    "modification_time": self._optional(row.get("modification_time")),
                     "event_time": self._optional(row.get("event_time")),
                     "content_hash": actual_hash,
                     "storage_path": str(html_path),
@@ -132,6 +134,26 @@ class DatasetALoader:
                     len(artifacts), len(artifacts), "dataset_a_import", len(artifacts),
                 ),
             )
+            record_agent(connection, "agent:hdfr", "prov:SoftwareAgent", "HDFR")
+            record_agent(connection, "agent:dataset-a", "prov:Organization", "Dataset A benchmark")
+            record_entity(connection, "dataset:dataset-a", "dataset_source",
+                          uri=self.dataset_dir.as_uri(), attributes={"dataset": "Dataset A"})
+            activity_id = f"activity:dataset-a-import:{started_at}"
+            for artifact in artifacts:
+                artifact_id = str(artifact["artifact_id"])
+                record_entity(connection, f"artifact:{artifact_id}", "archived_artifact",
+                              uri=artifact.get("archive_uri") or artifact.get("source_uri"),
+                              sha256=artifact.get("content_hash"),
+                              attributes={key: artifact.get(key) for key in (
+                                  "artifact_id", "source", "source_uri", "archive_uri",
+                                  "capture_time", "publication_time", "modification_time",
+                                  "event_time", "collection_time", "content_hash", "storage_path")})
+            record_activity(connection, activity_id, "dataset_import", agent_id="agent:hdfr",
+                            used_entities=["dataset:dataset-a"],
+                            generated_entities=[f"artifact:{item['artifact_id']}" for item in artifacts],
+                            derived_from_by_generated={f"artifact:{item['artifact_id']}": ["dataset:dataset-a"] for item in artifacts},
+                            started_at=started_at, ended_at=finished_at,
+                            attributes={"dataset": "Dataset A", "artifact_count": len(artifacts)})
 
         return {
             "algorithm": "Dataset A import into Algorithm 1 artifact storage",

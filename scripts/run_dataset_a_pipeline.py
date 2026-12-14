@@ -56,6 +56,10 @@ def _parse_args() -> argparse.Namespace:
         default=0.5,
         help="Algorithm 3 evidence-confidence threshold (default: 0.5).",
     )
+    parser.add_argument("--temporal-weight", type=float, default=0.15,
+                        help="Maximum score share for available temporal evidence (default: 0.15).")
+    parser.add_argument("--cluster-strategy", choices=["contradiction_aware", "connected_components"],
+                        default="contradiction_aware")
     return parser.parse_args()
 
 
@@ -87,6 +91,8 @@ def main() -> int:
         annotations,
         threshold=args.threshold,
         half_life_days=args.half_life_days,
+        temporal_weight=args.temporal_weight,
+        cluster_strategy=args.cluster_strategy,
     )
 
     algorithm3 = Algorithm3Pipeline(database_path)
@@ -112,6 +118,8 @@ def main() -> int:
         "configuration": {
             "algorithm2_threshold": args.threshold,
             "algorithm2_half_life_days": args.half_life_days,
+            "algorithm2_temporal_weight": args.temporal_weight,
+            "algorithm2_cluster_strategy": args.cluster_strategy,
             "algorithm3_minimum_evidence_confidence": args.minimum_evidence_confidence,
         },
         "ground_truth_used_as_input": False,

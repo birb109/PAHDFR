@@ -8,17 +8,21 @@ The current application provides a Streamlit interface and a shared SQLite store
 
 1. **Algorithm 1 — Historical Artifact Discovery and Collection:** search Wayback Machine and Common Crawl for captures, optionally discover same-host links, retrieve selected archived content, hash it, and store artifact metadata.
 2. **Algorithm 2 — Temporal-Aware Entity Correlation:** read Algorithm 1 artifacts, extract candidate entities from saved HTML, allow annotation review/editing, compare observations, and persist pair evidence and entity clusters.
-3. **Algorithm 3 — Evidence-Based Timeline Reconstruction:** read one Algorithm 2 run, keep event dates distinct from capture/publication/modification/collection dates, validate artifact integrity and provenance, and persist timelines and unresolved claims.
+3. **Algorithm 3 — Evidence-Based Timeline Reconstruction:** read one Algorithm 2 run, keep event dates distinct from capture/publication/modification/collection dates, validate artifact integrity and provenance, and persist event claims and unresolved claims.
+4. **Content-Aware Change Detection:** compare stored artifacts using SHA-256, normalized text, DOM signatures, changed spans, and pair-local TF-IDF; persist the result and provenance.
 
 ## Current implementation scope
 
 - Algorithm 1 supports the Wayback Machine and Common Crawl. The UI can search a single URL or discover same-host links before checking archives. Link discovery reads public pages to find URLs; it does not save the live page content.
 - Algorithm 1 selects at most 500 discovered captures for retrieval (20 by default), distributing selections across capture time. A discovered capture is not necessarily a stored artifact; retrieval or storage can fail.
-- Algorithm 2's HTML extractor is a lightweight rule-based candidate extractor. It uses structured metadata and selected page elements; it is not a general-purpose statistical NER model. Review its JSON candidates before correlation.
+- Algorithm 2's HTML extractor is a lightweight rule-based candidate extractor. It uses structured metadata and selected page elements; it is not a general-purpose statistical NER model. Review its JSON candidates before correlation. Matching uses multiple name/alias/identifier/host candidate blocks, weighted attribute similarity, a bounded temporal feature, an ambiguity band, and contradiction-aware clustering. Scores remain heuristic and require benchmark evaluation.
 - Algorithm 3 processes the selected Algorithm 2 `run_id`. In the UI, the run selector is scoped to Algorithm 2 runs created after the latest Algorithm 1 collection. Older records remain in run history, but are not combined into the current result.
 - Algorithm 3 does not treat archive capture time as event time. When an explicit event date is unavailable, the claim is retained as unresolved rather than assigning the capture date as the event date.
 - Confidence values are heuristic scores, not calibrated probabilities.
+- Algorithm 3 distinguishes supported-by-evidence, conflicting-evidence, insufficient-evidence, and event-time-unknown claims. SHA-256 checks byte integrity against a reference hash; it does not establish source authenticity or factual reliability.
+- Content-change labels are rule-based; the TF-IDF score is a review signal, not a calibrated probability.
 - Dataset A ground-truth labels are available for evaluation, but the main UI and sequential runner do not yet calculate benchmark precision/recall or run ablation studies automatically.
+- Algorithm 2 sensitivity analysis reports a full parameter grid and does not choose a best setting. Keep held-out test labels out of parameter selection.
 
 ## Requirements
 
@@ -101,7 +105,19 @@ python scripts\run_dataset_a_pipeline.py --threshold 0.30 --half-life-days 3650 
 python scripts\run_dataset_a_pipeline.py --dataset-dir data\dataset_a --database data\hdfr.db
 ```
 
-The runner's defaults (`threshold=0.30`, `half-life-days=3650`) are exploratory settings for the multi-year synthetic benchmark; they are not established optimal parameters. The UI has a separate Algorithm 2 threshold default of 0.72. Record parameter values when comparing results.
+The runner defaults (`threshold=0.30`, `half-life-days=3650`, `temporal-weight=0.15`) are exploratory and not established optimal parameters. UI defaults are threshold 0.72 and half-life 365 days. This UI/runner difference is not a scientifically validated distinction. Select the primary protocol using development data or a pre-registered rule, and never select parameters from held-out test performance.
+
+Run the full sensitivity grid on pair-level development labels:
+
+```powershell
+py -u scripts/analyze_algorithm2_sensitivity.py --labels data\dataset_a\ground_truth\entity_match_labels.csv
+```
+
+Compare two stored Algorithm 1 artifacts:
+
+```powershell
+py -u scripts/compare_artifacts.py <artifact_id_a> <artifact_id_b>
+```
 
 ### UI run
 
