@@ -1,0 +1,47 @@
+{
+    "artifact_id": "29427b435ab5e1da764c9bd207647c15be0e1201449fa059eecb63537ebf5181",
+    "source": "common_crawl",
+    "source_uri": "https://commoncrawl.org/",
+    "archive_uri": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-39/segments/1788492995497.76/warc/CC-MAIN-20260915142231-20260915172231-00389.warc.gz#offset=147572692&length=7365",
+    "capture_time": "20260915143601",
+    "collection_time": "2026-12-14T16:37:21.340880+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "1bca386bbd39819cf6e7a3a641675fe46b0290e06d273fc31b0dc496d9180b24",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": null,
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "common_crawl",
+        "source_uri": "https://commoncrawl.org/",
+        "archive_uri": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2026-39/segments/1788492995497.76/warc/CC-MAIN-20260915142231-20260915172231-00389.warc.gz#offset=147572692&length=7365",
+        "retrieved_at": "2026-12-14T16:37:21.340918+00:00",
+        "payload_bytes": 26525,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T16:37:21.340930+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\common_crawl_only\\artifacts\\29427b435ab5e1da764c9bd207647c15be0e1201449fa059eecb63537ebf5181\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": null,
+    "index_name": "CC-MAIN-2026-39",
+    "warc_filename": "crawl-data/CC-MAIN-2026-39/segments/1788492995497.76/warc/CC-MAIN-20260915142231-20260915172231-00389.warc.gz",
+    "warc_offset": 147572692,
+    "warc_length": 7365,
+    "warc_record_id": null
+}

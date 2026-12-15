@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property='og:type' content='website'>
+    <meta property='og:locale' content='en_US'>
+    
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mozilla Foundation — Mozilla Foundation">
+<meta name="twitter:description" content="">
+
+
+
+
+<meta property="og:url" content="http://foundation.mozilla.org/" />
+<meta property="og:title" content="Mozilla Foundation" />
+<meta property="og:description" content="" />
+<meta property="og:site_name" content="Mozilla Foundation" />
+
+
+
+
+<meta itemprop='url' content='http://foundation.mozilla.org/'/>
+<meta itemprop="name" content="Mozilla Foundation — Mozilla Foundation">
+<meta itemprop='description' content='' />
+
+
+<meta name="description" content="">
+
+
+
+
+    <link rel="stylesheet" href="/_css/main.compiled.css">
+    <link rel="stylesheet" href="//code.cdn.mozilla.net/fonts/fira.css">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Nunito+Sans:400,300,700,300i">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Zilla+Slab:300,400,600,700,300i">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,700">
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/_images/favicons/apple-touch-icon-180x180@2x.png">
+    <link rel="icon" type="image/png" sizes="196x196" href="/_images/favicons/favicon-196x196@2x.png">
+    <link rel="shortcut icon" href="/_images/favicons/favicon.ico">
+    <title>Mozilla Foundation - </title>
+  </head>
+  <body id="view-home">
+    
+    <div class="takeover"></div>
+    <div class="wrapper">
+      <div id="member-notice">
+      </div>
+      <div class="sticky-top">
+        <div class="wrapper-join-us">
+          <div class="container">
+            <div class="join-us" id="join-us"></div>
+          </div>
+        </div>
+        
+          <div id="primary-nav-container">
+
+  <div class="wrapper-burger simple-background">
+    <div class="menu-container">
+      <div class="narrow-screen-menu hidden">
+        <div class="narrow-screen-menu-background">
+          <div class="narrow-screen-menu-container">
+            <div class="container">
+              <div class="row">
+                <div class="col">
+                  <div class="nav-links">
+                    <a class="nav-link-home" href="/">Home</a>
+                    <a class="nav-link-initiatives" href="/initiatives">Initiatives</a>
+                    <a class="nav-link-participate" href="/participate">Participate</a>
+                    <a class="nav-link-internet-health" href="/internet-health">Internet&nbsp;Health</a>
+                    <a class="nav-link-people" href="/people">People</a>
+                    <a class="nav-link-about" href="/about">About&nbsp;Us</a>
+                    
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col">
+            <div class="d-flex flex-row justify-content-between">
+              <div id="primary-nav-links">
+                <div class="d-flex align-items-center flex-wrap">
+                
+                  <button class="burger hidden-md-up">
+                
+                    <div class="burger-bar burger-bar-top"></div>
+                    <div class="burger-bar burger-bar-middle"></div>
+                    <div class="burger-bar burger-bar-bottom"></div>
+                  </button>
+                  <a class="logo text-hide" href="/">Mozilla Foundation</a>
+                
+                  <div class="wide-screen-menu">
+                
+                    <div class="nav-links hidden-sm-down">
+                      <a class="nav-link-initiatives" href="/initiatives">Initiatives</a>
+                      <a class="nav-link-participate" href="/participate">Participate</a>
+                      <a class="nav-link-internet-health" href="/internet-health">Internet&nbsp;Health</a>
+                      <a class="nav-link-people" href="/people">People</a>
+                      <a class="nav-link-about" href="/about">About&nbsp;Us</a>
+                      
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <a id="donate-header-btn" class="btn btn-pop" href="https://donate.mozilla.org?utm_source=foundation.mozilla.org&utm_medium=referral&utm_content=header" target="_blank" rel="noopener noreferrer">Donate</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+        
+      </div>
+      <div class="wrapper-2">
+        <div id="hero">
+          <div class="container">
+          </div>
+        </div>
+      </div>
+<div class="container">
+  <div class="row mb-5 mt-0 mt-sm-5 d-flex align-items-center homepage-feature">
+    <div class="col-md-6 mb-3 d-sm-none">
+      <img alt="internet health report" class="full-bleed-xs" height="770" src="https://assets.mofoprod.net/network/images/healthreport.2e16d0ba.fill-1152x770-c100.format-jpeg.jpg" width="1152">
+    </div>
+    <div class="col-sm-6">
+      <h1 class="h1-heading">Internet Health Report</h1>
+      <div class="body-large mb-4"><div class="rich-text"><p>Is the Internet getting healthier? Is it under threat? Do we all have a voice on the web? Mozilla’s Internet Health Report is an open source initiative that combines research from multiple sources to document what’s healthy and unhealthy.</p></div></div>
+      <a class="btn btn-normal d-block d-sm-inline" href="https://mzl.la/ihr">Read the report</a>
+    </div>
+    <div class="col-sm-6 d-none d-sm-block">
+      <img alt="internet health report" height="719" src="https://assets.mofoprod.net/network/images/healthreport.max-1080x800.jpg" width="1080">
+    </div>
+  </div>
+  <div class="row">
+    <div class="col mb-4">
+      <hr class="mb-4 hr-gradient mt-0">
+      <h4 class="h2-heading">Latest news</h4>
+    </div>
+  </div>
+  <div id="home-news-wagtail">
+    <div class="row mb-3">
+
+      
+      
+      <div class="col-md-6 mb-0 pb-4">
+        <div class="play-button-wrapper">
+          <img src="https://assets.mofoprod.net/network/images/news/derechos-humanos-en-la-era-digital-la-tecnologia-puede-ser-tu-mejor-aliada-o-tu-peor-enemiga_thumbnail_1531149222.jpg" class="full-bleed-xs">
+
+        </div>
+        <div class="row">
+          <div class="col-12 full-bleed-xs">
+            <div class="key-item mx-2 mx-md-4 p-3">
+              <div class="news-item">
+                <div class="d-flex align-items-center mb-2">
+                  
+                  <p class="h6-heading-uppercase mb-0">IFEX</p>
+                </div>
+                <h5 class="mb-2 h4-heading">
+                  <a href="https://ifex.org/international/2018/06/21/coding-rights-derechos-humanos/es/">Derechos humanos en la era digital: la tecnología puede ser tu mejor aliada o tu peor enemiga</a>
+                </h5>
+                <p class="h6-heading mb-2">by José Peralta on  June 21, 2018</p>
+                <p>Joana Varon, Directora de Coding Rights, explica sus técnicas para defender los derechos humanos de manera innovadora y audaz.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+
+      <div class="col-md-6 mb-0 pb-4">
+
+        
+        
+        
+        
+        <div class="news-item">
+          <div class="d-flex align-items-center mb-2">
+            
+            <p class="h6-heading-uppercase mb-0">Medium</p>
+          </div>
+          <h5 class="mb-2">
+            <a href="https://medium.com/mozilla-festival/a-note-from-mark-surman-about-mozfest-and-internet-health-93b4e33ce451">A Note from Mark Surman about MozFest and Internet Health</a>
+          </h5>
+          <p class="h6-heading mb-2">by Mark Surman on  June 6, 2018</p>
+          <p>Earlier this year, Mozilla released its first full-length Internet Health Report — a deep look at how the internet and human life intersect, in ways both good and bad.</p>
+          <hr>
+        </div>
+        
+        
+        
+        <div class="news-item">
+          <div class="d-flex align-items-center mb-2">
+            
+            <p class="h6-heading-uppercase mb-0">Les Echos</p>
+          </div>
+          <h5 class="mb-2">
+            <a href="https://www.lesechos.fr/idees-debats/cercle/cercle-184705-la-reforme-desastreuse-de-lue-en-matiere-de-copyright-mettra-fin-a-la-culture-internet-2189781.php">Copyright : la réforme de l’UE mettra fin à la culture Internet</a>
+          </h5>
+          <p class="h6-heading mb-2">by Raegan MacDonald on  July 4, 2018</p>
+          <p></p>
+          <hr>
+        </div>
+        
+        
+        
+        <div class="news-item">
+          <div class="d-flex align-items-center mb-2">
+            
+            <p class="h6-heading-uppercase mb-0">Mozilla</p>
+          </div>
+          <h5 class="mb-2">
+            <a href="https://medium.com/read-write-participate/we-asked-people-how-they-feel-about-facebook-heres-what-they-said-4a548dfeabd">We Asked People How They Feel About Facebook. Here’s What They Said</a>
+          </h5>
+          <p class="h6-heading mb-2">by Mozilla on  May 7, 2018</p>
+          <p>47,000 people responded to our survey asking how they feel about Facebook.</p>
+          <hr>
+        </div>
+        
+        
+
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col text-center mb-5">
+      <a class="btn btn-ghost" href="/news">View more news</a>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col mb-4">
+      <hr class="hr-gradient mb-4">
+      <h4 class="h2-heading">Happening now</h4>
+    </div>
+  </div>
+  <div id="home-highlights-wagtail">
+    <div class="highlights mb-5">
+      <div class="row">
+        
+        
+        <div class="col-md-6">
+          <div class="pb-5">
+            <img src="https://assets.mofoprod.net/network/images/highlights/fellowships-that-empower-leaders_1522788145.jpg" class="full-bleed-xs">
+
+            <div class="full-bleed-xs">
+              <div class="key-item mx-2 mx-md-4 p-3">
+                <h5 class="h4-heading mb-2">Fellowships that Empower Leaders</h5>
+                <p>Mozilla Fellowships provide resources, tools, community and amplification to those building a more ​humane​ ​digital​ ​world. Mozilla Fellowships are a transformative experience for emerging leaders concerned with making the internet a safer, more accessible resource for everyone.</p>
+                <a class="cta-link mb-2" href="https://foundation.mozilla.org/fellowships">Learn more</a>
+              </div>
+            </div>
+          </div>
+      </div>
+       
+        
+        <div class="col-md-6">
+          <div class="pb-5">
+            <img src="https://assets.mofoprod.net/network/images/highlights/dear-facebook-stop-cross-site-tracking-by-default_1523390852.jpg" class="full-bleed-xs">
+
+            <div class="full-bleed-xs">
+              <div class="key-item mx-2 mx-md-4 p-3">
+                <h5 class="h4-heading mb-2">Dear Facebook: Stop cross site tracking by default</h5>
+                <p>We’re calling on Facebook to turn off the default use of cross-site tracking tools that target advertising based on people’s browsing.</p>
+                <a class="cta-link mb-2" href="https://foundation.mozilla.org/campaigns/facebook-update/">Take Action</a>
+              </div>
+            </div>
+          </div>
+      </div>
+       
+         
+         
+         
+    </div>
+         
+    <div class="row my-3">
+      <div class="col-sm-12 col-md-4 pt-3 hidden-sm-down">
+        <img src="https://assets.mofoprod.net/network/images/highlights/mozfest-call-for-proposals_1530121955.jpg" class="">
+
+      </div>
+      <div class="col-sm-12 col-md-8 pt-3">
+        <hr class="mt-0 mb-4">
+        <h5 class="h5-heading mb-3">
+          <a href="https://mozillafestival.org/proposals">MozFest Call for Proposals</a>
+        </h5>
+        <p>The ninth annual MozFest will be held in London Friday October 26 - Sunday October 28. We want you to join us where the web meets world. Come with an idea, leave with a community.
+
+Will you consider submitting a session idea to be a facilitator at MozFest, sharing your work with other advocates for a healthy internet?</p>
+      </div>
+    </div>
+      
+    <div class="row my-3">
+      <div class="col-sm-12 col-md-4 pt-3 hidden-sm-down">
+        <img src="https://assets.mofoprod.net/network/images/highlights/privacy-not-included_1522866928.jpg" class="">
+
+      </div>
+      <div class="col-sm-12 col-md-8 pt-3">
+        <hr class="mt-0 mb-4">
+        <h5 class="h5-heading mb-3">
+          <a href="https://advocacy.mozilla.org/en-US/privacynotincluded">Privacy Not Included</a>
+        </h5>
+        <p>Toys  can delight and surveil. Mozilla’s Privacy Not Included guide  helps people be informed about the safety of popular web connected toys.</p>
+      </div>
+    </div>
+      
+    <div class="row my-3">
+      <div class="col-sm-12 col-md-4 pt-3 hidden-sm-down">
+        <img src="https://assets.mofoprod.net/network/images/highlights/facebook-container_1522866995.jpg" class="">
+
+      </div>
+      <div class="col-sm-12 col-md-8 pt-3">
+        <hr class="mt-0 mb-4">
+        <h5 class="h5-heading mb-3">
+          <a href="https://blog.mozilla.org/firefox/facebook-container-extension/">Facebook Container</a>
+        </h5>
+        <p>Browse the internet for yourself by yourself. Facebook Container keeps your personal browsing separate from any of your Facebook use.</p>
+      </div>
+    </div>
+     
+  </div>
+</div>
+<div class="row">
+  <div class="col">
+    <hr class="hr-gradient mb-4">
+  </div>
+</div>
+<div class="row">
+  <div class="col-md-6">
+    <h4 class="h2-heading">Trending projects</h4>
+  </div>
+  <div class="col-md-6 d-none d-md-flex justify-content-end">
+    <a class="cta-link" href="https://www.mozillapulse.org/add">Add your project</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col">
+    <div class="pulse-project-list" for="" size="6" checked="true"></div>
+  </div>
+</div>
+<div class="row">
+  <div class="col text-center mb-5">
+    <a class="btn btn-ghost mb-4" href="https://www.mozillapulse.org">More from our network</a>
+    <a class="cta-link d-block d-md-none" href="https://www.mozillapulse.org/add">Add your project</a>
+  </div>
+</div>
+<div class="row">
+  <div class="col">
+    <hr class="hr-gradient mb-5">
+    <div class="row mb-5">
+      <div class="col">
+        <div class="feature-quote">
+          <h3>We want to give users the knowledge and the power to make informed decisions by themselves to prevent abusive practices.</h3>
+          <p class="h6-heading-uppercase">Rishab Nithyanand, Mozilla Fellow</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="join-us full-width d-flex justify-content-center"></div>
+
+      <footer class="mofo-footer">
+        <div class="container">
+          <ul class="list-unstyled footer-links row justify-content-center">
+            <li class="col-auto"><a class="footer-link-email" href="mailto:network@mozillafoundation.org">Email</a></li>
+            <li class="col-auto"><a class="footer-link-twitter" href="https://twitter.com/mozilla">Twitter</a></li>
+            <li class="col-auto"><a class="footer-link-facebook" href="https://www.facebook.com/mozilla">Facebook</a></li>
+            <li class="col-auto"><a class="footer-link-cc-license" href="https://creativecommons.org/licenses/by/4.0">License</a></li>
+            <li class="col-auto"><a class="footer-link-code-of-conduct" href="https://www.mozilla.org/about/governance/policies/participation/">Participation Guidelines</a></li>
+            <li class="col-auto"><a class="footer-link-legal" href="https://mozilla.org/en-US/about/legal/">Legal</a></li>
+            <li class="col-auto"><a class="footer-link-privacy" href="https://mozilla.org/en-US/privacy/websites/">Privacy</a></li>
+            <li class="col-auto"><a class="footer-link-donate" id="donate-footer-btn" href="https://donate.mozilla.org?utm_source=foundation.mozilla.org&amp;utm_medium=referral&amp;utm_content=footer" target="_blank" rel="noopener noreferrer">Donate</a></li>
+          </ul>
+          <div class="org-info mozilla">
+            <div class="logo-container"><a class="logo" href="https://mozilla.org"></a></div>
+            <p>Mozilla is a global non-profit dedicated to putting you in control of your online experience and shaping the future of the web for the public good. Visit us at <a href="https://mozilla.org">mozilla.org</a>.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+<script src="/_js/main.compiled.js"></script>

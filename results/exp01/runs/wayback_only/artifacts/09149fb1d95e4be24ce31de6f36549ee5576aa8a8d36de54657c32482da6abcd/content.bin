@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Mozilla is fueling a movement for a healthy Internet. See how a network of dedicated leaders and activists are working for a better Internet for all, connecting us to each other and to a better future.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Mozilla Foundation">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="https://foundation.mozilla.org/">
+    <meta property="og:title" content="Mozilla Foundation – Home">
+    <meta property="og:image" content="https://foundation.mozilla.org/_images/og.jpg">
+    <link rel="stylesheet" href="/_css/main.compiled.css">
+    <link rel="stylesheet" href="//code.cdn.mozilla.net/fonts/fira.css">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Nunito+Sans:400,600,300,700">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Zilla+Slab:300,400">
+    <link rel="stylesheet" href="//fonts.googleapis.com/css?family=Open+Sans:400,700">
+    <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="/_images/favicons/apple-touch-icon-180x180@2x.png">
+    <link rel="icon" type="image/png" sizes="196x196" href="/_images/favicons/favicon-196x196@2x.png">
+    <link rel="shortcut icon" href="/_images/favicons/favicon.ico">
+    <title>Mozilla Foundation – Home</title>
+  </head>
+  <body id="view-home">
+    <div class="takeover"></div>
+    <div id="primary-nav"></div>
+    <div class="wrapper">
+      <div id="member-notice">
+      </div>
+      <div class="sticky-top">
+        <div class="wrapper-join-us">
+          <div class="container">
+            <div class="join-us" id="join-us"></div>
+          </div>
+        </div>
+        <div class="wrapper-burger">
+          <div class="container">
+            <div class="row">
+              <div class="col py-4">
+                <div class="d-flex flex-row justify-content-between align-items-center">
+                  <div class="d-flex align-items-center"><a class="logo text-hide" href="/">Mozilla Network</a>
+                    <div class="nav-links hidden-sm-down"><a class="nav-link-people" href="/people">People</a><a class="nav-link-get-involved" href="/get-involved">Get&nbsp;Involved</a><a class="nav-link-projects" href="/projects">Projects</a><a class="nav-link-upcoming" href="/programs/upcoming">Upcoming</a><a class="nav-link-about" href="/about">About</a></div>
+                  </div>
+                  <div class="d-flex align-items-center"><a class="btn btn-pop" id="donate-header-btn" href="https://donate.mozilla.org?utm_source=foundation.mozilla.org&amp;utm_medium=referral&amp;utm_content=header">Donate</a>
+                    <button class="hidden-md-up" id="burger"></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wrapper-2">
+        <div id="hero">
+          <div class="container">
+          </div>
+        </div>
+      </div>
+      <div class="container">
+        <div class="row my-5 d-flex align-items-center">
+          <div class="col-md-6">
+            <h1 class="h1-white">Dear Facebook: Stop cross site tracking by default</h1>
+            <p class="lead-black mb-4">You might have seen a Facebook ‘like’ button on websites outside of Facebook. What you may not know is that this button allows Facebook to track what sites you’re browsing in order to target ads to you.</p><a class="btn btn-normal" href="https://foundation.mozilla.org/campaigns/facebook-update/">Take Action</a>
+          </div>
+          <div class="col-md-6 hidden-sm-down"><img src="/_images/homepage/facebad.jpg"></div>
+        </div>
+        <div class="row">
+          <div class="col mb-4">
+            <hr class="mb-4 hr-gradient mt-0">
+            <h4 class="h2-headings-white">Latest news</h4>
+          </div>
+        </div>
+        <div id="home-news"></div>
+        <div class="row">
+          <div class="col text-center mb-5"><a class="btn btn-ghost" href="/news">View more news</a></div>
+        </div>
+        <div class="row">
+          <div class="col mb-4">
+            <hr class="hr-gradient mb-4">
+            <h4 class="h2-headings-white">Happening now</h4>
+          </div>
+        </div>
+        <div id="home-highlights"></div>
+        <div class="row">
+          <div class="col">
+            <hr class="hr-gradient mb-4">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6">
+            <h4 class="h2-headings-white">Trending projects</h4>
+          </div>
+          <div class="col-md-6 d-flex justify-content-end"><a class="cta-link" href="https://www.mozillapulse.org/add">Add your project</a></div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <div class="pulse-project-list" for="" size="6" checked="true"></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col text-center mb-5"><a class="btn btn-ghost" href="https://www.mozillapulse.org">More from our network</a></div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <hr class="hr-gradient mb-5">
+          </div>
+        </div>
+        <div class="row mb-5">
+          <div class="col">
+            <div class="feature-quote">
+              <h3>We want to give users the knowledge and the power to make informed decisions by themselves to prevent abusive practices.</h3>
+              <p class="h6-gray">Rishab Nithyanand, Mozilla Fellow</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="join-us full-width d-flex justify-content-center"></div>
+      <footer class="mofo-footer">
+        <div class="container">
+          <ul class="list-unstyled footer-links row justify-content-center">
+            <li class="col-auto"><a class="footer-link-email" href="mailto:network@mozillafoundation.org">Email</a></li>
+            <li class="col-auto"><a class="footer-link-twitter" href="https://twitter.com/mozilla">Twitter</a></li>
+            <li class="col-auto"><a class="footer-link-facebook" href="https://www.facebook.com/mozilla">Facebook</a></li>
+            <li class="col-auto"><a class="footer-link-cc-license" href="https://creativecommons.org/licenses/by/4.0">License</a></li>
+            <li class="col-auto"><a class="footer-link-code-of-conduct" href="https://www.mozilla.org/about/governance/policies/participation/">Participation Guidelines</a></li>
+            <li class="col-auto"><a class="footer-link-legal" href="https://mozilla.org/en-US/about/legal/">Legal</a></li>
+            <li class="col-auto"><a class="footer-link-privacy" href="https://mozilla.org/en-US/privacy/websites/">Privacy</a></li>
+            <li class="col-auto"><a class="footer-link-donate" id="donate-footer-btn" href="https://donate.mozilla.org?utm_source=foundation.mozilla.org&amp;utm_medium=referral&amp;utm_content=footer">Donate</a></li>
+          </ul>
+          <div class="org-info mozilla">
+            <div class="logo-container"><a class="logo" href="https://mozilla.org"></a></div>
+            <p>Mozilla is a global non-profit dedicated to putting you in control of your online experience and shaping the future of the web for the public good. Visit us at <a href="https://mozilla.org">mozilla.org</a>.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+<script src="/_js/main.compiled.js"></script>

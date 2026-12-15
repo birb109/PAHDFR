@@ -1,0 +1,100 @@
+﻿method,entity_id,event_type,interval_start,interval_end,predicted_time,artifact_before,artifact_after,provenance_complete,temporal_basis
+Capture-Time Baseline,E003,rename,2021-09-22T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-12-21T00:00:00+00:00,E003_S08,E003_S09,True,capture_time_upper_bound
+Capture-Time Baseline,E003,domain_migration,2023-09-12T00:00:00+00:00,2023-12-11T00:00:00+00:00,2023-12-11T00:00:00+00:00,E003_S16,E003_S17,True,capture_time_upper_bound
+Capture-Time Baseline,E015,rename,2021-12-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,E015_S09,E015_S10,True,capture_time_upper_bound
+Capture-Time Baseline,E013,rename,2022-12-16T00:00:00+00:00,2023-03-16T00:00:00+00:00,2023-03-16T00:00:00+00:00,E013_S13,E013_S14,True,capture_time_upper_bound
+Capture-Time Baseline,E023,rename,2021-06-24T00:00:00+00:00,2021-09-22T00:00:00+00:00,2021-09-22T00:00:00+00:00,E023_S07,E023_S08,True,capture_time_upper_bound
+Capture-Time Baseline,E011,rename,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E011_S10,E011_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E018,domain_migration,2021-12-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,E018_S09,E018_S10,True,capture_time_upper_bound
+Capture-Time Baseline,E018,rename,2023-09-12T00:00:00+00:00,2023-12-11T00:00:00+00:00,2023-12-11T00:00:00+00:00,E018_S16,E018_S17,True,capture_time_upper_bound
+Capture-Time Baseline,E026,domain_migration,2022-09-17T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-12-16T00:00:00+00:00,E026_S12,E026_S13,True,capture_time_upper_bound
+Capture-Time Baseline,E019,domain_migration,2021-06-24T00:00:00+00:00,2021-09-17T00:00:00+00:00,2021-09-17T00:00:00+00:00,E019_S07,E019_S12,True,capture_time_upper_bound
+Capture-Time Baseline,E019,domain_migration,2021-09-17T00:00:00+00:00,2021-09-22T00:00:00+00:00,2021-09-22T00:00:00+00:00,E019_S12,E019_S08,True,capture_time_upper_bound
+Capture-Time Baseline,E019,domain_migration,2021-09-22T00:00:00+00:00,2021-12-16T00:00:00+00:00,2021-12-16T00:00:00+00:00,E019_S08,E019_S13,True,capture_time_upper_bound
+Capture-Time Baseline,E019,domain_migration,2021-12-16T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-12-21T00:00:00+00:00,E019_S13,E019_S09,True,capture_time_upper_bound
+Capture-Time Baseline,E019,domain_migration,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E019_S10,E019_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E019,rename,2023-06-14T00:00:00+00:00,2023-09-12T00:00:00+00:00,2023-09-12T00:00:00+00:00,E019_S15,E019_S16,True,capture_time_upper_bound
+Capture-Time Baseline,E014,domain_migration,2022-09-17T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-12-16T00:00:00+00:00,E014_S12,E014_S13,True,capture_time_upper_bound
+Capture-Time Baseline,E014,rename,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-06-14T00:00:00+00:00,E014_S14,E014_S15,True,capture_time_upper_bound
+Capture-Time Baseline,E002,rename,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E002_S10,E002_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E002,domain_migration,2022-09-17T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-12-16T00:00:00+00:00,E002_S12,E002_S13,True,capture_time_upper_bound
+Capture-Time Baseline,E016,domain_migration,2021-12-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E016_S09,E016_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E022,domain_migration,2021-06-24T00:00:00+00:00,2021-09-22T00:00:00+00:00,2021-09-22T00:00:00+00:00,E022_S07,E022_S08,True,capture_time_upper_bound
+Capture-Time Baseline,E028,domain_migration,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-06-14T00:00:00+00:00,E028_S14,E028_S15,True,capture_time_upper_bound
+Capture-Time Baseline,E012,domain_migration,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E012_S10,E012_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E007,rename,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-06-14T00:00:00+00:00,E007_S14,E007_S15,True,capture_time_upper_bound
+Capture-Time Baseline,E020,rename,2022-09-17T00:00:00+00:00,2022-12-11T00:00:00+00:00,2022-12-11T00:00:00+00:00,E020_S12,E020_S17,True,capture_time_upper_bound
+Capture-Time Baseline,E020,rename,2022-12-11T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-12-16T00:00:00+00:00,E020_S17,E020_S13,True,capture_time_upper_bound
+Capture-Time Baseline,E020,rename,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-06-14T00:00:00+00:00,E020_S14,E020_S15,True,capture_time_upper_bound
+Capture-Time Baseline,E027,rename,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E027_S10,E027_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E029,rename,2021-12-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,E029_S09,E029_S10,True,capture_time_upper_bound
+Capture-Time Baseline,E029,domain_migration,2022-06-19T00:00:00+00:00,2022-09-17T00:00:00+00:00,2022-09-17T00:00:00+00:00,E029_S11,E029_S12,True,capture_time_upper_bound
+Capture-Time Baseline,E010,domain_migration,2021-09-22T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-12-21T00:00:00+00:00,E010_S08,E010_S09,True,capture_time_upper_bound
+Capture-Time Baseline,E030,domain_migration,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-06-19T00:00:00+00:00,E030_S10,E030_S11,True,capture_time_upper_bound
+Capture-Time Baseline,E006,rename,2022-06-19T00:00:00+00:00,2022-09-17T00:00:00+00:00,2022-09-17T00:00:00+00:00,E006_S11,E006_S12,True,capture_time_upper_bound
+Capture-Time Baseline,E017,domain_migration,2021-09-22T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-12-21T00:00:00+00:00,E017_S08,E017_S09,True,capture_time_upper_bound
+Event-Time without Provenance,E003,rename,2021-09-15T00:00:00+00:00,2021-12-14T00:00:00+00:00,2021-10-30T00:00:00+00:00,E003_S08,E003_S09,True,publication_time_interval_midpoint
+Event-Time without Provenance,E003,domain_migration,2023-09-05T00:00:00+00:00,2023-12-04T00:00:00+00:00,2023-10-20T00:00:00+00:00,E003_S16,E003_S17,True,publication_time_interval_midpoint
+Event-Time without Provenance,E015,rename,2021-12-14T00:00:00+00:00,2022-03-14T00:00:00+00:00,2022-01-28T00:00:00+00:00,E015_S09,E015_S10,True,publication_time_interval_midpoint
+Event-Time without Provenance,E013,rename,2022-12-09T00:00:00+00:00,2023-03-09T00:00:00+00:00,2023-01-23T00:00:00+00:00,E013_S13,E013_S14,True,publication_time_interval_midpoint
+Event-Time without Provenance,E023,rename,2021-06-17T00:00:00+00:00,2021-09-15T00:00:00+00:00,2021-08-01T00:00:00+00:00,E023_S07,E023_S08,True,publication_time_interval_midpoint
+Event-Time without Provenance,E011,rename,2022-03-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-04-28T00:00:00+00:00,E011_S10,E011_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E018,domain_migration,2021-12-14T00:00:00+00:00,2022-03-14T00:00:00+00:00,2022-01-28T00:00:00+00:00,E018_S09,E018_S10,True,publication_time_interval_midpoint
+Event-Time without Provenance,E018,rename,2023-09-05T00:00:00+00:00,2023-12-04T00:00:00+00:00,2023-10-20T00:00:00+00:00,E018_S16,E018_S17,True,publication_time_interval_midpoint
+Event-Time without Provenance,E026,domain_migration,2022-09-10T00:00:00+00:00,2022-12-09T00:00:00+00:00,2022-10-25T00:00:00+00:00,E026_S12,E026_S13,True,publication_time_interval_midpoint
+Event-Time without Provenance,E019,domain_migration,2021-06-17T00:00:00+00:00,2022-09-10T00:00:00+00:00,2022-01-28T00:00:00+00:00,E019_S07,E019_S12,True,publication_time_interval_midpoint
+Event-Time without Provenance,E019,domain_migration,2021-09-15T00:00:00+00:00,2022-12-09T00:00:00+00:00,2022-04-28T00:00:00+00:00,E019_S08,E019_S13,True,publication_time_interval_midpoint
+Event-Time without Provenance,E019,domain_migration,2022-03-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-04-28T00:00:00+00:00,E019_S10,E019_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E019,rename,2023-06-07T00:00:00+00:00,2023-09-05T00:00:00+00:00,2023-07-22T00:00:00+00:00,E019_S15,E019_S16,True,publication_time_interval_midpoint
+Event-Time without Provenance,E014,domain_migration,2022-09-10T00:00:00+00:00,2022-12-09T00:00:00+00:00,2022-10-25T00:00:00+00:00,E014_S12,E014_S13,True,publication_time_interval_midpoint
+Event-Time without Provenance,E014,rename,2023-03-09T00:00:00+00:00,2023-06-07T00:00:00+00:00,2023-04-23T00:00:00+00:00,E014_S14,E014_S15,True,publication_time_interval_midpoint
+Event-Time without Provenance,E002,rename,2022-03-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-04-28T00:00:00+00:00,E002_S10,E002_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E016,domain_migration,2021-12-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-03-14T00:00:00+00:00,E016_S09,E016_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E016,domain_migration,2019-12-25T00:00:00+00:00,2024-06-01T00:00:00+00:00,2022-03-14T00:00:00+00:00,E016_S01,E016_S19,True,publication_time_interval_midpoint
+Event-Time without Provenance,E022,domain_migration,2021-06-17T00:00:00+00:00,2021-09-15T00:00:00+00:00,2021-08-01T00:00:00+00:00,E022_S07,E022_S08,True,publication_time_interval_midpoint
+Event-Time without Provenance,E028,domain_migration,2023-03-09T00:00:00+00:00,2023-06-07T00:00:00+00:00,2023-04-23T00:00:00+00:00,E028_S14,E028_S15,True,publication_time_interval_midpoint
+Event-Time without Provenance,E012,domain_migration,2022-03-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-04-28T00:00:00+00:00,E012_S10,E012_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E007,rename,2023-03-09T00:00:00+00:00,2023-06-07T00:00:00+00:00,2023-04-23T00:00:00+00:00,E007_S14,E007_S15,True,publication_time_interval_midpoint
+Event-Time without Provenance,E020,rename,2022-09-10T00:00:00+00:00,2023-12-04T00:00:00+00:00,2023-04-23T00:00:00+00:00,E020_S12,E020_S17,True,publication_time_interval_midpoint
+Event-Time without Provenance,E020,rename,2023-03-09T00:00:00+00:00,2023-06-07T00:00:00+00:00,2023-04-23T00:00:00+00:00,E020_S14,E020_S15,True,publication_time_interval_midpoint
+Event-Time without Provenance,E027,rename,2022-03-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-04-28T00:00:00+00:00,E027_S10,E027_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E029,rename,2021-12-14T00:00:00+00:00,2022-03-14T00:00:00+00:00,2022-01-28T00:00:00+00:00,E029_S09,E029_S10,True,publication_time_interval_midpoint
+Event-Time without Provenance,E029,domain_migration,2022-06-12T00:00:00+00:00,2022-09-10T00:00:00+00:00,2022-07-27T00:00:00+00:00,E029_S11,E029_S12,True,publication_time_interval_midpoint
+Event-Time without Provenance,E010,domain_migration,2021-09-15T00:00:00+00:00,2021-12-14T00:00:00+00:00,2021-10-30T00:00:00+00:00,E010_S08,E010_S09,True,publication_time_interval_midpoint
+Event-Time without Provenance,E030,domain_migration,2022-03-14T00:00:00+00:00,2022-06-12T00:00:00+00:00,2022-04-28T00:00:00+00:00,E030_S10,E030_S11,True,publication_time_interval_midpoint
+Event-Time without Provenance,E006,rename,2022-06-12T00:00:00+00:00,2022-09-10T00:00:00+00:00,2022-07-27T00:00:00+00:00,E006_S11,E006_S12,True,publication_time_interval_midpoint
+Event-Time without Provenance,E017,domain_migration,2021-09-15T00:00:00+00:00,2021-12-14T00:00:00+00:00,2021-10-30T00:00:00+00:00,E017_S08,E017_S09,True,publication_time_interval_midpoint
+Proposed Provenance-Aware,E003,rename,2021-09-22T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-11-06T00:00:00+00:00,E003_S08,E003_S09,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E003,domain_migration,2023-09-12T00:00:00+00:00,2023-12-11T00:00:00+00:00,2023-10-27T00:00:00+00:00,E003_S16,E003_S17,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E015,rename,2021-12-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,2022-02-04T00:00:00+00:00,E015_S09,E015_S10,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E013,rename,2022-12-16T00:00:00+00:00,2023-03-16T00:00:00+00:00,2023-01-30T00:00:00+00:00,E013_S13,E013_S14,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E023,rename,2021-06-24T00:00:00+00:00,2021-09-22T00:00:00+00:00,2021-08-08T00:00:00+00:00,E023_S07,E023_S08,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E011,rename,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-05-05T00:00:00+00:00,E011_S10,E011_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E018,domain_migration,2021-12-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,2022-02-04T00:00:00+00:00,E018_S09,E018_S10,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E018,rename,2023-09-12T00:00:00+00:00,2023-12-11T00:00:00+00:00,2023-10-27T00:00:00+00:00,E018_S16,E018_S17,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E026,domain_migration,2022-09-17T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-11-01T00:00:00+00:00,E026_S12,E026_S13,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E019,domain_migration,2021-06-24T00:00:00+00:00,2021-09-17T00:00:00+00:00,2021-08-05T12:00:00+00:00,E019_S07,E019_S12,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E019,domain_migration,2021-09-17T00:00:00+00:00,2021-09-22T00:00:00+00:00,2021-09-19T12:00:00+00:00,E019_S12,E019_S08,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E019,domain_migration,2021-09-22T00:00:00+00:00,2021-12-16T00:00:00+00:00,2021-11-03T12:00:00+00:00,E019_S08,E019_S13,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E019,domain_migration,2021-12-16T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-12-18T12:00:00+00:00,E019_S13,E019_S09,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E019,domain_migration,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-05-05T00:00:00+00:00,E019_S10,E019_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E019,rename,2023-06-14T00:00:00+00:00,2023-09-12T00:00:00+00:00,2023-07-29T00:00:00+00:00,E019_S15,E019_S16,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E014,domain_migration,2022-09-17T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-11-01T00:00:00+00:00,E014_S12,E014_S13,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E014,rename,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-04-30T00:00:00+00:00,E014_S14,E014_S15,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E002,rename,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-05-05T00:00:00+00:00,E002_S10,E002_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E002,domain_migration,2022-09-17T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-11-01T00:00:00+00:00,E002_S12,E002_S13,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E016,domain_migration,2021-12-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-03-21T00:00:00+00:00,E016_S09,E016_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E022,domain_migration,2021-06-24T00:00:00+00:00,2021-09-22T00:00:00+00:00,2021-08-08T00:00:00+00:00,E022_S07,E022_S08,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E028,domain_migration,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-04-30T00:00:00+00:00,E028_S14,E028_S15,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E012,domain_migration,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-05-05T00:00:00+00:00,E012_S10,E012_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E007,rename,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-04-30T00:00:00+00:00,E007_S14,E007_S15,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E020,rename,2022-09-17T00:00:00+00:00,2022-12-11T00:00:00+00:00,2022-10-29T12:00:00+00:00,E020_S12,E020_S17,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E020,rename,2022-12-11T00:00:00+00:00,2022-12-16T00:00:00+00:00,2022-12-13T12:00:00+00:00,E020_S17,E020_S13,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E020,rename,2023-03-16T00:00:00+00:00,2023-06-14T00:00:00+00:00,2023-04-30T00:00:00+00:00,E020_S14,E020_S15,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E027,rename,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-05-05T00:00:00+00:00,E027_S10,E027_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E029,rename,2021-12-21T00:00:00+00:00,2022-03-21T00:00:00+00:00,2022-02-04T00:00:00+00:00,E029_S09,E029_S10,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E029,domain_migration,2022-06-19T00:00:00+00:00,2022-09-17T00:00:00+00:00,2022-08-03T00:00:00+00:00,E029_S11,E029_S12,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E010,domain_migration,2021-09-22T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-11-06T00:00:00+00:00,E010_S08,E010_S09,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E030,domain_migration,2022-03-21T00:00:00+00:00,2022-06-19T00:00:00+00:00,2022-05-05T00:00:00+00:00,E030_S10,E030_S11,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E006,rename,2022-06-19T00:00:00+00:00,2022-09-17T00:00:00+00:00,2022-08-03T00:00:00+00:00,E006_S11,E006_S12,True,provenance_checked_capture_interval_midpoint
+Proposed Provenance-Aware,E017,domain_migration,2021-09-22T00:00:00+00:00,2021-12-21T00:00:00+00:00,2021-11-06T00:00:00+00:00,E017_S08,E017_S09,True,provenance_checked_capture_interval_midpoint

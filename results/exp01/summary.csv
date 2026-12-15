@@ -1,0 +1,4 @@
+﻿configuration,targets,discovered_captures,selected_for_retrieval,retrieved_artifact_records,retrieval_successful,retrieval_success_rate,unique_retrieved_artifacts,duplicate_records,duplicate_rate,wayback_records,common_crawl_records,retrieval_recall,retrieval_recall_note
+wayback_only,11,58722,795,795,795,1.0,795,0,0.0,795,0,,not computed: no verified exhaustive ground-truth denominator
+common_crawl_only,11,57,57,24,24,0.42105263157894735,24,0,0.0,0,24,,not computed: no verified exhaustive ground-truth denominator
+proposed_multi_source,11,58749,795,789,789,0.9924528301886792,789,0,0.0,788,1,,not computed: no verified exhaustive ground-truth denominator

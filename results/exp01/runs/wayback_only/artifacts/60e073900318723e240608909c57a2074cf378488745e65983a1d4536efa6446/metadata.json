@@ -1,0 +1,47 @@
+{
+    "artifact_id": "60e073900318723e240608909c57a2074cf378488745e65983a1d4536efa6446",
+    "source": "wayback",
+    "source_uri": "http://www.abetterinternet.org/",
+    "archive_uri": "https://web.archive.org/web/20090310142947id_/http://www.abetterinternet.org:80/",
+    "capture_time": "20090310142947",
+    "collection_time": "2026-12-14T14:49:08.865085+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "50e0f7d7948f3b9602a5ee6381f19bb7a2eae1cebdd447b5f0eea081adb5a299",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "UZ5EQFU6GTPT75PRS6XGY6F47BHMJLD2",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "http://www.abetterinternet.org/",
+        "archive_uri": "https://web.archive.org/web/20090310142947id_/http://www.abetterinternet.org:80/",
+        "retrieved_at": "2026-12-14T14:49:08.865110+00:00",
+        "payload_bytes": 6288,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T14:49:08.865119+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\60e073900318723e240608909c57a2074cf378488745e65983a1d4536efa6446\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "UZ5EQFU6GTPT75PRS6XGY6F47BHMJLD2",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

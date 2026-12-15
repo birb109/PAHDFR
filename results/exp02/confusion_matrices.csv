@@ -1,0 +1,5 @@
+﻿method,tn,fp,fn,tp
+hash_only,12,125,0,179
+text_based,133,4,0,179
+semantic_similarity,135,2,24,155
+proposed_content_aware,133,4,0,179

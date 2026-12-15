@@ -1,0 +1,47 @@
+{
+    "artifact_id": "afac0c883f1816b1e74c03c2fcb34f720ec2dbc78b34ddc7fcdc34e9daa17f72",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20231004185115id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20231004185115",
+    "collection_time": "2026-12-14T15:29:16.826822+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "23f2cc92ad0f0e93a195a9373dcfaed70e3b2a496b68dc4d7a4649687d90b13d",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "HSJRLLIGKJ6O2GORCHDRF42KERSI5JBC",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20231004185115id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:29:16.826850+00:00",
+        "payload_bytes": 136208,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:29:16.826858+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\afac0c883f1816b1e74c03c2fcb34f720ec2dbc78b34ddc7fcdc34e9daa17f72\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "HSJRLLIGKJ6O2GORCHDRF42KERSI5JBC",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

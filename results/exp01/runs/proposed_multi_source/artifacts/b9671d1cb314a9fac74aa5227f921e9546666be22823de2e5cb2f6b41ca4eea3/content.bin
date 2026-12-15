@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<title>Open Knowledge Foundation | Promoting Open Knowledge in a Digital Age</title>
+<link rel="profile" href="http://gmpg.org/xfn/11" />
+<link rel="stylesheet" type="text/css" media="all" href="http://okfn.org/wp-content/themes/okfn/style.css" />
+<link rel="pingback" href="http://okfn.org/xmlrpc.php" />
+
+
+<script type="text/javascript">
+var TB_pluginPath = 'http://okfn.org/wp-content/plugins/tweet-blender';
+var TB_config = {
+'widget_show_photos':true,
+'widget_show_source':false,
+'widget_show_header':false,
+'general_link_screen_names':true,
+'general_link_hash_tags':true,
+'general_link_urls':true,
+'widget_check_sources':true,
+'widget_show_user':true,
+'archive_tweets_num':'20',
+'general_timestamp_format':false,
+'general_seo_tweets_googleoff':false,
+'general_seo_footer_googleoff':false,
+'widget_show_reply_link':false,
+'widget_show_follow_link':false,
+'archive_show_user':false,
+'archive_show_photos':false,
+'archive_show_source':false,
+'archive_is_disabled':false,
+'archive_show_reply_link':false,
+'archive_show_follow_link':false,
+'archive_auto_page':false,
+'archive_keep_tweets':'0',
+'advanced_reroute_on':false,
+'advanced_show_limit_msg':false,
+'advanced_disable_cache':false,
+'advanced_no_search_api':false,
+'filter_lang':' ',
+'filter_hide_mentions':false,
+'filter_hide_replies':false,
+'filter_location_name':false,
+'filter_location_dist':false,
+'filter_location_dist_units':false,
+'filter_bad_strings':false
+}</script>
+<link rel="alternate" type="application/rss+xml" title="Open Knowledge Foundation &raquo; Feed" href="http://okfn.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Open Knowledge Foundation &raquo; Comments Feed" href="http://okfn.org/comments/feed/" />
+<link rel='stylesheet' id='bp-css-css'  href='http://okfn.org/wp-content/themes/okfn/bp/bp.css?ver=3.0.1' type='text/css' media='all' />
+<script type='text/javascript' src='http://okfn.org/wp-includes/js/jquery/jquery.js?ver=1.4.2'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/buddypress/bp-themes/bp-default/_inc/global.js?ver=3.0.1'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/si-captcha-for-wordpress/captcha-secureimage/si_captcha.js?ver=3.0.1'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/tweet-blender/js/jquery.json-2.2.min.js?ver=3.0.1'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/tweet-blender/js/main.js?ver=3.0.1'></script>
+<script type='text/javascript' src='http://okfn.org/wp-includes/js/comment-reply.js?ver=20090102'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/google-analyticator/external-tracking.min.js?ver=6.1.1'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://okfn.org/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://okfn.org/wp-includes/wlwmanifest.xml" /> 
+<link rel='index' title='Open Knowledge Foundation' href='http://okfn.org/' />
+<link rel='prev' title='Open Knowledge Foundation Annual Report 2007-2008' href='http://okfn.org/board/reports/2008/' />
+<link rel='next' title='Contact' href='http://okfn.org/contact/' />
+<meta name="generator" content="WordPress 3.0.1" />
+<link rel='canonical' href='http://okfn.org/' />
+<script type="text/javascript">var ajaxurl = "http://okfn.org/wp-load.php";</script>
+<script charset="utf-8" type="text/javascript" src="http://w.sharethis.com/button/buttons.js"></script><script type="text/javascript">stLight.options({publisher:'wp.2f527b87-32c2-49d5-9e81-5f3cb7c928f7'});var st_type='wordpress3.0.1';</script><link rel="Shortcut Icon" type="image/x-icon" href="http://okfn.org/images/favicon.ico" />	<script type="text/javascript"> jQuery(document).ready( function() { jQuery("a.confirm").click( function() { if ( confirm( 'Are you sure?' ) ) return true; else return false; }); });</script>
+<link type="text/css" media="screen" rel="stylesheet" href="http://okfn.org/wp-content/plugins/tweet-blender/css/tweets.css" />
+<!-- Google Analytics Tracking by Google Analyticator 6.1.1: http://ronaldheft.com/code/analyticator/ -->
+<script type="text/javascript">
+	var analyticsFileTypes = [''];
+	var analyticsEventTracking = 'enabled';
+</script>
+<script type="text/javascript">
+	var _gaq = _gaq || [];
+	_gaq.push(['_setAccount', 'UA-8271754-1']);
+	_gaq.push(['_trackPageview']);
+
+	(function() {
+		var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+		ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+	})();
+</script>
+<script type='text/javascript' src='http://okfn.org/wp-content/themes/okfn/js/jquery.curvycorners.min.js'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/themes/okfn/js/js_custom.js'></script>
+
+
+</head>
+
+<body class="home-page home page page-id-18 page-template page-template-default">
+<div id="wrapper" class="hfeed">
+	<div id="header">
+		<div id="masthead">
+			<div id="branding" role="banner">
+				<img src="http://okfn.org/wp-content/themes/okfn/images/okf_logo.png" alt="OKF Logo" class="logo" />
+								<h1 id="site-title">
+					<span>
+						<a href="http://okfn.org/" title="Open Knowledge Foundation" rel="home">Open Knowledge Foundation</a>
+					</span>
+				</h1>
+				<div id="site-description">Promoting Open Knowledge in a Digital Age</div>
+
+										<img src="http://okfn.org/wp-content/themes/twentyten/images/headers/path.jpg" width="940" height="198" alt="" />
+								</div><!-- #branding -->
+
+			<div id="access" role="navigation">
+			  				<div class="skip-link screen-reader-text"><a href="#content" title="Skip to content">Skip to content</a></div>
+								<div class="menu-header"><ul id="menu-top-menu-navbar" class="menu"><li id="menu-item-106" class="menu-item menu-item-type-post_type current-menu-item page_item page-item-18 current_page_item menu-item-106"><a href="http://okfn.org/">Home</a></li>
+<li id="menu-item-94" class="menu-item menu-item-type-post_type menu-item-94"><a href="http://okfn.org/projects/">Projects</a>
+<ul class="sub-menu">
+	<li id="menu-item-660" class="menu-item menu-item-type-custom menu-item-660"><a href="http://ideas.okfn.org/">Propose a Project</a></li>
+	<li id="menu-item-359" class="menu-item menu-item-type-post_type menu-item-359"><a href="http://okfn.org/projects/wdmmg/">Where Does My Money Go?</a></li>
+	<li id="menu-item-357" class="menu-item menu-item-type-post_type menu-item-357"><a href="http://okfn.org/projects/ckan/">The Comprehensive Knowledge Archive Network (CKAN)</a></li>
+	<li id="menu-item-353" class="menu-item menu-item-type-post_type menu-item-353"><a href="http://okfn.org/projects/kforge/overview/">KnowledgeForge Overview</a></li>
+	<li id="menu-item-354" class="menu-item menu-item-type-post_type menu-item-354"><a href="http://okfn.org/projects/shakespeare/">Open Shakespeare Package</a></li>
+	<li id="menu-item-356" class="menu-item menu-item-type-post_type menu-item-356"><a href="http://okfn.org/projects/pdw/">Public Domain Works</a>
+	<ul class="sub-menu">
+		<li id="menu-item-355" class="menu-item menu-item-type-post_type menu-item-355"><a href="http://okfn.org/projects/pdw/pdcalculator_questions/">Public Domain Calculators: Expert Questions</a></li>
+	</ul>
+</li>
+	<li id="menu-item-358" class="menu-item menu-item-type-post_type menu-item-358"><a href="http://okfn.org/projects/iai/">The Information Accessibility Initiative</a></li>
+	<li id="menu-item-351" class="menu-item menu-item-type-post_type menu-item-351"><a href="http://okfn.org/projects/datapkg/">Data/Knowledge Packaging (datapkg)</a></li>
+</ul>
+</li>
+<li id="menu-item-533" class="menu-item menu-item-type-custom menu-item-533"><a href="http://okfn.org/members/">Community</a>
+<ul class="sub-menu">
+	<li id="menu-item-580" class="menu-item menu-item-type-post_type menu-item-580"><a href="http://okfn.org/community/get-involved/">Get Involved</a>
+	<ul class="sub-menu">
+		<li id="menu-item-581" class="menu-item menu-item-type-post_type menu-item-581"><a href="http://okfn.org/community/2-minutes/">Do Something in 2 Minutes</a></li>
+	</ul>
+</li>
+	<li id="menu-item-534" class="menu-item menu-item-type-custom menu-item-534"><a href="http://okfn.org/members/">Members</a></li>
+	<li id="menu-item-625" class="menu-item menu-item-type-custom menu-item-625"><a href="/groups/">Interest Groups</a></li>
+	<li id="menu-item-626" class="menu-item menu-item-type-custom menu-item-626"><a href="http://wiki.okfn.org/wg/">Working Groups</a></li>
+	<li id="menu-item-585" class="menu-item menu-item-type-post_type menu-item-585"><a href="http://okfn.org/chapters/">Chapters and Local Groups</a></li>
+	<li id="menu-item-352" class="menu-item menu-item-type-post_type menu-item-352"><a href="http://okfn.org/governance/">Governance of Open Knowledge Foundation</a></li>
+</ul>
+</li>
+<li id="menu-item-91" class="menu-item menu-item-type-post_type menu-item-91"><a href="http://okfn.org/events/">Events</a>
+<ul class="sub-menu">
+	<li id="menu-item-129" class="menu-item menu-item-type-post_type menu-item-129"><a href="http://okfn.org/calendar/">Calendar</a></li>
+</ul>
+</li>
+<li id="menu-item-484" class="menu-item menu-item-type-post_type menu-item-484"><a title="Support the Open Knowledge Foundation" href="http://okfn.org/support/">Donate</a>
+<ul class="sub-menu">
+	<li id="menu-item-586" class="menu-item menu-item-type-post_type menu-item-586"><a href="http://okfn.org/support/">Support the Open Knowledge Foundation</a></li>
+	<li id="menu-item-551" class="menu-item menu-item-type-custom menu-item-551"><a href="http://okfn.spreadshirt.net/">T-Shirts</a></li>
+</ul>
+</li>
+<li id="menu-item-89" class="menu-item menu-item-type-post_type menu-item-89"><a href="http://okfn.org/about/">About Us</a>
+<ul class="sub-menu">
+	<li id="menu-item-90" class="menu-item menu-item-type-post_type menu-item-90"><a href="http://okfn.org/contact/">Contact</a></li>
+</ul>
+</li>
+<li id="menu-item-179" class="menu-item menu-item-type-custom menu-item-179"><a href="http://blog.okfn.org/">Blog</a></li>
+</ul></div>			</div><!-- #access -->
+		</div><!-- #masthead -->
+	</div><!-- #header -->
+
+	<div id="main">
+
+		<div id="container">
+			<div id="content" role="main">
+
+
+				<div id="post-18" class="post-18 page type-page hentry">
+											<h2 class="entry-title">Home</h2>
+					
+					<div class="entry-content">
+						<a class="toc-anchor" name="from-sonnets-to-statistics-genes-to-geodata"></a><h1 class="entry-title">From sonnets to statistics, genes to geodata</h1>
+
+<div class="entry-content" id="frontimage">
+  <img src="/wp-content/themes/okfn/images/front_animation_bg.png" alt="Frontpage Image Bubbles" />
+  <div id="bubble_projects" class="bubble_links"><a href="/projects/">Projects</a></div>
+  <div id="bubble_community" class="bubble_links"><a href="/community/">Community</a></div>
+  <div id="bubble_about" class="bubble_links"><a href="/about/">About</a></div>
+  <div id="bubble_events" class="bubble_links"><a href="/events/">Events</a></div>
+  <div id="bubble_news" class="bubble_links"><a href="http://blog.okfn.org/" target="_blank">News</a></div>
+</div>
+
+<p>Founded in 2004 we&#8217;re a not-for-profit organization promoting open knowledge: that&#8217;s any kind of information – sonnets to statistics, genes to geodata – that can be freely used, reused, and redistributed.</p>
+
+<p>We organize events like <a href="/okcon/">OKCon</a>, run projects like <a href="/projects/shakespeare/">Open Shakespeare</a>, and develop tools like <a href="/projects/ckan/">CKAN</a> and <a href="/projects/kforge/">KnowledgeForge</a> to help people create, find and share open material. See our full list of <a href="/events/">events »</a> and <a href="/projects/">projects »</a>.</p>
+
+<a class="toc-anchor" name="get-involved"></a><h2>Get Involved</h2>
+
+<p>We&#8217;re community driven and volunteers are behind everything we do. Get involved in a working group, write some code, improve this website – there sure&#8217;s to be something for you whether you&#8217;ve got <strong>5 minutes or 5 days to spare</strong>. <strong><a href="/community/">See what you could do »</a></strong></p>
+
+<a class="toc-anchor" name="become-a-supporter"></a><h2>Become a Supporter</h2>
+
+<p>We&#8217;re a not-for-profit and all our services and software are provided openly and for free. Developing and running projects and events costs time and resources. <strong>Your support will help the Foundation to continue and expand its work</strong>. <strong><a href="/support/">Find out more »</a></strong></p>
+
+<a class="toc-anchor" name="some-of-our-projects"></a><h2>Some of Our Projects</h2>
+
+<a class="toc-anchor" name="ckan"></a><h3>CKAN</h3>
+
+<div class="project-summary">
+<img src="http://farm4.static.flickr.com/3550/3856810834_9be0ed9556_o.jpg" alt="ckan" />
+
+<div class="project-text">
+<p>
+CKAN is a registry or catalogue system for datasets or other &#8220;knowledge&#8221; resources. CKAN aims to make it easy to find, share and reuse open content and data, especially in ways that are machine automatable.
+</p>
+<p>
+<strong><a href="http://www.ckan.net/" target="_blank">Visit CKAN.net Service</a></strong> &ndash; <strong><a href="http://knowledgeforge.net/ckan/" target="_blank">Visit CKAN Software Home Page</a></strong>
+</p>
+</div>
+</div>
+
+<a class="toc-anchor" name="the-open-definition-site"></a><h3>The Open Definition Site</h3>
+
+<div class="project-summary">
+<img src="http://farm4.static.flickr.com/3479/3856020971_4dced1f1a9.jpg" alt="opendefinition.org" />
+
+<div class="project-text">
+<p>
+The Open (Knowledge) Definition sets out principles to define the &#8216;open&#8217; in open knowledge. The term knowledge is used broadly and it includes all forms of data, content such as music, films or books as well any other types of information.
+</p>
+
+<p><strong><a href="http://www.opendefinition.org/" target="_blank">Visit the Open Definition</a></strong></p>
+</div>
+</div>
+
+<a class="toc-anchor" name="open-shakespeare"></a><h3>Open Shakespeare</h3>
+
+<div class="project-summary">
+<img src="http://farm3.static.flickr.com/2587/3856021033_9b1b91bd18.jpg" alt="openshakespeare" />
+
+<div class="project-text">
+<p>
+Open Shakespeare provides the complete works of Shakespeare, along with textual apparatus (introduction, notes) and tools (concordance, search, annotation, word frequency, etc.) all in an open form. 
+</p>
+
+<p><strong><a href="http://www.openshakespeare.org/" target="_blank">Visit Open Shakespeare</a></strong></p>
+</div>
+</div>
+
+<a class="toc-anchor" name="weaving-history"></a><h3>Weaving History</h3>
+
+<div class="project-summary">
+<img src="http://farm4.static.flickr.com/3427/3856021109_e02cc618b2.jpg" alt="weavinghistory" />
+
+<div class="project-text">
+<p>
+Create &#8216;factlets&#8217; — places, people, events — and string them together into &#8216;threads&#8217; at the click of a button. Automatically visualize the results temporally and spatially, search by any attribute, automatically import Wikipedia articles and much more &#8230;
+</p>
+
+<p><strong><a href="http://weavinghistory.org/" target="_blank">Visit Weaving History</a></strong></p>
+</div>
+</div>
+
+<a class="toc-anchor" name="where-does-my-money-go"></a><h3>Where Does My Money Go?</h3>
+
+<div class="project-summary">
+<img src="http://farm3.static.flickr.com/2584/3856021173_16c2471218.jpg" alt="where does my money go?" />
+
+<div class="project-text">
+<p>
+Find out where UK public finance goes with this open-source, embeddable web application. Explore the data using maps, timelines, and best of breed visualisation technologies.
+</p>
+
+<p><strong><a href="http://www.wheredoesmymoneygo.org/" target="_blank">Visit Where Does My Money Go?</a></strong></p>
+</div>
+</div>
+																	</div><!-- .entry-content -->
+				</div><!-- #post-## -->
+
+				
+			<div id="comments">
+
+
+	<p class="nocomments">Comments are closed.</p>
+
+
+								
+</div><!-- #comments -->
+
+
+			</div><!-- #content -->
+		</div><!-- #container -->
+
+
+		<div id="primary" class="widget-area" role="complementary">
+			<ul class="xoxo">
+
+<li id="text-5" class="widget-container widget_text"><h3 class="widget-title">Get Updates</h3>			<div class="textwidget"><p>Enter your email address to get bi-monthly updates about our work.</p>
+<form method="post" action="http://lists.okfn.org/mailman/subscribe/okfn-announce">
+<input type="text" name="email" value="" />
+<input type="submit" name="email-button" value="Join our announce list!">
+</form>
+</div>
+		</li><li id="rss-4" class="widget-container widget_rss"><h3 class="widget-title"><a class='rsswidget' href='http://blog.okfn.org/feed/' title='Syndicate this content'><img style='border:0' width='14' height='14' src='http://okfn.org/wp-includes/images/rss.png' alt='RSS' /></a> <a class='rsswidget' href='http://blog.okfn.org' title=''>Latest Posts from the Blog</a></h3><ul><li><a class='rsswidget' href='http://blog.okfn.org/2011/01/12/introducing-yourtopianet/' title='The following post is from Dirk Heine, a member of the new OKF Working Group on Economics and a member of the YourTopia.net Today we’re announcing a simple new app (also submitted to World Bank Apps competition) that allows anyone to say what kind of world, what ‘YourTopia’, they would like to live in: http://yourtopia.net/ As well as [...] Related posts:Lau [&hellip;]'>Introducing Yourtopia.net</a> <span class="rss-date">January 12, 2011</span></li><li><a class='rsswidget' href='http://blog.okfn.org/2011/01/11/who-wants-to-build-an-open-social-bookmarking-service/' title='The following post is from Jonathan Gray, Community Coordinator at the Open Knowledge Foundation. As you may well have heard, in December there were rumours that the Delicious social bookmarking service may be discontinued. This has caused a flurry of activity in the online world to back up bookmarks and to look for alternative similar services. Hence [...]  [&hellip;]'>Who wants to build an open social bookmarking service?</a> <span class="rss-date">January 11, 2011</span></li><li><a class='rsswidget' href='http://blog.okfn.org/2011/01/10/buiometria-partecipativa/' title='The following is a guest post by Andrea Giacomelli of BuioMetria Partecipativa (Participatory Sky Quality Monitoring), an Italy-based project that is also producing open data. Light pollution is a major issue which concerns not only astronomers and stargazers, but has serious impacts on the environment and human health. The BMP project is an initiative found [&hellip;]'>BuioMetria Partecipativa</a> <span class="rss-date">January 10, 2011</span></li></ul></li><li id="tweetblender-3" class="widget-container widget_tweetblender"><h3 class="widget-title">What people say&#8230;</h3><form id="tweetblender-3-f" class="tb-widget-configuration" action="#"><div><input type="hidden" name="sources" value="#okfn,#openknowledge,#wdmmg,#ckan,#opendefinition,#openshakespeare" /><input type="hidden" name="refreshRate" value="300" /><input type="hidden" name="tweetsNum" value="3" /><input type="hidden" name="viewMoreText" value="view more" /><input type="hidden" name="viewMoreUrl" value="http://twitter.com/okfn" /></div></form><div id="tweetblender-3-mc"><div class="tb_tweetlist"></div><div class="tb_footer"><a class="tb_archivelink" href="http://twitter.com/okfn">view more &raquo;</a></div></div></li>			</ul>
+		</div><!-- #primary .widget-area -->
+
+	</div><!-- #main -->
+
+	<div id="footer" role="contentinfo">
+		<div id="colophon">
+
+
+
+			<div id="footer-widget-area" role="complementary">
+
+				<div id="first" class="widget-area">
+					<ul class="xoxo">
+						<li id="nav_menu-3" class="widget-container widget_nav_menu"><h3 class="widget-title">About</h3><div class="menu-footer-imprint-container"><ul id="menu-footer-imprint" class="menu"><li id="menu-item-187" class="menu-item menu-item-type-post_type menu-item-187"><a href="http://okfn.org/about/">About Us</a></li>
+<li id="menu-item-188" class="menu-item menu-item-type-post_type menu-item-188"><a href="http://okfn.org/contact/">Contact</a></li>
+<li id="menu-item-186" class="menu-item menu-item-type-post_type menu-item-186"><a href="http://okfn.org/privacy-policy/">Privacy policy</a></li>
+<li id="menu-item-210" class="menu-item menu-item-type-post_type menu-item-210"><a href="http://okfn.org/ip-policy/">IP Policy</a></li>
+</ul></div></li>					</ul>
+				</div><!-- #first .widget-area -->
+
+				<div id="second" class="widget-area">
+					<ul class="xoxo">
+						<li id="meta-3" class="widget-container widget_meta"><h3 class="widget-title">Meta</h3>			<ul>
+			<li><a href="http://okfn.org/wp-login.php?action=register">Register</a></li>			<li><a href="http://okfn.org/wp-login.php">Log in</a></li>
+			<li><a href="http://okfn.org/feed/" title="Syndicate this site using RSS 2.0">Entries <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="http://okfn.org/comments/feed/" title="The latest comments to all posts in RSS">Comments <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="http://wordpress.org/" title="Powered by WordPress, state-of-the-art semantic personal publishing platform.">WordPress.org</a></li>
+						</ul>
+</li>					</ul>
+				</div><!-- #second .widget-area -->
+
+				<div id="third" class="widget-area">
+					<ul class="xoxo">
+						<li id="text-4" class="widget-container widget_text"><h3 class="widget-title">Search</h3>			<div class="textwidget"><form method="get" action="http://www.google.com/search">
+    <input type="text"   name="q" size="25"
+ maxlength="255" value="" />
+    
+    <br/><br />
+    <input type="radio"  name="sitesearch" value=""> The Web </input><br />
+    <input type="radio"  name="sitesearch" value="okfn.org" checked > OKF Sites</input><br /><br />
+    <input type="submit" value="Search via Google" />
+</form></div>
+		</li>					</ul>
+				</div><!-- #third .widget-area -->
+
+				<div id="fourth" class="widget-area">
+					<ul class="xoxo">
+						<li id="text-3" class="widget-container widget_text"><h3 class="widget-title">IP Policy</h3>			<div class="textwidget">The content of this site is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0 License</a> (all jurisdictions).
+<br /><br /><a rel="license" href="http://creativecommons.org/licenses/by/3.0/"><img alt="Creative Commons License" style="border-width:0" src="http://i.creativecommons.org/l/by/3.0/88x31.png" /></a>
+
+</div>
+		</li>					</ul>
+				</div><!-- #fourth .widget-area -->
+
+			</div><!-- #footer-widget-area -->
+
+			<div id="site-info">
+				<a href="http://okfn.org/" title="Open Knowledge Foundation" rel="home">
+					Open Knowledge Foundation				</a>
+			</div><!-- #site-info -->
+
+			<div id="site-generator">
+								<a href="http://wordpress.org/"
+						title="Semantic Personal Publishing Platform" rel="generator">
+					Proudly powered by WordPress.				</a>
+			</div><!-- #site-generator -->
+
+		</div><!-- #colophon -->
+	</div><!-- #footer -->
+
+</div><!-- #wrapper -->
+
+<div id="wp-admin-bar"><div class="padder"><a href="http://okfn.org" id="admin-bar-logo">Open Knowledge Foundation</a><ul class="main-nav"><li class="bp-login no-arrow"><a href="http://okfn.org/wp-login.php?redirect_to=http%3A%2F%2Fokfn.org">Log In</a></li><li class="bp-signup no-arrow"><a href="http://okfn.org/register">Sign Up</a></li>	<li class="align-right" id="bp-adminbar-visitrandom-menu">
+		<a href="#">Visit</a>
+		<ul class="random-list">
+			<li><a href="http://okfn.org/members/?random-member">Random Member</a></li>
+
+						<li class="alt"><a href="http://okfn.org/groups/?random-group">Random Group</a></li>
+			
+						<li><a href="http://okfn.org/blogs/?random-blog">Random Blog</a></li>
+
+			
+					</ul>
+	</li>
+	</ul></div></div><!-- #wp-admin-bar -->
+
+
+<!-- Generated in 0.992 seconds. -->
+
+	<script type="text/javascript">
+function tocToggle(toc, box) {
+	var q = jQuery(toc);
+	if (!q) return;
+	q.slideToggle('fast', function() {
+		jQuery(box).toggleClass('toc-collapsed', q.css('display') == 'none');
+	});
+}
+</script>
+</body>
+</html>

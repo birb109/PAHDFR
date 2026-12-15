@@ -1,0 +1,18 @@
+{
+  "status": "completed",
+  "dataset": "Dataset A",
+  "artifact_count": 720,
+  "labeled_pair_count": 74,
+  "ambiguous_pair_count": 0,
+  "threshold": 0.55,
+  "temporal_half_life_days": 3650.0,
+  "methods": [
+    "Exact Matching",
+    "Identity-only",
+    "Temporal-aware",
+    "Proposed HDFR"
+  ],
+  "predictions_csv": "results\\exp03\\exp03_pair_predictions.csv",
+  "metrics_csv": "results\\exp03\\exp03_metrics.csv",
+  "note": "Ground-truth labels are used only for evaluation. No SQLite database or Algorithm 2 run is used."
+}

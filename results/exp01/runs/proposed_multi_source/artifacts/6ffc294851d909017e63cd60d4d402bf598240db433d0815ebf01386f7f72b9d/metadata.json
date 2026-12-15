@@ -1,0 +1,47 @@
+{
+    "artifact_id": "6ffc294851d909017e63cd60d4d402bf598240db433d0815ebf01386f7f72b9d",
+    "source": "wayback",
+    "source_uri": "http://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20160815044108id_/http://airflow.incubator.apache.org:80/",
+    "capture_time": "20160815044108",
+    "collection_time": "2026-12-14T17:53:01.304318+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "dc4b457ec1fe8bde941c925fc4f0610c83d9c44b470a7fb4915d30b930574ed5",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "NQD5HQQQLVL2E3DIHBCMVPDQ535S5RIB",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "http://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20160815044108id_/http://airflow.incubator.apache.org:80/",
+        "retrieved_at": "2026-12-14T17:53:01.304339+00:00",
+        "payload_bytes": 23734,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T17:53:01.304345+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\proposed_multi_source\\artifacts\\6ffc294851d909017e63cd60d4d402bf598240db433d0815ebf01386f7f72b9d\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "NQD5HQQQLVL2E3DIHBCMVPDQ535S5RIB",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

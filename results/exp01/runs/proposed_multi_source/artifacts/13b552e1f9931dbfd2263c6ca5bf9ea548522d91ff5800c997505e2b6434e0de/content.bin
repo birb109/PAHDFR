@@ -1,0 +1,157 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/images/favicon.ico">
+    <!-- ... more header stuff ... -->
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,follow">
+
+<title>FrontPage - The Open Knowledge Foundation</title>
+<script type="text/javascript" src="/moinhtdocs/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moinhtdocs/boxyellow/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moinhtdocs/boxyellow/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moinhtdocs/boxyellow/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moinhtdocs/boxyellow/css/projection.css">
+
+<!-- css only for MSIE browsers -->
+<!--[if IE]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moinhtdocs/boxyellow/css/msie.css">
+<![endif]-->
+
+
+
+
+<link rel="Start" href="/FrontPage">
+<link rel="Alternate" title="Wiki Markup" href="/FrontPage?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/FrontPage?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="wrap">
+<div id="header">
+<div id="logo"><a href="/FrontPage">
+    	<a href="/">The Open Knowledge Foundation</a>
+	<p style="font-size: 0.5em; letter-spacing: 0em;">Promoting Open Knowledge in a Digital Age</p>
+	</a></div>
+
+<ul id="navibar">
+<li class="wikilink"><a class="nonexistent" href="/">Home</a></li>
+<li class="wikilink"><a href="/projects">Projects</a></li>
+<li class="wikilink"><a href="http://blog.okfn.org/">Blog</a></li>
+<li class="wikilink"><a href="/about">About</a></li>
+<li class="wikilink"><a href="/support">Support Us</a></li>
+</ul>
+
+
+</div>
+
+
+        <div id="sidewrap">
+	        <div id="sidebartop">
+	          <span>&nbsp;</span>
+	        </div><!-- /sidebartop -->
+	        
+	        <div id="sidebar">
+                
+            <h3><a href="/">General</a></h3>
+            <ul>
+                <li><a href="http://blog.okfn.org/">Weblog and News</a></li>
+                <li><a href="/projects/">Projects</a></li>
+                <li><a href="/participate/">Participate</a></li>
+                <li><a href="/contact/">Contact Us</a></li>
+                <li><a href="/support/">Support the Foundation</a></li>
+            </ul>
+
+        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" style="margin-left: 20%; margin-bottom: 7px;">
+            <input type="hidden" name="cmd" value="_xclick" />
+            <input type="hidden" name="business" value="admin@okfn.org" />
+            <input type="hidden" name="item_name" value="Open Knowledge Foundation" />
+            <input type="hidden" name="item_number" value="okfn" />
+            <input type="hidden" name="no_shipping" value="1" />
+            <input type="hidden" name="cn" value="Donation to be used for (opt):" />
+            <input type="hidden" name="currency_code" value="GBP" />
+            <input type="hidden" name="tax" value="0" />
+            <input type="hidden" name="bn" value="PP-DonationsBF" />
+            <input type="image" src="https://www.paypal.com/en_US/i/btn/x-click-but21.gif" border="0" name="submit" alt="Make payments with PayPal - it's fast, free and secure!" />
+            <img alt="" border="0" src="https://www.paypal.com/en_GB/i/scr/pixel.gif" width="1" height="1" />
+        </form>    
+            
+            <h3><a href="/resources/">Resources</a></h3>
+            <ul>
+                <li><a href="/wiki/">Wiki</a></li>
+                <li><a href="http://lists.okfn.org/mailman/listinfo">Mailing Lists</a></li>
+                <li><a href="/search/">Search</a></li>
+                <li><a href="/research/">Research</a></li>
+            </ul>
+            
+            <h3><a href="/about/">About</a></h3>
+            <ul>
+                <li><a href="/about/people/">People</a></li>
+                <li><a href="/advisory_board/">Advisory Board</a></li>
+                <li><a href="/activities/">Activities</a></li>
+                <li><a href="/roadmap/">Roadmap</a></li>
+                <li><a href="/governance/">Governance</a></li>
+            </ul>
+	    
+	        </div><!-- /sidebar -->
+	        
+        </div><!-- /sidewrap -->
+        
+<div id="page" lang="en" dir="ltr">
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><p class="line867">
+<h1 id="WelcometotheOpenKnowledgeFoundation">Welcome to the Open Knowledge Foundation</h1>
+<span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><p class="line874">The Open Knowledge Foundation is a not-for-profit organization founded in 2004 with the simple aim of promoting (and protecting) open knowledge. It is our belief that open approaches to the production and distribution of knowledge can deliver far-reaching social and commercial benefits in a variety of areas. <span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span><p class="line867">
+<h2 id="WhatisOpenKnowledge.3F">What is Open Knowledge?</h2>
+<span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><p class="line862">Simply put: it is knowledge that is open! To be more specific, by knowledge we mean any kind of content, information or data: genes to geodata, sonnets to statistics. By 'open' knowledge we mean knowledge which anyone is free to use, re-use and redistribute without <a class="http" href="http://www.okfn.org/three_meanings_of_open/">legal, social or technological restriction</a>. For more details and a really precise explanation of what this means see the <a class="http" href="http://opendefinition.org/">Open Knowledge Definition</a>. <span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><p class="line867">
+<h2 id="WhatWeDo">What We Do</h2>
+<span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><p class="line874">The Foundation exists to promote open knowledge in all ways possible. Central to this is our role as an open and participatory community as well as our position as a hub and partner for existing open knowledge networks. Beyond this we work specifically to: <span class="anchor" id="line-12"></span><span class="anchor" id="line-13"></span><ul><li><p class="line862">Promote the idea of open knowledge, both <a class="http" href="http://opendefinition.org/">what it is</a>, and why is it a good idea. <span class="anchor" id="line-14"></span></li><li>Act at the national and international level on open knowledge issues. <span class="anchor" id="line-15"></span></li><li><p class="line862">Run 'Open Knowledge' events, for example the <a class="http" href="http://www.okfn.org/okforums/">Open Knowledge Forums</a> and <a class="http" href="http://www.okfn.org/okcon/">OKCON</a>. <span class="anchor" id="line-16"></span></li><li><p class="line862">Develop tools that help us and help others develop open knowledge, such as <a class="http" href="http://www.kforgeproject.com/">KForge</a> and the <a class="http" href="http://www.ckan.net/">Comprehensive Knowledge Archive Network</a>. <span class="anchor" id="line-17"></span></li><li><p class="line862">Provide infrastructure, and potentially a home, for open knowledge projects, communities and resources. See, for example, the <a class="http" href="http://www.knowledgeforge.net/">KnowledgeForge service</a>. <span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span></li></ul><p class="line874">Running through all of our activities is a strong emphasis on decentralized collaboration. In particular, our primary aim is to help others develop open knowledge rather than doing it ourselves. Of course, that doesn't mean we don't develop specific projects (for example Open Shakespeare) but we believe that the future lies in collaboration between a multitude of different groups and that no one group or organisation can, or should try to, "do it all". <span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span><span class="anchor" id="line-22"></span><p class="line867">
+<h2 id="Moreinformation">More information</h2>
+<span class="anchor" id="line-23"></span><span class="anchor" id="line-24"></span><p class="line874">You can find out more about what we do on this website. In addition, you might want to check out our blog: <span class="anchor" id="line-25"></span><span class="anchor" id="line-26"></span><ul><li style="list-style-type:none"><p class="line891"><a class="http" href="http://blog.okfn.org/">http://blog.okfn.org/</a> <span class="anchor" id="line-27"></span><span class="anchor" id="line-28"></span></li></ul><p class="line874">And the list of our projects: <span class="anchor" id="line-29"></span><span class="anchor" id="line-30"></span><ul><li style="list-style-type:none"><p class="line891"><a class="http" href="http://www.okfn.org/projects/">http://www.okfn.org/projects/</a> <span class="anchor" id="line-31"></span></li></ul><span class="anchor" id="bottom"></span></div><div id="pagebottom"></div>
+</div>
+
+
+<div id="clear">
+                &nbsp;
+            </div><!-- /clear -->
+<div id="footer">
+
+
+<div id="div-pagetrail">
+
+</div>
+<div id="new-credits">
+
+        <p>
+            <a title="Valid XHTML 1.1" href="http://validator.w3.org/check/referer">Valid XHTML 1.1</a>
+            &mdash;
+            <a title="Valid CSS 1/2" href="http://jigsaw.w3.org/css-validator/check/referer">Valid CSS</a>
+            <br />
+            Licensed under a
+            <a title="CC License" href="http://creativecommons.org/licenses/by/2.5/">
+                Creative Commons Attribution License (v2.5)
+            </a>
+
+            <br />
+            info [at] okfn.org
+        </p>
+        
+</div>
+</div>
+</div><!-- wrap --></body>
+</html>
+

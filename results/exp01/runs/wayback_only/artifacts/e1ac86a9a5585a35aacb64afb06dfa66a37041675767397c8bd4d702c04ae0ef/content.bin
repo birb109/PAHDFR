@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en-US">
+<head>
+<meta charset="UTF-8" />
+<title></title>
+<link rel="profile" href="http://gmpg.org/xfn/11" />
+<link rel="stylesheet" type="text/css" media="all" href="http://okfn.org/wp-content/themes/okfn/style.css" />
+<link rel="pingback" href="http://okfn.org/xmlrpc.php" />
+
+			<script type="text/javascript" src="http://www.google.com/jsapi?key=ABQIAAAAg-tuAcnwTLjuxjOI1sOkCxQB-X5Fz2SEeU-34qvrJZ0ul-Qt1xSmqPAvH-LBemoQFylJHbwyykUVsA "></script>
+						<script type="text/javascript">
+				var calendarURL = 'http://www.google.com/calendar/feeds/orsr7bpsh9r0cti8jl8s0qdjgo%40group.calendar.google.com/public/basic';
+				var pageMaxResults = 15;
+				var parseWiki = true;
+				var showNav = false;
+				var weeks = null;
+				var widgetListSize = null;
+		        </script>
+			<link type="text/css" rel="stylesheet" href="http://okfn.org/wp-content/plugins/wpng-calendar/css/thickbox.css" /><link type="text/css" rel="stylesheet" href="http://okfn.org/wp-content/plugins/wpng-calendar/css/style.css" />			<script type="text/javascript">
+			function addLoadEvent(func) {
+				var oldonload = window.onload;
+				if (typeof window.onload != 'function') {
+					window.onload = func;
+				} else {
+					window.onload = function() {
+					if (oldonload) {
+						oldonload();
+					}
+						func();
+					}
+				}
+			}
+			
+			//addLoadEvent(loadCalTest);
+			</script>
+			<link rel="alternate" type="application/rss+xml" title="Open Knowledge Foundation &raquo; Feed" href="http://okfn.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Open Knowledge Foundation &raquo; Comments Feed" href="http://okfn.org/comments/feed/" />
+<script type='text/javascript' src='http://okfn.org/wp-includes/js/comment-reply.js?ver=20090102'></script>
+<script type='text/javascript' src='http://okfn.org/wp-includes/js/jquery/jquery.js?ver=1.4.2'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/wpng-calendar/js/date.js?ver=alpha-1'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/wpng-calendar/js/jquery.js?ver=6124'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/wpng-calendar/js/thickbox.js?ver=3.1'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/wpng-calendar/js/wiky.js?ver=1.0'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/plugins/wpng-calendar/js/functions.js?ver=0.85'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://okfn.org/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://okfn.org/wp-includes/wlwmanifest.xml" /> 
+<link rel='index' title='Open Knowledge Foundation' href='http://okfn.org/' />
+<link rel='prev' title='Open Knowledge Foundation Annual Report 2007-2008' href='http://okfn.org/board/reports/2008-2/' />
+<link rel='next' title='Contact' href='http://okfn.org/contact/' />
+<meta name="generator" content="WordPress 3.0.1" />
+<link rel='canonical' href='http://okfn.org/' />
+<link rel="stylesheet" type="text/css" href="http://okfn.org/wp-content/plugins/wp-recaptcha/recaptcha.css" /><link rel="Shortcut Icon" type="image/x-icon" href="http://okfn.org/images/favicon.ico" /><script type='text/javascript' src='http://okfn.org/wp-content/themes/okfn/js/jquery.curvycorners.min.js'></script>
+<script type='text/javascript' src='http://okfn.org/wp-content/themes/okfn/js/js_custom.js'></script>
+
+
+</head>
+
+<body class="home page page-id-18 page-template page-template-homepage-php">
+<div id="wrapper" class="hfeed">
+	<div id="header">
+		<div id="masthead">
+			<div id="branding" role="banner">
+				<img src="http://okfn.org/wp-content/themes/okfn/images/okf_logo.png" alt="OKF Logo" class="logo" />
+								<h1 id="site-title">
+					<span>
+						<a href="http://okfn.org/" title="Open Knowledge Foundation" rel="home">Open Knowledge Foundation</a>
+					</span>
+				</h1>
+				<div id="site-description">Promoting Open Knowledge in a Digital Age</div>
+
+										<img src="http://okfn.org/wp-content/themes/twentyten/images/headers/path.jpg" width="940" height="198" alt="" />
+								</div><!-- #branding -->
+
+			<div id="access" role="navigation">
+			  				<div class="skip-link screen-reader-text"><a href="#content" title="Skip to content">Skip to content</a></div>
+								<div class="menu-header"><ul id="menu-top-menu-navbar" class="menu"><li id="menu-item-106" class="menu-item menu-item-type-post_type current-menu-item page_item page-item-18 current_page_item menu-item-106"><a href="http://okfn.org/">Home</a></li>
+<li id="menu-item-94" class="menu-item menu-item-type-post_type menu-item-94"><a href="http://okfn.org/projects/">Projects</a></li>
+<li id="menu-item-92" class="menu-item menu-item-type-post_type menu-item-92"><a href="http://okfn.org/get-involved/">Get Involved</a></li>
+<li id="menu-item-129" class="menu-item menu-item-type-post_type menu-item-129"><a href="http://okfn.org/calendar/">Calendar</a></li>
+<li id="menu-item-91" class="menu-item menu-item-type-post_type menu-item-91"><a href="http://okfn.org/events/">Events</a></li>
+<li id="menu-item-89" class="menu-item menu-item-type-post_type menu-item-89"><a href="http://okfn.org/about/">About Us</a></li>
+<li id="menu-item-90" class="menu-item menu-item-type-post_type menu-item-90"><a href="http://okfn.org/contact/">Contact</a></li>
+</ul></div>			</div><!-- #access -->
+		</div><!-- #masthead -->
+	</div><!-- #header -->
+
+	<div id="main">
+
+		<div id="container">
+			<div id="content" role="main">
+		      <h1 class="entry-title">From sonnets to statistics, genes to geodata</h1>
+					<div class="entry-content" id="frontimage">
+						
+						<img src="http://okfn.org/wp-content/themes/okfn/images/front_animation_bg.png" alt="Frontpage Image Bubbles" />
+						<div id="bubble_projects" class="bubble_links"><a href="/projects">Projects</a></div>
+						<div id="bubble_community" class="bubble_links"><a href="http://wiki.okfn.org" target="_blank">Community</a></div>
+						<div id="bubble_about" class="bubble_links"><a href="/about">About</a></div>
+						<div id="bubble_events" class="bubble_links"><a href="/calendar">Events</a></div>
+						<div id="bubble_news" class="bubble_links"><a href="http://blog.okfn.org" target="_blank">News</a></div>
+					</div>
+					
+					
+									<div id="post-18" class="post-18 page type-page hentry">
+										<div class="entry-content">
+											<p>Founded in 2004 we&#8217;re a not-for-profit organization promoting open knowledge: that&#8217;s any kind of information – sonnets to statistics, genes to geodata – that can be freely used, reused, and redistributed.</p>
+
+<p>We organize events like <a href="/okcon/">OKCon</a>, run projects like <a href="/projects/shakespeare/">Open Shakespeare</a>, and develop tools like <a href="/projects/ckan/">CKAN</a> and <a href="/projects/kforge/">KnowledgeForge</a> to help people create, find and share open material. See our full list of <a href="/events/">events »</a> and <a href="/projects/">projects »</a>.</p>
+
+<a class="toc-anchor" name="get-involved"></a><a class="toc-anchor" name="toc-anchor-18-1"></a><h2>Get Involved</h2>
+
+<p>We&#8217;re community driven and volunteers are behind everything we do. Get involved in a working group, write some code, improve this website – there sure&#8217;s to be something for you whether you&#8217;ve got <strong>5 minutes or 5 days to spare</strong>.</p>
+
+<p><a href="/get-involved/">See what you could do »</a></p>
+
+<a class="toc-anchor" name="become-a-supporter"></a><a class="toc-anchor" name="toc-anchor-18-2"></a><h2>Become a Supporter</h2>
+
+<p>We&#8217;re a not-for-profit and all our services and software are provided openly and for free. Developing and running projects and events costs time and resources. <strong>Your support will help the Foundation to continue and expand its work</strong>.</p>
+
+<p><a href="/support/">Find out more »</a></p>
+
+<a class="toc-anchor" name="some-of-our-projects"></a><a class="toc-anchor" name="toc-anchor-18-3"></a><h2>Some of Our Projects</h2>
+
+<a class="toc-anchor" name="ckan"></a><a class="toc-anchor" name="toc-anchor-18-4"></a><h3>CKAN</h3>
+
+<div class="project-summary">
+<img src="http://farm4.static.flickr.com/3550/3856810834_9be0ed9556_o.jpg" alt="ckan" />
+
+<div class="project-text">
+<p>
+CKAN is a registry or catalogue system for datasets or other &#8220;knowledge&#8221; resources. CKAN aims to make it easy to find, share and reuse open content and data, especially in ways that are machine automatable.
+</p>
+<p>
+<strong><a href="http://www.ckan.net/" target="_blank">Visit CKAN.net Service</a></strong> &ndash; <strong><a href="http://knowledgeforge.net/ckan/" target="_blank">Visit CKAN Software Home Page</a></strong>
+</p>
+</div>
+</div>
+
+<a class="toc-anchor" name="the-open-definition-site"></a><a class="toc-anchor" name="toc-anchor-18-5"></a><h3>The Open Definition Site</h3>
+
+<div class="project-summary">
+<img src="http://farm4.static.flickr.com/3479/3856020971_4dced1f1a9.jpg" alt="opendefinition.org" />
+
+<div class="project-text">
+<p>
+The Open (Knowledge) Definition sets out principles to define the &#8216;open&#8217; in open knowledge. The term knowledge is used broadly and it includes all forms of data, content such as music, films or books as well any other types of information.
+</p>
+
+<p><strong><a href="http://www.opendefinition.org/" target="_blank">Visit the Open Definition</a></strong></p>
+</div>
+</div>
+
+<a class="toc-anchor" name="open-shakespeare"></a><a class="toc-anchor" name="toc-anchor-18-6"></a><h3>Open Shakespeare</h3>
+
+<div class="project-summary">
+<img src="http://farm3.static.flickr.com/2587/3856021033_9b1b91bd18.jpg" alt="openshakespeare" />
+
+<div class="project-text">
+<p>
+Open Shakespeare provides the complete works of Shakespeare, along with textual apparatus (introduction, notes) and tools (concordance, search, annotation, word frequency, etc.) all in an open form. 
+</p>
+
+<p><strong><a href="http://www.openshakespeare.org/" target="_blank">Visit Open Shakespeare</a></strong></p>
+</div>
+</div>
+
+<a class="toc-anchor" name="weaving-history"></a><a class="toc-anchor" name="toc-anchor-18-7"></a><h3>Weaving History</h3>
+
+<div class="project-summary">
+<img src="http://farm4.static.flickr.com/3427/3856021109_e02cc618b2.jpg" alt="weavinghistory" />
+
+<div class="project-text">
+<p>
+Create &#8216;factlets&#8217; — places, people, events — and string them together into &#8216;threads&#8217; at the click of a button. Automatically visualize the results temporally and spatially, search by any attribute, automatically import Wikipedia articles and much more &#8230;
+</p>
+
+<p><strong><a href="http://weavinghistory.org/" target="_blank">Visit Weaving History</a></strong></p>
+</div>
+</div>
+
+<a class="toc-anchor" name="where-does-my-money-go"></a><a class="toc-anchor" name="toc-anchor-18-8"></a><h3>Where Does My Money Go?</h3>
+
+<div class="project-summary">
+<img src="http://farm3.static.flickr.com/2584/3856021173_16c2471218.jpg" alt="where does my money go?" />
+
+<div class="project-text">
+<p>
+Find out where UK public finance goes with this open-source, embeddable web application. Explore the data using maps, timelines, and best of breed visualisation technologies.
+</p>
+
+<p><strong><a href="http://www.wheredoesmymoneygo.org/" target="_blank">Visit Where Does My Money Go?</a></strong></p>
+</div>
+</div>
+																																</div><!-- .entry-content -->
+									</div><!-- #post-## -->
+
+									
+			<div id="comments">
+
+
+	<p class="nocomments">Comments are closed.</p>
+
+
+								
+</div><!-- #comments -->
+
+					
+
+			</div><!-- #content -->
+		</div><!-- #container -->
+
+
+		<div id="primary" class="widget-area" role="complementary">
+			<ul class="xoxo">
+
+<li id="twitter-tools" class="widget-container aktt_widget"><h3 class="widget-title">OKFN on Twitter</h3><div class="aktt_tweets">
+	<ul>
+		<li>good # RT @<a href="http://twitter.com/PaulMiller" class="aktt_username">PaulMiller</a> #<a href="http://search.twitter.com/search?q=%23OKFN" class="aktt_hashtag">OKFN</a> Workshop on Open Bibliographic Data fits w/ work @<a href="http://twitter.com/ostephens" class="aktt_username">ostephens</a>, @<a href="http://twitter.com/serodavid" class="aktt_username">serodavid</a> for #<a href="http://search.twitter.com/search?q=%23JISC" class="aktt_hashtag">JISC</a> <a href="http://bit.ly/97CD4y" rel="nofollow">http://bit.ly/97CD4y</a> #<a href="http://search.twitter.com/search?q=%23pdobd" class="aktt_hashtag">pdobd</a> <a href="http://twitter.com/okfn/statuses/21573121052" class="aktt_tweet_time">14 hrs ago</a></li>
+		<li>Vote Raw Data Now at SXSW panelpicker - ends 27 August <a href="http://bit.ly/dCtu92" rel="nofollow">http://bit.ly/dCtu92</a> <a href="http://twitter.com/okfn/statuses/21569073164" class="aktt_tweet_time">16 hrs ago</a></li>
+		<li>Workshop on Open Bibliographic Data and the Public Domain <a href="http://bit.ly/9892pT" rel="nofollow">http://bit.ly/9892pT</a> <a href="http://twitter.com/okfn/statuses/21421702402" class="aktt_tweet_time">2 days ago</a></li>
+		<li class="aktt_more_updates"><a href="http://twitter.com/okfn">More updates...</a></li>
+</ul></div></li><li id="rss-3" class="widget-container widget_rss"><h3 class="widget-title"><a class='rsswidget' href='http://activity.okfn.org/atom.xml' title='Syndicate this content'><img style='border:0' width='14' height='14' src='http://okfn.org/wp-includes/images/rss.png' alt='RSS' /></a> <a class='rsswidget' href='http://activity.okfn.org/' title=''>OKFN Activity Aggregator</a></h3><ul><li><a class='rsswidget' href='http://knowledgeforge.net/okfn/tasks/ticket/463' title='Transaction -&gt; Entry Slice -&gt; Dataset amount -&gt; measure (?) (?) Update aggregate to use more olap type terminology (each slice) [&hellip;]'>Ticket #463 (Renaming in the domain model and WUI) created</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/okfn/tasks/ticket/462' title='The time series keys are currently loaded with the CRA. The standard API aggregate call is dependent on these keys. So if you delete the CRA database, then the aggregate call fails. The API should not be dependent on the CRA database. These keys should be loaded independently of the CRA. Or, the aggregate call should not be dependent on them. One or the othe [&hellip;]'>Ticket #462 (Load time series keys separately from the CRA) created</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/ckan/trac/ticket/442' title='Review what chunks of code we have and how to move forward with requirements. Requirements: Bulk parsing is done away from the CKAN server Possible future requirements: /importer for importing spreadsheets in WUI validation-light - &#039;scoring&#039; a package Current importers: /importer controller uses: PackageImporter?, form, PackageSaver? loader uses: p [&hellip;]'>Ticket #442 (Importing data) created</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/ckan/trac/ticket/441' title='When performing maintenance on CKAN it may be necessary to make CKAN obviously read-only, telling the users and restricting access to &#039;edit&#039; pages. Example of maintenance would be switching between two parallel CKAN instances - you want to make it RO when you do the backup and until you bring up the new one. This would also be useful for the public [&hellip;]'>Ticket #441 (Read-only state for CKAN) created</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/ckan/trac/ticket/440' title='Run latest ckan on eu0. Automate some queries and searches. Check load and database connections / processes. [&hellip;]'>Ticket #440 (Investigate performance) created</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/ckan/trac/changeset/1453%3A751f6d5ecf81' title='[merge] from tip [&hellip;]'>Changeset [1453:751f6d5ecf81]: [merge] from tip</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/ckan/trac/changeset/1452%3Acc41c6d24851' title='[lib] fix up logging in CLI apps [&hellip;]'>Changeset [1452:cc41c6d24851]: [lib] fix up logging in CLI apps</a> <span class="rss-date">August 19, 2010</span></li><li><a class='rsswidget' href='http://knowledgeforge.net/ckan/trac/ticket/439' title='Using use cases for security etc. Draw diagram to satisfy use cases. Communicate to Paul and therefore TSO. [&hellip;]'>Ticket #439 (Plan server requirements for DGU) created</a> <span class="rss-date">August 19, 2010</span></li></ul></li>			</ul>
+		</div><!-- #primary .widget-area -->
+
+	</div><!-- #main -->
+
+	<div id="footer" role="contentinfo">
+		<div id="colophon">
+
+
+
+			<div id="footer-widget-area" role="complementary">
+
+
+
+
+				<div id="fourth" class="widget-area">
+					<ul class="xoxo">
+						<li id="meta-3" class="widget-container widget_meta"><h3 class="widget-title">Meta</h3>			<ul>
+						<li><a href="http://okfn.org/wp-login.php">Log in</a></li>
+			<li><a href="http://okfn.org/feed/" title="Syndicate this site using RSS 2.0">Entries <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="http://okfn.org/comments/feed/" title="The latest comments to all posts in RSS">Comments <abbr title="Really Simple Syndication">RSS</abbr></a></li>
+			<li><a href="http://wordpress.org/" title="Powered by WordPress, state-of-the-art semantic personal publishing platform.">WordPress.org</a></li>
+						</ul>
+</li>					</ul>
+				</div><!-- #fourth .widget-area -->
+
+			</div><!-- #footer-widget-area -->
+
+			<div id="site-info">
+				<a href="http://okfn.org/" title="Open Knowledge Foundation" rel="home">
+					Open Knowledge Foundation				</a>
+			</div><!-- #site-info -->
+
+			<div id="site-generator">
+								<a href="http://wordpress.org/"
+						title="Semantic Personal Publishing Platform" rel="generator">
+					Proudly powered by WordPress.				</a>
+			</div><!-- #site-generator -->
+
+		</div><!-- #colophon -->
+	</div><!-- #footer -->
+
+</div><!-- #wrapper -->
+
+<script type="text/javascript">
+function tocToggle(toc, box) {
+	var q = jQuery(toc);
+	if (!q) return;
+	q.slideToggle('fast', function() {
+		jQuery(box).toggleClass('toc-collapsed', q.css('display') == 'none');
+	});
+}
+</script>
+</body>
+</html>
+

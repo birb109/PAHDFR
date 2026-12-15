@@ -1,0 +1,47 @@
+{
+    "artifact_id": "6d9f7be04c52fcf9b6d5ec920cfca7798f1a656c184f55494ac6d663c4843d9c",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20260420053520id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20260420053520",
+    "collection_time": "2026-12-14T15:32:17.492689+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "645b4a2974ee82d17159c56ba5720560cf215476ddea88237b7141f4caf78418",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "TL426QHMOMKICF6I3C2EA2LIMXGSZNDT",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20260420053520id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:32:17.492722+00:00",
+        "payload_bytes": 133090,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:32:17.492734+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\6d9f7be04c52fcf9b6d5ec920cfca7798f1a656c184f55494ac6d663c4843d9c\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "TL426QHMOMKICF6I3C2EA2LIMXGSZNDT",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

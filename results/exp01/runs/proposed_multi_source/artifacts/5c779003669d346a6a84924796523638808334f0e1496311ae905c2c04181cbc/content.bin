@@ -1,0 +1,203 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+    <link rel="shortcut icon" href="/images/favicon.ico">
+    <!-- ... more header stuff ... -->
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,follow">
+
+
+<title>FrontPage - The Open Knowledge Foundation</title>
+
+<script type="text/javascript">
+<!--// common functions
+
+// We keep here the state of the search box
+searchIsDisabled = false;
+
+function searchChange(e) {
+    // Update search buttons status according to search box content.
+    // Ignore empty or whitespace search term.
+    var value = e.value.replace(/\s+/, '');
+    if (value == '' || searchIsDisabled) { 
+        searchSetDisabled(true);
+    } else {
+        searchSetDisabled(false);
+    }
+}
+
+function searchSetDisabled(flag) {
+    // Enable or disable search
+    document.getElementById('fullsearch').disabled = flag;
+    document.getElementById('titlesearch').disabled = flag;
+}
+
+function searchFocus(e) {
+    // Update search input content on focus
+    if (e.value == 'Search') {
+        e.value = '';
+        e.style.color = 'black';
+        searchIsDisabled = false;
+    }
+}
+
+function searchBlur(e) {
+    // Update search input content on blur
+    if (e.value == '') {
+        e.value = 'Search';
+        e.style.color = 'gray';
+        searchIsDisabled = true;
+    }
+}
+
+function actionsMenuInit(title) {
+    // Initiliaze action menu
+    for (i = 0; i < document.forms.length; i++) {
+        var form = document.forms[i];
+        if (form.className == 'actionsmenu') {
+            // Check if this form needs update
+            var div = form.getElementsByTagName('div')[0];
+            var label = div.getElementsByTagName('label')[0];
+            if (label) {
+                // This is the first time: remove label and do buton.
+                div.removeChild(label);
+                var dobutton = div.getElementsByTagName('input')[0];
+                div.removeChild(dobutton);
+                // and add menu title
+                var select = div.getElementsByTagName('select')[0];
+                var item = document.createElement('option');
+                item.appendChild(document.createTextNode(title));
+                item.value = 'show';
+                select.insertBefore(item, select.options[0]);
+                select.selectedIndex = 0;
+            }
+        }
+    }
+}
+//-->
+</script>
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moinhtdocs/boxyellow/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="/moinhtdocs/boxyellow/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="/moinhtdocs/boxyellow/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="/moinhtdocs/boxyellow/css/projection.css">
+<link rel="alternate" title="The Open Knowledge Foundation Recent Changes" href="/RecentChanges?action=rss_rc&amp;ddiffs=1&amp;unique=1" type="application/rss+xml">
+<link rel="Start" href="/FrontPage">
+<link rel="Alternate" title="Wiki Markup" href="/FrontPage?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="/FrontPage?action=print">
+<link rel="Search" href="/FindPage">
+<link rel="Index" href="/TitleIndex">
+<link rel="Glossary" href="/WordIndex">
+<link rel="Help" href="/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<div id="wrap">
+<div id="header">
+<div id="logo"><a href="/FrontPage">
+    	<a href="/">The Open Knowledge Foundation</a>
+	<p style="font-size: 0.5em; letter-spacing: 0em;">Protecting and Promoting Open Knowledge in a Digital Age</p>
+	</a></div>
+
+<ul id="navibar">
+<li class="wikilink"><a class="nonexistent" href="/">Home</a></li>
+<li class="wikilink"><a href="/projects">Projects</a></li>
+<li class="wikilink"><a href="http://blog.okfn.org/">Weblog</a></li>
+<li class="wikilink"><a href="/about">About</a></li>
+</ul>
+
+
+</div>
+
+
+        <div id="sidewrap">
+	        <div id="sidebartop">
+	          <span>&nbsp;</span>
+	        </div><!-- /sidebartop -->
+	        
+	        <div id="sidebar">
+                
+            <h3><a href="/">General</a></h3>
+            <ul>
+                <li><a href="http://blog.okfn.org/">Weblog and News</a></li>
+                <li><a href="/projects/">Projects</a></li>
+                <li><a href="/participate/">Participate</a></li>
+                <li><a href="/support/">Support the Foundation</a></li>
+                <li><a href="/contact/">Contact Us</a></li>
+            </ul>
+            
+            <h3><a href="/resources/">Resources</a></h3>
+            <ul>
+                <li><a href="/wiki/">Wiki</a></li>
+                <li><a href="http://lists.okfn.org/mailman/listinfo">Mailing Lists</a></li>
+                <li><a href="/search/">Search</a></li>
+                <li><a href="/ok_trail/">Open Knowledge Trail</a></li>
+                <li><a href="/research/">Research</a></li>
+            </ul>
+            
+            <h3><a href="/about/">About</a></h3>
+            <ul>
+                <li><a href="/advisory_board/">Advisory Board</a></li>
+                <li><a href="/activities/">Activities</a></li>
+                <li><a href="/roadmap/">Roadmap</a></li>
+                <li><a href="/governance/">Governance</a></li>
+            </ul>
+	    
+	        </div><!-- /sidebar -->
+	        
+        </div><!-- /sidewrap -->
+        
+<div id="page" lang="en" dir="ltr"><!-- start page -->
+<div lang="en" id="content" dir="ltr">
+<a id="top"></a>
+
+<h2 id="head-1d66ccde8e71b3585a67b85a659e2d98805f55c7">Welcome to the Open Knowledge Foundation</h2>
+
+<p><strong>We live in an information age</strong>. A technological revolution has created immense opportunities for increased and more equitable access to knowledge, as well as for its collaborative development. But we are yet to realize much of this potential, and in order to do so two main challenges must be met. </p>
+<p>First, we must to develop the tools and the institutions to take advantage of these new possibilities for the creation and distribution of knowledge. Second, we must ensure that these opportunities are not eliminated by the ever increasing proprietization of knowledge as individuals and corporations seek to fence off knowledge for the sake of short term profit. </p>
+<p>The <strong>Open Knowledge Foundation</strong> exists to address these challenges by promoting the <a href="/okd/"> openness</a> of knowledge in all its forms, in the belief that freer access to information will have far-reaching social and commercial benefits. In particular, we </p>
+<ul>
+<li><p> Promote the idea of <a href="/okd/"> open knowledge</a>, for example by running a series of <a href="/okforums/"> forums</a>. </p>
+</li>
+<li><p> Instigate and support <a href="/projects">projects</a> related to the creation and distribution of open knowledge. </p>
+</li>
+<li><p> Campaign against restrictions, both legal and non-legal, on open knowledge. See the <a href="/ok_trail/"> Open Knowledge Trail</a> to learn more. </p>
+</li>
+</ul>
+<a id="bottom"></a>
+
+</div>
+</div> <!-- end page -->
+
+
+<div id="clear">
+                &nbsp;
+            </div><!-- /clear -->
+<div id="footer">
+
+<div id="div-pagetrail">
+
+</div>
+<div id="new-credits">
+
+        <p>
+            <a title="Valid XHTML 1.1" href="http://validator.w3.org/check/referer">Valid XHTML 1.1</a>
+            &mdash;
+            <a title="Valid CSS 1/2" href="http://jigsaw.w3.org/css-validator/check/referer">Valid CSS</a>
+            <br />
+            Licensed under a
+            <a title="CC License" href="http://creativecommons.org/licenses/by/2.5/">
+                Creative Commons Attribution License (v2.5)
+            </a>
+
+            <br />
+            info [at] okfn.org
+        </p>
+        
+</div>
+</div>
+</div><!-- wrap --></body>
+</html>
+

@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html>
+ <head>
+  <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
+    <title>Creative Commons</title>
+    <meta name="generator" content="WordPress 2.0.5" />
+  
+  
+    <link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="http://creativecommons.org/weblog/rss">
+  
+    
+  <style type="text/css">
+    @import "/wp-content/themes/cc3/style.css";
+  </style>
+  <!--[if IE]><link rel="stylesheet" type="text/css" media="screen" href="/wp-content/themes/cc3/style-ie.css" />
+   <style type="text/css">
+    img { behavior: url("/wp-content/themes/cc3/pngie.htc"); }
+   </style>	
+  <![endif]-->
+  
+    <script src="/includes/icommons.js" type="text/javascript"></script>
+  <link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd" />
+ </head>
+ <body onload="">
+    <div id="header-wrapper">
+      <div id="header-main">
+        <a href="http://creativecommons.org/license/" class="cc-actions"><img src="/wp-content/themes/cc3/images/publish.png" border="0" class="publish"/> <h4>License</h4>Your Work</a>
+        <a href="http://search.creativecommons.org/" class="cc-actions"><img src="/wp-content/themes/cc3/images/find.png" border="0"/> <h4>Find</h4>CC Licensed Work</a>
+        <a href="http://creativecommons.org"><img src="/wp-content/themes/cc3/images/cc-title.png" alt="creative commons" id="cc-title" border="0"/></a>
+      </div>
+    </div>
+    <div id="wrapper"><div id="wrapper-ie">
+    
+    <div class="jurisdictions">
+      <h4><a href="/worldwide">Worldwide</a>&nbsp;</h4>
+      <select name="sortby" onchange="orderby(this)">
+        <option value="">Select a jurisdiction</option>
+        <script type="text/javascript" src="/includes/jurisdictions.js"></script>
+      </select>
+    </div>
+    <div class="clear">&nbsp;</div>
+    
+
+    <div id="body">
+      <div id="splash">
+        <h2 class="tagline">Share, reuse, and remix — legally.</h2>
+        <div id="blurb">Creative Commons provides free tools that let authors, scientists, artists, and educators easily mark their creative work with the freedoms they want it to carry. You can use CC to change your copyright terms from "All Rights Reserved" to "Some Rights Reserved."<br>
+<br>
+We're a nonprofit organization. Everything we do — including the software we create — is free.</div>
+        <div id="splash-menu">
+          <h3><a href="/learnmore/">Learn More</a></h3>
+          <h3><a href="/support/">Support CC</a></h3>
+        </div>
+      </div>
+
+      <div id="content">
+        <div id="main-content">
+          <div id="blog">
+            <div class="post feature">
+              <a href="/support/"><img src="/images/support/2006/support-cc-huge.png" alt="Support Creative Commons 2006" border="0"/></a>            </div>
+            <h4>Latest News</h4>
+            <div class="post blogged" id="post-7162">
+              <h1 class="title">
+                <a href="http://creativecommons.org/weblog/entry/7162">
+                  New video: Wired&#8217;s CC concert f/ Girl Talk, Diplo, Peeping Tom and more!                </a>
+              </h1>
+              <h4 class="meta">Eric Steuer, December 18th, 2006</h4>
+              <p>This past September, <a href="http://www.wired.com/wired/"><em>Wired</em></a> hosted a sold-out concert in New York with all proceeds donated to Creative Commons. The show celebrated creative reuse and featured mash-up/remix artist <a href="http://www.girl-talk.net/">Girl Talk</a>, DJ/producer <a href="http://formdiplo.com">Diplo</a>, and experimental pop supergroup <a href="http://www.ipecac.com/bio.php?id=44">Peeping Tom</a>. The incredibly talented people at <a href="http://www.missingpieces.tv/">Missing Pieces</a> created a mini-documentary about the event, which also includes portions of speeches delivered that night by CC&#8217;s <a href="http://www.lessig.org/blog/">Lawrence Lessig</a> and <em>Wired</em>&#8217;s <a href="http://longtail.typepad.com/">Chris Anderson</a>. The video is an awesome piece of work that does an amazing job communicating the power of remix culture. We&#8217;ve posted the clip to our <a href="http://creativecommons.org/learnmore">Learn More</a> page; you can also watch it by clicking <a href="http://mirrors.creativecommons.org/movingimages/wired_nextmusic.mov">this direct link</a>.
+</p>
+                          </div>
+            <div class="post blogged" id="post-7159">
+              <h1 class="title">
+                <a href="http://creativecommons.org/weblog/entry/7159">
+                  Help Build The Commons: Final days of the 2nd annual fundraising campaign                </a>
+              </h1>
+              <h4 class="meta">Melissa Reeder, December 18th, 2006</h4>
+              <p>On behalf of Creative Commons I want to thank everyone that partook  in celebrating CC&#8217;s 4th birthday this past Friday. There were  celebrations in <a href="http://wiki.creativecommons.org/Birthday_party#Parties">San Francisco, New York, Warsaw, Turin, Beijing,  Amsterdam, Copenhagen and Lisbon</a>, as well as in <a href="http://secondlife.com">Second Life</a>. During the Second Life  presentation Lawrence Lessig, Creative Commons&#8217; CEO and Chairman retired his position as Chairman by virtually passing the  torch to Joi Ito.</p>
+<p>This is an exciting time for Creative Commons as we move ahead. We will continue to work diligently on our licensing and technology infrastructure, and support the sharing economy.</p>
+<p>In order to help grow and sustain our role in the global digital  commons, Creative Commons needs your <a href="http://creativecommons.org.support">support</a>.  Over the past 2 months  we at CC have asked you to show your support ideologically and  financially - and you have overwhelmed us with your response. As we  have entered the final days of this campaign we rely on you -  our community - to help us reach our goal.  We are 100,000 dollars  shy of the 300,000 goal and have 2 weeks left to raise the money.  This may seem daunting but we here at CC believe in our community,  your support for our work and that the collective &#8220;you&#8221; will  successfully see us through to the end.</p>
+<p>So as Lawrence Lessig said <a href="http://creativecommons.org/weblog/entry/7158">earlier today</a> &#8220;a simple <a href="http://creativecommons.org/support">click</a> is all we need to get that going.&#8221;
+</p>
+                          </div>
+            <div class="post blogged" id="post-7160">
+              <h1 class="title">
+                <a href="http://creativecommons.org/weblog/entry/7160">
+                  Final weekly CC swag photo contest winner                </a>
+              </h1>
+              <h4 class="meta">Melissa Reeder, December 18th, 2006</h4>
+              <p>Today marks the last weekly winner for the first ever CC Swag Photo Contest. We have been encouraged and excited by everyone&#8217;s participation.</p>
+<p><a title="Photo Sharing" href="http://www.flickr.com/photos/monana7/324669784/"><img width="240" height="180" align="left" alt="CC on Light" src="http://static.flickr.com/137/324669784_9ead16a515_m.jpg" /></a>This weeks winner is  yamabobobo, with the photo titled <a href="http://www.flickr.com/photos/monana7/324669784/in/pool-ccswagcontest06/">&#8220;CC on Light&#8221;</a>. We at CC think this photo is visually and conceptually captivating.</p>
+<p>This photo ends the weekly winners series and now we are faced with choosing the two overall contest winners. Due to the holidays and the weight of the decision at hand, we will be postponing the announcement till January 2, 2007. We will start the new year fresh with new imagery to help us promote both CC and the greater mission of a participatory culture - so stay tuned!
+</p>
+                          </div>
+            <div class="post blogged" id="post-7158">
+              <h1 class="title">
+                <a href="http://creativecommons.org/weblog/entry/7158">
+                  CC Changes                </a>
+              </h1>
+              <h4 class="meta">Lawrence Lessig, December 18th, 2006</h4>
+              <p>Last week, culminating Friday night, in <a href="http://wiki.creativecommons.org/Birthday_party#Parties">parties around the world</a>, Creative Commons celebrated its fourth birthday. Hundreds of people helped mark this event. My 3 year old son, <a href="http://www.flickr.com/photos/12625534@N00/326306569/">Willem, and I</a> cut the first cake at the party in Portugal.</p>
+<p>Five hours later, in the Creative Commons party in the virtual world of Second Life, I made for me an announcement. As I removed the CC torch from my bag of objects, I told those in world, and in San Francisco, that Joi Ito, a venture capitalist from Japan and a key driver in the &#8220;sharing economy,&#8221; would be replacing me as Chairman of Creative Commons. I will remain on the board, and as CEO. But from the moment I handed him the torch, he is CC&#8217;s new Chairman.</p>
+<p>This is a very happy moment for CC. I&#8217;m not going anywhere — CC will continue to get everything I can give. But we are a movement, not a cult. And it is important that movements have leaders. I have had enormous respect for Joi since first meeting him in Japan in early 2000. It was a real coup when I was able to convince him to join our Board. Joi&#8217;s whole ethic has been to build the sharing economy. That ethic of building is precisely where CC is going right now.</p>
+<p> <a href="http://creativecommons.org/weblog/entry/7158#more-7158">Read More&#8230;</a>
+</p>
+                          </div>
+            <ul class="archives">
+            <li><h3><a href="/weblog/archive">Weblog Archives</a></h3></li>
+	    <li><h3><a href="/weblog/rss">RSS Feed</a></h3></li></ul>
+          </div>
+
+          <div id="features">
+            <h4>Featured Projects</h4>
+            <div class="post">
+                <a href="http://labs.creativecommons.org/"><img src="/wp-content/uploads/2006/12/labs.png" alt="CC Labs" title="CC Labs" border="0" /></a><br/>
+  	      <strong><a href="http://labs.creativecommons.org/">CC Labs</a></strong>
+              <p>CC Labs is where we demo our new technology projects. Our current innovations are a &#8220;Freedoms&#8221; license generator, a simplified DHTML licensing engine, and experimental metadata.
+</p>
+                          </div>
+            <div class="post">
+                <a href="http://ccmixter.org/ghostly"><img src="/wp-content/uploads/2006/11/willits.jpg" alt="Christopher Willits Remix Contest" title="Christopher Willits Remix Contest" border="0" /></a><br/>
+  	      <strong><a href="http://ccmixter.org/ghostly">Christopher Willits Remix Contest</a></strong>
+              <p><a href="http://creativecommons.org/">Creative Commons</a>, <a href="http://www.xlr8r.com/"><em>XLR8R</em></a> magazine, and <a href="http://www.ghostly.com/">Ghostly International</a> are hosting the <a href="http://ccmixter.org/ghostly">Christopher Willits &#8220;Colors Shifting&#8221; Remix Contest</a> on <a href="http://ccmixter.org/">ccMixter</a>. The winning remix will be featured on an <em>XLR8R Incite</em> CD compilation, which will be included with a future issue of <em>XLR8R</em> magazine. The contest ends on December 27, 2006 — visit the contest site for more information!
+</p>
+                          </div>
+            <div class="content-foot"><a href="http://creativecommons.org/featured-projects"><em>More...</em></a></div>
+
+            <h4>Featured Commoners</h4>
+            <div class="post">
+                  <a href="/text/librivox"><img src="/wp-content/uploads/2006/12/librevox.jpg" alt="Librivox" title="Librivox" border="0"/></a>
+                <h3><a href="/text/librivox">Librivox</a></h3>
+              <div style="float:left;">
+                <em>December 2006</em> &mdash;
+              </div>
+              <p>LibriVox is a project that describes its mission to be the &#8220;acoustical liberation of books in the public domain.&#8221;  It is a digital library of free public domain audio books that are read and recorded by volunteers.  It was started just a year and a half ago, in August 2005, and already has [&#8230;]
+</p>
+                          </div>
+            <div class="post">
+                  <a href="/video/revver"><img src="/images/features/revver.jpg" alt="Revver" title="Revver" border="0"/></a>
+                <h3><a href="/video/revver">Revver</a></h3>
+              <div style="float:left;">
+                <em>October 2006</em> &mdash;
+              </div>
+              <p>Steven Starr is the founder and CEO of Revver, a video-sharing platform that uses Creative Commons licenses to help creators make money from their work. Creative Commons spoke with Starr to discuss Revver’s origins, its future, and the current state of user-generated video.
+</p>
+                          </div>
+          </div>
+        </div>  
+<div id="sidebar">
+<ul>
+  <li><strong><a href="/">Home</a></strong></li>
+  <li><strong><a href="/weblog">Weblog</a></strong></li>
+  <li><strong><a href="/about">About</a></strong></li>
+  <li><strong><a href="/faq">FAQ</a></strong></li>
+  <li><strong><a href="/contact">Contact</a></strong></li>
+  <li><strong><a href="/presskit">Press Kit</a></strong></li>
+  <li><strong><a href="/policies">Policies</a></strong></li>
+  <li><strong><a href="/privacy">Privacy</a></strong></li>
+  <li><strong><a href="/sitemap">Sitemap</a></strong></li>
+</ul>
+<br/>
+<h4>Explore</h4>
+<ul>
+
+<li ><a href="http://creativecommons.org/audio/" >Audio</a></li>
+<li ><a href="http://creativecommons.org/video/" >Video</a></li>
+<li ><a href="http://creativecommons.org/image/" >Images</a></li>
+<li ><a href="http://creativecommons.org/text/" >Text</a></li>
+<li ><a href="http://creativecommons.org/education/" >Education</a></li>
+<li ><a href="http://creativecommons.org/software/" >Software</a></li></ul>
+<br/>
+<h4>The Commons</h4>
+<ul>
+  <li><img src="/images/commons/sc.png"/> <a href="http://sciencecommons.org">Science Commons</a></li>
+  <li><img src="/images/commons/ic.png"/> <a href="http://icommons.org">iCommons</a></li>
+  <li><img src="/images/commons/cci.png"/> <a href="http://creativecommons.org/worldwide">ccInternational</a></li>
+  <li><img src="/images/commons/mix.png"/> <a href="http://ccmixter.org">ccMixter</a></li>
+</ul>
+
+</div>
+      </div>
+      <div class="clear">&nbsp;</div>
+    </div>
+    </div></div>
+    <div id="footer">
+      <div id="sub-footer">
+        <div class="ccExtras">
+          <h2><a href="http://wiki.creativecommons.org/Tools">Tools</a></h2>
+          Publish from your desktop, browse with mozCC, and more...
+        </div>
+        <div class="ccExtras">
+          <h2><a href="http://wiki.creativecommons.org/Developers">Developers</a></h2>
+          Help put Creative Commons into your applications.
+        </div>
+        <div class="ccExtras">
+          <h2><a href="http://creativecommons.org/discuss">Discuss</a></h2>
+          Join our discussion lists. Read and contribute to our <a href="http://wiki.creativecommons.org/">wiki</a>.
+        </div>
+        <div class="ccExtras">
+          <h2><a href="http://wiki.creativecommons.org/Events">Events</a></h2>
+          Join us at the next Creative Commons event.
+        </div>
+        <div class="ccExtras">
+          <h2><a href="/featured-projects">Featured Projects</a></h2>
+          Read about people and projects that use CC.
+        </div> 
+        <div class="clear">&nbsp;</div>
+      </div>
+      <p>
+<a rel="license" href="http://creativecommons.org/licenses/by/2.5/"><img src="http://i.creativecommons.org/l/by/2.5/88x31.png" alt="Creative Commons License" style="border: medium none ;" height="31" width="88"></a><br>
+Except where otherwise <a class="subfoot" href="/policies#license">noted</a>, content on this site is<br/>
+licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/2.5/" class="subfoot">Creative Commons Attribution 2.5 License</a>
+      <p>
+    </div>
+  </div>
+</body>
+</html>

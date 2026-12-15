@@ -1,0 +1,47 @@
+{
+    "artifact_id": "f2481088ff1cc2329fb590c7e20d8f291eb57bcb0bfa5a9f5fb338e75ce6c347",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20240303180617id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20240303180617",
+    "collection_time": "2026-12-14T15:29:51.075906+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "fac7c3c2709c9d0a56f0c1684fd8e42050244862d21b2eb3bc79073badfc0961",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "AIZ7O2ZLNVAIDL3KFTX6NO3UDQGTGV5R",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20240303180617id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:29:51.075938+00:00",
+        "payload_bytes": 137127,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:29:51.075950+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\f2481088ff1cc2329fb590c7e20d8f291eb57bcb0bfa5a9f5fb338e75ce6c347\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "AIZ7O2ZLNVAIDL3KFTX6NO3UDQGTGV5R",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

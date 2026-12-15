@@ -1,0 +1,346 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+	"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+	<title>Creative Commons</title>
+	<link href="http://creativecommons.org/wp-content/themes/cc5/index.css?20101012" rel="stylesheet" type="text/css" />
+    <link href="http://creativecommons.org/wp-content/themes/cc5/support.css?20101012" rel="stylesheet" type="text/css" /> 
+ 	<link href="/includes/total.css" rel="stylesheet" type="text/css" />
+
+	<!--[if IE 6]><link rel="stylesheet" type="text/css" media="screen" href="http://creativecommons.org/wp-content/themes/cc5/style-ie.css" /><![endif]-->
+
+	<script type="text/javascript" charset="utf-8" src="http://creativecommons.org/wp-content/themes/cc5/site.js?20101012"></script>
+		
+	<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="http://creativecommons.org/weblog/rss" />
+	
+	<meta name="generator" content="WordPress 3.0.1" />
+  <meta name="keywords" content="creative commons, commons, free culture, open source, attribution, non-commercial, share-alike, no derivatives, lessig" />
+  <meta name="description" content="Creative Commons licenses provide a flexible range of protections and freedoms for authors, artists, and educators." />
+
+  <link rel='stylesheet' id='openid-css'  href='http://creativecommons.org/wp-content/plugins/openid/f/openid.css?ver=519' type='text/css' media='all' />
+<link rel='stylesheet' id='wp-pagenavi-css'  href='http://creativecommons.org/wp-content/plugins/wp-pagenavi/pagenavi-css.css?ver=2.70' type='text/css' media='all' />
+<script type='text/javascript' src='http://creativecommons.org/wp-includes/js/jquery/jquery.js?ver=1.4.2'></script>
+<script type='text/javascript' src='http://creativecommons.org/wp-content/plugins/collapsing-archives/collapsFunctions.js?ver=1.7'></script>
+<script type='text/javascript' src='http://creativecommons.org/wp-content/plugins/google-analyticator/external-tracking.min.js?ver=6.1.1'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://creativecommons.org/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://creativecommons.org/wp-includes/wlwmanifest.xml" /> 
+<link rel='index' title='Creative Commons' href='http://creativecommons.org' />
+<meta name="generator" content="WordPress 3.0.1" />
+<style type='text/css'>
+    
+    </style>
+<!-- Google Analytics Tracking by Google Analyticator 6.1.1: http://ronaldheft.com/code/analyticator/ -->
+<script type="text/javascript">
+	var analyticsFileTypes = [''];
+	var analyticsEventTracking = 'enabled';
+</script>
+<script type="text/javascript">
+	var _gaq = _gaq || [];
+	_gaq.push(['_setAccount', 'UA-2010376-1']);
+	_gaq.push(['_trackPageview']);
+	_gaq.push(['_setDomainName', 'creativecommons.org']);
+
+
+	(function() {
+		var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+		ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+	})();
+</script>
+	<!-- Google Website Optimizer tracking code -->
+	<script>
+		var _udn = "none"; 
+		var _ulink = "1";
+		var _uhash = "off";	</script>
+<!-- Google Website Optimizer Control Script -->
+<script>
+function utmx_section(){}function utmx(){}
+(function(){var k='4106174143',d=document,l=d.location,c=d.cookie;function f(n){
+if(c){var i=c.indexOf(n+'=');if(i>-1){var j=c.indexOf(';',i);return c.substring(i+n.
+length+1,j<0?c.length:j)}}}var x=f('__utmx'),xx=f('__utmxx'),h=l.hash;
+d.write('<sc'+'ript src="'+
+'http'+(l.protocol=='https:'?'s://ssl':'://www')+'.google-analytics.com'
++'/siteopt.js?v=1&utmxkey='+k+'&utmx='+(x?x:'')+'&utmxx='+(xx?xx:'')+'&utmxtime='
++new Date().valueOf()+(h?'&utmxhash='+escape(h.substr(1)):'')+
+'" type="text/javascript" charset="utf-8"></sc'+'ript>')})();
+</script>
+<!-- End of Google Website Optimizer Control Script -->
+	
+	<script type="text/javascript">$ = jQuery.noConflict();</script>
+</head>
+
+<body class="yui-skin-sam">
+  <div id="globalWrapper">
+    <div id="headerWrapper" class="box">
+      <div id="headerLogo">
+        <h1><a href="/"><span>Creative Commons</span></a></h1>
+      </div>
+      <div id="headerIntro">
+        <h4>Share, Remix, Reuse &mdash; Legally</h4>
+        <p>Creative Commons is a nonprofit organization that increases<br/>sharing and improves&nbsp;collaboration. <a href="http://creativecommons.org/about/what-is-cc">Learn More &raquo;</a></p>
+      </div>
+      <div id="headerNav">
+  <ul>
+    <!-- <li><em>Home</em></li> -->
+    <li><a href="/about/">About</a></li>
+    <li><a href="http://creativecommons.org/weblog">News</a></li>
+    <li><a href="https://creativecommons.net/donate">Donate</a></li>
+    <li><a href="http://wiki.creativecommons.org/FFAQ">FAQ</a></li>
+    <li><a href="http://wiki.creativecommons.org/">Wiki</a></li>
+    <li><a href="/projects/">Projects</a></li>
+    <li><a href="https://creativecommons.net/store">Store</a></li>
+    <li class="helpLink" id="international_list"><a href="/international/">International</a></li>
+  </ul>
+</div>
+      <div id="headerSearch">
+        <form method="get" id="searchform" action="http://creativecommons.org/">
+          <input type="text" name="s" id="s" size="30" class="inactive" />
+          <input type="submit" id="searchsubmit" value="Search" />
+        </form>
+      </div>
+    </div>
+    
+    <div id="mainContent">
+      <div id="topContent" class="box">
+		<div id="ccBlurb" >
+		 
+<div id="splashBox" style="overflow: visible;">
+	<div id="splash">
+<script>utmx_section("Banner")</script>
+		<a href="https://creativecommons.net/donate?utm_source=ccorg&utm_medium=homepage_banner&utm_campaign=superhero"><img src="/images/support/2010/cc-org-banner-Strength-2.png" border="0" align="center" alt="Invest in the future of creativity and knowledge. Donate Today." /></a>
+</noscript>
+		
+
+   			<div id="campaign">  
+				<div class="progress home" onclick="window.location='https://creativecommons.net/donate?utm_campaign=superhero&utm_source=ccorg&utm_medium=homepage_thermometer';">
+					<div class="inner"><span>&nbsp;</span></div>
+				</div>
+				<div class="homeGoal"><a href="https://creativecommons.net/donate?utm_campaign=superhero&utm_source=ccorg&utm_medium=homepage_thermometer">$550,000</a></div>				<div class="resultsHome">
+					<a href="https://creativecommons.net/donate?utm_campaign=superhero&utm_source=ccorg&utm_medium=homepage_thermometer">
+					<strong>$55,758 Raised</strong> &mdash; Thank you!					</a>
+				</div>
+			</div>
+
+
+
+	</div>
+	<div id="superhero">
+		<div id="superheroCard">
+		<a href="https://creativecommons.net/superheroes//?utm_campaign=superhero&utm_source=ccorg&utm_medium="><img src="/images/support/2010/superheroes/superhero-home-.png" alt="" border="0"/></a>
+		</div>
+	</div>
+</div>
+
+     </div>
+      <div id="triple" class="box">
+        <div id="ccContent" class="columnBox">
+	      <div id="ccTools" class="columnBox">
+	        <div class="stdColumn ccTool nohelpLink" id="search">
+	          <h2 class="find"><a href="http://search.creativecommons.org/">Find &raquo;</a></h2>
+	          <p><a href="http://search.creativecommons.org/">Find <strong>licensed</strong> works you can share, remix, or&nbsp;reuse.</a></p>
+	        </div>
+			<div class="stdColumn ccTool nohelpLink" id="network">
+	          <h2 class="join"><a href="https://creativecommons.net/donate?utm_source=ccorg&utm_medium=homepage&utm_campaign=fall2009">Donate &raquo;</a></h2>
+			  <p><a href="https://creativecommons.net/donate?utm_source=ccorg&utm_medium=homepage&utm_campaign=fall2009">Invest in the <strong>future</strong> of creativity and knowledge &mdash; <strong>Donate&nbsp;Today!</strong></a></p>
+	        </div>
+	        <div class="stdColumn ccTool nohelpLink lastColumn" id="license">
+	          <h2 class="license"><a href="/choose">License &raquo;</a></h2>
+	          <p><a href="/choose">Use our <strong>free</strong> tools to inform people how they can reuse and share your creative works.</a></p>
+	        </div>
+	      </div>  
+      </div>
+      </div>
+      <div class="box">
+        <div id="ccFeatures" class="columnBox">
+        <div id="ccINews">
+          <div id="latestNews" class="stdColumn">
+            <h4 class="titleStrip subTitle"><a href="http://creativecommons.org/weblog">Commons News</a></h4>
+            <ul>
+                  <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/24072">
+                                                
+                        CC in&nbsp;Barcelona                      </a>
+                    </h5>
+                    <p><small>October 25th, 2010</small></p>
+                  </li>
+                                <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/24023">
+                                                
+                        Seeking a Software&nbsp;Contractor                      </a>
+                    </h5>
+                    <p><small>October 21st, 2010</small></p>
+                  </li>
+                                <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/24010">
+                                                
+                        Investigating CC&#8217;s welfare impact, the second&nbsp;step                      </a>
+                    </h5>
+                    <p><small>October 21st, 2010</small></p>
+                  </li>
+                                <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/23876">
+                                                
+                        Featured Superhero: Robin&nbsp;Sloan                      </a>
+                    </h5>
+                    <p><small>October 20th, 2010</small></p>
+                  </li>
+                                <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/23892">
+                                                
+                        CC and Open Access Week&nbsp;2010                      </a>
+                    </h5>
+                    <p><small>October 19th, 2010</small></p>
+                  </li>
+                                <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/23927">
+                        CC Talks With:                         
+                        Lulu                      </a>
+                    </h5>
+                    <p><small>October 18th, 2010</small></p>
+                  </li>
+                                <li class="">
+                    <h5 class="postTitle">
+                      <a href="http://creativecommons.org/weblog/entry/23980">
+                                                
+                        ccNewsletter: Campaign Launches! Become a CC&nbsp;Superhero!                      </a>
+                    </h5>
+                    <p><small>October 14th, 2010</small></p>
+                  </li>
+                          </ul>
+            <p><a href="/weblog/rss"><img src="http://creativecommons.org/wp-content/themes/cc5/images/feed.png" border="0" alt="Feed" /></a><a href="http://creativecommons.org/weblog"><strong>Read more...</strong></a></p>
+          </div>
+          <div class="stdColumn">
+            <h4 class="titleStrip subTitle"><a href="http://planet.creativecommons.org/">International Community News</a></h4> 
+            <ul>
+                            <li>
+                <div class="flag">
+                  <a href="/international/de/">
+                    <img src="http://creativecommons.org/images/international/de.png" alt="de" class="country" />
+                  </a>
+                </div>
+                <h5><a href="http://de.creativecommons.org/oxcars-die-etwas-andere-gala/">CC Germany: oXcars - die etwas andere Gala</a></h5>
+                <p><small>October 26th, 2010</small></p>
+              </li>              <li>
+                <div class="flag">
+                  <a href="/international/cl/">
+                    <img src="http://creativecommons.org/images/international/cl.png" alt="cl" class="country" />
+                  </a>
+                </div>
+                <h5><a href="http://www.creativecommons.cl/2010/10/1195/">CC Chile: Sello Cazador aporta al licenciamiento CC</a></h5>
+                <p><small>October 26th, 2010</small></p>
+              </li>              <li>
+                <div class="flag">
+                  <a href="/international/kr/">
+                    <img src="http://creativecommons.org/images/international/kr.png" alt="kr" class="country" />
+                  </a>
+                </div>
+                <h5><a href="http://www.creativecommons.or.kr/blog/article/160">CC Korea (Korean): CC Korea의 새로운 홈페이지 단장중입니다.</a></h5>
+                <p><small>October 26th, 2010</small></p>
+              </li>              <li>
+                <div class="flag">
+                  <a href="/international/tw/">
+                    <img src="http://creativecommons.org/images/international/tw.png" alt="tw" class="country" />
+                  </a>
+                </div>
+                <h5><a href="http://creativecommons.org.tw/blog/archives/000219.html">CC Taiwan: 眾志與眾智？「禁止改作」與公民新聞的同儕生產</a></h5>
+                <p><small>October 25th, 2010</small></p>
+              </li>              <li>
+                <div class="flag">
+                  <a href="/international/sg/">
+                    <img src="http://creativecommons.org/images/international/sg.png" alt="sg" class="country" />
+                  </a>
+                </div>
+                <h5><a href="http://creativecommonssingapore.wordpress.com/2010/10/23/how-do-i-properly-attribute-a-creative-commons-licensed-work/">CC Singapore: How do I properly attribute a Creative Commons licensed work?</a></h5>
+                <p><small>October 23rd, 2010</small></p>
+              </li>            </ul>
+            <p><a href="http://planet.creativecommons.org/atom.xml"><img src="http://creativecommons.org/wp-content/themes/cc5/images/feed.png" border="0" alt="Feed" /></a><a href="http://planet.creativecommons.org/"><strong>Read more...</strong></a></p>
+            
+          </div>
+        </div>
+
+        <div id="ccLinks">
+          		  <div class="infoLinks">
+            <h4 class="titleStrip subTitle">Information</h4>
+            <ul class="ccContent">
+				<li><a href="/about/licenses/">The Licenses</a></li>
+				<li><a href="http://wiki.creativecommons.org/Newsletter">Newsletter</a></li>
+				<li><a href="/about/events">Events</a></li>
+				<li><a href="https://creativecommons.net/supporters">Supporters</a></li>
+				<li><a href="/about/opportunities">Jobs</a></li>
+				<li><a href="http://wiki.creativecommons.org/Developers">Developers</a></li>
+			</ul>
+          </div>
+		  <div class="infoLinks">
+			<h4 class="titleStrip subTitle">&nbsp;</h4>
+			<ul class="ccContent">
+				<li><a href="http://wiki.creativecommons.org/Case_Studies">Case Studies</a></li>
+				<li><a href="/interviews">CC Talks With...</a></li>
+				<li><a href="/international">International</a></li>
+				<li><a href="http://learn.creativecommons.org/">Education</a></li>
+				<li><a href="http://sciencecommons.org/">Science</a></li>
+				<li><a href="/contact">Contact</a></li>
+			</ul>
+
+            </ul>
+          </div>
+        </div>
+      </div>
+	  </div>	
+    </div>
+ </div>
+
+    <div id="footer">
+      <div id="footerContent" class="box">
+        <ul>
+          <li><a href="#top">Top</a>&nbsp;&nbsp;&nbsp;&nbsp;</li>
+          <li><a href="/weblog">Blog</a></li>
+          <li><a href="http://support.creativecommons.org/">Donate</a></li>
+          <li><a href="/policies">Policies</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/terms">Terms of Use</a></li>
+          <li><a href="/about/press">Press Room</a></li>
+          <li><a href="/sitemap">Sitemap</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div id="footerLicense">
+        <p class="box">
+          <a rel="license" href="http://creativecommons.org/licenses/by/3.0/">
+            <img src="http://i.creativecommons.org/l/by/3.0/88x31.png" alt="Creative Commons License" style="border:none;" height="31" width="88">
+          </a>
+          Except where otherwise <a class="subfoot" href="/policies#license">noted</a>, content on this site is<br/>
+          licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/3.0/" class="subfoot">Creative Commons
+          Attribution 3.0 License</a>
+        </p>
+     </div>
+    </div>
+    
+  </div>
+
+
+<!-- Google Website Optimizer Tracking Script -->
+<script type="text/javascript">
+if(typeof(_gat)!='object')document.write('<sc'+'ript src="http'+
+(document.location.protocol=='https:'?'s://ssl':'://www')+
+'.google-analytics.com/ga.js"></sc'+'ript>')</script>
+<script type="text/javascript">
+ try {
+		 var gwoTracker=_gat._getTracker("UA-9998295-1");
+		 gwoTracker._setDomainName("none");
+		 gwoTracker._setAllowLinker(true);
+		 gwoTracker._trackPageview("/4106174143/test");
+ }catch(err){}</script>
+		 <!-- End of Google Website Optimizer Tracking Script -->
+
+<script type="text/javascript" charset="utf-8" src="http://creativecommons.org/wp-content/themes/cc5/pageviewHelper.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{
+    "artifact_id": "0da8fa42d415f65510f0fc2d2e6708ff86ead7449a6033cf19c9d265ca91227e",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20231109033327id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20231109033327",
+    "collection_time": "2026-12-14T15:29:23.231810+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "0801ce9af16ed9cc84ec2a94447ba08f91331fd127169af58917cfa4b3508b3b",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "O2SVAV3UUT5PCCZ6GO7UJL4NGF5QQV2L",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20231109033327id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:29:23.232380+00:00",
+        "payload_bytes": 135715,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:29:23.232413+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\0da8fa42d415f65510f0fc2d2e6708ff86ead7449a6033cf19c9d265ca91227e\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "O2SVAV3UUT5PCCZ6GO7UJL4NGF5QQV2L",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

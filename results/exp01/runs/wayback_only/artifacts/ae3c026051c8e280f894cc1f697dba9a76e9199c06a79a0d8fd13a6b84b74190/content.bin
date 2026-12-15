@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang='en-gb'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Open Knowledge:
+Home
+</title>
+<link rel="icon" href="//d22739b8qd5enr.cloudfront.net/assets/favicon.ico">
+<link rel="stylesheet" href="https://d22739b8qd5enr.cloudfront.net/assets/CACHE/css/5117204ca8b5.css" type="text/css"/>
+</head>
+<body class=''>
+<header>
+<div class='container'>
+<div class='row'>
+<div id='header-brand'>
+<a href='/'>
+<h1>Open Knowledge</h1>
+</a>
+</div>
+<nav id='header-nav' role='navigation' class='hidden-xs'>
+<ul id='nav-secondary' class='nav-simple'>
+<li><a href='http://blog.okfn.org'>blog</a></li>
+<li><a href='/press/'>press</a></li>
+<li><a href='/contact/'>contact</a></li>
+<li><a href='/donate/'>donate</a></li>
+</ul>
+<div id='nav-social' class='social-links'>
+<a class="facebook" href='http://www.facebook.com/OKFNetwork'><i class="fa fa-facebook fa-lg"></i></a>
+<a class="twitter" href='https://twitter.com/okfn'><i class="fa fa-twitter fa-lg"></i></a>
+</div>
+</nav>
+</div>
+</div>
+</header>
+<nav id='navbar-main' class='navbar navbar-default' role='navigation'>
+<div class='container'>
+<div class="navbar-header">
+<button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-main-collapse">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand visible-xs" href="#">Menu</a>
+</div>
+<div id='navbar-main-collapse' class='collapse navbar-collapse'>
+<ul class='nav navbar-nav'>
+<li class=" ">
+<a href="/about/">
+About
+</a>
+</li>
+<li class=" ">
+<a href="/opendata/">
+What is Open?
+</a>
+</li>
+<li class=" ">
+<a href="/get-involved/">
+Get Involved
+</a>
+</li>
+<li class=" ">
+<a href="/training/">
+Training
+</a>
+</li>
+</ul>
+<ul class='nav navbar-nav visible-xs'>
+<li><a href='http://blog.okfn.org'>blog</a></li>
+<li><a href='/press/'>press</a></li>
+<li><a href='/contact/'>contact</a></li>
+<li><a href='/donate/'>donate</a></li>
+</ul>
+<form class="navbar-form navbar-right" action="/search/" method="get" role="search">
+<div class="input-group input-group-search">
+<input type="text" name="q" class="form-control">
+<span class="input-group-btn">
+<button type="submit" class="btn btn-default">
+<span class="fa fa-lg fa-search"></span>
+<span class="sr-only">Submit</span>
+</button>
+</span>
+</div>
+</form>
+</div>
+</div>
+</nav>
+<div id='page-banner' class='homepage-splash-banner'>
+<div class='container'>
+<div class="row">
+<div class="hidden-xs col-md-3"><span class="plugin_picture">
+<img src="https://d22739b8qd5enr.cloudfront.net/media/cms_page_media/1/okfn_logo_portrait.png" alt="Open Knowledge"/>
+</span></div>
+<div class="col-xs-12 col-md-9">
+<h2>See how data can change the world</h2>
+<p>A world where knowledge creates power for the many, not the few.</p>
+<p>A world where data frees us — to make informed choices about how we live, what we buy and who gets our vote.</p>
+<p>A world where information and insights are accessible — and apparent — to everyone.</p>
+<p>This is the world we choose.</p>
+</div>
+</div>
+</div>
+</div>
+<div id='page-banner-signup'>
+<div class='container'>
+<form class='form-inline' role='form' action='//okfn.us9.list-manage.com/subscribe/post?u=73f922f8e68e21a10efa21f02&amp;amp;id=32d370a7fc' target='_blank' method='post'>
+<div class='page-banner-signup-label'>
+Join our mailing list:
+</div>
+<div class='page-banner-signup-form'>
+<div class="form-group">
+<label class='sr-only' for='name'>Name:</label>
+<input type='text' class='form-control' id='name' name='MMERGE3' placeholder='name'>
+</div>
+<div class="form-group">
+<label class='sr-only' for='email'>Email address:</label>
+<input type='email' class='form-control' id='email' name='EMAIL' placeholder='email address'>
+</div>
+<input type="hidden" name="b_73f922f8e68e21a10efa21f02_32d370a7fc" value="">
+<button type='submit' class='btn btn-default'>subscribe</button>
+</div>
+</form>
+</div>
+</div>
+<div id='main' class='container '>
+<div class='row'>
+<div class='col-md-12'>
+</div>
+</div>
+<div class='row'>
+<div class='col-sm-8'>
+<div class='feature-block-img feature-okcon'></div>
+</div>
+<div class='col-sm-4'>
+<div class='feature-block-text feature-block-primary'>
+<h3><a href="/get-involved/">A Global Network</a></h3>
+<p>Meet, campaign, learn, innovate, share, train, create, support, explore: some of the ways you can help open up knowledge for everyone. Join us.</p>
+<p> </p>
+</div>
+</div>
+</div>
+<div class='row'>
+<div class='col-sm-8 col-sm-push-4'>
+<div class='feature-block-img feature-scoda'></div>
+</div>
+<div class='col-sm-4 col-sm-pull-8'>
+<div class='feature-block-text feature-block-text-left feature-block-secondary'>
+<h3><a href="/services/">Open Expertise</a></h3>
+<p>We defined the field of open knowledge a decade ago. Since then, our expertise in technology, training, policy, and research has only grown. We offer professional and technical services to clients all over the world.</p>
+</div>
+</div>
+</div>
+<div class='row'>
+<div class='col-md-12'>
+<div class="row">
+<div class="col-md-12">
+<h3>Open knowledge can be created and applied in many ways.<br>
+Here are some key themes in our work:</h3>
+<p> </p>
+</div>
+</div>
+<div class="row">
+<div class="col-md-3 col-xs-12">
+<div class="featured-theme">
+<a href="/opendata/why-open-data/global-challenges/" title="Global challenges">
+<img class="img-responsive" src="https://d22739b8qd5enr.cloudfront.net/media/cache/e2/70/e270e3db0c391f03c5f219e8b2e53b39.png" alt="Image for ">
+<h4>Global challenges</h4>
+</a>
+<p class="blurb"><p>Open information is essential to help everyone understand the issues, think of and try out solutions, and keep track of the risks and successes.</p>
+</p>
+</div>
+</div>
+<div class="col-md-3 col-xs-12">
+<div class="featured-theme">
+<a href="/opendata/why-open-data/citizenship-and-governance/" title="Citizens, democratic accountability and governance">
+<img class="img-responsive" src="https://d22739b8qd5enr.cloudfront.net/media/cache/ac/16/ac16839a55ecbdcd42d510e3cb32f2f6.png" alt="Image for ">
+<h4>Citizens, democratic accountability and governance</h4>
+</a>
+<p class="blurb"><p>All citizens should have free and open access to information about how their society operates, at national, regional and local levels, so that governments can be scrutinised and held to account. </p>
+</p>
+</div>
+</div>
+<div class="col-md-3 col-xs-12">
+<div class="featured-theme">
+<a href="/opendata/why-open-data/research-science-and-culture/" title="Research, science and culture">
+<img class="img-responsive" src="https://d22739b8qd5enr.cloudfront.net/media/cache/65/51/65512ce94ca420c2e8e91218a708afa3.png" alt="Image for ">
+<h4>Research, science and culture</h4>
+</a>
+<p class="blurb"><p>Free access to the sum of human knowledge enables everyone to fully understand their lives and our world, to make informed choices, and to build a better future together.</p>
+</p>
+</div>
+</div>
+<div class="col-md-3 col-xs-12">
+<div class="featured-theme">
+<a href="/opendata/why-open-data/consumer-business-accountability/" title="Consumers and business accountability">
+<img class="img-responsive" src="https://d22739b8qd5enr.cloudfront.net/media/cache/48/b7/48b7258b4c15f13052a3bf2ea18a24f5.png" alt="Image for ">
+<h4>Consumers and business accountability</h4>
+</a>
+<p class="blurb"><p>Everyone must be able to find out information about who owns and controls
+businesses, so that poor governance and damaging social and environmental
+practices can be uncovered, and to understand fully the products and
+services they use.</p>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<footer>
+<div class='container'>
+<div class="row">
+<div class="col-md-8 col-xs-12">
+<ul class='nav-simple'>
+<li><a href='/privacy-policy/'>Privacy policy</a></li>
+<li><a href='/ip-policy/'>IP policy</a></li>
+<li><a href='/cookie-policy/'>Cookie policy</a></li>
+<li><a href='/terms-of-use/'>Terms of use</a></li>
+<li><a href='/about/jobs/'>Jobs</a></li>
+<li><a href='/contact/'>Contact</a></li>
+</ul>
+<p>
+<a href='https://github.com/okfn/foundation/' title='Site source code'>
+<i class='fa fa-code fa-lg fa-fw'></i> Source code
+</a>
+available under the MIT license.
+</p>
+</div>
+<div class="col-md-4 col-xs-12">
+<p>
+<a rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<img alt="Creative Commons License" style="border-width:0" src="//d22739b8qd5enr.cloudfront.net/assets/img/cc-by.png">
+</a>
+<br>
+Content on this site, made by
+<a xmlns:cc="http://creativecommons.org/ns#" href="https://okfn.org/" property="cc:attributionName" rel="cc:attributionURL">Open Knowledge</a>, is licensed under a
+<a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons
+Attribution 4.0 International License</a>.
+</p>
+<p>
+Refer to our <a href='/attribution/'>attributions page</a> for
+attributions of other work on the site.
+</p>
+</div>
+</div>
+</div>
+</footer>
+<script>
+      
+    </script>
+<script type="text/javascript" src="https://d22739b8qd5enr.cloudfront.net/assets/CACHE/js/f12c1269fac7.js"></script>
+</body>
+</html>

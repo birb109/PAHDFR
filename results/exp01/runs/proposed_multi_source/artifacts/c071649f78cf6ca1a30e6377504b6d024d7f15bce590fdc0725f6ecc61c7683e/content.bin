@@ -1,0 +1,207 @@
+<html>
+  <head>
+    <title>CommonCrawl - About</title>
+    <style type="text/css">
+    body{
+      background-image: url(background.jpg); 
+      background-color: #dedede;
+      background-repeat: repeat-x;
+      margin: 0px 0px 0px 0px;
+    }
+    table{
+      border-spacing: 0px;
+      border-style: none;
+      border-width: 0px;
+    }
+    tr{
+      padding: 0px 0px 0px 0px;
+    }    
+    tr.header{
+      background-image: url(01.jpg);
+      background-repeat: repeat-x;
+    }
+    td{
+      padding: 0px 0px 0px 0px;
+    }
+    td.header{
+      vertical-align: top;
+      text-align: left;
+    }
+    a.menu{
+      font-family: verdana, helvetica;
+      font-size: 14;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    a.mailto{
+      color: #00f;
+    }
+    td.menu_off{
+      background: #373737;
+      width: 100px;
+      height: 24px;
+      text-align: center;
+      vertical-align: middle;
+    }
+    td.menu_on{
+      background: #f58e14;    
+      width: 100px;
+      height: 24px;
+      text-align: center;
+      vertical-align: middle;
+      font-family: verdana, helvetica;
+      font-size: 14;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    td.menu_off:hover{
+      background: #f16c09;
+    }
+    td.copyright{
+      padding-left:20px;
+      background: #959592;      
+      color: #fff;
+      font-family: verdana, helvetica;
+      font-size: 12;
+    }
+    td.whoarewe{
+      line-height: 2;
+      vertical-align: top;
+      padding: 40px 40px 0px 40px;    
+      color: #000;
+      font-family: verdana, helvetica;
+      font-size: 12;
+    }
+    td.mission{
+      line-height: 1.75;
+      background: #defefb;
+      color: #000;
+      font-family: verdana, helvetica;
+      font-size: 18;      
+    }
+    </style>
+  </head>
+  <body>
+    <table width="100%" height="100%" border="0" cellspacing="0">
+      <tr class="header" cellpadding="0">
+        <td width="222px" height="77px" cellpadding="0">
+	  &nbsp;
+	</td>
+
+	<td width="223px" height="77px" valign="top" align="center">
+	  <img src="logo-on-black.jpg">
+	</td>
+
+        <td width="*" height="77px">
+	  <img src="light_effects.png" valign="top" align="right">
+	</td>
+
+      </tr>
+
+      <tr height="24px">
+        <td colspan="3">
+        <!-- menu -->
+	  <table>
+	    <tr>
+	      <td class="menu_on">
+	        About
+	      </td>
+
+	      <td>
+	        <img src="menu_divider.jpg">
+	      </td>
+
+	      <td class="menu_off">
+	        <a class="menu" href="faq.htm">ccBot</a>
+	      </td>
+
+	      <td>
+	        <img src="menu_divider.jpg">
+	      </td>	  
+	    </tr>
+
+	  </table>
+        </td>
+
+      </tr>
+
+      <tr height="*">
+        <td colspan="3">
+        <!-- content -->
+
+	<table border="0" height="100%" width="100%">
+	  <tr>
+	    <td class="whoarewe" width="50%">
+<b>CommonCrawl Foundation</b> was organized in December 2007 as a non-profit California corporation, and we are currently awaiting approval as a 501(c)3. We are just getting off the ground, and look forward to communicating more of our plans in the near future. We aim to be as transparent as possible in our operations, and welcome various levels of involvement in the project.  
+<br/>
+<br/>
+For more info on the ccBot crawler, read the <a href="faq.htm">FAQ</a> or contact us by email.
+<br/>
+<br/>
+<b>Contact information:</b>
+<ul>
+<li>For General questions:  <a href="mailto:info@commoncrawl.org">info@commoncrawl.org</a>
+<li>For crawler-specific questions: <a href="mailto:ccbot@commoncrawl.org">ccbot@commoncrawl.org</a>
+</ul>
+
+	    </td>
+	    <td class="whoarewe" width="50%" valign="top">
+
+	    <!-- ick, another nested table -->
+	      <table cellpadding="0" cellspacing="0">
+	        <tr cellpadding="0" cellspacing="0">
+		  <td colspan="3" width="482px" cellpadding="0" cellspacing="0">
+		    <img src="mission_header.jpg">
+		  </td>
+		</tr>
+
+		<tr cellpadding="0" cellspacing="0">
+		  <td width="24px" cellpadding="0" cellspacing="0">
+		    <img src="mission_left.jpg" height="211px" width="24px">
+		  </td>
+		  <td class="mission" width="434" cellpadding="0" cellspacing="0">
+		  CommonCrawl's mission is to build, maintain and make widely available a comprehensive crawl of the Internet for the purpose of enabling a new wave of innovation, education and research.
+		  </td>
+		  <td width="24px" cellpadding="0" cellspacing="0">
+		    <img src="mission_right.jpg" height="211px" width="24px">
+		  </td>
+		</tr>
+		  <td colspan="3">
+		    <img src="mission_bottom.jpg">
+		  </td>
+		</tr>
+
+	      </table>
+
+
+	    </td>
+	  </tr>
+	</table>
+
+
+        </td>
+      </tr>
+
+      <tr>
+        <td width="222px" height="37px">
+	  &nbsp;
+	</td>
+	<td width="223px" height="37px" valign="top" align="center">
+	  <img src="logo-no-bg.png">
+	</td>
+        <td width="*" height="37px">
+	  &nbsp;
+	</td>
+      </tr>
+      
+      <tr height="75px">
+        <td colspan="3" class="copyright">
+        <!-- footer -->
+	&copy; Copyright info 2008 | Legal notices, etc.</text>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

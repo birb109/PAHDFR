@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+	<meta charset="UTF-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=10" />
+	<title>Mozilla Science Lab | Helping to make the web work for science.</title>
+	<link rel="profile" href="http://gmpg.org/xfn/11" />
+	<link rel="pingback" href="http://mozillascience.org/xmlrpc.php" />
+	<link rel="alternate" type="application/rss+xml" title="Mozilla Science Lab &raquo; Feed" href="http://mozillascience.org/feed/" />
+<link rel="alternate" type="application/rss+xml" title="Mozilla Science Lab &raquo; Comments Feed" href="http://mozillascience.org/comments/feed/" />
+<link rel='stylesheet' id='mtf_css-css'  href='http://mozillascience.org/wp-content/plugins/mini-twitter-feed/minitwitter.css?ver=3.7.1' type='text/css' media='all' />
+<link rel='stylesheet' id='vantage-style-css'  href='http://mozillascience.org/wp-content/themes/vantage-child/style.css?ver=1.1.2' type='text/css' media='all' />
+<link rel='stylesheet' id='vantage-fontawesome-css'  href='http://mozillascience.org/wp-content/themes/vantage/fontawesome/css/font-awesome.css?ver=3.2.1' type='text/css' media='all' />
+<script type='text/javascript' src='http://mozillascience.org/wp-includes/js/jquery/jquery.js?ver=1.10.2'></script>
+<script type='text/javascript' src='http://mozillascience.org/wp-includes/js/jquery/jquery-migrate.min.js?ver=1.2.1'></script>
+<script type='text/javascript' src='http://mozillascience.org/wp-content/themes/vantage/js/jquery.flexslider.min.js?ver=2.1'></script>
+<script type='text/javascript' src='http://mozillascience.org/wp-content/themes/vantage/js/jquery.fitvids.min.js?ver=1.0'></script>
+<script type='text/javascript' src='http://mozillascience.org/wp-content/themes/vantage/js/jquery.theme-main.min.js?ver=1.1.2'></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://mozillascience.org/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://mozillascience.org/wp-includes/wlwmanifest.xml" /> 
+<meta name="generator" content="WordPress 3.7.1" />
+	<!--[if lt IE 9]>
+		<script src="http://mozillascience.org/wp-content/themes/vantage/js/html5.js" type="text/javascript"></script>
+	<![endif]-->
+	<!--[if (gte IE 6)&(lte IE 8)]>
+		<script type="text/javascript" src="http://mozillascience.org/wp-content/themes/vantage/js/selectivizr.js"></script>
+	<![endif]-->
+	<meta name="viewport" content="width=device-width, initial-scale=1" />	<style type="text/css" media="screen">
+		#footer-widgets .widget { width: 50%; }
+		@media screen and (max-width: 640px) {
+			#footer-widgets .widget { width: auto; float: none; }
+		}
+	</style>
+	<style type="text/css" id="vantage-footer-widgets">#footer-widgets aside { width : 50%; } </style> 	<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	  ga('create', 'UA-35433268-51', 'mozillascience.org');
+	  ga('send', 'pageview');
+	</script>
+</head>
+
+<body class="home blog group-blog responsive layout-full no-js no-sidebar has-menu-search">
+
+
+<div id="page-wrapper">
+
+	
+	<header id="masthead" class="site-header" role="banner">
+
+	<hgroup class="full-container">
+
+<!-- tabzilla added -->
+<a href="https://www.mozilla.org/" id="tabzilla">mozilla</a>
+<link href="//mozorg.cdn.mozilla.net/media/css/tabzilla-min.css" rel="stylesheet" />
+<script src="//mozorg.cdn.mozilla.net/tabzilla/tabzilla.js"></script>
+
+		<a href="http://mozillascience.org/" title="Mozilla Science Lab" rel="home" class="logo"><img src="http://mozillascience.org/wp-content/uploads/2013/10/logo3.png"width="260"height="65" /></a>
+	</hgroup>
+
+	<nav role="navigation" class="site-navigation main-navigation primary use-sticky-menu">
+		<div class="full-container">
+							<div id="search-icon">
+					<div id="search-icon-icon"><div class="icon"></div></div>
+					<form method="get" class="searchform" action="http://mozillascience.org/" role="search">
+						<input type="text" class="field" name="s" value="" />
+					</form>
+				</div>
+			
+			<div class="menu"><ul><li class="current_page_item"><a href="http://mozillascience.org/"><span class="icon"></span>Home</a></li><li class="page_item page-item-2"><a href="http://mozillascience.org/sample-page/"><span class="icon"></span>About Science Lab</a></li><li class="page_item page-item-18"><a href="http://mozillascience.org/blog/"><span class="icon"></span>Blog</a></li><li class="page_item page-item-712"><a href="http://mozillascience.org/code-of-conduct/"><span class="icon"></span>Code of Conduct</a></li><li class="page_item page-item-30"><a href="http://mozillascience.org/get-involved/"><span class="icon"></span>Get Involved</a></li></ul></div>
+		</div>
+	</nav><!-- .site-navigation .main-navigation -->
+
+</header><!-- #masthead .site-header -->
+	
+	<div id="main-slider" data-stretch="true">
+<!-- meta slider -->
+<div style="max-width: 2160px; margin: 0 auto;" class="metaslider metaslider-flex metaslider-43 ml-slider">
+    <style type="text/css">
+        @import url('http://mozillascience.org/wp-content/plugins/ml-slider/assets/metaslider/public.css?ver=2.4.2');
+        @import url('http://mozillascience.org/wp-content/plugins/ml-slider/assets/sliders/flexslider/flexslider.css?ver=2.4.2');
+    </style>
+    <div id="metaslider_container_43">
+        <div id="metaslider_43" class="flexslider">
+            <ul class="slides">
+                <li style="display: none;"><img src="http://mozillascience.org/wp-content/uploads/2013/10/sl1.jpg" height="600" width="2160" class="slider-43 slide-86" /></li>
+            </ul>
+        </div>
+    </div>
+    <script type="text/javascript">
+        var metaslider_43 = function($) {
+            $('#metaslider_43').flexslider({ 
+                slideshowSpeed:3000,
+                animation:"fade",
+                controlNav:false,
+                directionNav:false,
+                pauseOnHover:true,
+                direction:"horizontal",
+                reverse:false,
+                animationSpeed:600,
+                prevText:"<",
+                nextText:">",
+                easing:"linear",
+                slideshow:false,
+                useCSS:false
+            });
+        };
+        var timer_metaslider_43 = function() {
+            var slider = !window.jQuery ? window.setTimeout(timer_metaslider_43, 100) : !jQuery.isReady ? window.setTimeout(timer_metaslider_43, 100) : metaslider_43(window.jQuery);
+        };
+        timer_metaslider_43();
+    </script>
+</div>
+<!--// meta slider--></div>
+	
+	<div id="main" class="site-main">
+		<div class="full-container">
+			<!-- headline starts  -->
+							<div id="header-container">
+					<div id="header-sidebar">
+						<aside id="headline-widget-2" class="widget widget_headline-widget">		<h1>Helping to make the web work for science.</h1>
+		<div class="decoration"><div class="decoration-inside"></div></div>
+		<h3>Our goal is to use the power of the open web to change the way science is done. <br />We build educational resources, tools and prototypes for the research community to make science more open, collaborative and efficient.</h3>
+		</aside>					</div>
+				</div>
+						<!-- headline ends -->
+			
+<div id="primary" class="content-area">
+
+	<div id="content" class="site-content" role="main">
+
+		<div id="three-circle-block">
+			<section>
+				<div class="circle-container">
+					<div class="icon-wrench"></div>
+				</div>
+				<header class="tag">Build</header>
+				Hack and innovate on tools and prototypes with the community.
+			</section>
+			<section>
+				<div class="circle-container">
+					<div class="icon-book"></div>
+				</div>
+				<header class="tag">Learn</header>
+				Gain access to the skills and resource needed to do more efficient research.
+			</section>
+			<section>
+				<div class="circle-container">
+					<div class="icon-group"></div>
+				</div>
+				<header class="tag">Connect</header>
+				Find out more about the community, and join the conversation.
+			</section>
+		</div>
+		<!-- two column section -->
+		<div>
+			<div class="two-column">
+						<div id="twitter-feed-widget">		<div class="minitweets">
+						<a class="twitter-timeline" href="https://twitter.com/mozillascience" data-widget-id="393321681285967873" data-screen-name="mozillascience" data-show-replies="false" width="500" height="100%" data-tweet-limit="2">Tweets by mozillascience</a>
+					   	<div class="minitweets-end">
+						      <a class="bird" href="http://minitwitter.webdevdesigner.com">tweets</a>
+						</div>
+					</div>		</div>					</div>
+			<div class="two-column" id="extra-info">
+				<section id="supported-by">
+					<h3>Supported by</h3>
+					<div>
+						<img src="http://ec2-107-22-90-181.compute-1.amazonaws.com/wp-content/uploads/2013/10/Sloan-Logo-DW-300x300.png" height="100" width="100"/>
+						<div>
+							The <a href="http://www.sloan.org/">Alfred P. Sloan Foundation</a> is a philanthropic, not-for-profit grantmaking institution. They believe that a carefully reasoned and systematic understanding of the forces of nature and society, when applied inventively and wisely, can lead to a better world for all. 
+						</div>
+					</div>
+				</section>
+				<section id="contact-us">
+					<h3>Contact us</h3>
+					<div>
+						<a target="_blank" href="mailto:sciencelab@mozillafoundation.org?Subject=Contact%20Science%20Lab">E-mail Science Lab</a>
+					</div>
+				</section>
+			</div>
+		</div>
+
+
+	</div><!-- #content .site-content -->
+
+</div><!-- #primary .content-area -->
+
+
+<div id="secondary" class="widget-area" role="complementary">
+			</div><!-- #secondary .widget-area -->
+
+					</div><!-- .full-container -->
+	</div><!-- #main .site-main -->
+
+	
+	
+	<footer id="colophon" class="site-footer" role="contentinfo">
+
+	<div id="footer-widgets" class="full-container">
+		<aside id="siteorigin-panels-image-2" class="widget widget_siteorigin-panels-image"><img src="http://mozillascience.org/wp-content/uploads/2013/10/footer-mozilla-white.png" /></aside><aside id="pages-2" class="widget widget_pages"><h3 class="widget-title">Links</h3>		<ul>
+			<li class="page_item page-item-2"><a href="http://mozillascience.org/sample-page/">About Science Lab</a></li>
+<li class="page_item page-item-18"><a href="http://mozillascience.org/blog/">Blog</a></li>
+<li class="page_item page-item-712"><a href="http://mozillascience.org/code-of-conduct/">Code of Conduct</a></li>
+<li class="page_item page-item-30"><a href="http://mozillascience.org/get-involved/">Get Involved</a></li>
+		</ul>
+		</aside>	</div><!-- #footer-widgets -->
+
+			<div id="site-info">
+			<a rel="license" href="http://creativecommons.org/licenses/by/3.0/deed.en_US"><img alt="Creative Commons License" style="border-width:0" src="http://i.creativecommons.org/l/by/3.0/80x15.png" /></a><br />This work by <span>Mozilla Science Lab</span> is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/3.0/deed.en_US">Creative Commons Attribution 3.0 Unported License</a>		</div><!-- .site-info -->
+	
+
+</footer><!-- #colophon .site-footer -->
+	
+</div><!-- #page-wrapper -->
+
+
+<script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+"://platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+<a href="#" id="scroll-to-top"></a><script type='text/javascript' src='http://mozillascience.org/wp-content/plugins/ml-slider/assets/sliders/flexslider/jquery.flexslider-min.js?ver=2.4.2'></script>
+<script type='text/javascript' src='http://mozillascience.org/wp-content/plugins/ml-slider/assets/easing/jQuery.easing.min.js?ver=2.4.2'></script>
+
+</body>
+</html>

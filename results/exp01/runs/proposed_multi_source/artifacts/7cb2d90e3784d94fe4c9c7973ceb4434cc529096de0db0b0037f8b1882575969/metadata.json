@@ -1,0 +1,47 @@
+{
+    "artifact_id": "7cb2d90e3784d94fe4c9c7973ceb4434cc529096de0db0b0037f8b1882575969",
+    "source": "wayback",
+    "source_uri": "http://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20200813181400id_/http://airflow.incubator.apache.org/",
+    "capture_time": "20200813181400",
+    "collection_time": "2026-12-14T17:53:53.110731+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "a8be6817879054918e524ece8f566b6c1eb03449675076892cf78b26edab457a",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "6G7ZGIHLPU34KM54E4Y5473KLLOJ22EY",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "http://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20200813181400id_/http://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T17:53:53.110764+00:00",
+        "payload_bytes": 133730,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T17:53:53.110773+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\proposed_multi_source\\artifacts\\7cb2d90e3784d94fe4c9c7973ceb4434cc529096de0db0b0037f8b1882575969\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "6G7ZGIHLPU34KM54E4Y5473KLLOJ22EY",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

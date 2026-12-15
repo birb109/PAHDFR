@@ -1,0 +1,47 @@
+{
+    "artifact_id": "2efa500d77ef28f29f255d59dd27bce08d14292bcaeae2791238cbb8a151832b",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20230130002404id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20230130002404",
+    "collection_time": "2026-12-14T15:28:45.765448+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "545adeb31a2a682a4a4077a12f1c77855b7b463d34fb589a9db6a11c9316a508",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "J4H4BIJTR5C2ADI4X5VFGD2WMKNPWACK",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20230130002404id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:28:45.765477+00:00",
+        "payload_bytes": 135952,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:28:45.765488+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\2efa500d77ef28f29f255d59dd27bce08d14292bcaeae2791238cbb8a151832b\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "J4H4BIJTR5C2ADI4X5VFGD2WMKNPWACK",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

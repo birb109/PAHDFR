@@ -1,0 +1,56 @@
+import csv, json, argparse
+from pathlib import Path
+
+def number(r, k):
+    try: return float(r.get(k) or 0)
+    except (TypeError, ValueError): return 0.0
+
+def metrics(rows, scores, threshold):
+    tp=fp=fn=tn=0
+    for r,s in zip(rows,scores):
+        truth=str(r["ground_truth"]).strip().lower()=="same"
+        pred=s>=threshold
+        if truth and pred: tp+=1
+        elif not truth and pred: fp+=1
+        elif truth and not pred: fn+=1
+        else: tn+=1
+    p=tp/(tp+fp) if tp+fp else 0
+    rec=tp/(tp+fn) if tp+fn else 0
+    f=2*p*rec/(p+rec) if p+rec else 0
+    return dict(n_pairs=len(rows),tp=tp,fp=fp,fn=fn,tn=tn,
+                precision=p,recall=rec,f1=f,decision_threshold=threshold)
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--predictions",default="results/exp03/exp03_pair_predictions.csv")
+    ap.add_argument("--out",default="results/exp06")
+    ap.add_argument("--threshold",type=float,default=0.55)
+    a=ap.parse_args()
+    with open(a.predictions,encoding="utf-8-sig",newline="") as f:
+        rows=[r for r in csv.DictReader(f) if r.get("split")=="all" and r.get("ground_truth") in ("same","different")]
+    if not rows: raise SystemExit("EXP03 predictions contain no labeled rows.")
+    variants={
+      "Full Proposed HDFR": lambda r:number(r,"proposed_score"),
+      "Without Content": lambda r:(.55*number(r,"identity_score")+.10*number(r,"title_similarity")+.10*number(r,"provenance_score"))/.75,
+      "Without Provenance": lambda r:(.55*number(r,"identity_score")+.25*number(r,"content_similarity")+.10*number(r,"title_similarity"))/.90,
+      "Without Identity": lambda r:(.25*number(r,"content_similarity")+.10*number(r,"title_similarity")+.10*number(r,"provenance_score"))/.45,
+      "Identity-only": lambda r:number(r,"identity_score"),
+    }
+    output=[]
+    for name,fn in variants.items():
+        scores=[fn(r) for r in rows]
+        output.append({"method":name,"split":"all","status":"computed_from_exp03_cached_features",
+                       **metrics(rows,scores,a.threshold),
+                       "scope":"same 74 adjudicated Dataset A artifact pairs"})
+    out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
+    with (out/"exp06_ablation_metrics.csv").open("w",encoding="utf-8-sig",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(output[0])); w.writeheader(); w.writerows(output)
+    (out/"exp06_summary.json").write_text(json.dumps({
+      "status":"completed_from_exp03_cached_features","n_pairs":len(rows),
+      "threshold":a.threshold,"variants":len(output),
+      "note":"Ablations remove one weighted component and renormalize remaining weights. Full Proposed retains the original URL/canonical override."
+    },indent=2),encoding="utf-8")
+    print(f"EXP06 completed: {len(rows)} pairs, {len(output)} variants")
+    for r in output: print(r["method"],"F1=",round(r["f1"],4),"P=",round(r["precision"],4),"R=",round(r["recall"],4))
+
+if __name__=="__main__": main()

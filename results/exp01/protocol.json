@@ -1,0 +1,42 @@
+{
+  "experiment": "EXP01",
+  "rq": "RQ1",
+  "created_at": "2026-12-14T18:54:54.841869+00:00",
+  "configurations": {
+    "wayback_only": [
+      "wayback"
+    ],
+    "common_crawl_only": [
+      "common_crawl"
+    ],
+    "proposed_multi_source": [
+      "wayback",
+      "common_crawl"
+    ]
+  },
+  "target_count": 11,
+  "max_snapshots_per_target_configuration": 100,
+  "unique_artifact_key": [
+    "source_uri",
+    "capture_time",
+    "content_hash"
+  ],
+  "retrieval_success_rate": "collected_count / selected_count",
+  "retrieval_recall": "not computed without verified exhaustive ground-truth denominator",
+  "incremental_value": {
+    "wayback_only_unique": 795,
+    "common_crawl_only_unique": 24,
+    "proposed_multi_source_unique": 789,
+    "multi_not_in_wayback_only": 255,
+    "multi_not_in_common_crawl_only": 789,
+    "multi_intersection_wayback": 534,
+    "multi_intersection_common_crawl": 0
+  },
+  "limitations": [
+    "The three configurations are separate live archive queries; provider state may change between runs.",
+    "Run all configurations close together in time and retain the run-level timestamps.",
+    "A Common Crawl index selection is part of the experimental configuration; report it exactly.",
+    "Unique artifact counts use source URL, capture timestamp, and payload hash.",
+    "Incremental sets compare retrieved artifact keys; they do not estimate unobserved archive coverage."
+  ]
+}

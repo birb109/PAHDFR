@@ -1,0 +1,47 @@
+{
+    "artifact_id": "b01c705d98bc9c43f009e6bd4127d9bd8a5279bb3af182312b2ab2e929be8bed",
+    "source": "wayback",
+    "source_uri": "http://okfn.org/",
+    "archive_uri": "https://web.archive.org/web/20120920015847id_/http://okfn.org/",
+    "capture_time": "20120920015847",
+    "collection_time": "2026-12-14T17:21:45.336891+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "6a6f8577d9bf2ac6827af1cbea8d5b14217d7c5e31e5d35c3a9ad518466f5b81",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "B3HIM7EULT7PYT2C5OUQJE4U5HH2CLJ4",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "http://okfn.org/",
+        "archive_uri": "https://web.archive.org/web/20120920015847id_/http://okfn.org/",
+        "retrieved_at": "2026-12-14T17:21:45.336918+00:00",
+        "payload_bytes": 47067,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T17:21:45.336926+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\proposed_multi_source\\artifacts\\b01c705d98bc9c43f009e6bd4127d9bd8a5279bb3af182312b2ab2e929be8bed\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "B3HIM7EULT7PYT2C5OUQJE4U5HH2CLJ4",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

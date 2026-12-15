@@ -1,0 +1,47 @@
+{
+    "artifact_id": "231f63d9c814e4d1534ad82f11803d19329aa51d1d3fab536e1182f8db290481",
+    "source": "wayback",
+    "source_uri": "https://okfn.org/",
+    "archive_uri": "https://web.archive.org/web/20151109074251id_/https://okfn.org/",
+    "capture_time": "20151109074251",
+    "collection_time": "2026-12-14T17:23:13.586084+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "ae442ae58a6de8d3c1f022f17197c913ac2d6abfdc27cc146b185ef1ae7dec77",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "LXZYP3O465WG55ZXRCMAWMACQH5ILMB6",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://okfn.org/",
+        "archive_uri": "https://web.archive.org/web/20151109074251id_/https://okfn.org/",
+        "retrieved_at": "2026-12-14T17:23:13.586110+00:00",
+        "payload_bytes": 9105,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T17:23:13.586117+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\proposed_multi_source\\artifacts\\231f63d9c814e4d1534ad82f11803d19329aa51d1d3fab536e1182f8db290481\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "LXZYP3O465WG55ZXRCMAWMACQH5ILMB6",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

@@ -1,0 +1,47 @@
+{
+    "artifact_id": "850735abd54b501688cafb8991798f0892fbf197a94a20f6a737c08f80f1885a",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20260610174105id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20260610174105",
+    "collection_time": "2026-12-14T15:32:36.039237+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "2cde4448a764633b818dfce9a361ecc10363f844d42abc1adb0b15265fdd28cc",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "H4NLI7TENTUP76CLX6W4LCJP2OQLMSGM",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20260610174105id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:32:36.039267+00:00",
+        "payload_bytes": 133879,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:32:36.039276+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\850735abd54b501688cafb8991798f0892fbf197a94a20f6a737c08f80f1885a\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "H4NLI7TENTUP76CLX6W4LCJP2OQLMSGM",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

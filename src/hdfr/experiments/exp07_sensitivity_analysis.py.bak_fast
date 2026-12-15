@@ -1,0 +1,275 @@
+﻿from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import replace
+from datetime import timedelta
+from pathlib import Path
+
+from src.hdfr.experiments._exp_db_common import (
+    load_algorithm, read_labels, load_saved, make_observations,
+    evaluate, label_compatibility, write_csv, stable_rank,
+    parse_datetime,
+)
+
+
+def run(database, run_id, labels_csv, project_root=".", output_dir="results/exp07"):
+    EntityObservation, Provenance, correlate = load_algorithm(project_root)
+
+    run_info, artifacts, saved, _ = load_saved(database, run_id)
+    labels, label_info = read_labels(labels_csv)
+
+    base, mapping = make_observations(
+        saved, artifacts, EntityObservation, Provenance
+    )
+
+    if not base:
+        raise ValueError(
+            "No valid Algorithm 2 observations were found for this run."
+        )
+
+    threshold = float(run_info["threshold"])
+    half_life = float(run_info["half_life_days"])
+    artifact_ids = set(mapping.values())
+
+    compatible, compatibility_note = label_compatibility(
+        labels, artifact_ids
+    )
+
+    baseline = evaluate(
+        base, mapping, correlate, threshold, half_life
+    )
+    baseline_pairs = baseline["pairs"]
+
+    output = []
+
+    def record(parameter, value, observations, local_mapping,
+               threshold_value=threshold, half_value=half_life,
+               temporal_weight=0.15, strategy="contradiction_aware",
+               note=""):
+        measured = evaluate(
+            observations,
+            local_mapping,
+            correlate,
+            threshold_value,
+            half_value,
+            temporal_weight,
+            strategy,
+        )
+
+        row = {
+            "parameter": parameter,
+            "value": value,
+            "status": "computed_on_saved_algorithm2_observations",
+            "source_run_id": run_id,
+            "algorithm2_default_threshold": threshold,
+            "algorithm2_default_half_life_days": half_life,
+            "observation_count": len(observations),
+            "artifact_count": len(set(local_mapping.values())),
+            "cluster_count": measured["cluster_count"],
+            "candidate_pair_count": measured["candidate_pair_count"],
+            "correlate_count": measured["correlate_count"],
+            "review_count": measured["review_count"],
+            "non_match_count": measured["non_match_count"],
+            "algorithm_error_count": measured["error_count"],
+            "predicted_artifact_pair_count": len(measured["pairs"]),
+            "changed_pairs_vs_baseline": len(
+                measured["pairs"] ^ baseline_pairs
+            ),
+            "ground_truth_status": (
+                "compatible" if compatible
+                else "incompatible_or_unavailable"
+            ),
+            "ground_truth_note": compatibility_note,
+            "note": note,
+        }
+
+        if compatible:
+            from src.hdfr.experiments._exp_db_common import pair_metrics
+            row.update(pair_metrics(labels, measured["pairs"]))
+        else:
+            row.update({
+                "n_labeled_pairs": len(labels),
+                "precision": "N/A",
+                "recall": "N/A",
+                "f1": "N/A",
+            })
+
+        output.append(row)
+
+    # 1. Correlation threshold.
+    for value in sorted({0.30, 0.50, 0.60, threshold, 0.80, 0.90}):
+        record(
+            "correlation_threshold", value, base, mapping,
+            threshold_value=value,
+            note="Re-runs the production correlator with a changed threshold.",
+        )
+
+    # 2. Temporal half-life.
+    for value in (30, 90, 180, 365, 730):
+        record(
+            "temporal_half_life_days", value, base, mapping,
+            half_value=value,
+            note="Changes capture-time contextual decay; no event time is inferred.",
+        )
+
+    # 3. Evidence confidence threshold.
+    for value in (0.0, 0.3, 0.5, 0.7, 0.85):
+        kept = [
+            o for o in base
+            if float(o.extraction_confidence) >= value
+        ]
+        kept_mapping = {
+            o.observation_id: o.provenance.artifact_id
+            for o in kept
+        }
+        record(
+            "evidence_confidence_threshold", value,
+            kept, kept_mapping,
+            note="Filters saved observations by extraction confidence; this is not a calibrated probability.",
+        )
+
+    # 4. Missing identity metadata.
+    ranked = sorted(base, key=lambda o: stable_rank(o.observation_id))
+
+    for rate in (0.0, 0.10, 0.25, 0.50, 0.75):
+        count = int(len(ranked) * rate)
+        masked_ids = {
+            o.observation_id for o in ranked[:count]
+        }
+
+        perturbed = [
+            replace(o, attributes={})
+            if o.observation_id in masked_ids else o
+            for o in base
+        ]
+
+        record(
+            "missing_metadata_rate", rate, perturbed, mapping,
+            note="Deterministically masks identity attributes; provenance is retained.",
+        )
+
+    # 5. Capture timestamp noise.
+    for days in (0, 1, 7, 30, 90):
+        perturbed = []
+
+        for index, observation in enumerate(base):
+            old = observation.provenance.capture_timestamp
+            parsed = parse_datetime(old)
+
+            if parsed is None or days == 0:
+                perturbed.append(observation)
+                continue
+
+            delta = timedelta(days=days if index % 2 else -days)
+            new_provenance = replace(
+                observation.provenance,
+                capture_timestamp=parsed + delta,
+            )
+            perturbed.append(
+                replace(observation, provenance=new_provenance)
+            )
+
+        record(
+            "capture_timestamp_noise_days", days,
+            perturbed, mapping,
+            note="Perturbs archive capture timestamps only; event_time remains unchanged.",
+        )
+
+    # 6. Archive coverage: deterministic artifact-level sampling.
+    artifact_rank = sorted(
+        artifact_ids,
+        key=lambda aid: stable_rank(aid)
+    )
+
+    for coverage in (1.0, 0.90, 0.75, 0.50, 0.25):
+        keep_count = int(len(artifact_rank) * coverage)
+        keep_artifacts = set(artifact_rank[:keep_count])
+
+        subset = [
+            o for o in base
+            if o.provenance.artifact_id in keep_artifacts
+        ]
+        subset_mapping = {
+            o.observation_id: o.provenance.artifact_id
+            for o in subset
+        }
+
+        record(
+            "archive_coverage", coverage,
+            subset, subset_mapping,
+            note="Deterministic artifact-level sampling, not row-prefix sampling.",
+        )
+
+    # 7. Near-duplicate stress test.
+    # Synthetic distractors are explicitly identified and are not mixed
+    # into the real ground-truth labels.
+    ranked = sorted(base, key=lambda o: stable_rank(o.observation_id))
+
+    for rate in (0.0, 0.10, 0.25, 0.50):
+        observations = list(base)
+        local_mapping = dict(mapping)
+        n = int(min(10, len(base)) * rate)
+
+        for index, source in enumerate(ranked[:n]):
+            synthetic_id = f"synthetic-near-duplicate-{index:03d}"
+
+            attrs = dict(source.attributes)
+            attrs["id"] = f"SYNTHETIC-DISTINCT-{index:03d}"
+
+            provenance = replace(
+                source.provenance,
+                artifact_id=synthetic_id,
+                original_url=f"https://fixture.invalid/{synthetic_id}",
+                capture_uri=f"https://archive.invalid/{synthetic_id}",
+            )
+
+            clone = replace(
+                source,
+                observation_id=synthetic_id,
+                attributes=attrs,
+                provenance=provenance,
+            )
+
+            observations.append(clone)
+            local_mapping[synthetic_id] = synthetic_id
+
+        record(
+            "near_duplicate_rate", rate,
+            observations, local_mapping,
+            note=f"{n} controlled synthetic distractors; not treated as real labeled observations.",
+        )
+
+        output[-1]["synthetic_distractor_count"] = n
+
+    out = Path(output_dir)
+    write_csv(out / "exp07_sensitivity.csv", output)
+
+    print(json.dumps({
+        "run_id": run_id,
+        "artifact_count": len(artifact_ids),
+        "observation_count": len(base),
+        "label_status": label_info,
+        "label_compatibility": compatibility_note,
+        "baseline_cluster_count": baseline["cluster_count"],
+        "baseline_candidate_pair_count": baseline["candidate_pair_count"],
+        "output": str(out / "exp07_sensitivity.csv"),
+        "experiments": len(output),
+    }, indent=2, ensure_ascii=False))
+
+    return output
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--labels", required=True)
+    parser.add_argument("--project-root", default=".")
+    parser.add_argument("--out", default="results/exp07")
+    args = parser.parse_args()
+
+    run(
+        args.db, args.run_id, args.labels,
+        args.project_root, args.out
+    )

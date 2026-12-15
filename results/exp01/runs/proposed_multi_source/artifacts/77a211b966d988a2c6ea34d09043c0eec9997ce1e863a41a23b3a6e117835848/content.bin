@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang='en-gb'>
+<head>
+<meta charset='UTF-8' />
+<meta name='viewport' content='width=device-width, initial-scale=1.0' />
+<title>
+Home | Open Knowledge Foundation
+</title>
+<link rel="icon" href="//d22739b8qd5enr.cloudfront.net/assets/favicon.ico">
+<link rel="stylesheet" href="https://d22739b8qd5enr.cloudfront.net/assets/CACHE/css/0e5652ebfffe.css" type="text/css" />
+<script src="https://use.typekit.net/sew1dft.js"></script>
+<script>try {
+        Typekit.load({async: true});
+    } catch (e) {
+    }</script>
+<meta property="og:title" content="Home | Open Knowledge Foundation" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://okfn.org" />
+<meta property="og:description" content="Open Knowledge Foundation is a global non-profit organisation focused on realising the value of open knowledge and open data to society." />
+<meta property="og:image" content="//d22739b8qd5enr.cloudfront.net/assets/img/okf-logo-og-green-background-1200x630.png" />
+</head>
+<body class='home-template'>
+<div id="page">
+<header class="site-header">
+<div class="header">
+<div class="container">
+<h1 class="brand">
+<a href="/">
+<img src="//d22739b8qd5enr.cloudfront.net/assets/img/landscape-rgb-468x122.png" alt="Logo" style="margin:40px auto" />
+</a>
+</h1>
+<a href="#mmenu" class="show-menu">
+<span class="glyphicon glyphicon-menu-hamburger" aria-hidden="true"></span>
+<span class="sr-only">Open the menu</span>
+</a>
+<nav>
+<ul class="secondary nav">
+<li>
+<a href="https://facebook.com/OKFNetwork" target="_blank"><span class="icon-facebook" aria-hidden="true"></span> Facebook</a>
+</li>
+<li>
+<a href="https://twitter.com/okfn" target="_blank"><span class="icon-twitter-circle" aria-hidden="true"></span> Twitter</a>
+</li>
+<li>
+<a href="/donate"><span class="icon-heart" aria-hidden="true"></span> Donate</a>
+</li>
+<li>
+<a href="https://okfn.us9.list-manage.com/subscribe?u=73f922f8e68e21a10efa21f02&id=32d370a7fc"><span class="icon-mail-circle" aria-hidden="true"></span> Subscribe</a>
+</li>
+</ul>
+<ul class="primary nav">
+<li class=" has-children">
+<a href="/about/">About</a>
+<ul>
+<li class="">
+<a href="/about">Mission</a>
+</li>
+<li class="">
+<a href="/about/vision-and-values/">Vision and values</a>
+</li>
+<li class="">
+<a href="/about/our-impact/">Our impact</a>
+</li>
+<li class="">
+<a href="/about/press/">Press</a>
+</li>
+<li class="">
+<a href="/contact/">Contact us</a>
+</li>
+<li class="">
+<a href="/about/jobs/">Jobs</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/team/">Who we are</a>
+<ul>
+<li class="">
+<a href="https://okfn.org/team/">Team</a>
+</li>
+<li class="">
+<a href="/team/board/">Board of Directors</a>
+</li>
+<li class="">
+<a href="/team/governance/">Governance</a>
+</li>
+<li class="">
+<a href="/team/funders/">Funders</a>
+</li>
+<li class="">
+<a href="https://okfn.org/network/">The Open Knowledge Network</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/projects/">Projects</a>
+<ul>
+<li class="">
+<a href="/project-participation-guidelines/">Project participation guidelines</a>
+</li>
+<li class="">
+<a href="https://blog.okfn.org">Blog</a>
+</li>
+<li class="">
+<a href="/projects/">Current projects</a>
+</li>
+<li class="">
+<a href="/projects/old">Old projects</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/tools-services/">Tools &amp; services</a>
+<ul>
+<li class="">
+<a href="/tools-services/case-studies/">Case studies</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/opendata/">What is open?</a>
+<ul>
+<li class="">
+<a href="https://okfn.org/opendata/">Definition</a>
+</li>
+<li class="">
+<a href="/opendata/how-to-open-data/">How to open data</a>
+</li>
+<li class="">
+<a href="/opendata/why-open-data/">Why open data?</a>
+</li>
+</ul>
+</li>
+<li class="search">
+<label for="search">
+<span class="icon-search" aria-hidden="true" id="display-search-bar"></span>
+<span class="sr-only">Search</span>
+</label>
+</li>
+</ul>
+</nav>
+</div>
+<div class="search-bar" id="main-search-bar">
+<form class="container" action="/search/" method="get" role="search">
+<div class="input">
+<input type="text" placeholder="Search..." id="search" name="q">
+</div>
+<div class="buttons">
+<button type="submit" class="submit">
+<span class="icon-search" aria-hidden="true"></span>
+<span class="sr-only">Submit</span>
+</button>
+<button class="cancel">
+<span class="icon-close" aria-hidden="true"></span>
+<span class="sr-only">Cancel</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<section class="banner">
+<div class="container">
+<div class="mission">
+<h2>A WORLD WHERE KNOWLEDGE CREATES POWER FOR THE MANY, NOT THE FEW.</h2>
+<p>THIS IS THE WORLD WE CHOOSE.</p>
+<p> </p>
+</div>
+<div id="news" class="news carousel slide" data-ride="carousel" data-interval="15000">
+<ol class="carousel-indicators">
+<li data-target="#news" data-slide-to="0" class="active"></li>
+<li data-target="#news" data-slide-to="1"></li>
+<li data-target="#news" data-slide-to="2"></li>
+</ol>
+<div class="carousel-inner" role="listbox">
+<div class="project item active" data-img="https://d22739b8qd5enr.cloudfront.net/media/features/images/OpenKnowledgeFoundation15.png">
+<a class="carousel-caption" href="https://blog.okfn.org/2019/05/20/for-a-fair-free-and-open-future-celebrating-15-years-of-the-open-knowledge-foundation/">
+<h3>For a fair, free and open future</h3>
+<p>Celebrating 15 years of the Open Knowledge Foundation</p>
+</a>
+</div>
+<div class="project item " data-img="https://d22739b8qd5enr.cloudfront.net/media/features/images/research-banner-bg.png">
+<a class="carousel-caption" href="https://blog.okfn.org/2019/05/08/open-call-become-a-frictionless-data-reproducible-research-fellow/">
+<h3>Frictionless Data Fellows Programme</h3>
+<p>Open call: become a Frictionless Data Reproducible Research Fellow</p>
+</a>
+</div>
+<div class="project item " data-img="https://d22739b8qd5enr.cloudfront.net/media/features/images/odd2019_events_final.png">
+<a class="carousel-caption" href="https://blog.okfn.org/2019/05/17/open-data-day-2019-its-a-wrap/">
+<h3>Open Data Day 2019: it&#39;s a wrap</h3>
+<p>The annual celebration of open data around the world</p>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</header>
+<main class='container main'>
+<section class="features">
+<div class="container">
+<div class="feature one">
+<a class="image" href="/team" style="background-image: url(https://d22739b8qd5enr.cloudfront.net/assets/img/feature-team.jpg)"></a>
+<h3>
+<a href="/team">PASSIONATE TEAM</a>
+</h3>
+Passionate about openness. Using advocacy, technology and training to unlock information and enable people to create and share knowledge.
+</div>
+<div class="feature two">
+<a class="image" href="/network/" style="background-image: url(https://d22739b8qd5enr.cloudfront.net/assets/img/feature-network.jpg)"></a>
+<h3>
+<a href="/network/">GLOBAL NETWORK</a>
+</h3>
+Meet, campaign, learn, innovate, share, train, create, support, explore: some of the ways you can help open up knowledge for everyone. Join us.
+</div>
+<div class="feature three">
+<a class="image" href="/projects/" style="background-image: url(https://d22739b8qd5enr.cloudfront.net/assets/img/feature-projects.jpg)"></a>
+<h3>
+<a href="/projects/">DIVERSE PROJECTS</a>
+</h3>
+Through our projects, research and collaborations, we explore niche areas of data, and ways in which it can be used to empower people around the world.
+</div>
+</div>
+</section>
+<section class="container call-to-action">
+<a href="https://discuss.okfn.org/" rel="external">
+Be part of the discussion - join the Open Knowledge Forums
+</a>
+</section>
+<section class="blog-latest container">
+
+</section>
+</main>
+<footer class="site-footer">
+<div class='container'>
+<div class="footer-primary">
+<a class="footer-logo" href="https://okfn.org/">
+<img src="https://a.okfn.org/img/oki/landscape-white-468x122.png" alt="Open Knowledge Foundation">
+</a>
+<ul class="footer-links">
+<li><a href="/privacy-policy/">Privacy policy</a></li>
+<li><a href="/ip-policy/">IP policy</a></li>
+<li><a href="/cookie-policy/">Cookie policy</a></li>
+<li><a href="/terms-of-use/">Terms of use</a></li>
+<li><a href="/about/jobs/">Jobs</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</div>
+<div class="footer-secondary">
+<p>
+<a href="https://github.com/okfn/foundation/" title="Site source code">
+<i class="fa fa-code fa-lg fa-fw"></i> Source code
+</a>
+available under the MIT license.
+</p>
+<p>
+<a class="license" rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54.95 54.95"><title>cc</title><path d="M7117.46,7140.15a26.81,26.81,0,0,1,19.63,8A26.42,26.42,0,0,1,7143,7157a29,29,0,0,1,0,21.15,25.21,25.21,0,0,1-5.86,8.71A28.23,28.23,0,0,1,7128,7193a27.35,27.35,0,0,1-10.55,2.11A26.71,26.71,0,0,1,7107,7193a28.28,28.28,0,0,1-14.94-14.94,27.44,27.44,0,0,1,0-20.93,27.57,27.57,0,0,1,6.06-9A26,26,0,0,1,7117.46,7140.15Zm0.1,5a21.29,21.29,0,0,0-15.85,6.57,23.63,23.63,0,0,0-5,7.38,21.79,21.79,0,0,0,0,17.07,23.26,23.26,0,0,0,12.29,12.22,22.29,22.29,0,0,0,17.1,0,23.7,23.7,0,0,0,7.48-5,21.11,21.11,0,0,0,6.43-15.75,22.57,22.57,0,0,0-1.67-8.64,22,22,0,0,0-4.86-7.26A21.74,21.74,0,0,0,7117.55,7145.1Zm-0.34,18-3.68,1.91a3.77,3.77,0,0,0-1.45-1.72,3.26,3.26,0,0,0-1.59-.49q-3.68,0-3.68,4.86a6,6,0,0,0,.93,3.53,3.14,3.14,0,0,0,2.75,1.33,3.44,3.44,0,0,0,3.39-2.36l3.39,1.72a8.48,8.48,0,0,1-13.15,2.06,9.76,9.76,0,0,1,0-12.51,7.77,7.77,0,0,1,5.76-2.31Q7115,7159.09,7117.21,7163.06Zm15.85,0-3.63,1.91a3.77,3.77,0,0,0-1.45-1.72,3.33,3.33,0,0,0-1.64-.49q-3.68,0-3.68,4.86a6,6,0,0,0,.93,3.53,3.14,3.14,0,0,0,2.75,1.33,3.44,3.44,0,0,0,3.39-2.36l3.43,1.72a8.44,8.44,0,0,1-3,3.16,8.63,8.63,0,0,1-10.13-1.1,9.8,9.8,0,0,1,0-12.51,7.77,7.77,0,0,1,5.77-2.31Q7130.9,7159.09,7133.06,7163.06Z" transform="translate(-7090.03 -7140.15)"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54.95 54.95"><title>by</title><path d="M7117.46,7140.15a27.23,27.23,0,0,1,27.52,27.48,25.9,25.9,0,0,1-7.85,19.28,27.15,27.15,0,0,1-19.67,8.19,27.64,27.64,0,0,1-27.43-27.48,26.93,26.93,0,0,1,8.1-19.53A26.31,26.31,0,0,1,7117.46,7140.15Zm0.1,5a21.39,21.39,0,0,0-15.85,6.57,22.11,22.11,0,0,0-6.72,15.95,22.79,22.79,0,0,0,22.57,22.47,22.06,22.06,0,0,0,16-6.72,20.93,20.93,0,0,0,6.48-15.75A22.45,22.45,0,0,0,7117.55,7145.1Zm7.36,15.7V7172h-3.14v13.35h-8.54V7172h-3.14V7160.8a1.76,1.76,0,0,1,1.77-1.77h11.28a1.73,1.73,0,0,1,1.23.52A1.67,1.67,0,0,1,7124.91,7160.8Zm-11.24-7.07q0-3.88,3.83-3.88t3.83,3.88q0,3.83-3.83,3.83T7113.68,7153.74Z" transform="translate(-7090.03 -7140.15)"></path></svg>
+</a>
+Content on this site, made by
+<a xmlns:cc="http://creativecommons.org/ns#" href="https://okfn.org/" property="cc:attributionName" rel="cc:attributionURL">Open Knowledge Foundation</a>, is licensed under a
+<a rel="license" href="https://creativecommons.org/licenses/by/4.0/">Creative Commons
+Attribution 4.0 Foundation License</a>.
+</p>
+<p>
+Refer to our <a href="/attribution/">attributions page</a> for attributions of other work on the site.
+</p>
+</div>
+</div>
+</footer>
+</div>
+<nav id="mmenu">
+<ul>
+<li class=" has-children">
+<a href="/about/">About</a>
+<ul>
+<li class="">
+<a href="/about">Mission</a>
+</li>
+<li class="">
+<a href="/about/vision-and-values/">Vision and values</a>
+</li>
+<li class=" has-children">
+<a href="/about/our-impact/">Our impact</a>
+<ul>
+<li class="">
+<a href="https://ckan.org/">CKAN</a>
+</li>
+<li class="">
+<a href="http://opendefinition.org/">The Open Definition</a>
+</li>
+<li class="">
+<a href="https://frictionlessdata.io/">Frictionless Data</a>
+</li>
+<li class="">
+<a href="http://schoolofdata.org/">School of Data</a>
+</li>
+<li class="">
+<a href="https://openspending.org/">Open Spending</a>
+</li>
+<li class="">
+<a href="https://okfnlabs.org/">Open Knowledge Labs</a>
+</li>
+<li class="">
+<a href="http://opendatahandbook.org/">The Open Data Handbook</a>
+</li>
+<li class="">
+<a href="https://datajournalismhandbook.org/">The Data Journalism Handbook</a>
+</li>
+<li class="">
+<a href="/network/">Global Network</a>
+</li>
+<li class="">
+<a href="https://publicdomainreview.org/">The Public Domain Review</a>
+</li>
+<li class="">
+<a href="http://opendataday.org/">Open Data Day</a>
+</li>
+<li class="">
+<a href="https://csvconf.com/">CSVconf</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/about/press/">Press</a>
+<ul>
+<li class=" has-children">
+<a href="/about/press/releases/">Press releases</a>
+<ul>
+<li class="">
+<a href="/about/press/releases/eu-must-work-harder-tackle-disinformation/">EU must work harder to tackle disinformation</a>
+</li>
+<li class="">
+<a href="/about/press/releases/eu-leader-must-prioritise-fight-against-disinformation/">EU leaders must prioritise fight against disinformation</a>
+</li>
+<li class="">
+<a href="/about/press/releases/news-uk-health-secretary-challenged-tackle-access-medicines/">UK Health Secretary challenged to tackle access to medicines</a>
+</li>
+<li class="">
+<a href="/about/press/releases/news-poland-takes-copyright-crackdown-court/">Poland takes copyright crackdown to court</a>
+</li>
+<li class="">
+<a href="/about/press/releases/news-fair-free-and-open-future-new-chapter-celebrate-open-knowledge-foundations-anniversary/">A fair, free and open future- new chapter to celebrate Open Knowledge Foundation&#39;s anniversary</a>
+</li>
+<li class="">
+<a href="/about/press/releases/uk-party-leaders-challenged-back-openness-and-transparency/">UK party leaders challenged to back openness and transparency</a>
+</li>
+<li class="">
+<a href="/about/press/releases/crackdown-social-media-dark-ads-must-be-robust-and-deliver-transparency/">Crackdown on social media &#39;dark ads&#39; must be &#39;robust and deliver transparency&#39;</a>
+</li>
+<li class="">
+<a href="/about/press/releases/eu-council-votes-back-controversial-copyright-crackdown/">EU Council votes to back controversial copyright crackdown</a>
+</li>
+<li class="">
+<a href="/about/press/releases/trump-linked-us-fundamentalists-pour-dark-money-europe/">Trump-linked US &#39;fundamentalists&#39; pour &#39;dark money&#39; into Europe</a>
+</li>
+<li class="">
+<a href="/about/press/releases/eu-copyright-vote-massive-blow-internet-users/">EU copyright vote a &#39;massive blow&#39; for internet users</a>
+</li>
+<li class="">
+<a href="/about/press/releases/final-copyright-vote-meps-must-choose-save-internet/">Final copyright vote - MEPs must choose to save the internet</a>
+</li>
+<li class="">
+<a href="/about/press/releases/number-computers-scotlands-libraries-falls-6/">Number of computers in Scotland&#39;s libraries falls by 6%</a>
+</li>
+<li class="">
+<a href="/about/press/releases/tech-giants-wealth-and-power-threatens-our-economy-and-society/">Tech giants&#39; wealth and power threatens our economy and society</a>
+</li>
+<li class="">
+<a href="/about/press/releases/furman-review-digital-adverts-must-be-more-transparent/">Furman review - digital adverts must be more transparent</a>
+</li>
+<li class="">
+<a href="/about/press/releases/five-openness-demands-set-out-european-election-candidates/">Five openness demands set out for European election candidates</a>
+</li>
+<li class="">
+<a href="/about/press/releases/comment-facebook-disinformation-concerns/">Comment on Facebook disinformation concerns</a>
+</li>
+<li class="">
+<a href="/about/press/releases/nick-clegg-challenged-tackle-facebook-fake-news/">Nick Clegg challenged to tackle Facebook &#39;fake news&#39;</a>
+</li>
+<li class="">
+<a href="/about/press/releases/comment-mps-facebook-report/">Comment on MP&#39;s Facebook report</a>
+</li>
+<li class="">
+<a href="/about/press/releases/eus-chilling-copyright-crackdown-attack-openness/">EU&#39;s chilling copyright crackdown an &#39;attack on openness&#39;</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-revolution-rewriting-rules-information-age/">The Open Revolution: rewriting the rules of the information age</a>
+</li>
+<li class="">
+<a href="/about/press/releases/worldwide-celebration-open-data-3-march-2018/">Worldwide celebration of open data on 3 March 2018</a>
+</li>
+<li class="">
+<a href="/about/press/releases/danish-energinetdk-will-use-ckan-launch-energy-datastore-free-and-open-portal-sharing-en/">Danish Energinet.dk will use CKAN to launch Energy DataStore – a free and open portal for sharing en</a>
+</li>
+<li class="">
+<a href="/about/press/releases/opentrialsfda-presents-prototype-finalist-open-science-prize/">OpenTrialsFDA presents prototype as finalist for the Open Science Prize</a>
+</li>
+<li class="">
+<a href="/about/press/releases/opentrials-launches-beta-version-today-world-health-summit/">OpenTrials launches beta version today at the World Health Summit</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-knowledge-appoints-pavel-richter-new-ceo/">Open Knowledge appoints Pavel Richter as new CEO</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-trials-open-knowledge-announces-plans-open-online-database-clinical-trials/">Open Trials: Open Knowledge announces plans for open, online database of clinical trials</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-definition-2-0-published-by-open-knowledge/">Essential standard for open data economy published by Open Knowledge</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-movement-key-innovation-growth-and-jobs-says-ec-vice-president-neelie-kroes/">Open movement is key to innovation, growth and jobs, says EC Vice President Neelie Kroes</a>
+</li>
+<li class="">
+<a href="/about/press/releases/das-open-knowledge-festival-eroeffnet-seine-tore-berlin/">Das Open Knowledge Festival eröffnet seine Tore in Berlin</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-knowledge-festival-2014-berlin/">Open Knowledge Festival 2014 kicks off in Berlin</a>
+</li>
+<li class="">
+<a href="/about/press/releases/press-call-vice-president-european-commission-meets-open-activists-okfestival/">Press Call: Vice President of the European Commission meets with Open activists at OKFestival</a>
+</li>
+<li class="">
+<a href="/about/press/releases/presseinformation-okfestival2014-das-open-movement-kommt-nach-berlin/">Presse Information: OKFestival2014 - Das Open Movement kommt nach Berlin </a>
+</li>
+<li class="">
+<a href="/about/press/releases/press-calling-notice-okfestival-global-open-movement-hits-berlin/">Press Calling Notice: OKFestival - The global Open movement hits Berlin</a>
+</li>
+<li class="">
+<a href="/about/press/releases/launch-new-global-campaign-stop-secret-government-contracting/">Launch of new global campaign to stop secret government contracting</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-data-community-shine-light-flooding-and-government-spending/">Open Data Community to shine light on flooding and government spending, Feb 22nd</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-knowledge-foundation-welcomes-brazil-its-first-chapter-global-south/">The Open Knowledge Foundation welcomes Brazil as its first Chapter in the global south </a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-knowledge-foundation-honoured-civic-innovation-national-democratic-institute-democra/">The Open Knowledge Foundation honoured for civic innovation at National Democratic Institute Democra</a>
+</li>
+<li class="">
+<a href="/about/press/releases/open-knowledge-foundation-success-recognised-across-board/">Open Knowledge Foundation success recognised across the board </a>
+</li>
+<li class="">
+<a href="/about/press/releases/bbc-signs-memorandum-understanding-open-knowledge-foundation/">BBC signs Memorandum of Understanding with the Open Knowledge Foundation</a>
+</li>
+<li class="">
+<a href="/about/press/releases/government-data-still-not-open-enough/">Government data still not open enough - new survey on eve of London summit</a>
+</li>
+<li class="">
+<a href="/about/press/releases/campaigners-challenge-cameron-keep-promise-tackle-company-secrecy/">Campaigners challenge Cameron to keep promise to tackle company secrecy</a>
+</li>
+<li class="">
+<a href="/about/press/releases/new-partnership-bring-open-data-developing-countries/">New partnership to bring open data to developing countries</a>
+</li>
+<li class="">
+<a href="/about/press/releases/crowdcrafting-putting-citizens-control-citizen-science/">Crowdcrafting: putting citizens in control of citizen science</a>
+</li>
+<li class="">
+<a href="/about/press/releases/geneva-host-united-nations-open/">Geneva to host the United Nations of Open</a>
+</li>
+<li class="">
+<a href="/about/press/releases/g8-countries-must-work-harder-open-essential-data/">G8 countries must work harder to open up essential data</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="/about/press/resources/">Press resources</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="/contact/">Contact us</a>
+</li>
+<li class="">
+<a href="/about/jobs/">Jobs</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/team/">Who we are</a>
+<ul>
+<li class="">
+<a href="https://okfn.org/team/">Team</a>
+</li>
+<li class=" has-children">
+<a href="/team/board/">Board of Directors</a>
+<ul>
+<li class=" has-children">
+<a href="/team/board/board-meeting-minutes/">Board Meeting Minutes</a>
+<ul>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-november-2015/">Board Meeting Minutes November 2015</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-september-2015/">Board Meeting Minutes September 2015</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-may-2015/">Board Meeting Minutes, May 2015</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-march-2015/">Board Meeting Minutes, March 2015</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-january-2015/">Board Meeting Minutes, January 2015</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-november-2014/">Board Meeting Minutes, November 2014</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-september-2014/">Board Meeting Minutes, September 2014</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-july-2014/">Board Meeting Minutes, July 2014</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-may-2014/">Board Meeting Minutes, May 2014</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-march-2014/">Board Meeting Minutes, March 2014</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-january-2014/">Board Meeting Minutes, January 2014</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-november-2013/">Board Meeting Minutes, November 2013</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/minutes-2013-09/">Board Meeting Minutes, September 2013</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-july-2013/">Board Meeting Minutes, July 2013</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-may-2013/">Board Meeting Minutes, May 2013</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-march-2013/">Board Meeting Minutes, March 2013</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-december-2012/">Board Meeting Minutes, December 2012</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-september-2012/">Board Meeting Minutes, September 2012</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-june-2012/">Board Meeting Minutes, June 2012</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-may-2012/">Board Meeting Minutes, May 2012</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-march-2012/">Board Meeting Minutes, March 2012</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-december-2011/">Board Meeting Minutes, December 2011</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-december-2010/">Board Meeting Minutes, December 2010</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-september-2010/">Board Meeting Minutes, September 2010</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-august-2010/">Board Meeting Minutes, August 2010</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-june-2010/">Board Meeting Minutes, June 2010</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-february-2010/">Board Meeting Minutes, February 2010</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-january-2010/">Board Meeting Minutes, January 2010</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-december-2009/">Board Meeting Minutes, December 2009</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-november-2009/">Board Meeting Minutes, November 2009</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-october-2009/">Board Meeting Minutes, October 2009</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-august-2009/">Board Meeting Minutes, August 2009</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-june-2009/">Board Meeting Minutes, June 2009</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-may-2009/">Board Meeting Minutes, May 2009</a>
+</li>
+<li class="">
+<a href="/team/board/board-meeting-minutes/board-meeting-minutes-july-2015/">Board meeting minutes July 2015</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="/team/board/board-terms-reference/">Board Terms of Reference</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="/team/governance/">Governance</a>
+</li>
+<li class="">
+<a href="/team/funders/">Funders</a>
+</li>
+<li class="">
+<a href="https://okfn.org/network/">The Open Knowledge Network</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/projects/">Projects</a>
+<ul>
+<li class="">
+<a href="/project-participation-guidelines/">Project participation guidelines</a>
+</li>
+<li class="">
+<a href="https://blog.okfn.org">Blog</a>
+</li>
+<li class="">
+<a href="/projects/">Current projects</a>
+</li>
+<li class="">
+<a href="/projects/old">Old projects</a>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/tools-services/">Tools &amp; services</a>
+<ul>
+<li class=" has-children">
+<a href="/tools-services/case-studies/">Case studies</a>
+<ul>
+<li class="">
+<a href="/tools-services/case-studies/facilitating-data-validation-and-reuse/">Facilitating data validation and reuse</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/versatile-visualisation-of-open-budget-data/">Versatile visualisation of open budget data</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/creating-an-open-data-publication-toolkit/">Creating an open data publication toolkit</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/open-data-day-2018/">Celebrating open data with communities across the world</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/building-open-database-clinical-trials-information/">Building an open database of information on all clinical trials</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/frictionless-publication-and-use-fiscal-data/">Frictionless publication and use of fiscal data</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/mapping-state-open-government-data-across-globe/">Mapping the state of open government data across the globe</a>
+</li>
+<li class="">
+<a href="/tools-services/case-studies/improving-geolocation-data-schools-tanzania/">Improving geolocation data for schools in Tanzania</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class=" has-children">
+<a href="/opendata/">What is open?</a>
+<ul>
+<li class="">
+<a href="https://okfn.org/opendata/">Definition</a>
+</li>
+<li class="">
+<a href="/opendata/how-to-open-data/">How to open data</a>
+</li>
+<li class=" has-children">
+<a href="/opendata/why-open-data/">Why open data?</a>
+<ul>
+<li class="">
+<a href="/opendata/why-open-data/global-challenges/">Global challenges</a>
+</li>
+<li class="">
+<a href="/opendata/why-open-data/research-science-and-culture/">Research, science and culture</a>
+</li>
+<li class="">
+<a href="/opendata/why-open-data/consumer-business-accountability/">Consumers and business accountability</a>
+</li>
+<li class="">
+<a href="/opendata/why-open-data/citizenship-and-governance/">Citizens, democratic accountability and governance</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<a href="https://facebook.com/OKFNetwork" target="_blank"><span class="icon-facebook" aria-hidden="true"></span> Facebook</a>
+</li>
+<li>
+<a href="https://twitter.com/okfn" target="_blank"><span class="icon-twitter-circle" aria-hidden="true"></span> Twitter</a>
+</li>
+<li>
+<a href="/donate"><span class="icon-heart" aria-hidden="true"></span> Donate</a>
+</li>
+<li>
+<a href="https://okfn.us9.list-manage.com/subscribe?u=73f922f8e68e21a10efa21f02&id=32d370a7fc"><span class="icon-mail-circle" aria-hidden="true"></span> Subscribe</a>
+</li>
+</ul>
+</nav>
+<script>
+    
+</script>
+<script type="text/javascript" src="https://d22739b8qd5enr.cloudfront.net/assets/CACHE/js/a2283b963abc.js"></script>
+<script src="//d22739b8qd5enr.cloudfront.net/assets/vendor/jQuery.dotdotdot/src/jquery.dotdotdot.js"></script>
+<script>
+  $(function () {
+    // change bg img
+    $.fn.setBg = function(){
+      var newsimage = $('.banner .item.active').attr('data-img');
+      $('.banner').css('backgroundImage','url(' + newsimage + ')');
+    }
+    $.fn.setBg();
+    $('#news').on('slide.bs.carousel', function () {
+      $( ".banner").addClass( "transition");
+    })
+    $('#news').on('slid.bs.carousel', function () {
+      $.fn.setBg();
+      $( ".banner").removeClass( "transition");
+    })
+    // word spans
+    $(".carousel-caption h3, .carousel-caption p").lettering('words');
+    // blog preview ellipsis
+    $(".blog-latest article").dotdotdot({
+      //	configuration goes here
+    });
+  });
+</script>
+</body>
+</html>

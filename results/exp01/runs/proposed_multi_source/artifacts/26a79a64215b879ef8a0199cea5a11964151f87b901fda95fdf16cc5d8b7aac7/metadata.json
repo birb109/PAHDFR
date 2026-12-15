@@ -1,0 +1,47 @@
+{
+    "artifact_id": "26a79a64215b879ef8a0199cea5a11964151f87b901fda95fdf16cc5d8b7aac7",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20260505014335id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20260505014335",
+    "collection_time": "2026-12-14T17:59:53.135346+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "4dc1c46c17a4cb913fab9859ea9164a9540257e894cf6f022d694b614c869484",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "4JDLX6DII7UDOJNTRKZWOEWGSCEGNAVS",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20260505014335id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T17:59:53.135384+00:00",
+        "payload_bytes": 133090,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T17:59:53.135397+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\proposed_multi_source\\artifacts\\26a79a64215b879ef8a0199cea5a11964151f87b901fda95fdf16cc5d8b7aac7\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "4JDLX6DII7UDOJNTRKZWOEWGSCEGNAVS",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

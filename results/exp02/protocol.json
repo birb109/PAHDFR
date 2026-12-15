@@ -1,0 +1,52 @@
+{
+  "experiment": "EXP02",
+  "rq": "RQ2",
+  "created_at": "2026-12-14T14:35:58.278673+00:00",
+  "dataset": "Dataset A - Controlled Historical Benchmark",
+  "n_labeled_pairs_evaluated": 316,
+  "n_excluded": 0,
+  "fine_grained_label_counts": {
+    "content_addition": 142,
+    "formatting_only": 113,
+    "organization_rename": 14,
+    "domain_migration": 14,
+    "exact_duplicate": 12,
+    "content_deletion": 9,
+    "near_duplicate": 12
+  },
+  "binary_mapping": {
+    "positive": [
+      "content_addition",
+      "content_deletion",
+      "domain_migration",
+      "organization_rename"
+    ],
+    "negative": [
+      "exact_duplicate",
+      "formatting_only",
+      "near_duplicate"
+    ]
+  },
+  "similarity_threshold": 0.92,
+  "threshold_policy": "Fixed a priori for this run; do not tune against the reported evaluation labels.",
+  "formatting_false_positive_counts": {
+    "hash_only": 125,
+    "text_based": 4,
+    "semantic_similarity": 2,
+    "proposed_content_aware": 4
+  },
+  "method_definitions": {
+    "hash_only": "positive if raw payload SHA-256 differs",
+    "text_based": "positive if normalized visible text differs",
+    "semantic_similarity": "positive if pair-local TF-IDF cosine is below threshold; lexical proxy, not pretrained semantic embeddings",
+    "proposed_content_aware": "positive for proposed classifier labels Substantive Content Change, Content Addition, Content Deletion"
+  },
+  "limitations": [
+    "All supplied Dataset A change labels are synthetic controlled ground truth.",
+    "The binary mapping treats organization rename and domain migration as substantive historical changes.",
+    "Exact and near duplicates are mapped to non-substantive for this RQ2 binary task.",
+    "Report the full fine-grained label distribution alongside binary metrics.",
+    "No train/test split is used: this is a fixed controlled benchmark evaluation, not a learned model generalization claim.",
+    "If any payload is missing, it is listed in excluded_pairs.csv; do not silently count it as a prediction."
+  ]
+}

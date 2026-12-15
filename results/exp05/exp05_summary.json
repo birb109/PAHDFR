@@ -1,0 +1,79 @@
+{
+  "dataset": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\data\\dataset_a",
+  "artifacts_audited": 720,
+  "hash_bearing_artifacts": 720,
+  "hash_matches": 720,
+  "hash_mismatches": 0,
+  "payloads_missing": 0,
+  "metrics": [
+    {
+      "metric": "artifacts_audited",
+      "value": 720
+    },
+    {
+      "metric": "payloads_available",
+      "value": 720
+    },
+    {
+      "metric": "payloads_missing",
+      "value": 0
+    },
+    {
+      "metric": "hash_coverage",
+      "value": 1.0
+    },
+    {
+      "metric": "hash_bearing_artifacts",
+      "value": 720
+    },
+    {
+      "metric": "hash_matches",
+      "value": 720
+    },
+    {
+      "metric": "hash_match_rate_among_hash_bearing",
+      "value": 1.0
+    },
+    {
+      "metric": "hash_mismatches",
+      "value": 0
+    },
+    {
+      "metric": "hash_mismatch_rate_among_hash_bearing",
+      "value": 0.0
+    },
+    {
+      "metric": "hash_not_verifiable",
+      "value": 0
+    },
+    {
+      "metric": "source_uri_coverage",
+      "value": 0.9888888888888889
+    },
+    {
+      "metric": "archive_uri_coverage",
+      "value": 1.0
+    },
+    {
+      "metric": "capture_time_coverage",
+      "value": 0.9666666666666667
+    },
+    {
+      "metric": "publication_time_coverage",
+      "value": 0.9833333333333333
+    },
+    {
+      "metric": "event_time_coverage",
+      "value": 0.03888888888888889
+    },
+    {
+      "metric": "provenance_completeness_rate",
+      "value": 0.9555555555555556
+    },
+    {
+      "metric": "traceability_rate",
+      "value": 0.9888888888888889
+    }
+  ],
+  "interpretation": "SHA-256 equality verifies byte-level consistency between the manifest hash and the local payload. A mismatch indicates an integrity discrepancy and does not independently establish malicious tampering. Missing event_time is reported as missing; it is not replaced by capture_time."
+}

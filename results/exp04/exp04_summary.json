@@ -1,0 +1,57 @@
+{
+  "snapshots": 720,
+  "controlled_ground_truth_events": 28,
+  "prediction_count_by_method": {
+    "Capture-Time Baseline": 34,
+    "Event-Time without Provenance": 31,
+    "Proposed Provenance-Aware": 34
+  },
+  "methodology": "Events are detected from adjacent snapshot changes. The event date is evaluated against the interval between the last old snapshot and first changed snapshot. Capture time is never asserted to be the event time. Proposed mode additionally requires source URI, archive URI and both local HTML payloads. Its midpoint is an interval estimate, not an independently observed event timestamp.",
+  "metrics": [
+    {
+      "method": "Capture-Time Baseline",
+      "ground_truth_events": 28,
+      "predicted_events": 34,
+      "matched_events": 28,
+      "false_positives": 6,
+      "false_negatives": 0,
+      "event_precision": 0.8235294117647058,
+      "event_recall": 1.0,
+      "event_f1": 0.9032258064516129,
+      "temporal_mae_days": 0.0,
+      "ordering_accuracy": 1.0,
+      "comparable_event_pairs": 339,
+      "status": "computed"
+    },
+    {
+      "method": "Event-Time without Provenance",
+      "ground_truth_events": 28,
+      "predicted_events": 31,
+      "matched_events": 3,
+      "false_positives": 28,
+      "false_negatives": 25,
+      "event_precision": 0.0967741935483871,
+      "event_recall": 0.10714285714285714,
+      "event_f1": 0.10169491525423728,
+      "temporal_mae_days": 67.0,
+      "ordering_accuracy": 1.0,
+      "comparable_event_pairs": 2,
+      "status": "computed"
+    },
+    {
+      "method": "Proposed Provenance-Aware",
+      "ground_truth_events": 28,
+      "predicted_events": 34,
+      "matched_events": 28,
+      "false_positives": 6,
+      "false_negatives": 0,
+      "event_precision": 0.8235294117647058,
+      "event_recall": 1.0,
+      "event_f1": 0.9032258064516129,
+      "temporal_mae_days": 46.607142857142854,
+      "ordering_accuracy": 1.0,
+      "comparable_event_pairs": 339,
+      "status": "computed"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+    "artifact_id": "744482e8bb5db30288ae806026399dd5d9f260bfbd796cd44f2f746eabaca63d",
+    "source": "common_crawl",
+    "source_uri": "https://www.abetterinternet.org/",
+    "archive_uri": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-30/segments/1751906232374.90/warc/CC-MAIN-20250719041454-20250719071454-00110.warc.gz#offset=534645727&length=5006",
+    "capture_time": "20250719044730",
+    "collection_time": "2026-12-14T16:19:19.001886+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "1818b030f98238b6f150045a0d42cb5bf24ba507790d91944a5830ddb5fd8b2f",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": null,
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "common_crawl",
+        "source_uri": "https://www.abetterinternet.org/",
+        "archive_uri": "https://data.commoncrawl.org/crawl-data/CC-MAIN-2025-30/segments/1751906232374.90/warc/CC-MAIN-20250719041454-20250719071454-00110.warc.gz#offset=534645727&length=5006",
+        "retrieved_at": "2026-12-14T16:19:19.001926+00:00",
+        "payload_bytes": 19871,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T16:19:19.001939+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\common_crawl_only\\artifacts\\744482e8bb5db30288ae806026399dd5d9f260bfbd796cd44f2f746eabaca63d\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": null,
+    "index_name": "CC-MAIN-2025-30",
+    "warc_filename": "crawl-data/CC-MAIN-2025-30/segments/1751906232374.90/warc/CC-MAIN-20250719041454-20250719071454-00110.warc.gz",
+    "warc_offset": 534645727,
+    "warc_length": 5006,
+    "warc_record_id": null
+}

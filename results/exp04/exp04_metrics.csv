@@ -1,0 +1,4 @@
+﻿method,ground_truth_events,predicted_events,matched_events,false_positives,false_negatives,event_precision,event_recall,event_f1,temporal_mae_days,ordering_accuracy,comparable_event_pairs,status
+Capture-Time Baseline,28,34,28,6,0,0.8235294117647058,1.0,0.9032258064516129,0.0,1.0,339,computed
+Event-Time without Provenance,28,31,3,28,25,0.0967741935483871,0.10714285714285714,0.10169491525423728,67.0,1.0,2,computed
+Proposed Provenance-Aware,28,34,28,6,0,0.8235294117647058,1.0,0.9032258064516129,46.607142857142854,1.0,339,computed

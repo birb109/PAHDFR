@@ -1,0 +1,47 @@
+{
+    "artifact_id": "76a9242326ab82ffcadb72ee26b165e6cb9eeda12d0fc464726c12831306a29e",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20251206022536id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20251206022536",
+    "collection_time": "2026-12-14T15:31:45.588909+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "acd2170f4318ba130c685def2100d30dd121075a1ea13ad35e3be10d26487ec6",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "QEY2TAOXUVDKLGBL3HLFYRGPUR4ZK25Q",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20251206022536id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:31:45.588955+00:00",
+        "payload_bytes": 130394,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:31:45.588962+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\76a9242326ab82ffcadb72ee26b165e6cb9eeda12d0fc464726c12831306a29e\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "QEY2TAOXUVDKLGBL3HLFYRGPUR4ZK25Q",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

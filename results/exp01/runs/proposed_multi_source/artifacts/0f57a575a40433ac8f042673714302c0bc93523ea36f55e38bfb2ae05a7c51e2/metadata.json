@@ -1,0 +1,47 @@
+{
+    "artifact_id": "0f57a575a40433ac8f042673714302c0bc93523ea36f55e38bfb2ae05a7c51e2",
+    "source": "wayback",
+    "source_uri": "https://creativecommons.org/",
+    "archive_uri": "https://web.archive.org/web/20220717193109id_/https://creativecommons.org/",
+    "capture_time": "20220717193109",
+    "collection_time": "2026-12-14T18:46:32.524477+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "c1580f37e3fc48f60aace3541a409f76b93ec16790e3e61002277fbb99b05bcb",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "NJ6UAD2G32JS2HQOFEF2GECTGHAZNMG6",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://creativecommons.org/",
+        "archive_uri": "https://web.archive.org/web/20220717193109id_/https://creativecommons.org/",
+        "retrieved_at": "2026-12-14T18:46:32.524495+00:00",
+        "payload_bytes": 84362,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T18:46:32.524500+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\proposed_multi_source\\artifacts\\0f57a575a40433ac8f042673714302c0bc93523ea36f55e38bfb2ae05a7c51e2\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "NJ6UAD2G32JS2HQOFEF2GECTGHAZNMG6",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

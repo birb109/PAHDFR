@@ -1,0 +1,29 @@
+﻿entity_id,event_type,artifact_id,capture_time,publication_time,old_host,new_host,old_title,new_title
+E003,rename,E003_S09,2021-12-21T00:00:00Z,2021-12-14T00:00:00Z,oceanguard.org,oceanguard.org,oceanguard,oceanguard international
+E003,domain_migration,E003_S17,2023-12-11T00:00:00Z,2023-12-04T00:00:00Z,oceanguard.org,oceanguard-global.org,oceanguard international,oceanguard international
+E015,rename,E015_S10,2022-03-21T00:00:00Z,2022-03-14T00:00:00Z,smartcity-initiative.org,smartcity-initiative.org,smartcity initiative,smartcity initiative international
+E013,rename,E013_S14,2023-03-16T00:00:00Z,2023-03-09T00:00:00Z,wellnesspath-initiative.org,wellnesspath-initiative.org,wellnesspath initiative,wellnesspath initiative international
+E023,rename,E023_S08,2021-09-22T00:00:00Z,2021-09-15T00:00:00Z,solarnext.org,solarnext.org,solarnext,solarnext international
+E011,rename,E011_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,healthconnect.org,healthconnect.org,healthconnect,healthconnect international
+E018,domain_migration,E018_S10,2022-03-21T00:00:00Z,2022-03-14T00:00:00Z,digitalcommons-project.org,digitalcommons-project-global.org,digitalcommons project,digitalcommons project
+E018,rename,E018_S17,2023-12-11T00:00:00Z,2023-12-04T00:00:00Z,digitalcommons-project-global.org,digitalcommons-project-global.org,digitalcommons project,digitalcommons project international
+E026,domain_migration,E026_S13,2022-12-16T00:00:00Z,2022-12-09T00:00:00Z,youthspark.org,youthspark-global.org,youthspark,youthspark
+E019,domain_migration,E019_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,futuregrid-labs.org,futuregrid-labs-global.org,futuregrid labs,futuregrid labs
+E019,rename,E019_S16,2023-09-12T00:00:00Z,2023-09-05T00:00:00Z,futuregrid-labs-global.org,futuregrid-labs-global.org,futuregrid labs,futuregrid labs international
+E014,domain_migration,E014_S13,2022-12-16T00:00:00Z,2022-12-09T00:00:00Z,openclinic-alliance.org,openclinic-alliance-global.org,openclinic alliance,openclinic alliance
+E014,rename,E014_S15,2023-06-14T00:00:00Z,2023-06-07T00:00:00Z,openclinic-alliance-global.org,openclinic-alliance-global.org,openclinic alliance,openclinic alliance international
+E002,rename,E002_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,forestwatch-network.org,forestwatch-network.org,forestwatch network,forestwatch network international
+E002,domain_migration,E002_S13,2022-12-16T00:00:00Z,,forestwatch-network.org,forestwatch-network-global.org,forestwatch network international,forestwatch network international
+E016,domain_migration,E016_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,opendata-lab.org,opendata-lab-global.org,opendata lab,opendata lab
+E022,domain_migration,E022_S08,2021-09-22T00:00:00Z,2021-09-15T00:00:00Z,soilhealth-initiative.org,soilhealth-initiative-global.org,soilhealth initiative,soilhealth initiative
+E028,domain_migration,E028_S15,2023-06-14T00:00:00Z,2023-06-07T00:00:00Z,saferoad-project.org,saferoad-project-global.org,saferoad project,saferoad project
+E012,domain_migration,E012_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,communitycare-network.org,communitycare-network-global.org,communitycare network,communitycare network
+E007,rename,E007_S15,2023-06-14T00:00:00Z,2023-06-07T00:00:00Z,futureclass-network.org,futureclass-network.org,futureclass network,futureclass network international
+E020,rename,E020_S15,2023-06-14T00:00:00Z,2023-06-07T00:00:00Z,agritech-solutions.org,agritech-solutions.org,agritech solutions,agritech solutions international
+E027,rename,E027_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,neighbourhood-voices.org,neighbourhood-voices.org,neighbourhood voices,neighbourhood voices international
+E029,rename,E029_S10,2022-03-21T00:00:00Z,2022-03-14T00:00:00Z,transitaccess-network.org,transitaccess-network.org,transitaccess network,transitaccess network international
+E029,domain_migration,E029_S12,2022-09-17T00:00:00Z,2022-09-10T00:00:00Z,transitaccess-network.org,transitaccess-network-global.org,transitaccess network international,transitaccess network international
+E010,domain_migration,E010_S09,2021-12-21T00:00:00Z,2021-12-14T00:00:00Z,readtogether-foundation.org,readtogether-foundation-global.org,readtogether foundation,readtogether foundation
+E030,domain_migration,E030_S11,2022-06-19T00:00:00Z,2022-06-12T00:00:00Z,movegreen-initiative.org,movegreen-initiative-global.org,movegreen initiative,movegreen initiative
+E006,rename,E006_S12,2022-09-17T00:00:00Z,2022-09-10T00:00:00Z,edubridge-project.org,edubridge-project.org,edubridge project,edubridge project international
+E017,domain_migration,E017_S09,2021-12-21T00:00:00Z,2021-12-14T00:00:00Z,civiccode-foundation.org,civiccode-foundation-global.org,civiccode foundation,civiccode foundation

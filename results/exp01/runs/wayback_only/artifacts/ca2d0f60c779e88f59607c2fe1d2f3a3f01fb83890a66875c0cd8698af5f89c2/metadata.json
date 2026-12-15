@@ -1,0 +1,47 @@
+{
+    "artifact_id": "ca2d0f60c779e88f59607c2fe1d2f3a3f01fb83890a66875c0cd8698af5f89c2",
+    "source": "wayback",
+    "source_uri": "https://airflow.incubator.apache.org/",
+    "archive_uri": "https://web.archive.org/web/20260520214824id_/https://airflow.incubator.apache.org/",
+    "capture_time": "20260520214824",
+    "collection_time": "2026-12-14T15:32:29.944226+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "b373c8e2f41030e87b0d62d7f925716e9355d4f33270da6743b81a4bb57d06b9",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "6K3GKMVOHQC5CSBLEXASHZLRJQ3NC2YW",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://airflow.incubator.apache.org/",
+        "archive_uri": "https://web.archive.org/web/20260520214824id_/https://airflow.incubator.apache.org/",
+        "retrieved_at": "2026-12-14T15:32:29.944243+00:00",
+        "payload_bytes": 133090,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:32:29.944248+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\ca2d0f60c779e88f59607c2fe1d2f3a3f01fb83890a66875c0cd8698af5f89c2\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "6K3GKMVOHQC5CSBLEXASHZLRJQ3NC2YW",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

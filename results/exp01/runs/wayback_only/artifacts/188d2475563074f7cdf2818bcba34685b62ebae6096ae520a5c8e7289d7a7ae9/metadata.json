@@ -1,0 +1,47 @@
+{
+    "artifact_id": "188d2475563074f7cdf2818bcba34685b62ebae6096ae520a5c8e7289d7a7ae9",
+    "source": "wayback",
+    "source_uri": "https://commoncrawl.org/",
+    "archive_uri": "https://web.archive.org/web/20220819132730id_/https://commoncrawl.org/",
+    "capture_time": "20220819132730",
+    "collection_time": "2026-12-14T15:47:51.358811+00:00",
+    "publication_time": null,
+    "event_time": null,
+    "content_hash": "26d6746de716ae5c09f9fc68cb6ecc7d9df0f97feb2991aa85d26598b5566ba0",
+    "hash_algorithm": "SHA-256",
+    "hash_scope": "retrieved_payload_bytes_before_decoding_or_preprocessing",
+    "source_manifest_hash": "XIDRE47A2PLCNYAYXGV6P5B7ETNMQZZS",
+    "integrity_status": "locally_hashed_not_independently_verified",
+    "verification_status": "not_independently_verified",
+    "authenticity_status": "not_assessed",
+    "reliability_status": "not_assessed",
+    "acquisition_log": {
+        "source": "wayback",
+        "source_uri": "https://commoncrawl.org/",
+        "archive_uri": "https://web.archive.org/web/20220819132730id_/https://commoncrawl.org/",
+        "retrieved_at": "2026-12-14T15:47:51.358837+00:00",
+        "payload_bytes": 28447,
+        "mime_type_reported": "text/html"
+    },
+    "processing_history": [
+        {
+            "activity": "archive_retrieval_and_storage",
+            "timestamp": "2026-12-14T15:47:51.358845+00:00",
+            "input_representation": "retrieved_payload_bytes",
+            "output_representation": "content.bin",
+            "transformations": []
+        }
+    ],
+    "storage_path": "E:\\Learning\\Học\\PPNCKH\\PAHDFR\\PAHDFR\\results\\exp01\\runs\\wayback_only\\artifacts\\188d2475563074f7cdf2818bcba34685b62ebae6096ae520a5c8e7289d7a7ae9\\content.bin",
+    "mime_type": "text/html",
+    "entity_id": null,
+    "evidence_confidence": null,
+    "supporting_artifacts": [],
+    "collection_status": "success",
+    "archive_digest": "XIDRE47A2PLCNYAYXGV6P5B7ETNMQZZS",
+    "index_name": null,
+    "warc_filename": null,
+    "warc_offset": null,
+    "warc_length": null,
+    "warc_record_id": null
+}

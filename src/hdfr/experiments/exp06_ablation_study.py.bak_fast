@@ -1,0 +1,190 @@
+﻿from __future__ import annotations
+
+import argparse
+import json
+from dataclasses import replace
+from pathlib import Path
+
+from src.hdfr.experiments._exp_db_common import (
+    load_algorithm, read_labels, load_saved, make_observations,
+    evaluate, pair_metrics, label_compatibility, write_csv,
+)
+
+
+VARIANTS = [
+    "Full HDFR",
+    "Without Temporal Compatibility",
+    "Without Content-Aware Change Detection",
+    "Without Evidence Confidence Modeling",
+    "Without Uncertainty Handling",
+]
+
+
+def run(database, run_id, labels_csv, project_root=".", output_dir="results/exp06"):
+    EntityObservation, Provenance, correlate = load_algorithm(project_root)
+
+    run_info, artifacts, saved, _ = load_saved(database, run_id)
+    labels, label_info = read_labels(labels_csv)
+
+    base, mapping = make_observations(
+        saved, artifacts, EntityObservation, Provenance
+    )
+
+    if not base:
+        raise ValueError(
+            "No valid Algorithm 2 observations were found for this run."
+        )
+
+    threshold = float(run_info["threshold"])
+    half_life = float(run_info["half_life_days"])
+    artifact_ids = set(mapping.values())
+
+    compatible, compatibility_note = label_compatibility(
+        labels, artifact_ids
+    )
+
+    stable_fields = {
+        "id", "identifier", "registration_id", "email"
+    }
+
+    variants = [
+        (
+            "Full HDFR",
+            base,
+            0.15,
+            "contradiction_aware",
+            "Production Algorithm 2 configuration; temporal weight uses the documented default 0.15 because this run schema does not store it.",
+        ),
+        (
+            "Without Temporal Compatibility",
+            base,
+            0.0,
+            "contradiction_aware",
+            "Temporal contribution disabled with temporal_weight=0.",
+        ),
+        (
+            "Without Content-Aware Change Detection",
+            [
+                replace(
+                    o,
+                    attributes={
+                        k: v for k, v in o.attributes.items()
+                        if k in stable_fields
+                    },
+                )
+                for o in base
+            ],
+            0.15,
+            "contradiction_aware",
+            "Only stable identifier attributes retained.",
+        ),
+        (
+            "Without Evidence Confidence Modeling",
+            [
+                replace(o, extraction_confidence=1.0)
+                for o in base
+            ],
+            0.15,
+            "contradiction_aware",
+            "Extraction confidence neutralized to 1.0.",
+        ),
+        (
+            "Without Uncertainty Handling",
+            base,
+            0.15,
+            "connected_components",
+            "Uses connected_components instead of contradiction-aware cluster merging.",
+        ),
+    ]
+
+    output = []
+    baseline_pairs = None
+
+    for name, observations, temporal_weight, strategy, note in variants:
+        result = evaluate(
+            observations,
+            mapping,
+            correlate,
+            threshold,
+            half_life,
+            temporal_weight,
+            strategy,
+        )
+
+        if baseline_pairs is None:
+            baseline_pairs = result["pairs"]
+
+        row = {
+            "variant": name,
+            "status": "computed_on_saved_algorithm2_observations",
+            "source_run_id": run_id,
+            "source_artifact_count": len(artifact_ids),
+            "source_observation_count": len(base),
+            "algorithm2_threshold": threshold,
+            "algorithm2_half_life_days": half_life,
+            "temporal_weight": temporal_weight,
+            "cluster_strategy": strategy,
+            "cluster_count": result["cluster_count"],
+            "candidate_pair_count": result["candidate_pair_count"],
+            "correlate_count": result["correlate_count"],
+            "review_count": result["review_count"],
+            "non_match_count": result["non_match_count"],
+            "algorithm_error_count": result["error_count"],
+            "predicted_artifact_pair_count": len(result["pairs"]),
+            "changed_pairs_vs_full": (
+                len(result["pairs"] ^ baseline_pairs)
+                if baseline_pairs is not None else 0
+            ),
+            "ground_truth_status": (
+                "compatible" if compatible
+                else "incompatible_or_unavailable"
+            ),
+            "ground_truth_note": compatibility_note,
+            "note": note,
+        }
+
+        if compatible:
+            row.update(pair_metrics(labels, result["pairs"]))
+        else:
+            row.update({
+                "n_labeled_pairs": len(labels),
+                "tp": "N/A",
+                "fp": "N/A",
+                "fn": "N/A",
+                "tn": "N/A",
+                "precision": "N/A",
+                "recall": "N/A",
+                "f1": "N/A",
+            })
+
+        output.append(row)
+
+    out = Path(output_dir)
+    write_csv(out / "exp06_ablation_metrics.csv", output)
+
+    print(json.dumps({
+        "run_id": run_id,
+        "artifact_count": len(artifact_ids),
+        "observation_count": len(base),
+        "label_status": label_info,
+        "label_compatibility": compatibility_note,
+        "output": str(out / "exp06_ablation_metrics.csv"),
+        "variants": output,
+    }, indent=2, ensure_ascii=False))
+
+    return output
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--db", required=True)
+    parser.add_argument("--run-id", required=True)
+    parser.add_argument("--labels", required=True)
+    parser.add_argument("--project-root", default=".")
+    parser.add_argument("--out", default="results/exp06")
+    args = parser.parse_args()
+
+    run(
+        args.db, args.run_id, args.labels,
+        args.project_root, args.out
+    )

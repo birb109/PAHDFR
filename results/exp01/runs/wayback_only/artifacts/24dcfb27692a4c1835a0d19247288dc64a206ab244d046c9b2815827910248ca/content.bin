@@ -1,0 +1,317 @@
+<!doctype html>
+<!--[if lt IE 7]> <html class="no-js ie6 oldie" lang="en"> <![endif]-->
+<!--[if IE 7]>		<html class="no-js ie7 oldie" lang="en"> <![endif]-->
+<!--[if IE 8]>		<html class="no-js ie8 oldie" lang="en"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en"> <!--<![endif]-->
+<head>
+<meta charset="UTF-8"/>
+<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0"/>
+<meta name="globalsign-domain-verification" content="Ld-LezcptQDO8upxQ8oQKI5FOFhQWj-9s3pbS89jlP"/>
+<link href="http://creativecommons.org/wp-content/themes/creativecommons.org/favicon.ico" title="Icon" type="image/x-icon" rel="icon"/>
+<link rel="apple-touch-icon-precomposed" sizes="114x114" href="http://creativecommons.org/wp-content/themes/creativecommons.org/apple-touch-icon-114x114-precomposed.png">
+<link rel="apple-touch-icon-precomposed" sizes="72x72" href="http://creativecommons.org/wp-content/themes/creativecommons.org/apple-touch-icon-72x72-precomposed.png">
+<link rel="apple-touch-icon-precomposed" href="http://creativecommons.org/wp-content/themes/creativecommons.org/apple-touch-icon-precomposed.png">
+<link rel="stylesheet" href="http://creativecommons.org/wp-content/themes/creativecommons.org/css/style.css">
+<!--[if !IE]>
+    <link rel="stylesheet" href="http://creativecommons.org/wp-content/themes/creativecommons.org/css/style.css">
+    <![endif]-->
+<!--[if lt IE 9]>
+	<link rel="stylesheet" href="http://creativecommons.org/wp-content/themes/creativecommons.org/css/ie8-and-down.css">
+	<script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+<script src="http://creativecommons.org/wp-content/themes/creativecommons.org/js/libs/modernizr-2.0.6.min.js"></script>
+<style>@media screen and (max-width: 770px) {#email-signup-2014 form *{text-align:center;}#email-signup-2014 label{font-size:14px!important;width:auto;height:auto!important;}#email-signup-2014 input{width:100%;padding-top:5px;}}@media screen and (min-width: 771px) {#email-signup-2014{height:58px;}#email-signup-2014 label{font-size:18px;margin:0px 0px 0.75em;color:#000;width:auto;padding-right:20px;text-align:left;font-weight:normal!important;}}@media screen and (min-width: 940px) {#email-signup-2014 label{font-size:28px;margin:0px 0px 0.75em;color:#000;width:540px;text-align:left;font-weight:normal!important;}}</style>
+<meta name="keywords" content="creative commons, commons, free culture, free software, open source, attribution, non-commercial, share-alike, no derivatives, ryan merkley, copyleft, lessig, sharing"/>
+<meta name="description" content="Creative Commons licenses provide a flexible range of protections and freedoms for authors, artists, and educators. "/>
+<title>Creative Commons</title>
+<link rel="alternate" type="application/rss+xml" title="RSS 2.0" href="http://creativecommons.org/weblog/rss"/>
+<script type="text/javascript">
+window.slideDeck2Version = "2.1.20130325";
+window.slideDeck2Distribution = "pro";
+</script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="http://creativecommons.org/wordpress/xmlrpc.php?rsd"/>
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="http://creativecommons.org/wordpress/wp-includes/wlwmanifest.xml"/>
+<meta name="generator" content="WordPress 4.3.1"/>
+<link rel='canonical' href='http://creativecommons.org/'/>
+<link rel='shortlink' href='http://wp.me/P5kMUg-6IY'/>
+ 
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Creative Commons"/>
+<meta property="og:description" content="Share, reuse, and remix — legally."/>
+<meta property="og:url" content="http://creativecommons.org/"/>
+<meta property="og:site_name" content="Creative Commons"/>
+<meta property="og:image" content="http://s0.wp.com/i/blank.jpg"/>
+<meta property="og:locale" content="en_US"/>
+<meta name="twitter:card" content="summary"/>
+</head>
+<body>
+<div id="container">
+<header> <a id="skip-navigation" href="#main" title="Skip Navigation">Skip Navigation</a>
+<nav class="navbar navbar-default">
+<div class="container">
+<div class="navbar-header">
+<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+<span class="sr-only">Toggle navigation</span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+<span class="icon-bar"></span>
+</button>
+<a class="navbar-brand" href="/"><img src="http://creativecommons.org/wp-content/themes/creativecommons.org/img/cc.logo-126x30.png" alt="Creative Commons"/></a>
+</div>
+<div id="navbar" class="navbar-collapse collapse">
+<ul class="nav navbar-nav">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">About <span class="caret"></span></a>
+<ul class="dropdown-menu">
+<li><a href="/about">About CC</a></li>
+<li><a href="/about/history">History</a></li>
+<li class="divider"></li>
+<li><a href="/who-uses-cc">Who Uses CC?</a></li>
+<li><a href="http://wiki.creativecommons.org/Case_Studies">Case Studies</a></li>
+<li><a href="/videos/">Videos about CC</a></li>
+<li class="divider"></li>
+<li class="dropdown-header">The Team</li>
+<li><a href="/board">Board of Directors</a></li>
+<li><a href="/staff">Staff</a></li>
+<li><a href="http://wiki.creativecommons.org/CC_Affiliate_Network">Affiliate Network</a></li>
+<li><a href="/opportunities">Job Opportunities</a></li>
+<li class="divider"></li>
+<li><a href="http://wiki.creativecommons.org/FAQ">Frequently Asked Questions</a></li>
+<li><a href="/policies">Policies</a></li>
+<li><a href="/privacy">Privacy</a></li>
+<li><a href="/terms">Terms of Use</a></li>
+<li><a href="http://creativecommons.org/wp-content/themes/creativecommons.org/weblabels.html" rel="jslicense">JavaScript library licenses</a></li>
+<li class="divider"></li>
+<li><a href="/contact">Contact Us</a></li>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Licenses <span class="caret"></span></a>
+<ul class="dropdown-menu">
+<li><a href="/licenses/">About the Licenses</a></li>
+<li><a href="/choose/">Choose a License</a></li>
+<li><a href="http://search.creativecommons.org">Find licensed content</a></li>
+<li class="divider"></li>
+<li class="dropdown-header">Licensors</li>
+<li><a href="http://wiki.creativecommons.org/Considerations_for_licensors_and_licensees#Considerations_for_licensors">Things to know before licensing</a></li>
+<li><a href="http://wiki.creativecommons.org/FAQ#Do_I_need_to_sign_something_or_register_to_obtain_a_Creative_Commons_license.3F">Do I need to register my work?</a></li>
+<li><a href="http://wiki.creativecommons.org/Marking_your_work_with_a_CC_license">Marking my work</a></li>
+<li><a href="/examples">License examples</a></li>
+<li class="divider"></li>
+<li class="dropdown-header">Licensees</li>
+<li><a href="http://wiki.creativecommons.org/Best_practices_for_attribution">Best practices for attribution</a></li>
+<li><a href="http://wiki.creativecommons.org/FAQ#Who_gives_permission_to_use_material_offered_under_Creative_Commons_licenses.3F">Getting permission</a></li>
+<li class="divider"></li>
+<li class="dropdown-header">Developers</li>
+<li><a href="http://wiki.creativecommons.org/Integrate">App Integration</a></li>
+<li><a href="http://wiki.creativecommons.org/Developer_Challenges">Developer Challenges</a></li>
+<li><a href="http://wiki.creativecommons.org/Translate">Translation</a></li>
+</ul></li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Public Domain <span class="caret"></span></a>
+<ul class="dropdown-menu">
+<li><a href="/publicdomain/">Our Public Domain Tools</a></li>
+<li class="divider"></li>
+<li><a href="/about/cc0">About CC0 Public Domain Dedication</a></li>
+<li><a href="/choose/zero/">Choose CC0 Public Domain Dedication </a></li>
+<li class="divider"></li>
+<li><a href="/about/pdm">About Public Domain Mark</a></li>
+</ul>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Support CC <span class="caret"></span></a>
+<ul class="dropdown-menu">
+<li><a href="https://donate.creativecommons.org">Donate to Creative Commons</a></li>
+<li><a href="http://store.creativecommons.org/">Buy CC Merchandise</a></li>
+<li><a href="/supporters">Our Supporters</a></li>
+<li><a href="https://creativecommons.net/testimonials/">Testimonials</a></li>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Projects <span class="caret"></span></a>
+<ul class="dropdown-menu">
+<li><a href="/culture">Culture</a></li>
+<li><a href="/education">Education</a></li>
+<li><a href="/publicpolicy">Public Policy</a></li>
+<li><a href="/science">Science</a></li>
+<li class="divider"></li>
+<li><a href="http://open4us.org/">OPEN</a></li>
+<li><a href="/music-communities">Music Communities</a></li>
+<li><a href="http://openpolicynetwork.org/">Open Policy Network</a></li>
+<li><a href="/record-labels">Record Labels</a></li>
+<li><a href="http://schoolofopen.org/">School of Open</a></li>
+<li><a href="http://wiki.creativecommons.org/4.0">Versioning the license suite</a></li>
+</ul>
+</li>
+<li><a href="/weblog">Blog</a></li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">News <span class="caret"></span></a>
+<ul class="dropdown-menu">
+<li class="divider"></li>
+<li><a href="/interviews">Interviews</a></li>
+<li><a href="http://wiki.creativecommons.org/Events">Events</a></li>
+<li><a href="/newsletter">Newsletters</a></li>
+<li class="divider"></li>
+<li><a href="/about/press">Press Room</a></li>
+</ul>
+</li>
+</ul>
+</div> 
+</div>
+</nav>
+<div id="top-banner">
+<a style="display: block;" href="https://donate.creativecommons.org/?utm_campaign=2015fund&utm_source=ccsite_header2015">
+<h1>Keep the internet creative, free and open.</h1>
+<button>Donate to Creative Commons</button>
+</a>
+</div>
+</header>
+<div id="main" role="main">
+<div class="container">
+<p id="cc-intro">Creative Commons helps you share your knowledge and creativity with the world.</p>
+<p id="cc-subintro">We're helping to realize the full potential of the Internet—universal access to research and education, full participation in culture—to drive a new era of development growth, and productivity.</p>
+<div class="first row">
+<div class="col-md-12 well">
+<div class="container">
+<div class="col-md-4">
+<h2>
+Creative Commons Global Summit 2015
+</h2>
+<p>A huge thank you to all of you who helped make Creative Commons' 2015 Global Summit in Seoul a major success and our biggest global convening to date!</p>
+<p>We know many of you travelled from far and wide or tuned in online in order to be with us &mdash; from Australia to Chile to India to Kenya to Lebanon, and across the globe. Your energy and momentum was deeply felt.</p>
+<p><strong>We were especially honored to have surprise guest Creative Commons founder Lawrence Lessig join us with a keynote.</strong></p>
+</div>
+<div class="col-md-8">
+<div class="embed-container">
+<p><iframe src="http://player.vimeo.com/video/143427866" width="500" height="273" frameborder="0" title="Lawrence Lessig at the CC Global Summit 2015" webkitallowfullscreen mozallowfullscreen allowfullscreen></iframe></p>
+</div>
+<p class="text-center"><small>Photo by <a href="https://www.flickr.com/photos/ter-burg/22196304882/in/album-72157659914327401/">Sebastiaan ter Burg</a>, video by <a href="http://www.cckorea.org/">CC Korea</a>. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY</a></small></p>
+</div>
+</div>
+</div>  
+<div class="row">
+<div class="col-md-6 well">
+<h3>How can I license my work?</h3>
+<p>There is no registration to use the Creative Commons
+licenses.</p>
+<p>Licensing a work is as simple as selecting which of the
+six licenses best meets your goals, and then marking your work in
+some way so that others know that you have chosen to release the
+work under the terms of that license.</p>
+<p> Our license-choosing tool can help you select the right license.</p>
+<p><a class="btn btn-primary" href="/choose/">Choose a License</a></p>
+</div>  
+<div class="col-md-6">
+<h3>Latest News from the Commons</h3>
+<ul class="nav nav-pills nav-stacked">
+<li><a href="http://creativecommons.org/weblog/entry/46345">US Dept. of Education proposes Open Licensing Policy. CC joins White House announcement.</a></li>
+<li><a href="http://creativecommons.org/weblog/entry/46327">White House takes another step in support for open education</a></li>
+<li><a href="http://creativecommons.org/weblog/entry/46302">WIRED article highlights #NEWPALMYRA project launch</a></li>
+<li><a href="http://creativecommons.org/weblog/entry/46265">Read the story of Bassel Khartabil, Syrian prisoner who lives and risks dying for a free Internet</a></li>
+<li><a href="http://creativecommons.org/weblog/entry/46253">Creative Commons Board of Directors approves resolution calling for Bassel Khartabil release</a></li>
+</ul>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6 well">
+<h3>Find CC material</h3>
+<p>Search the existing public commons for images, videos, text and music</p>
+<form action="https://search.creativecommons.org/" method="get">
+<div class="input-group">
+<input type="text" name="q" class="form-control" placeholder="Search for...">
+<span class="input-group-btn">
+<button class="btn btn-default" type="submit"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Search</button>
+</span>
+</div>
+</form>
+</div>
+ 
+<div class="col-md-6">
+<h3>Get the CC newsletter</h3>
+<p>Sign up for occasional email updates from Creative Commons</p>
+<form style="margin: 0; padding: 0;" id="Edit" action="https://donate.creativecommons.org/civicrm/profile/create?gid=29&amp;reset=1" method="post" name="Edit">
+<div class="input-group">
+<input tabindex="0" id="email-Primary" class="form-control" maxlength="64" name="email-Primary" size="30" placeholder="mattl@example.com" type="email">
+<span class="input-group-btn">
+<input id="_qf_Edit_next" accesskey="S" name="_qf_Edit_next" class="btn btn-default" value="Subscribe" type="submit">
+</span>
+</div>
+<div><input name="postURL" value="https://creativecommons.org/thank-you" type="hidden"><input name="cancelURL" value="https://creativecommons.org/newsletter" type="hidden"><input name="group[121]" value="1" type="hidden"><input name="_qf_default" value="Edit:cancel" type="hidden"></div>
+</form>
+</div>
+</div>
+<div class="row">
+<div class="col-md-6">
+<h3>CC's Global Summit: Relive the magic!</h3>
+<p><a href="https://summit.creativecommons.org/2015/streaming/"><img src="/wp-content/themes/creativecommons.org/img/cc-global-2015-streaming.png" class="img-responsive"/></a></p>
+<p>Check out <a href="https://summit.creativecommons.org/2015/streaming/">videos from our Global Summit keynotes and programs</a>, all packed with ideas, debates, lessons learned, best practices, big wins, and more. Enjoy.</p>
+<p><small>Photo by <a href="https://www.flickr.com/photos/ter-burg/22224809432/in/album-72157659914327401/">Sebastiaan ter Berg</a>, <a href="https://creativecommons.org/licenses/by/2.0/legalcode">CC BY 2.0</a></small></p>
+</div>  
+<div class="col-md-6">
+<h3>Thank you to Private Internet Access</h3>
+<p><a href="http://privateinternetaccess.com" target="_blank"><img src="/wp-content/themes/creativecommons.org/img/cc-global-2015-pia.png" class="img-responsive" style="max-height: 256px" alt=""/></a></p>
+<p>We are proud to thank our lead sponsor <a href="http://privateinternetaccess.com" target="_blank">Private Internet Access</a> for its support of CC's 2015 Global Summit.</p>
+</div>  
+</div>  
+</div> 
+</div> 
+<footer id="fixfooter">
+<div class="container">
+<div id="globe"></div>
+<div id="colophon">
+<div class="row">
+<div class="col-md-8">
+<div class="clearfix">&nbsp;</div>
+<ul class="list-inline list-unstyled">
+<li><a href="http://www.facebook.com/creativecommons" title="Creative Commons on Facebook"><img src="http://creativecommons.org/wp-content/themes/creativecommons.org/img/facebook.png" alt="Creative Commons on Facebook"/></a></li>
+<li><a href="http://twitter.com/creativecommons" title="Creative Commons on Twitter"><img src="http://creativecommons.org/wp-content/themes/creativecommons.org/img/twitter.png" alt="Creative Commons on Twitter"/></a><li>
+<li><a href="http://identi.ca/creativecommons" title="Creative Commons on Identi.ca"><img src="http://creativecommons.org/wp-content/themes/creativecommons.org/img/identica.png" alt="Creative Commons on Identi.ca"/></a></li>
+</ul>
+<ul class="list-inline list-unstyled">
+<li><a href="https://creativecommons.org/policies">Policies</a></li>
+<li><a href="http://creativecommons.org/privacy">Privacy</a></li>
+<li><a href="http://creativecommons.org/terms">Terms of Use</a></li>
+<li><a href="http://creativecommons.org/contact">Contact CC</a></li>
+</ul>
+</div>
+<div class="col-md-4">
+<div class="clearfix">&nbsp;</div>
+<p>
+<a rel="license" href="//creativecommons.org/licenses/by/4.0/" title="Creative Commons Attribution 4.0 International license"><img src="//i.creativecommons.org/l/by/4.0/88x31.png" alt="License"/></a>
+</p>
+<div style="display: inline;" xmlns:cc="http://creativecommons.org/ns#" about="http://creativecommons.org">
+<p>
+<small>
+Except where otherwise
+<a class="subfoot" href="//creativecommons.org/policies#license">noted</a>,
+content on
+<span href="http://creativecommons.org" property="cc:attributionName" rel="cc:attributionURL">this site</span>
+is licensed under a
+<a rel="license" href="//creativecommons.org/licenses/by/4.0/" class="subfoot">
+Creative Commons Attribution 4.0 International license</a>.
+</small>
+</p>
+</div>
+</footer>
+</div>  
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+ 
+<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	  ga('create', 'UA-2010376-1', 'auto');
+	  ga('send', 'pageview');
+
+	</script> <script type="text/javascript">
+var slideDeck2URLPath = "http://creativecommons.org/wp-content/plugins/slidedeck2-personal";
+var slideDeck2AddonsURL = "https://creativecommons.org/wordpress/wp-admin/admin.php?page=slidedeck2.php/upgrades";
+var slideDeck2iframeByDefault = false;
+</script>
+</body>
+ 
+</html>
