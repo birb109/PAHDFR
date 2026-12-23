@@ -1,4 +1,4 @@
-﻿configuration,targets,discovered_captures,selected_for_retrieval,retrieved_artifact_records,retrieval_successful,retrieval_success_rate,unique_retrieved_artifacts,duplicate_records,duplicate_rate,wayback_records,common_crawl_records,retrieval_recall,retrieval_recall_note
-wayback_only,11,58722,795,795,795,1.0,795,0,0.0,795,0,,not computed: no verified exhaustive ground-truth denominator
-common_crawl_only,11,57,57,24,24,0.42105263157894735,24,0,0.0,0,24,,not computed: no verified exhaustive ground-truth denominator
-proposed_multi_source,11,58749,795,789,789,0.9924528301886792,789,0,0.0,788,1,,not computed: no verified exhaustive ground-truth denominator
+﻿configuration,targets,discovered_captures,selected_for_retrieval,retrieved_artifact_records,retrieval_successful,payload_available_records,payload_availability_rate,retrieval_success_rate,unique_retrieved_artifacts,duplicate_records,duplicate_rate,wayback_records,common_crawl_records,retrieval_recall,retrieval_recall_note
+wayback_only,1,134,134,134,134,134,1.0,,134,0,0.0,134,0,,not computed: no verified exhaustive ground-truth denominator
+common_crawl_only,1,65,65,65,65,65,1.0,,62,3,0.046153846153846156,0,65,,not computed: no verified exhaustive ground-truth denominator
+proposed_multi_source,1,199,199,199,199,199,1.0,,196,3,0.01507537688442211,134,65,,not computed: no verified exhaustive ground-truth denominator

@@ -1,7 +1,11 @@
 {
   "experiment": "EXP01",
   "rq": "RQ1",
-  "created_at": "2026-12-14T18:54:54.841869+00:00",
+  "experiment_run_id": "2b14fae9-d96d-4c64-b32a-c2708b309f60",
+  "experiment_started_at": "2026-12-23T14:28:02.414993+00:00",
+  "analysis_mode": "manifest",
+  "manifest_path": "D:\\PAHDFR\\data\\dataset_b\\metadata\\snapshots.csv",
+  "created_at": "2026-12-23T14:28:02.434462+00:00",
   "configurations": {
     "wayback_only": [
       "wayback"
@@ -14,8 +18,17 @@
       "common_crawl"
     ]
   },
-  "target_count": 11,
+  "target_count": 0,
   "max_snapshots_per_target_configuration": 100,
+  "common_crawl_index_argument": "all",
+  "common_crawl_index_policy": "catalog_recent_indexes",
+  "crawl_site": false,
+  "http_timeout_seconds": 8,
+  "max_retries": 2,
+  "retry_initial_wait_seconds": 1.0,
+  "python_version": "3.13.13",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "targets_sha256": "c031662fd3dc49e98731f61593d0f07a1bf35be69400cbb27837734acd26db00",
   "unique_artifact_key": [
     "source_uri",
     "capture_time",
@@ -24,19 +37,23 @@
   "retrieval_success_rate": "collected_count / selected_count",
   "retrieval_recall": "not computed without verified exhaustive ground-truth denominator",
   "incremental_value": {
-    "wayback_only_unique": 795,
-    "common_crawl_only_unique": 24,
-    "proposed_multi_source_unique": 789,
-    "multi_not_in_wayback_only": 255,
-    "multi_not_in_common_crawl_only": 789,
-    "multi_intersection_wayback": 534,
-    "multi_intersection_common_crawl": 0
+    "wayback_only_unique": 134,
+    "common_crawl_only_unique": 62,
+    "proposed_multi_source_unique": 196,
+    "multi_not_in_wayback_only": 62,
+    "multi_not_in_common_crawl_only": 134,
+    "multi_intersection_wayback": 134,
+    "multi_intersection_common_crawl": 62
   },
   "limitations": [
     "The three configurations are separate live archive queries; provider state may change between runs.",
     "Run all configurations close together in time and retain the run-level timestamps.",
     "A Common Crawl index selection is part of the experimental configuration; report it exactly.",
     "Unique artifact counts use source URL, capture timestamp, and payload hash.",
-    "Incremental sets compare retrieved artifact keys; they do not estimate unobserved archive coverage."
+    "Incremental sets compare artifact keys; they do not estimate unobserved archive coverage.",
+    "Manifest mode is a retrospective analysis of existing Dataset B records, not a new live retrieval run.",
+    "Manifest payload availability is checked locally using html_path or source_payload_path.",
+    "Live retrieval uses bounded retries and records elapsed time per target; transient provider failures remain explicit errors.",
+    "A new experiment_run_id identifies all outputs from one invocation; preserve protocol.json with the CSV files."
   ]
 }
