@@ -288,6 +288,126 @@ def score_predictions(name, predictions, ground_truth):
     }, matched
 
 
+def detect_temporal_conflict(assertions):
+    """Fixed baseline: flag exact source disagreement or a value outside bounds."""
+    if len(assertions) < 2:
+        return "insufficient_data", "fewer_than_two_sources"
+
+    times = [parse_date(row.get("time_value")) for row in assertions]
+    starts = [parse_date(row.get("reference_start")) for row in assertions]
+    ends = [parse_date(row.get("reference_end")) for row in assertions]
+    if any(value is None for value in times + starts + ends):
+        return "insufficient_data", "invalid_time_or_reference_bound"
+    if len(set(starts)) != 1 or len(set(ends)) != 1:
+        return "insufficient_data", "inconsistent_reference_bounds"
+
+    lower, upper = starts[0], ends[0]
+    if lower >= upper:
+        return "insufficient_data", "invalid_reference_interval"
+    source_disagreement = len(set(times)) > 1
+    outside_reference = any(value < lower or value > upper for value in times)
+    if source_disagreement or outside_reference:
+        reasons = []
+        if source_disagreement:
+            reasons.append("sources_disagree")
+        if outside_reference:
+            reasons.append("outside_reference_interval")
+        return "conflict", "+".join(reasons)
+    return "no_conflict", "sources_agree_within_reference_interval"
+
+
+def evaluate_temporal_conflicts(labels, assertions):
+    assertions_by_case = defaultdict(list)
+    for row in assertions:
+        assertions_by_case[row["case_id"]].append(row)
+
+    label_case_ids = {row["case_id"] for row in labels}
+    orphaned_cases = set(assertions_by_case) - label_case_ids
+    if orphaned_cases:
+        raise ValueError(
+            "Temporal assertions have no ground-truth labels: "
+            + ", ".join(sorted(orphaned_cases))
+        )
+
+    audit = []
+    for label in labels:
+        prediction, reason = detect_temporal_conflict(
+            assertions_by_case.get(label["case_id"], [])
+        )
+        truth = label["ground_truth_status"]
+        if truth == "insufficient_data":
+            outcome = "insufficient_data"
+        elif truth == "conflict" and prediction == "conflict":
+            outcome = "true_positive"
+        elif truth == "conflict":
+            outcome = "false_negative"
+        elif prediction == "conflict":
+            outcome = "false_positive"
+        else:
+            outcome = "true_negative"
+
+        audit.append({
+            "case_id": label["case_id"],
+            "split": label["split"],
+            "entity_id": label["entity_id"],
+            "event_id": label["event_id"],
+            "artifact_id": label["artifact_id"],
+            "temporal_field": label["temporal_field"],
+            "scenario": label["scenario"],
+            "conflict_type": label["conflict_type"],
+            "ground_truth_status": truth,
+            "source_a": label["source_a"],
+            "source_a_value": label["source_a_value"],
+            "source_b": label["source_b"],
+            "source_b_value": label["source_b_value"],
+            "reference_value": label["reference_value"],
+            "reference_start": label["reference_start"],
+            "reference_end": label["reference_end"],
+            "system_detection_status": prediction,
+            "system_detection_reason": reason,
+            "evaluation_outcome": outcome,
+        })
+
+    metrics = []
+    for split in ("dev", "test"):
+        split_audit = [row for row in audit if row["split"] == split]
+        evaluable = [
+            row for row in split_audit
+            if row["ground_truth_status"] in {"conflict", "no_conflict"}
+        ]
+        tp = sum(row["evaluation_outcome"] == "true_positive" for row in evaluable)
+        fp = sum(row["evaluation_outcome"] == "false_positive" for row in evaluable)
+        fn = sum(row["evaluation_outcome"] == "false_negative" for row in evaluable)
+        tn = sum(row["evaluation_outcome"] == "true_negative" for row in evaluable)
+        precision = tp / (tp + fp) if tp + fp else 0.0
+        recall = tp / (tp + fn) if tp + fn else 0.0
+        metrics.append({
+            "split": split,
+            "case_count": len(split_audit),
+            "evaluated_cases": len(evaluable),
+            "insufficient_data_cases": sum(
+                row["ground_truth_status"] == "insufficient_data"
+                for row in split_audit
+            ),
+            "system_abstentions_on_evaluable_cases": sum(
+                row["system_detection_status"] == "insufficient_data"
+                for row in evaluable
+            ),
+            "true_positive": tp,
+            "false_positive": fp,
+            "false_negative": fn,
+            "true_negative": tn,
+            "precision": precision,
+            "recall": recall,
+            "f1": (
+                2 * precision * recall / (precision + recall)
+                if precision + recall else 0.0
+            ),
+            "detector": "exact_source_or_interval_v1",
+        })
+    return audit, metrics
+
+
 def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
     root = Path(".").resolve()
     dataset = Path(dataset_root)
@@ -300,14 +420,31 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
         snapshots_path = dataset / "snapshots.csv"
 
     events_path = dataset / "ground_truth" / "events.csv"
+    temporal_assertions_path = dataset / "temporal_assertions.csv"
+    temporal_labels_path = (
+        dataset / "ground_truth" / "temporal_conflict_labels.csv"
+    )
 
     if not snapshots_path.exists():
         raise FileNotFoundError(f"Missing snapshots file: {snapshots_path}")
     if not events_path.exists():
         raise FileNotFoundError(f"Missing event ground truth: {events_path}")
+    if not temporal_assertions_path.exists():
+        raise FileNotFoundError(
+            f"Missing temporal-conflict inputs: {temporal_assertions_path}"
+        )
+    if not temporal_labels_path.exists():
+        raise FileNotFoundError(
+            f"Missing temporal-conflict labels: {temporal_labels_path}"
+        )
 
     snapshots = read_csv(snapshots_path)
     raw_gt = read_csv(events_path)
+    temporal_assertions = read_csv(temporal_assertions_path)
+    temporal_labels = read_csv(temporal_labels_path)
+    temporal_conflict_audit, temporal_conflict_metrics = (
+        evaluate_temporal_conflicts(temporal_labels, temporal_assertions)
+    )
 
     ground_truth = []
     for row in raw_gt:
@@ -381,6 +518,14 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
     write_csv(out / "exp04_metrics.csv", metrics)
     write_csv(out / "exp04_prediction_audit.csv", audit)
     write_csv(out / "exp04_matched_events.csv", matched_rows)
+    write_csv(
+        out / "exp04_temporal_conflict_audit.csv",
+        temporal_conflict_audit,
+    )
+    write_csv(
+        out / "exp04_temporal_conflict_metrics.csv",
+        temporal_conflict_metrics,
+    )
 
     summary = {
         "snapshots": len(snapshots),
@@ -397,6 +542,16 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
             "and both local HTML payloads. Its midpoint is an interval "
             "estimate, not an independently observed event timestamp."
         ),
+        "temporal_conflict_evaluation": {
+            "detector": "exact_source_or_interval_v1",
+            "parameter_selection": (
+                "Fixed rule; no parameters are selected using either split. "
+                "Development is reserved for future method development."
+            ),
+            "test_set_used_for_parameter_selection": False,
+            "case_count": len(temporal_labels),
+            "metrics_by_split": temporal_conflict_metrics,
+        },
         "metrics": metrics,
     }
 

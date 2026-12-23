@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET_DIR = PROJECT_ROOT / "data" / "dataset_a"
 SNAPSHOTS_PER_ENTITY = 24
 START_DATE = datetime(2020, 1, 1, tzinfo=timezone.utc)
-GENERATOR_VERSION = "2.1"
+GENERATOR_VERSION = "2.2"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -161,6 +161,154 @@ def choose_pairs(
         raise ValueError("Need at least 20 same-industry entity pairs.")
     rng.shuffle(entities)
     return hard_negatives, [(row["entity_id"], row["entity_id"]) for row in entities[:24]]
+
+
+def generate_temporal_conflict_cases(
+    events: list[dict[str, str]], seed: int
+) -> tuple[list[dict[str, str]], list[dict[str, str]], dict[str, Any]]:
+    event_entities = sorted({row["entity_id"] for row in events})
+    split_rng = random.Random(seed ^ 0x54434F4E)
+    split_rng.shuffle(event_entities)
+    development_count = (len(event_entities) + 1) // 2
+    split_by_entity = {
+        entity_id: "dev" if index < development_count else "test"
+        for index, entity_id in enumerate(event_entities)
+    }
+
+    assertions: list[dict[str, str]] = []
+    labels: list[dict[str, str]] = []
+
+    for event in sorted(events, key=lambda row: row["event_id"]):
+        reference = datetime.strptime(event["event_date"], "%Y-%m-%dT%H:%M:%SZ")
+        reference_start = datetime.strptime(
+            event["reference_start"], "%Y-%m-%dT%H:%M:%SZ"
+        )
+        reference_end = datetime.strptime(
+            event["reference_end"], "%Y-%m-%dT%H:%M:%SZ"
+        )
+        interior_wrong = reference_start + (reference_end - reference_start) / 2
+        if interior_wrong == reference:
+            interior_wrong += timedelta(seconds=1)
+        outside = reference + timedelta(days=180)
+        interval_midpoint = reference_start + (reference_end - reference_start) / 2
+        nearby_earlier = interval_midpoint - timedelta(days=2)
+        nearby_later = interval_midpoint + timedelta(days=2)
+        scenario_specs = [
+            (
+                "two_source_disagreement",
+                "conflict",
+                "source_disagreement",
+                ("archive_bulletin", format_date(nearby_earlier), "second"),
+                ("partner_timeline", format_date(nearby_later), "second"),
+                "Two independent sources report different event times.",
+            ),
+            (
+                "metadata_reference_mismatch",
+                "conflict",
+                "metadata_vs_reference",
+                ("source_metadata_export", format_date(outside), "second"),
+                ("independent_event_notice", event["event_date"], "second"),
+                "A synthetic source metadata claim contradicts the reference event time.",
+            ),
+            (
+                "reference_interval_violation",
+                "conflict",
+                "outside_reference_interval",
+                ("archive_bulletin", event["event_date"], "second"),
+                ("partner_timeline", format_date(outside), "second"),
+                "One source time lies outside the capture-bounded reference interval.",
+            ),
+            (
+                "shared_reference_mismatch",
+                "conflict",
+                "sources_agree_but_miss_reference",
+                ("archive_bulletin", format_date(interior_wrong), "second"),
+                ("partner_timeline", format_date(interior_wrong), "second"),
+                "Sources agree with each other but contradict the exact reference time.",
+            ),
+            (
+                "precision_compatible",
+                "no_conflict",
+                "overlapping_time_precision",
+                ("daily_digest", reference.strftime("%Y-%m-%d"), "day"),
+                ("event_notice", event["event_date"], "second"),
+                "Different precision formats overlap and do not establish a conflict.",
+            ),
+            (
+                "consistent_sources",
+                "no_conflict",
+                "matching_source_times",
+                ("archive_bulletin", event["event_date"], "second"),
+                ("partner_timeline", event["event_date"], "second"),
+                "Both sources support the same reference event time.",
+            ),
+            (
+                "insufficient_source",
+                "insufficient_data",
+                "missing_independent_source",
+                ("archive_bulletin", event["event_date"], "second"),
+                None,
+                "Only one source is available; conflict status cannot be concluded.",
+            ),
+        ]
+
+        for scenario, truth_status, conflict_type, source_a, source_b, notes in scenario_specs:
+            case_id = f"TC_{event['event_id']}_{scenario}"
+            split = split_by_entity[event["entity_id"]]
+            assertion_values = [
+                (source_a[0], source_a[1], source_a[2]),
+            ]
+            if source_b is not None:
+                assertion_values.append((source_b[0], source_b[1], source_b[2]))
+            for source_id, time_value, precision in assertion_values:
+                assertions.append({
+                    "assertion_id": f"TA_{case_id}_{source_id}",
+                    "case_id": case_id,
+                    "event_id": event["event_id"],
+                    "entity_id": event["entity_id"],
+                    "artifact_id": event["after_artifact_id"],
+                    "temporal_field": "event_time",
+                    "source_id": source_id,
+                    "time_value": time_value,
+                    "precision": precision,
+                    "reference_start": event["reference_start"],
+                    "reference_end": event["reference_end"],
+                })
+            labels.append({
+                "case_id": case_id,
+                "split": split,
+                "entity_id": event["entity_id"],
+                "event_id": event["event_id"],
+                "artifact_id": event["after_artifact_id"],
+                "temporal_field": "event_time",
+                "scenario": scenario,
+                "ground_truth_status": truth_status,
+                "conflict_type": conflict_type,
+                "source_a": source_a[0],
+                "source_a_value": source_a[1],
+                "source_a_precision": source_a[2],
+                "source_b": source_b[0] if source_b else "",
+                "source_b_value": source_b[1] if source_b else "",
+                "source_b_precision": source_b[2] if source_b else "",
+                "reference_value": event["event_date"],
+                "reference_source": "controlled_ground_truth_event",
+                "reference_start": event["reference_start"],
+                "reference_end": event["reference_end"],
+                "notes": notes,
+            })
+
+    split_metadata = {
+        "split_unit": "entity_id",
+        "development_entities": sorted(
+            entity_id for entity_id, split in split_by_entity.items() if split == "dev"
+        ),
+        "test_entities": sorted(
+            entity_id for entity_id, split in split_by_entity.items() if split == "test"
+        ),
+        "parameter_selection": "development_only",
+        "test_set_used_for_parameter_selection": False,
+    }
+    return assertions, labels, split_metadata
 
 
 def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
@@ -488,6 +636,10 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
         add_match(artifact_id, f"{entity_id}_S{min(number + 1, 24):02d}",
                   "ambiguous", True, "Conflicting ownership claim; same known entity.")
 
+    temporal_assertions, temporal_conflict_labels, temporal_split = (
+        generate_temporal_conflict_cases(event_rows, seed)
+    )
+
     write_csv(dataset_dir / "metadata" / "snapshots.csv", [
         "artifact_id", "source_uri", "archive_uri", "source_name", "capture_time",
         "publication_time", "event_time", "html_path", "content_hash",
@@ -520,6 +672,18 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
         "evidence_label_id", "artifact_id", "evidence_issue", "evidence_fields",
         "ground_truth", "notes",
     ], evidence_rows)
+    write_csv(dataset_dir / "temporal_assertions.csv", [
+        "assertion_id", "case_id", "event_id", "entity_id", "artifact_id",
+        "temporal_field", "source_id", "time_value", "precision",
+        "reference_start", "reference_end",
+    ], temporal_assertions)
+    write_csv(ground_truth_dir / "temporal_conflict_labels.csv", [
+        "case_id", "split", "entity_id", "event_id", "artifact_id",
+        "temporal_field", "scenario", "ground_truth_status", "conflict_type",
+        "source_a", "source_a_value", "source_a_precision", "source_b",
+        "source_b_value", "source_b_precision", "reference_value",
+        "reference_source", "reference_start", "reference_end", "notes",
+    ], temporal_conflict_labels)
 
     manifest = {
         "dataset": "Dataset A - Controlled Historical Benchmark",
@@ -538,6 +702,8 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             "entity_match_labels": len(entity_match_rows),
             "metadata_quality_labels": len(quality_rows),
             "evidence_quality_labels": len(evidence_rows),
+            "temporal_assertions": len(temporal_assertions),
+            "temporal_conflict_labels": len(temporal_conflict_labels),
         },
         "label_distributions": {
             "event_types": _counts(event_rows, "event_type"),
@@ -546,7 +712,15 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             "metadata_issues": _counts(quality_rows, "quality_issue"),
             "evidence_issues": _counts(evidence_rows, "evidence_issue"),
             "change_types": _counts(change_rows, "change_type"),
+            "temporal_conflict_splits": _counts(temporal_conflict_labels, "split"),
+            "temporal_conflict_statuses": _counts(
+                temporal_conflict_labels, "ground_truth_status"
+            ),
+            "temporal_conflict_scenarios": _counts(
+                temporal_conflict_labels, "scenario"
+            ),
         },
+        "temporal_conflict_protocol": temporal_split,
         "generation_policy": (
             "Seeded, balanced scenario assignment independent of any evaluated method; "
             "all labels are synthetic controlled ground truth."

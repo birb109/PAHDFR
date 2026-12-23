@@ -37,10 +37,12 @@ def file_hash(path: Path) -> str:
 def parse_timestamp(value: str) -> datetime | None:
     if not value.strip():
         return None
-    try:
-        return datetime.strptime(value, TIMESTAMP_FORMAT)
-    except ValueError:
-        return None
+    for timestamp_format in (TIMESTAMP_FORMAT, "%Y-%m-%d"):
+        try:
+            return datetime.strptime(value, timestamp_format)
+        except ValueError:
+            continue
+    return None
 
 
 def check_reproducibility(seed: int) -> list[str]:
@@ -109,6 +111,10 @@ def validate_dataset() -> list[str]:
         "entity_match_labels": read_csv(ground_truth / "entity_match_labels.csv"),
         "metadata_quality_labels": read_csv(ground_truth / "metadata_quality_labels.csv"),
         "evidence_quality_labels": read_csv(ground_truth / "evidence_quality_labels.csv"),
+        "temporal_assertions": read_csv(DATASET_DIR / "temporal_assertions.csv"),
+        "temporal_conflict_labels": read_csv(
+            ground_truth / "temporal_conflict_labels.csv"
+        ),
     }
     entities = tables["entities"]
     snapshots = tables["metadata"]
@@ -269,6 +275,186 @@ def validate_dataset() -> list[str]:
             check(snapshot_event_time == event["event_date"],
                   f"{artifact_id}: metadata Event Time disagrees with events.csv")
 
+    events_by_id = {row["event_id"]: row for row in tables["events"]}
+    labels_by_case = {
+        row["case_id"]: row for row in tables["temporal_conflict_labels"]
+    }
+    assertions_by_case: dict[str, list[dict[str, str]]] = {}
+    for assertion in tables["temporal_assertions"]:
+        assertions_by_case.setdefault(assertion["case_id"], []).append(assertion)
+
+    check(
+        len(labels_by_case) == len(tables["temporal_conflict_labels"]),
+        "Duplicate temporal-conflict case IDs",
+    )
+    forbidden_assertion_fields = {
+        "split", "ground_truth_status", "conflict_type", "reference_value",
+    }
+    check(
+        not forbidden_assertion_fields.intersection(
+            tables["temporal_assertions"][0].keys()
+            if tables["temporal_assertions"] else set()
+        ),
+        "Temporal assertion inputs contain ground-truth-only fields",
+    )
+    expected_scenarios = {
+        "two_source_disagreement": "conflict",
+        "metadata_reference_mismatch": "conflict",
+        "reference_interval_violation": "conflict",
+        "shared_reference_mismatch": "conflict",
+        "precision_compatible": "no_conflict",
+        "consistent_sources": "no_conflict",
+        "insufficient_source": "insufficient_data",
+    }
+    scenario_counts_by_split: dict[str, Counter[str]] = {
+        "dev": Counter(),
+        "test": Counter(),
+    }
+    entities_by_split: dict[str, set[str]] = {"dev": set(), "test": set()}
+    event_splits: dict[str, set[str]] = {}
+    for label in tables["temporal_conflict_labels"]:
+        case_id = label["case_id"]
+        split = label["split"]
+        status = label["ground_truth_status"]
+        scenario = label["scenario"]
+        scenario_counts_by_split.setdefault(split, Counter())[scenario] += 1
+        entities_by_split.setdefault(split, set()).add(label["entity_id"])
+        event_splits.setdefault(label["event_id"], set()).add(split)
+        check(split in {"dev", "test"}, f"{case_id}: invalid temporal split {split}")
+        check(status == expected_scenarios.get(scenario),
+              f"{case_id}: scenario and ground-truth status disagree")
+        check(label["temporal_field"] == "event_time",
+              f"{case_id}: unsupported temporal field")
+        check(label["artifact_id"] in known_ids,
+              f"{case_id}: unknown artifact ID")
+        event = events_by_id.get(label["event_id"])
+        check(event is not None, f"{case_id}: unknown event reference")
+        if event is not None:
+            check(label["entity_id"] == event["entity_id"],
+                  f"{case_id}: entity does not match referenced event")
+            check(label["artifact_id"] == event["after_artifact_id"],
+                  f"{case_id}: artifact is not the first changed snapshot")
+            check(label["reference_value"] == event["event_date"],
+                  f"{case_id}: reference value disagrees with independent event ground truth")
+            check(label["reference_start"] == event["reference_start"]
+                  and label["reference_end"] == event["reference_end"],
+                  f"{case_id}: reference interval disagrees with event ground truth")
+
+        assertions = assertions_by_case.get(case_id, [])
+        expected_assertion_count = 1 if scenario == "insufficient_source" else 2
+        check(len(assertions) == expected_assertion_count,
+              f"{case_id}: wrong number of temporal source assertions")
+        expected_sources = {
+            (label["source_a"], label["source_a_value"], label["source_a_precision"]),
+        }
+        if label["source_b"]:
+            expected_sources.add((
+                label["source_b"], label["source_b_value"], label["source_b_precision"]
+            ))
+        actual_sources = set()
+        for assertion in assertions:
+            actual_sources.add((
+                assertion["source_id"], assertion["time_value"], assertion["precision"]
+            ))
+            check(assertion["event_id"] == label["event_id"]
+                  and assertion["entity_id"] == label["entity_id"]
+                  and assertion["artifact_id"] == label["artifact_id"],
+                  f"{case_id}: assertion identity disagrees with the label")
+            check(assertion["temporal_field"] == label["temporal_field"],
+                  f"{case_id}: assertion field disagrees with the label")
+            check(assertion["reference_start"] == label["reference_start"]
+                  and assertion["reference_end"] == label["reference_end"],
+                  f"{case_id}: assertion reference bounds disagree with the label")
+            time_value = parse_timestamp(assertion["time_value"])
+            check(time_value is not None,
+                  f"{case_id}: source assertion has an invalid time")
+            check(assertion["precision"] in {"day", "second"},
+                  f"{case_id}: unsupported assertion precision")
+        check(actual_sources == expected_sources,
+              f"{case_id}: source assertions disagree with temporal ground truth")
+
+        source_a_time = parse_timestamp(label["source_a_value"])
+        source_b_time = parse_timestamp(label["source_b_value"])
+        reference_time = parse_timestamp(label["reference_value"])
+        interval_start = parse_timestamp(label["reference_start"])
+        interval_end = parse_timestamp(label["reference_end"])
+        if scenario == "two_source_disagreement":
+            check(
+                source_a_time is not None
+                and source_b_time is not None
+                and source_a_time != source_b_time
+                and interval_start is not None
+                and interval_end is not None
+                and interval_start <= source_a_time <= interval_end
+                and interval_start <= source_b_time <= interval_end,
+                f"{case_id}: expected two different in-interval source times",
+            )
+        elif scenario in {"metadata_reference_mismatch", "reference_interval_violation"}:
+            check(
+                source_a_time is not None and source_b_time is not None
+                and source_a_time != source_b_time
+                and interval_start is not None and interval_end is not None
+                and (
+                    source_a_time < interval_start or source_a_time > interval_end
+                    or source_b_time < interval_start or source_b_time > interval_end
+                ),
+                f"{case_id}: expected a source time outside the reference interval",
+            )
+        elif scenario == "shared_reference_mismatch":
+            check(
+                source_a_time is not None and source_a_time == source_b_time
+                and source_a_time != reference_time
+                and interval_start is not None and interval_end is not None
+                and interval_start <= source_a_time <= interval_end,
+                f"{case_id}: expected matching source values that miss the reference",
+            )
+        elif scenario == "precision_compatible":
+            check(
+                source_a_time is not None and source_b_time is not None
+                and source_a_time.date() == source_b_time.date()
+                and {label["source_a_precision"], label["source_b_precision"]}
+                == {"day", "second"},
+                f"{case_id}: expected overlapping day/second precision",
+            )
+        elif scenario == "consistent_sources":
+            check(source_a_time is not None
+                  and source_a_time == source_b_time == reference_time,
+                  f"{case_id}: consistent sources must match the reference")
+        elif scenario == "insufficient_source":
+            check(not label["source_b"] and not label["source_b_value"],
+                  f"{case_id}: insufficient-data case includes a second source")
+
+    protocol = manifest.get("temporal_conflict_protocol", {})
+    protocol_dev_entities = set(protocol.get("development_entities", []))
+    protocol_test_entities = set(protocol.get("test_entities", []))
+    check(protocol.get("split_unit") == "entity_id",
+          "Temporal conflict splits must be assigned by entity")
+    check(protocol.get("parameter_selection") == "development_only",
+          "Temporal conflict parameter selection must be development-only")
+    check(protocol.get("test_set_used_for_parameter_selection") is False,
+          "Temporal conflict test set is marked as a parameter-selection input")
+    check(not (entities_by_split.get("dev", set())
+               & entities_by_split.get("test", set())),
+          "Temporal conflict development and test sets share entities")
+    check(protocol_dev_entities == entities_by_split.get("dev", set()),
+          "Manifest development entities do not match temporal conflict labels")
+    check(protocol_test_entities == entities_by_split.get("test", set()),
+          "Manifest test entities do not match temporal conflict labels")
+    check(protocol_dev_entities | protocol_test_entities
+          == {row["entity_id"] for row in tables["events"]},
+          "Manifest split entities do not cover all event-bearing entities")
+    check(all(len(splits) == 1 for splits in event_splits.values()),
+          "A temporal event appears in more than one split")
+    for split in ("dev", "test"):
+        check(all(scenario_counts_by_split[split][scenario] > 0
+                  for scenario in expected_scenarios),
+              f"{split}: missing one or more temporal conflict scenarios")
+    check(
+        any(row["split"] == "test" and row["ground_truth_status"] == "conflict"
+            for row in tables["temporal_conflict_labels"]),
+        "Temporal conflict test set contains no positive conflict cases",
+    )
+
     quality_label_keys = {
         (row["artifact_id"], row["metadata_field"], row["quality_issue"])
         for row in tables["metadata_quality_labels"]
@@ -381,6 +567,15 @@ def validate_dataset() -> list[str]:
         "metadata_issues": dict(Counter(row["quality_issue"] for row in tables["metadata_quality_labels"])),
         "evidence_issues": dict(Counter(row["evidence_issue"] for row in tables["evidence_quality_labels"])),
         "change_types": dict(Counter(row["change_type"] for row in tables["change_labels"])),
+        "temporal_conflict_splits": dict(Counter(
+            row["split"] for row in tables["temporal_conflict_labels"]
+        )),
+        "temporal_conflict_statuses": dict(Counter(
+            row["ground_truth_status"] for row in tables["temporal_conflict_labels"]
+        )),
+        "temporal_conflict_scenarios": dict(Counter(
+            row["scenario"] for row in tables["temporal_conflict_labels"]
+        )),
     }
     check(distributions == actual_distributions,
           "Manifest label distributions do not match ground-truth CSV files")
@@ -396,6 +591,11 @@ def validate_dataset() -> list[str]:
     print(f"Entity-match labels: {len(tables['entity_match_labels'])}")
     print(f"Metadata-quality labels: {len(tables['metadata_quality_labels'])}")
     print(f"Evidence-quality labels: {len(tables['evidence_quality_labels'])}")
+    print(f"Temporal conflict cases: {len(tables['temporal_conflict_labels'])}")
+    print(
+        "Temporal test conflicts: "
+        f"{sum(row['split'] == 'test' and row['ground_truth_status'] == 'conflict' for row in tables['temporal_conflict_labels'])}"
+    )
     print(f"Valid SHA-256 hashes: {valid_hashes}")
     if errors:
         print(f"VALIDATION FAILED: {len(errors)} issue(s) found.")

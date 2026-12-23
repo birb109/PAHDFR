@@ -82,6 +82,7 @@ Regenerate the benchmark and validate its files:
 ```powershell
 python scripts\generate_dataset_a.py --seed 42
 python scripts\validate_dataset_a.py
+python -m src.hdfr.experiments.exp04_temporal_reconstruction --dataset-root data\dataset_a --out results\exp04
 ```
 
 The seed is recorded in `data/dataset_a/manifest.json`; use the same seed and
@@ -100,6 +101,17 @@ conflicting timestamps and metadata, and incomplete or contradictory page
 evidence. The manifest records per-table counts and label distributions;
 the validator checks references, event-time intervals, seeded reproducibility,
 deliberate edge cases, and every HTML SHA-256 hash.
+
+Temporal conflict evaluation uses `temporal_assertions.csv` as unlabeled
+detector input and `ground_truth/temporal_conflict_labels.csv` only for
+scoring. Cases include source disagreement, a source value outside the
+capture-bounded interval, sources that agree with each other but miss the
+reference time, precision-compatible dates, consistent sources, and
+insufficient evidence. Development and test cases are split by entity, so no
+entity appears in both. EXP04 applies a fixed baseline and reports separate
+development/test confusion counts, Precision, Recall, and F1; it does not tune
+parameters using the test labels. Insufficient-data cases are reported
+separately and excluded from binary metrics.
 
 Scenario cohorts are assigned with a seeded shuffle and distributed across
 the entity list, rather than being selected to favor a particular algorithm.
