@@ -1,56 +1,192 @@
-import csv, json, argparse, math
-from pathlib import Path
+from __future__ import annotations
 
-def num(r,k):
-    try: return float(r.get(k) or 0)
-    except (TypeError,ValueError): return 0.0
+import argparse
+import csv
+import json
+import math
+from pathlib import Path
+import sys
+from typing import Any
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.hdfr.experiment_config import (
+    build_run_metadata,
+    describe_pair_splits,
+    load_experiment_config,
+)
+
+
+def number(row: dict[str, Any], key: str) -> float:
+    try:
+        return float(row.get(key) or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def truthy(value: Any) -> bool:
+    return str(value or "").strip().casefold() in {"1", "true", "yes"}
+
 
 def evaluate(rows, score_fn, threshold):
-    tp=fp=fn=tn=0
-    for r in rows:
-        truth=str(r["ground_truth"]).strip().lower()=="same"
-        pred=score_fn(r)>=threshold
-        if truth and pred: tp+=1
-        elif not truth and pred: fp+=1
-        elif truth and not pred: fn+=1
-        else: tn+=1
-    p=tp/(tp+fp) if tp+fp else 0
-    rec=tp/(tp+fn) if tp+fn else 0
-    f=2*p*rec/(p+rec) if p+rec else 0
-    return dict(n_pairs=len(rows),tp=tp,fp=fp,fn=fn,tn=tn,
-                precision=p,recall=rec,f1=f)
+    tp = fp = fn = tn = 0
+    for row in rows:
+        truth = str(row["ground_truth"]).strip().casefold() == "same"
+        predicted = score_fn(row) >= threshold
+        if truth and predicted:
+            tp += 1
+        elif not truth and predicted:
+            fp += 1
+        elif truth and not predicted:
+            fn += 1
+        else:
+            tn += 1
+    precision = tp / (tp + fp) if tp + fp else 0.0
+    recall = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    return {
+        "n_pairs": len(rows),
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "tn": tn,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+    }
 
-def main():
-    ap=argparse.ArgumentParser()
-    ap.add_argument("--predictions",default="results/exp03/exp03_pair_predictions.csv")
-    ap.add_argument("--out",default="results/exp07")
-    a=ap.parse_args()
-    with open(a.predictions,encoding="utf-8-sig",newline="") as f:
-        rows=[r for r in csv.DictReader(f) if r.get("split")=="all" and r.get("ground_truth") in ("same","different")]
-    if not rows: raise SystemExit("EXP03 predictions contain no labeled rows.")
-    output=[]
-    for threshold in (.45,.50,.55,.60,.65):
-        m=evaluate(rows,lambda r:num(r,"proposed_score"),threshold)
-        output.append({"parameter":"decision_threshold","value":threshold,
-          "method":"Proposed HDFR","status":"computed_from_exp03_cached_features",**m})
-    for half_life in (90,365,730,1825,3650):
-        def temporal(r):
-            distance=max(0,num(r,"capture_distance_days"))
-            t=math.exp(-math.log(2)*distance/half_life)
-            return .85*num(r,"identity_score")+.15*t
-        m=evaluate(rows,temporal,.55)
-        output.append({"parameter":"temporal_half_life_days","value":half_life,
-          "method":"Temporal-aware","status":"computed_from_exp03_cached_features",**m})
-    out=Path(a.out); out.mkdir(parents=True,exist_ok=True)
-    with (out/"exp07_sensitivity_metrics.csv").open("w",encoding="utf-8-sig",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=list(output[0])); w.writeheader(); w.writerows(output)
-    (out/"exp07_summary.json").write_text(json.dumps({
-      "status":"completed_from_exp03_cached_features","n_pairs":len(rows),
-      "configurations":len(output),"thresholds":[.45,.50,.55,.60,.65],
-      "temporal_half_life_days":[90,365,730,1825,3650],
-      "note":"Threshold sensitivity evaluates Proposed score. Half-life sensitivity recomputes temporal compatibility from cached capture distances."
-    },indent=2),encoding="utf-8")
-    print(f"EXP07 completed: {len(rows)} pairs, {len(output)} configurations")
-    for r in output: print(r["parameter"],r["value"],"F1=",round(r["f1"],4))
 
-if __name__=="__main__": main()
+def run(
+    predictions_path: str | Path = "results/exp03/exp03_pair_predictions.csv",
+    output_dir: str | Path = "results/exp07",
+    config_path: str | Path | None = None,
+) -> list[dict[str, Any]]:
+    config = load_experiment_config(config_path)
+    with Path(predictions_path).open(encoding="utf-8-sig", newline="") as handle:
+        rows = [
+            row for row in csv.DictReader(handle)
+            if row.get("split") == "all"
+            and row.get("ground_truth") in {"same", "different"}
+        ]
+    if not rows:
+        raise ValueError("EXP03 predictions contain no labeled 'all' split rows.")
+
+    base_threshold = float(config["correlation_threshold"])
+    base_half_life = float(config["temporal_half_life_days"])
+    temporal_weight = float(config["temporal_weight"])
+    thresholds = sorted({
+        round(max(0.0, base_threshold - 0.10), 4),
+        round(max(0.0, base_threshold - 0.05), 4),
+        round(base_threshold, 4),
+        round(min(1.0, base_threshold + 0.05), 4),
+        round(min(1.0, base_threshold + 0.10), 4),
+    })
+    half_lives = sorted({
+        round(max(1.0, base_half_life / 3), 4),
+        round(max(1.0, base_half_life / 1.5), 4),
+        round(base_half_life, 4),
+        round(base_half_life * 2, 4),
+        round(base_half_life * 4, 4),
+    })
+
+    output = []
+    for threshold in thresholds:
+        metrics = evaluate(
+            rows, lambda row: number(row, "proposed_score"), threshold
+        )
+        output.append({
+            "parameter": "correlation_threshold",
+            "value": threshold,
+            "method": "Proposed HDFR",
+            "status": "sensitivity_only_no_test_split",
+            "official_correlation_threshold": base_threshold,
+            "official_temporal_half_life_days": base_half_life,
+            "official_temporal_weight": temporal_weight,
+            **metrics,
+        })
+
+    for half_life in half_lives:
+        def temporal_score(row):
+            identity = number(row, "identity_score")
+            if temporal_weight == 0 or not truthy(row.get("temporal_available")):
+                return identity
+            distance = max(0.0, number(row, "capture_distance_days"))
+            compatibility = math.exp(-math.log(2) * distance / half_life)
+            return (1.0 - temporal_weight) * identity + temporal_weight * compatibility
+
+        metrics = evaluate(rows, temporal_score, base_threshold)
+        output.append({
+            "parameter": "temporal_half_life_days",
+            "value": half_life,
+            "method": "Temporal-aware",
+            "status": "computed_from_exp03_cached_features",
+            "official_correlation_threshold": base_threshold,
+            "official_temporal_half_life_days": base_half_life,
+            "official_temporal_weight": temporal_weight,
+            **metrics,
+        })
+
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "exp07_sensitivity_metrics.csv").open(
+        "w", encoding="utf-8-sig", newline=""
+    ) as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(output[0]))
+        writer.writeheader()
+        writer.writerows(output)
+
+    summary = {
+        "status": "completed_from_exp03_cached_features",
+        **build_run_metadata(
+            config,
+            "EXP07 Sensitivity Analysis",
+            train_test_split=describe_pair_splits(rows),
+        ),
+        "n_pairs": len(rows),
+        "configurations": len(output),
+        "correlation_threshold_sensitivity_values": thresholds,
+        "temporal_half_life_sensitivity_days": half_lives,
+        "test_set_used_for_parameter_selection": False,
+        "temporal_interpretation": (
+            "Half-life changes temporal compatibility, but temporal_weight=0 "
+            "excludes that feature from the decision score. Therefore changing "
+            "half-life must not change similarity or predictions under the "
+            "official configuration."
+        ),
+        "methodology": (
+            "The pair-label input contains only split=all; no development/test "
+            "holdout exists. These results are descriptive sensitivity checks, "
+            "not held-out performance or parameter-selection evidence."
+        ),
+    }
+    (out / "exp07_summary.json").write_text(
+        json.dumps(summary, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    return output
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--predictions",
+        default="results/exp03/exp03_pair_predictions.csv",
+    )
+    parser.add_argument("--out", default="results/exp07")
+    parser.add_argument("--config", type=Path)
+    args = parser.parse_args()
+    results = run(args.predictions, args.out, args.config)
+    print(f"EXP07 completed: {len(results)} sensitivity configurations")
+    for row in results:
+        print(
+            row["parameter"],
+            row["value"],
+            "F1=",
+            round(row["f1"], 4),
+        )
+
+
+if __name__ == "__main__":
+    main()

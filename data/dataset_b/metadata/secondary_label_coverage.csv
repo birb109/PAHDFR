@@ -1,0 +1,5 @@
+﻿label_type,candidate_rows,nonempty_ground_truth,adjudicated_rows,observed_entity_count,scope_note
+entity,0,0,0,0,No candidate labels recorded; do not infer negative labels for unannotated artifacts.
+entity_match,0,0,0,0,No candidate labels recorded; do not infer negative labels for unannotated artifacts.
+change,0,0,0,0,No candidate labels recorded; do not infer negative labels for unannotated artifacts.
+metadata_quality,0,0,0,0,No candidate labels recorded; do not infer negative labels for unannotated artifacts.

@@ -1,11 +1,11 @@
-﻿parameter,value,method,status,n_pairs,tp,fp,fn,tn,precision,recall,f1
-decision_threshold,0.45,Proposed HDFR,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-decision_threshold,0.5,Proposed HDFR,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-decision_threshold,0.55,Proposed HDFR,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-decision_threshold,0.6,Proposed HDFR,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-decision_threshold,0.65,Proposed HDFR,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-temporal_half_life_days,90,Temporal-aware,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-temporal_half_life_days,365,Temporal-aware,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-temporal_half_life_days,730,Temporal-aware,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-temporal_half_life_days,1825,Temporal-aware,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
-temporal_half_life_days,3650,Temporal-aware,computed_from_exp03_cached_features,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+﻿parameter,value,method,status,official_correlation_threshold,official_temporal_half_life_days,official_temporal_weight,n_pairs,tp,fp,fn,tn,precision,recall,f1
+correlation_threshold,0.3,Proposed HDFR,sensitivity_only_no_test_split,0.4,90.0,0.0,74,33,24,1,16,0.5789473684210527,0.9705882352941176,0.7252747252747253
+correlation_threshold,0.35,Proposed HDFR,sensitivity_only_no_test_split,0.4,90.0,0.0,74,28,3,6,37,0.9032258064516129,0.8235294117647058,0.8615384615384616
+correlation_threshold,0.4,Proposed HDFR,sensitivity_only_no_test_split,0.4,90.0,0.0,74,25,0,9,40,1.0,0.7352941176470589,0.8474576271186441
+correlation_threshold,0.45,Proposed HDFR,sensitivity_only_no_test_split,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+correlation_threshold,0.5,Proposed HDFR,sensitivity_only_no_test_split,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+temporal_half_life_days,30.0,Temporal-aware,computed_from_exp03_cached_features,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+temporal_half_life_days,60.0,Temporal-aware,computed_from_exp03_cached_features,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+temporal_half_life_days,90.0,Temporal-aware,computed_from_exp03_cached_features,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+temporal_half_life_days,180.0,Temporal-aware,computed_from_exp03_cached_features,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858
+temporal_half_life_days,360.0,Temporal-aware,computed_from_exp03_cached_features,0.4,90.0,0.0,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858

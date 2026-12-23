@@ -1,11 +1,28 @@
 {
   "status": "completed",
-  "dataset": "Dataset A",
+  "experiment_name": "EXP03 Entity Resolution",
+  "run_timestamp_utc": "2026-12-23T07:56:52.356191+00:00",
+  "configuration_path": "D:\\journal\\PAHDFR\\configs\\experiment_config.json",
+  "configuration_overrides": {},
+  "dataset_version": "Dataset A-v2",
+  "random_seed": 42,
+  "random_seed_usage": "Recorded from the official configuration; this run is deterministic and does not draw random values.",
+  "correlation_threshold": 0.4,
+  "temporal_half_life_days": 90,
+  "temporal_weight": 0.0,
+  "evidence_confidence_threshold": 0.5,
+  "content_similarity_threshold": 0.92,
+  "train_test_split": {
+    "scheme": "no train/test holdout",
+    "split_counts": {
+      "all": 74
+    },
+    "held_out_test_available": false,
+    "note": "Metrics are descriptive only; no parameter selection uses these labels."
+  },
   "artifact_count": 720,
   "labeled_pair_count": 74,
   "ambiguous_pair_count": 0,
-  "threshold": 0.55,
-  "temporal_half_life_days": 3650.0,
   "methods": [
     "Exact Matching",
     "Identity-only",
@@ -14,5 +31,12 @@
   ],
   "predictions_csv": "results\\exp03\\exp03_pair_predictions.csv",
   "metrics_csv": "results\\exp03\\exp03_metrics.csv",
-  "note": "Ground-truth labels are used only for evaluation. No SQLite database or Algorithm 2 run is used."
+  "parameter_application": {
+    "correlation_threshold": "Applied to score-based methods; Exact Matching remains an exact URL/canonical-URL comparison.",
+    "temporal_half_life_days": "Used only to calculate temporal compatibility from capture-time distance. With temporal_weight=0 it does not change any decision score.",
+    "temporal_weight": "Applied only to the Temporal-aware baseline; the Proposed HDFR score in this pairwise benchmark is a separate identity/content/provenance formula.",
+    "evidence_confidence_threshold": "Recorded from the official config; not applied by EXP03.",
+    "content_similarity_threshold": "Recorded from the official config; not applied by EXP03."
+  },
+  "note": "Ground-truth labels are used only for evaluation. No SQLite database or Algorithm 2 run is used. Current pair labels have no held-out train/test split."
 }

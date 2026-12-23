@@ -1,0 +1,11 @@
+﻿entity_id,canonical_name,scope_status,snapshot_count,event_candidate_count,documented_event_source_count,event_review_assignment_status,event_reviews_submitted,event_adjudications,final_events,duplicate_candidates,duplicate_reviews_submitted,duplicate_adjudications,review_status
+R001,Let's Encrypt / ISRG,collected,31,2,2,placeholder_ids,0,0,0,0,0,0,pending_independent_reviews
+R002,Open Knowledge Foundation,collected,31,1,1,placeholder_ids,0,0,0,0,0,0,pending_independent_reviews
+R003,W3C PROV Working Group & Standards,collected,30,1,1,placeholder_ids,0,0,0,2,0,0,pending_independent_reviews
+R004,Apache Airflow,collected,30,1,1,placeholder_ids,0,0,0,0,0,0,pending_independent_reviews
+R005,Common Crawl Foundation,collected,30,1,1,placeholder_ids,0,0,0,0,0,0,pending_independent_reviews
+R006,Creative Commons,collected,29,1,1,placeholder_ids,0,0,0,2,0,0,pending_independent_reviews
+R007,Mozilla Science Lab / Open Leadership,collected,18,1,1,placeholder_ids,0,0,0,0,0,0,pending_independent_reviews
+R008,Python Software Foundation,pending_archive_collection,0,0,0,not_assigned,0,0,0,0,0,0,not_applicable_pending_collection
+R009,Wikimedia Foundation,pending_archive_collection,0,0,0,not_assigned,0,0,0,0,0,0,not_applicable_pending_collection
+R010,Internet Society,pending_archive_collection,0,0,0,not_assigned,0,0,0,0,0,0,not_applicable_pending_collection

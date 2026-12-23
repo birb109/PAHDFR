@@ -24,7 +24,7 @@
 
 ## Still required before claiming the research experiments are complete
 
-- Algorithm 2 still needs controlled benchmark evaluation for rename/domain migration, hard negatives, ambiguity and connected-component over-merging; its threshold and temporal half-life need a development-set protocol and sensitivity reporting.
+- Algorithm 2 now reads the official shared settings from `configs/experiment_config.json` (`threshold=0.40`, `half-life=90 days`, `temporal weight=0`) and EXP07 reports a predeclared sensitivity grid. EXP03/06/07 currently evaluate the full labeled pair set without a development/test holdout, so their metrics are descriptive and must not be reported as held-out test performance. A separate controlled development/test protocol remains necessary for test claims.
 - Algorithm 3 still needs Dataset A/B ground-truth evaluation for event detection, temporal MAE, ordering, conflict detection, unresolved claims and traceability. Unknown event dates must remain unresolved.
 - EXP01–EXP07 result tables, confusion matrices, ablation and robustness results must be generated from actual labels and runs. This patch does not fabricate results or modify ground truth.
 - Dataset B hash anomalies require case-by-case diagnosis using the exact representation and digest semantics; do not infer tampering from a digest mismatch alone.

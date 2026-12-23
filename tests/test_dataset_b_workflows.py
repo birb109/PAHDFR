@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 from scripts.report_dataset_b_agreement import build_report
+from scripts.report_dataset_b_ground_truth import build_reports
 from scripts.validate_dataset_b import SCHEMAS, validate_dataset
 from src.hdfr.dataset_b.review_store import DatasetBReviewStore
 
@@ -83,6 +84,7 @@ class DatasetBWorkflowTests(unittest.TestCase):
                 "candidate_event_time": "2022-05-01",
                 "temporal_precision": "day",
                 "source_title": "Official announcement",
+                "source_publication_date": "2022-05-01",
                 "source_uri": "https://example.org/news/1",
                 "evidence_quote": "The release was made on May 1, 2022.",
                 "candidate_status": "pending",
@@ -166,16 +168,22 @@ class DatasetBWorkflowTests(unittest.TestCase):
                 "candidate_id": "EV-CAND-0001",
                 "entity_id": "E1",
                 "reviewer_id": reviewer_id,
-                "decision_status": "accept",
+                "decision_status": "verified",
                 "event_type": "release",
                 "event_time": "2022-05-01",
                 "temporal_precision": "day",
                 "source_title": "Official announcement",
+                "source_publication_date": "2022-05-01",
                 "source_uri": "https://example.org/news/1",
                 "evidence_quote": "The release was made on May 1, 2022.",
                 "rationale": "Official source states the event date.",
             })
         self.store.export_outputs()
+        with (self.root / "ground_truth" / "event_review_decisions.csv").open(
+            encoding="utf-8-sig", newline=""
+        ) as handle:
+            exported_reviews = list(csv.DictReader(handle))
+        self.assertTrue(all(row["submitted_at"] for row in exported_reviews))
         with (self.root / "ground_truth" / "dataset_b_ground_truth.csv").open(
             encoding="utf-8-sig", newline=""
         ) as handle:
@@ -186,7 +194,7 @@ class DatasetBWorkflowTests(unittest.TestCase):
                 "candidate_id": "EV-CAND-0001",
                 "entity_id": "E1",
                 "reviewer_id": "reviewer A",
-                "decision_status": "reject",
+                "decision_status": "not_event",
                 "rationale": "Attempt to overwrite.",
             })
 
@@ -199,6 +207,7 @@ class DatasetBWorkflowTests(unittest.TestCase):
             "event_time": "2022-05-01",
             "temporal_precision": "day",
             "source_title": "Official announcement",
+            "source_publication_date": "2022-05-01",
             "source_uri": "https://example.org/news/1",
             "evidence_quote": "The release was made on May 1, 2022.",
             "rationale": "Both reviews cite the official event date.",
@@ -252,7 +261,7 @@ class DatasetBWorkflowTests(unittest.TestCase):
             "candidate_id": "EV-CAND-0001",
             "entity_id": "E1",
             "reviewer_id": "reviewer A",
-            "decision_status": "accept",
+            "decision_status": "verified",
             "event_type": "release",
             "event_time": "2022-05-01",
             "event_end_time": "",
@@ -279,11 +288,12 @@ class DatasetBWorkflowTests(unittest.TestCase):
             "candidate_id": "EV-CAND-0001",
             "entity_id": "E1",
             "reviewer_id": "reviewer A",
-            "decision_status": "accept",
+            "decision_status": "verified",
             "event_type": "release",
             "event_time": "2022-05-01",
             "temporal_precision": "day",
             "source_title": "Official announcement",
+            "source_publication_date": "2022-05-01",
             "source_uri": "https://example.org/news/1",
             "evidence_quote": "The release was made on May 1, 2022.",
             "rationale": "Official source.",
@@ -292,11 +302,12 @@ class DatasetBWorkflowTests(unittest.TestCase):
             "candidate_id": "EV-CAND-0001",
             "entity_id": "E1",
             "reviewer_id": "reviewer B",
-            "decision_status": "accept",
+            "decision_status": "verified",
             "event_type": "release",
             "event_time": "2022-05-02",
             "temporal_precision": "day",
             "source_title": "Official announcement",
+            "source_publication_date": "2022-05-01",
             "source_uri": "https://example.org/news/1",
             "evidence_quote": "The release was made on May 1, 2022.",
             "rationale": "Independent review.",
@@ -313,11 +324,140 @@ class DatasetBWorkflowTests(unittest.TestCase):
             [1.0],
         )
 
-    def test_validator_accepts_structural_pending_annotations(self) -> None:
+    def test_validator_reports_pending_human_annotations_as_warning(self) -> None:
         report = validate_dataset(self.root)
-        self.assertEqual(report["status"], "PASS", report["errors"])
+        self.assertEqual(report["status"], "WARNING", report["errors"])
         self.assertEqual(report["counts"]["verified_ground_truth_records"], 0)
         self.assertFalse(report["errors"])
+        self.assertTrue(any("no independent event reviews" in warning for warning in report["warnings"]))
+
+    def test_indeterminate_reviews_are_excluded_from_existence_agreement(self) -> None:
+        self.store.submit_event_review({
+            "candidate_id": "EV-CAND-0001",
+            "entity_id": "E1",
+            "reviewer_id": "reviewer A",
+            "decision_status": "verified",
+            "event_type": "release",
+            "event_time": "2022-05-01",
+            "temporal_precision": "day",
+            "source_title": "Official announcement",
+            "source_publication_date": "2022-05-01",
+            "source_uri": "https://example.org/news/1",
+            "evidence_quote": "The release was made on May 1, 2022.",
+            "rationale": "Official source states the event date.",
+        })
+        self.store.submit_event_review({
+            "candidate_id": "EV-CAND-0001",
+            "entity_id": "E1",
+            "reviewer_id": "reviewer B",
+            "decision_status": "unknown",
+            "rationale": "The defined source search did not establish a date.",
+        })
+        self.store.export_outputs()
+
+        report = build_report(self.root)
+
+        self.assertEqual(report["metrics"]["event_decision_status"]["paired_count"], 1)
+        self.assertEqual(report["metrics"]["event_existence"]["paired_count"], 0)
+        self.assertEqual(
+            report["event_existence_pairs_excluded_as_indeterminate"], 1
+        )
+        self.assertEqual(
+            report["event_review_coverage"]["complete_pair"], 1
+        )
+        self.assertEqual(report["metrics"]["event_dates"]["verified_date_pair_count"], 0)
+        validation = validate_dataset(self.root)
+        self.assertEqual(validation["status"], "WARNING", validation["errors"])
+
+    def test_coverage_reports_keep_candidates_pending_without_human_reviews(self) -> None:
+        reports = build_reports(self.root)
+
+        self.assertEqual(reports["summary"]["event_candidate_count"], 1)
+        self.assertEqual(reports["summary"]["event_review_decision_count"], 0)
+        self.assertFalse(reports["summary"]["recorded_candidate_workflow_complete"])
+        self.assertEqual(
+            reports["summary"]["secondary_label_candidate_counts"],
+            {
+                "entity": 0,
+                "entity_match": 0,
+                "change": 0,
+                "metadata_quality": 0,
+            },
+        )
+        candidate = reports["event_candidate_coverage"][0]
+        self.assertEqual(candidate["reviewer_a_status"], "not_submitted")
+        self.assertEqual(candidate["adjudication_outcome"], "not_adjudicated")
+        self.assertEqual(
+            reports["entity_coverage"][0]["event_review_assignment_status"],
+            "placeholder_ids",
+        )
+        self.assertEqual(reports["duplicate_review_status"][0]["is_duplicate"], "")
+
+    def test_event_adjudicator_must_differ_from_reviewers(self) -> None:
+        for reviewer_id in ("reviewer A", "reviewer B"):
+            self.store.submit_event_review({
+                "candidate_id": "EV-CAND-0001",
+                "entity_id": "E1",
+                "reviewer_id": reviewer_id,
+                "decision_status": "unknown",
+                "rationale": "Review completed without a date.",
+            })
+
+        with self.assertRaisesRegex(ValueError, "differ from both reviewers"):
+            self.store.submit_event_adjudication({
+                "candidate_id": "EV-CAND-0001",
+                "entity_id": "E1",
+                "adjudicator_id": "reviewer A",
+                "outcome": "unresolved",
+                "rationale": "Adjudicator must be independent.",
+            })
+
+    def test_validator_rejects_duplicate_reviewer_assignments(self) -> None:
+        assignments_path = self.root / "ground_truth" / "event_review_assignments.csv"
+        with assignments_path.open(encoding="utf-8", newline="") as handle:
+            assignments = list(csv.DictReader(handle))
+        assignments[0]["reviewer_b_id"] = assignments[0]["reviewer_a_id"]
+        write_csv(assignments_path, list(assignments[0]), assignments)
+
+        report = validate_dataset(self.root)
+
+        self.assertIn(
+            "E1: Reviewer A and Reviewer B IDs must differ",
+            report["errors"],
+        )
+
+    def test_validator_loads_integrity_audit_without_changing_manifest_hashes(self) -> None:
+        snapshots_path = self.root / "metadata" / "snapshots.csv"
+        with snapshots_path.open(encoding="utf-8", newline="") as handle:
+            snapshots = list(csv.DictReader(handle))
+        audit_rows = [
+            {
+                "artifact_id": row["artifact_id"],
+                "manifest_sha256": row["content_hash"],
+                "local_payload_sha256": "0" * 64,
+                "lf_normalized_sha256": "0" * 64,
+                "audit_status": "unresolved_mismatch",
+                "hash_match_status": "mismatch",
+                "investigation_status": "requires_manual_review",
+            }
+            for row in snapshots
+        ]
+        write_csv(
+            self.root / "metadata" / "integrity_audit.csv",
+            SCHEMAS["metadata/integrity_audit.csv"],
+            audit_rows,
+        )
+
+        report = validate_dataset(self.root)
+
+        self.assertEqual(report["counts"]["unresolved_hash_mismatches"], 2)
+        self.assertTrue(any("do not infer tampering" in warning for warning in report["warnings"]))
+        with snapshots_path.open(encoding="utf-8", newline="") as handle:
+            after = list(csv.DictReader(handle))
+        self.assertEqual(
+            [row["content_hash"] for row in after],
+            [row["content_hash"] for row in snapshots],
+        )
 
 
 if __name__ == "__main__":

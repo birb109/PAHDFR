@@ -30,14 +30,18 @@ to Algorithms 2 or 3; they should be used separately when evaluating results.
 Optional parameters:
 
 ```powershell
-python scripts\run_dataset_a_pipeline.py --threshold 0.30 --half-life-days 3650 --minimum-evidence-confidence 0.5
+python scripts\run_dataset_a_pipeline.py --config configs\experiment_config.json
+python scripts\run_dataset_a_pipeline.py --threshold 0.40 --half-life-days 90 --temporal-weight 0
 python scripts\run_dataset_a_pipeline.py --dataset-dir data\dataset_a --database data\hdfr.db
 ```
 
-The default Algorithm 2 threshold and half-life are set to make a five-year
-synthetic benchmark practical to explore. They are experimental settings, not
-validated optimal values. Compare alternatives against Dataset A ground truth
-when measuring performance.
+`configs/experiment_config.json` is the official protocol source:
+correlation threshold `0.40`, temporal half-life `90` days, temporal weight
+`0`, evidence-confidence threshold `0.5`, and content-change similarity
+threshold `0.92`. Both Dataset A and Dataset B runners load it by default and
+include its values, dataset version, seed, split description, and UTC run time
+in their JSON output. Explicit CLI parameter overrides are recorded in that
+output and should be treated as separate exploratory runs.
 
 ## Run it from Streamlit
 
@@ -53,6 +57,9 @@ benchmark** and click **Import Dataset A into artifact storage**. Then go to
 extract entity annotations, and run Algorithm 2. Finally, open **Algorithm 3 ·
 Reconstruct timeline**, select the resulting Algorithm 2 `run_id`, and run
 Algorithm 3. The app stores the run records in `data/hdfr.db`.
+The UI defaults (`0.72` correlation threshold, `365`-day half-life, and
+`0.15` temporal weight) are exploratory and do not read or overwrite the
+official experiment configuration. UI runs must not replace EXP03 results.
 
 ## SQLite output tables
 

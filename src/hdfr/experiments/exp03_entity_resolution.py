@@ -12,11 +12,22 @@ import hashlib
 import json
 import math
 import re
+import sys
 from collections import defaultdict
 from datetime import datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse, urlunparse
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.hdfr.experiment_config import (
+    build_run_metadata,
+    describe_pair_splits,
+    load_experiment_config,
+)
 
 
 METHODS = (
@@ -424,7 +435,7 @@ def _load_labels(path):
     return output
 
 
-def _pair_features(a, b, half_life_days):
+def _pair_features(a, b, half_life_days, temporal_weight):
     same_url = bool(
         a["normalized_url"]
         and a["normalized_url"] == b["normalized_url"]
@@ -472,9 +483,12 @@ def _pair_features(a, b, half_life_days):
         temporal_score = 0.5
         temporal_available = False
 
-    # Temporal-aware baseline adds a bounded temporal compatibility term.
+    # Missing temporal evidence is omitted; with zero weight, half-life cannot
+    # change the temporal-aware decision score.
     temporal_aware_score = (
-        0.85 * identity_score + 0.15 * temporal_score
+        (1.0 - temporal_weight) * identity_score
+        + temporal_weight * temporal_score
+        if temporal_available else identity_score
     )
 
     # Proposed score combines identity, content, and provenance quality.
@@ -557,10 +571,23 @@ def run(
     snapshots_csv,
     labels_csv,
     output_dir,
-    threshold=0.55,
-    half_life_days=3650.0,
+    threshold=None,
+    half_life_days=None,
     dataset_root=None,
+    temporal_weight=None,
+    config_path=None,
 ):
+    config = load_experiment_config(
+        config_path,
+        overrides={
+            "correlation_threshold": threshold,
+            "temporal_half_life_days": half_life_days,
+            "temporal_weight": temporal_weight,
+        },
+    )
+    threshold = float(config["correlation_threshold"])
+    half_life_days = float(config["temporal_half_life_days"])
+    temporal_weight = float(config["temporal_weight"])
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
 
@@ -592,6 +619,22 @@ def run(
         } for method in METHODS]
         _write(output / "exp03_metrics.csv", rows)
         _write(output / "exp03_pair_predictions.csv", [])
+        summary = {
+            "status": "ground_truth_unavailable",
+            **build_run_metadata(
+                config,
+                "EXP03 Entity Resolution",
+                train_test_split=describe_pair_splits(labels),
+            ),
+            "artifact_count": len(artifacts),
+            "labeled_pair_count": 0,
+            "methods": list(METHODS),
+            "note": "No adjudicated same/different pairs were available.",
+        }
+        (output / "exp03_summary.json").write_text(
+            json.dumps(summary, indent=2, ensure_ascii=False),
+            encoding="utf-8",
+        )
         return rows
 
     prediction_rows = []
@@ -612,7 +655,7 @@ def run(
             aid = row["artifact_id_a"]
             bid = row["artifact_id_b"]
             features = _pair_features(
-                artifacts[aid], artifacts[bid], half_life_days
+                artifacts[aid], artifacts[bid], half_life_days, temporal_weight
             )
             predicted = _predict(features, threshold)
 
@@ -640,6 +683,7 @@ def run(
                 **_metrics(truth, predictions[method]),
                 "decision_threshold": threshold,
                 "temporal_half_life_days": half_life_days,
+                "temporal_weight": temporal_weight,
                 "scope": "adjudicated artifact pairs from Dataset A",
             })
 
@@ -664,6 +708,7 @@ def run(
                     ),
                     "decision_threshold": threshold,
                     "temporal_half_life_days": half_life_days,
+                    "temporal_weight": temporal_weight,
                     "scope": "only explicitly annotated source case types",
                 })
 
@@ -672,20 +717,39 @@ def run(
 
     summary = {
         "status": "completed",
-        "dataset": "Dataset A",
+        **build_run_metadata(
+            config,
+            "EXP03 Entity Resolution",
+            train_test_split=describe_pair_splits(labels),
+        ),
         "artifact_count": len(artifacts),
         "labeled_pair_count": len(usable),
         "ambiguous_pair_count": sum(
             row["label"] == "ambiguous" for row in labels
         ),
-        "threshold": threshold,
-        "temporal_half_life_days": half_life_days,
         "methods": list(METHODS),
         "predictions_csv": str(output / "exp03_pair_predictions.csv"),
         "metrics_csv": str(output / "exp03_metrics.csv"),
+        "parameter_application": {
+            "correlation_threshold": (
+                "Applied to score-based methods; Exact Matching remains an "
+                "exact URL/canonical-URL comparison."
+            ),
+            "temporal_half_life_days": (
+                "Used only to calculate temporal compatibility from capture-time distance. "
+                "With temporal_weight=0 it does not change any decision score."
+            ),
+            "temporal_weight": (
+                "Applied only to the Temporal-aware baseline; the Proposed HDFR score "
+                "in this pairwise benchmark is a separate identity/content/provenance formula."
+            ),
+            "evidence_confidence_threshold": "Recorded from the official config; not applied by EXP03.",
+            "content_similarity_threshold": "Recorded from the official config; not applied by EXP03.",
+        },
         "note": (
             "Ground-truth labels are used only for evaluation. "
-            "No SQLite database or Algorithm 2 run is used."
+            "No SQLite database or Algorithm 2 run is used. Current pair labels "
+            "have no held-out train/test split."
         ),
     }
     (output / "exp03_summary.json").write_text(
@@ -705,12 +769,14 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--labels",
-        default="data/dataset_a/labels/exp03_artifact_pair_labels.csv",
+        default="data/dataset_a/ground_truth/entity_match_labels.csv",
     )
     parser.add_argument("--out", default="results/exp03")
     parser.add_argument("--dataset-root")
-    parser.add_argument("--threshold", type=float, default=0.55)
-    parser.add_argument("--half-life-days", type=float, default=3650.0)
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--threshold", type=float)
+    parser.add_argument("--half-life-days", type=float)
+    parser.add_argument("--temporal-weight", type=float)
 
     parser.add_argument("--prepare-dataset-a", action="store_true")
     parser.add_argument("--entity-match-labels")
@@ -742,6 +808,8 @@ if __name__ == "__main__":
             output_dir=args.out,
             threshold=args.threshold,
             half_life_days=args.half_life_days,
+            temporal_weight=args.temporal_weight,
             dataset_root=args.dataset_root,
+            config_path=args.config,
         )
         print(json.dumps(result, indent=2, ensure_ascii=False))

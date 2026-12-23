@@ -22,6 +22,7 @@ from urllib.parse import urlparse
 from typing import Any
 from uuid import uuid4
 
+from src.hdfr.experiment_config import load_experiment_config
 from src.hdfr.storage import ArtifactStorage
 from src.hdfr.provenance import record_activity, record_agent, record_entity
 
@@ -108,11 +109,15 @@ def _tfidf_cosine(a: str, b: str) -> float:
 
 
 def compare_content(raw_a: bytes, raw_b: bytes, *, mime_a: str = "text/html",
-                    mime_b: str = "text/html", similarity_threshold: float = 0.92,
+                    mime_b: str = "text/html", similarity_threshold: float | None = None,
                     artifact_a: str | None = None, artifact_b: str | None = None,
                     provenance_a: dict[str, Any] | None = None,
                     provenance_b: dict[str, Any] | None = None) -> dict[str, Any]:
     """Compare two payloads and return one primary change class plus evidence."""
+    if similarity_threshold is None:
+        similarity_threshold = float(
+            load_experiment_config()["content_similarity_threshold"]
+        )
     if not math.isfinite(similarity_threshold) or not 0 <= similarity_threshold <= 1:
         raise ValueError("similarity_threshold must be finite and between 0 and 1")
     hash_a, hash_b = hashlib.sha256(raw_a).hexdigest(), hashlib.sha256(raw_b).hexdigest()
@@ -190,7 +195,7 @@ class ContentChangeDetector:
             connection.commit()
 
     def compare_artifacts(self, artifact_a: str, artifact_b: str, *,
-                          similarity_threshold: float = 0.92) -> dict[str, Any]:
+                          similarity_threshold: float | None = None) -> dict[str, Any]:
         rows = {str(row["artifact_id"]): row for row in self.storage.get_artifacts()}
         if artifact_a not in rows or artifact_b not in rows:
             raise KeyError("Both artifact IDs must exist in Algorithm 1 storage")

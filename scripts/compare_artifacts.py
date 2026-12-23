@@ -18,7 +18,7 @@ def main() -> int:
     parser.add_argument("artifact_a", help="Earlier/left Algorithm 1 artifact ID")
     parser.add_argument("artifact_b", help="Later/right Algorithm 1 artifact ID")
     parser.add_argument("--database", type=Path, default=PROJECT_ROOT / "data" / "hdfr.db")
-    parser.add_argument("--similarity-threshold", type=float, default=0.92)
+    parser.add_argument("--similarity-threshold", type=float)
     args = parser.parse_args()
     result = ContentChangeDetector(args.database).compare_artifacts(
         args.artifact_a, args.artifact_b,

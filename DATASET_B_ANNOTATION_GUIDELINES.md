@@ -4,12 +4,14 @@
 
 The current Dataset B contains 199 archive snapshots, but `events.csv` has no
 verified event records. No independent review or adjudication is recorded yet.
-The assignment file now contains the user-provided reviewer IDs and an
-adjudicator for each of the seven included entities, but every status remains
-`not_started`; the decision file has no review records. Assignment is not
-evidence that a person has completed annotation. Keep event times unresolved
-until the source-based review below is complete. Agreement cannot be
-calculated until both independent reviewers submit comparable decisions.
+The assignment file contains placeholder IDs (`reviewer A`, `reviewer B`, and
+`Adjudicator`) for the seven collected entities, but every status remains
+`not_started`; the decision file has no review records. These placeholders do
+not identify actual reviewers or prove that annotation has started. Replace
+them with stable reviewer IDs that map to two independent human reviewers and
+a distinct adjudicator before review. Keep event times unresolved until the
+source-based review below is complete. Agreement cannot be calculated until
+both independent reviewers submit comparable decisions.
 
 The archived HTML contains 18 explicit `article:published_time` values. Ten
 are recorded as unverified candidates; eight conflict with legacy
@@ -22,6 +24,12 @@ The duplicate-label file contains four **pending exact-byte candidates** found
 by hashing the local payloads. Their `is_duplicate` values are intentionally
 blank; these are not adjudicated ground truth and must not be used as final
 evaluation labels.
+
+The Dataset B entity, entity-match, change, and metadata-quality label files
+currently contain headers only. They are not implicitly negative labels for
+all 199 artifacts. Add records only for candidates with appropriate evidence,
+and use the coverage report to distinguish an empty annotation scope from
+reviewed negative examples.
 
 ## Duplicate-pair review
 
@@ -69,6 +77,12 @@ Use the following `decision_status` values in
 - `pending`: the reviewer has not completed this candidate; exclude it from
   agreement calculations.
 
+For event-existence agreement, only `verified` (event exists) and `not_event`
+(event does not exist) are determinate labels. Exclude `unknown`, `unresolved`,
+and `pending` from that metric, but retain submitted `unknown` and `unresolved`
+labels in decision-status agreement. Use only pairs where both reviewers
+submitted `verified` with dates for event-type and date agreement.
+
 Use an empty `event_time` for `unknown`, `unresolved`, `not_event`, and
 `pending`. Do not fill an approximate date unless a source explicitly supports
 the stated precision. When only a year is supported, use a year-level value and
@@ -97,9 +111,16 @@ interpretable when there are no paired decisions or when expected agreement is
 be reported with exact-date agreement and precision-aware error summaries;
 nominal kappa on dates alone is not a substitute for those measures.
 
-Run the agreement report after annotations are entered:
+Candidate records are leads for review, not final labels. A candidate may
+retain a blank Event Time even when its source publication date is known; do
+not promote the publication date to Event Time unless the source explicitly
+supports that interpretation and the independent review/adjudication process
+accepts it.
+
+Run the coverage and agreement reports after reviewing the current records:
 
 ```powershell
+py -u scripts/report_dataset_b_ground_truth.py
 py -u scripts/report_dataset_b_agreement.py
 ```
 

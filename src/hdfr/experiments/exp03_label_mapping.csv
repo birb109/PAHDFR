@@ -1,2 +1,2 @@
 artifact_id_a,artifact_id_b,label,split,scenario_type,notes
-# Prefer generate from Dataset A entity_match_labels.csv + entity_labels.csv + snapshots.csv using --prepare-dataset-a. label=same/different/ambiguous; scenario_type may be rename/domain_change/other when explicitly annotated.
+# EXP03 reads data/dataset_a/ground_truth/entity_match_labels.csv directly. Unsplit rows are recorded as split=all; use configs/experiment_config.json for the official score threshold, temporal half-life, and weight.

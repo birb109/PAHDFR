@@ -59,6 +59,8 @@ def raw_agreement(pairs: list[tuple[str, str]]) -> float | None:
 def _paired_rows(
     rows: list[dict[str, str]],
     candidate_field: str,
+    candidate_ids: set[str] | None = None,
+    expected_reviewers: dict[str, tuple[str, str]] | None = None,
 ) -> tuple[list[tuple[dict[str, str], dict[str, str]]], int]:
     grouped: dict[str, list[dict[str, str]]] = {}
     for row in rows:
@@ -71,7 +73,8 @@ def _paired_rows(
         grouped.setdefault(candidate_id, []).append(row)
     pairs = []
     incomplete = 0
-    for candidate_id, decisions in grouped.items():
+    for candidate_id in (set(grouped) if candidate_ids is None else candidate_ids):
+        decisions = grouped.get(candidate_id, [])
         by_reviewer: dict[str, dict[str, str]] = {}
         for decision in decisions:
             reviewer_id = decision["reviewer_id"].strip()
@@ -83,9 +86,51 @@ def _paired_rows(
         if len(by_reviewer) != 2:
             incomplete += 1
             continue
-        first, second = by_reviewer.values()
+        expected = (
+            expected_reviewers.get(candidate_id)
+            if expected_reviewers is not None
+            else None
+        )
+        if expected is not None:
+            if not all(expected) or set(by_reviewer) != set(expected):
+                incomplete += 1
+                continue
+            first, second = by_reviewer[expected[0]], by_reviewer[expected[1]]
+        else:
+            first, second = by_reviewer.values()
         pairs.append((first, second))
     return pairs, incomplete
+
+
+def _review_coverage(
+    rows: list[dict[str, str]],
+    candidate_ids: set[str],
+    candidate_field: str,
+    expected_reviewers: dict[str, tuple[str, str]] | None = None,
+) -> dict[str, int]:
+    reviewers_by_candidate: dict[str, set[str]] = {}
+    for row in rows:
+        candidate_id = row.get(candidate_field, "").strip()
+        reviewer_id = row.get("reviewer_id", "").strip()
+        if candidate_id in candidate_ids and reviewer_id:
+            expected = (
+                expected_reviewers.get(candidate_id)
+                if expected_reviewers is not None
+                else None
+            )
+            if expected is not None and reviewer_id not in expected:
+                continue
+            reviewers_by_candidate.setdefault(candidate_id, set()).add(reviewer_id)
+    coverage = Counter(
+        min(len(reviewers_by_candidate.get(candidate_id, set())), 3)
+        for candidate_id in candidate_ids
+    )
+    return {
+        "unreviewed": coverage[0],
+        "one_review": coverage[1],
+        "complete_pair": coverage[2],
+        "more_than_two_reviewers": coverage[3],
+    }
 
 
 def _normalized_decision(value: str) -> str:
@@ -132,8 +177,46 @@ def _interval_distance_days(
 
 def build_report(dataset_dir: Path) -> dict[str, Any]:
     ground_truth = dataset_dir / "ground_truth"
+    candidate_rows = read_csv(ground_truth / "event_candidates.csv")
+    candidate_ids = {
+        row.get("candidate_id", "").strip()
+        for row in candidate_rows
+        if row.get("candidate_id", "").strip()
+    }
     duplicate_rows = read_csv(ground_truth / "duplicate_review_decisions.csv")
     event_rows = read_csv(ground_truth / "event_review_decisions.csv")
+    duplicate_candidates = read_csv(ground_truth / "duplicate_labels.csv")
+    assignments = read_csv(ground_truth / "event_review_assignments.csv")
+    assignment_by_entity = {
+        row.get("entity_id", "").strip(): row for row in assignments
+    }
+    duplicate_ids = {
+        row.get("duplicate_id", "").strip()
+        for row in duplicate_candidates
+        if row.get("duplicate_id", "").strip()
+    }
+    event_reviewer_roles = {
+        row.get("candidate_id", "").strip(): (
+            assignment_by_entity.get(row.get("entity_id", "").strip(), {}).get(
+                "reviewer_a_id", ""
+            ).strip(),
+            assignment_by_entity.get(row.get("entity_id", "").strip(), {}).get(
+                "reviewer_b_id", ""
+            ).strip(),
+        )
+        for row in candidate_rows
+        if row.get("candidate_id", "").strip()
+    }
+    duplicate_reviewer_roles = {}
+    for candidate in duplicate_candidates:
+        duplicate_id = candidate.get("duplicate_id", "").strip()
+        entity_id = candidate.get("artifact_id_1", "").strip().split("_", 1)[0]
+        if duplicate_id:
+            assignment = assignment_by_entity.get(entity_id, {})
+            duplicate_reviewer_roles[duplicate_id] = (
+                assignment.get("reviewer_a_id", "").strip(),
+                assignment.get("reviewer_b_id", "").strip(),
+            )
     duplicate_pairs, duplicate_incomplete = _paired_rows(
         [
             {
@@ -143,8 +226,15 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
             for row in duplicate_rows
         ],
         "duplicate_id",
+        duplicate_ids,
+        duplicate_reviewer_roles if assignments else None,
     )
-    event_pairs, event_incomplete = _paired_rows(event_rows, "candidate_id")
+    event_pairs, event_incomplete = _paired_rows(
+        event_rows,
+        "candidate_id",
+        candidate_ids,
+        event_reviewer_roles if assignments else None,
+    )
 
     duplicate_binary = [
         (
@@ -159,12 +249,12 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
     ]
     event_existence = [
         (
-            "exists" if first["decision_status"] == "accept" else "does_not_exist",
-            "exists" if second["decision_status"] == "accept" else "does_not_exist",
+            "exists" if first["decision_status"] == "verified" else "does_not_exist",
+            "exists" if second["decision_status"] == "verified" else "does_not_exist",
         )
         for first, second in event_pairs
-        if first["decision_status"] in {"accept", "reject"}
-        and second["decision_status"] in {"accept", "reject"}
+        if first["decision_status"] in {"verified", "not_event"}
+        and second["decision_status"] in {"verified", "not_event"}
     ]
     event_status_pairs = [
         (
@@ -179,8 +269,8 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
             _normalized_decision(second["event_type"]),
         )
         for first, second in event_pairs
-        if first.get("decision_status", "").casefold() == "accept"
-        and second.get("decision_status", "").casefold() == "accept"
+        if first.get("decision_status", "").casefold() == "verified"
+        and second.get("decision_status", "").casefold() == "verified"
         and first.get("event_type", "").strip()
         and second.get("event_type", "").strip()
     ]
@@ -188,8 +278,8 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
     date_pairs = [
         (first, second)
         for first, second in event_pairs
-        if first.get("decision_status", "").casefold() == "accept"
-        and second.get("decision_status", "").casefold() == "accept"
+        if first.get("decision_status", "").casefold() == "verified"
+        and second.get("decision_status", "").casefold() == "verified"
         and first.get("event_time", "").strip()
         and second.get("event_time", "").strip()
     ]
@@ -199,8 +289,6 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
     for first, second in date_pairs:
         first_value = first["event_time"].strip()
         second_value = second["event_time"].strip()
-        if first_value == second_value:
-            exact_dates += 1
         first_interval = _temporal_interval(
             first_value, first.get("temporal_precision", "")
         )
@@ -210,10 +298,31 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
         if first_interval is None or second_interval is None:
             invalid_date_pairs += 1
             continue
+        if first_interval == second_interval:
+            exact_dates += 1
         temporal_distances.append(
             _interval_distance_days(first_interval, second_interval)
         )
 
+    event_existence_excluded = sum(
+        not (
+            first.get("decision_status", "").casefold() in {"verified", "not_event"}
+            and second.get("decision_status", "").casefold() in {"verified", "not_event"}
+        )
+        for first, second in event_pairs
+    )
+    event_review_coverage = _review_coverage(
+        event_rows,
+        candidate_ids,
+        "candidate_id",
+        event_reviewer_roles if assignments else None,
+    )
+    duplicate_review_coverage = _review_coverage(
+        duplicate_rows,
+        duplicate_ids,
+        "duplicate_id",
+        duplicate_reviewer_roles if assignments else None,
+    )
     tasks = {
         "duplicate": duplicate_binary,
         "event_existence": event_existence,
@@ -244,13 +353,15 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
             "kappa_note": note,
         }
 
-    exact_rate = exact_dates / len(date_pairs) if date_pairs else None
+    valid_date_pair_count = len(temporal_distances)
+    exact_rate = exact_dates / valid_date_pair_count if valid_date_pair_count else None
     mean_deviation = (
         sum(temporal_distances) / len(temporal_distances)
         if temporal_distances else None
     )
     date_metrics = {
-        "accepted_date_pair_count": len(date_pairs),
+        "verified_date_pair_count": len(date_pairs),
+        "valid_precision_aware_date_pair_count": valid_date_pair_count,
         "exact_date_agreement_count": exact_dates,
         "exact_date_agreement": exact_rate,
         "precision_aware_temporal_deviation_days": temporal_distances,
@@ -263,9 +374,18 @@ def build_report(dataset_dir: Path) -> dict[str, Any]:
     }
     metrics["event_dates"] = date_metrics
     return {
+        "event_candidate_count": len(candidate_ids),
+        "event_candidate_status_counts": dict(sorted(Counter(
+            row.get("candidate_status", "").strip() or "missing"
+            for row in candidate_rows
+        ).items())),
+        "duplicate_candidate_count": len(duplicate_ids),
         "event_decision_rows": len(event_rows),
         "duplicate_decision_rows": len(duplicate_rows),
         "incomplete_pairs": incomplete,
+        "event_review_coverage": event_review_coverage,
+        "duplicate_review_coverage": duplicate_review_coverage,
+        "event_existence_pairs_excluded_as_indeterminate": event_existence_excluded,
         "metrics": metrics,
         "confusion_matrix": confusion_rows,
     }
@@ -281,11 +401,56 @@ def write_report(dataset_dir: Path, report: dict[str, Any]) -> dict[str, Path]:
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    metric_rows = []
+    metric_rows = [
+        {
+            "task": "event_candidates",
+            "metric": "total_candidates",
+            "value": report["event_candidate_count"],
+            "note": "",
+        },
+        {
+            "task": "event_candidates",
+            "metric": "incomplete_review_pairs",
+            "value": report["incomplete_pairs"]["event"],
+            "note": "Includes candidates with zero or one assigned reviewer submission.",
+        },
+        {
+            "task": "event_existence",
+            "metric": "excluded_indeterminate_pairs",
+            "value": report["event_existence_pairs_excluded_as_indeterminate"],
+            "note": "Only verified/not_event pairs enter existence agreement.",
+        },
+        {
+            "task": "duplicate_candidates",
+            "metric": "total_candidates",
+            "value": report["duplicate_candidate_count"],
+            "note": "",
+        },
+        {
+            "task": "duplicate_candidates",
+            "metric": "incomplete_review_pairs",
+            "value": report["incomplete_pairs"]["duplicate"],
+            "note": "Includes candidates with zero or one assigned reviewer submission.",
+        },
+    ]
+    for task, coverage in (
+        ("event_candidate_reviews", report["event_review_coverage"]),
+        ("duplicate_candidate_reviews", report["duplicate_review_coverage"]),
+    ):
+        metric_rows.extend(
+            {
+                "task": task,
+                "metric": status,
+                "value": count,
+                "note": "",
+            }
+            for status, count in coverage.items()
+        )
     for task, values in report["metrics"].items():
         if task == "event_dates":
             metric_rows.extend([
-                {"task": task, "metric": "accepted_date_pair_count", "value": values["accepted_date_pair_count"], "note": ""},
+                {"task": task, "metric": "verified_date_pair_count", "value": values["verified_date_pair_count"], "note": ""},
+                {"task": task, "metric": "valid_precision_aware_date_pair_count", "value": values["valid_precision_aware_date_pair_count"], "note": ""},
                 {"task": task, "metric": "exact_date_agreement_count", "value": values["exact_date_agreement_count"], "note": ""},
                 {"task": task, "metric": "exact_date_agreement", "value": values["exact_date_agreement"] if values["exact_date_agreement"] is not None else "", "note": "not computable" if values["exact_date_agreement"] is None else ""},
                 {"task": task, "metric": "mean_precision_aware_deviation_days", "value": values["mean_precision_aware_deviation_days"] if values["mean_precision_aware_deviation_days"] is not None else "", "note": "not computable" if values["mean_precision_aware_deviation_days"] is None else ""},

@@ -1,0 +1,9 @@
+﻿candidate_id,entity_id,reviewer_a_id,reviewer_a_status,reviewer_a_submitted_at,reviewer_b_id,reviewer_b_status,reviewer_b_submitted_at,independent_pair_complete
+EV-CAND-R001-001,R001,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R001-002,R001,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R002-001,R002,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R003-001,R003,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R004-001,R004,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R005-001,R005,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R006-001,R006,reviewer A,not_submitted,,reviewer B,not_submitted,,false
+EV-CAND-R007-001,R007,reviewer A,not_submitted,,reviewer B,not_submitted,,false

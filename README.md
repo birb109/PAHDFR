@@ -102,13 +102,20 @@ This imports Dataset A into `data/hdfr.db`, extracts candidate entities, runs Al
 Optional settings:
 
 ```powershell
-python scripts\run_dataset_a_pipeline.py --threshold 0.30 --half-life-days 3650 --minimum-evidence-confidence 0.5
+python scripts\run_dataset_a_pipeline.py --config configs\experiment_config.json
+python scripts\run_dataset_a_pipeline.py --threshold 0.40 --half-life-days 90 --temporal-weight 0
 python scripts\run_dataset_a_pipeline.py --dataset-dir data\dataset_a --database data\hdfr.db
 ```
 
-The runner defaults (`threshold=0.30`, `half-life-days=3650`, `temporal-weight=0.15`) are exploratory and not established optimal parameters. UI defaults are threshold 0.72 and half-life 365 days. This UI/runner difference is not a scientifically validated distinction. Select the primary protocol using development data or a pre-registered rule, and never select parameters from held-out test performance.
+The official configuration lives in `configs/experiment_config.json`:
+correlation threshold `0.40`, temporal half-life `90` days, temporal weight
+`0`, evidence-confidence threshold `0.5`, and content-change similarity
+threshold `0.92`. EXP03, EXP06, EXP07, and both dataset runners load that
+source. The Streamlit defaults (`0.72`, `365` days, and `0.15`) are exploratory,
+do not update the official config, and must not substitute for EXP03 results.
 
-Run the full sensitivity grid on pair-level development labels:
+Run the predeclared sensitivity grid on all available entity labels. This
+exploratory grid does not itself create a development/test split:
 
 ```powershell
 py -u scripts/analyze_algorithm2_sensitivity.py --labels data\dataset_a\ground_truth\entity_labels.csv

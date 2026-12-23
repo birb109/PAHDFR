@@ -26,6 +26,7 @@ EVENT_DECISION_FIELDS = [
     "source_publication_date",
     "evidence_quote",
     "rationale",
+    "submitted_at",
 ]
 DUPLICATE_DECISION_FIELDS = [
     "duplicate_id",
@@ -74,7 +75,7 @@ GROUND_TRUTH_FIELDS = [
     "verification_status",
 ]
 
-EVENT_DECISIONS = {"accept", "reject", "uncertain", "needs_more_evidence"}
+EVENT_DECISIONS = {"verified", "unknown", "unresolved", "not_event"}
 DUPLICATE_DECISIONS = {"duplicate", "not_duplicate", "uncertain", "needs_more_evidence"}
 DUPLICATE_TYPES = {
     "exact_byte_duplicate",
@@ -142,6 +143,7 @@ def _write_review_csv(
     key_fields: tuple[str, ...],
     mutable_fields: tuple[str, ...] = (),
     mutable_keys: set[tuple[str, ...]] | None = None,
+    allow_fill_fields: set[str] | None = None,
 ) -> None:
     _, existing_rows = _read_csv(path)
     generated_by_key = {
@@ -159,6 +161,10 @@ def _write_review_csv(
             and str(existing.get(field, "")) != str(generated.get(field, ""))
             for field in fields
             if not (can_update_mutable_fields and field in mutable_fields)
+            and not (
+                field in (allow_fill_fields or set())
+                and not str(existing.get(field, "")).strip()
+            )
         ):
             raise ValueError(
                 f"Refusing to overwrite review data in {path}; "
@@ -319,26 +325,33 @@ class DatasetBReviewStore:
             assignment.get("reviewer_b_id", "").strip(),
         } - {""}:
             raise ValueError("Reviewer ID is not assigned to this entity.")
-        if decision == "accept" and any(
+        if decision == "verified" and any(
             not values.get(field, "").strip()
-            for field in ("event_type", "event_time", "source_uri", "evidence_quote")
+            for field in (
+                "event_type", "event_time", "source_title",
+                "source_publication_date", "source_uri", "evidence_quote",
+            )
         ):
             raise ValueError(
-                "Accept requires an event type, event time, source URI, and evidence quote."
+                "Verified requires an event type, event time, source URI, and evidence quote."
             )
-        if decision == "accept":
+        if decision == "verified":
             if not _date_matches_precision(
                 values.get("event_time", ""),
                 values.get("temporal_precision", ""),
             ):
-                raise ValueError("Accepted event time does not match temporal precision.")
+                raise ValueError("Verified event time does not match temporal precision.")
+            if not _date_matches_precision(
+                values.get("source_publication_date", ""), "day"
+            ):
+                raise ValueError("Verified review needs a valid source publication date.")
             if not _valid_http_uri(values.get("source_uri", "")):
-                raise ValueError("Accepted event requires a valid HTTP(S) source URI.")
+                raise ValueError("Verified event requires a valid HTTP(S) source URI.")
         record = {field: values.get(field, "").strip() for field in EVENT_DECISION_FIELDS}
         record["submitted_at"] = _utc_now()
         self._submit(
             "dataset_b_event_reviews",
-            [*EVENT_DECISION_FIELDS, "submitted_at"],
+            EVENT_DECISION_FIELDS,
             record,
             f"Review by {record['reviewer_id']} for {record['candidate_id']}",
         )
@@ -390,6 +403,12 @@ class DatasetBReviewStore:
         if any(not values.get(field, "").strip() for field in required):
             raise ValueError("Candidate, entity, adjudicator, and rationale are required.")
         assignment = self._assignment(values["entity_id"].strip())
+        assigned_reviewers = {
+            assignment.get("reviewer_a_id", "").strip(),
+            assignment.get("reviewer_b_id", "").strip(),
+        } - {""}
+        if values["adjudicator_id"].strip() in assigned_reviewers:
+            raise ValueError("Adjudicator must differ from both reviewers.")
         if values["adjudicator_id"].strip() != assignment.get(
             "adjudicator_id", ""
         ).strip():
@@ -413,13 +432,18 @@ class DatasetBReviewStore:
             assignment.get("reviewer_b_id", "").strip(),
         } - {""}
         submitted_reviewers = {row["reviewer_id"] for row in reviews}
-        if len(expected_reviewers) != 2 or not expected_reviewers.issubset(submitted_reviewers):
+        if len(expected_reviewers) != 2 or submitted_reviewers != expected_reviewers:
             raise ValueError(
                 "Adjudication requires both assigned independent reviewer submissions."
             )
+        if values["adjudicator_id"].strip() in expected_reviewers:
+            raise ValueError("Adjudicator must differ from both reviewers.")
         if outcome == "accept" and any(
             not values.get(field, "").strip()
-            for field in ("event_type", "event_time", "source_uri", "evidence_quote")
+            for field in (
+                "event_type", "event_time", "source_title",
+                "source_publication_date", "source_uri", "evidence_quote",
+            )
         ):
             raise ValueError(
                 "Accept requires final event type, event time, source URI, and evidence quote."
@@ -430,6 +454,10 @@ class DatasetBReviewStore:
                 values.get("temporal_precision", ""),
             ):
                 raise ValueError("Final event time does not match temporal precision.")
+            if not _date_matches_precision(
+                values.get("source_publication_date", ""), "day"
+            ):
+                raise ValueError("Accepted adjudication needs a valid source publication date.")
             if not _valid_http_uri(values.get("source_uri", "")):
                 raise ValueError("Accepted adjudication requires a valid HTTP(S) source URI.")
         fields = [
@@ -470,6 +498,12 @@ class DatasetBReviewStore:
             raise ValueError("Adjudication references an unknown duplicate candidate.")
         entity_id = candidate.get("artifact_id_1", "").split("_", 1)[0]
         assignment = self._assignment(entity_id)
+        assigned_reviewers = {
+            assignment.get("reviewer_a_id", "").strip(),
+            assignment.get("reviewer_b_id", "").strip(),
+        } - {""}
+        if adjudicator_id in assigned_reviewers:
+            raise ValueError("Adjudicator must differ from both reviewers.")
         if adjudicator_id != assignment.get("adjudicator_id", "").strip():
             raise ValueError("Adjudicator ID does not match the entity assignment.")
         reviews = self.duplicate_reviews(duplicate_id)
@@ -480,7 +514,7 @@ class DatasetBReviewStore:
         } - {""}
         if (
             len(expected_reviewers) != 2
-            or not expected_reviewers.issubset(reviewer_ids)
+            or reviewer_ids != expected_reviewers
             or any(
                 row["duplicate_decision"] not in {"duplicate", "not_duplicate"}
                 for row in reviews
@@ -489,6 +523,8 @@ class DatasetBReviewStore:
             raise ValueError(
                 "Adjudication requires two independent binary reviewer decisions."
             )
+        if adjudicator_id in expected_reviewers:
+            raise ValueError("Adjudicator must differ from both reviewers.")
         record = {
             "duplicate_id": duplicate_id,
             "adjudicator_id": adjudicator_id,
@@ -593,6 +629,7 @@ class DatasetBReviewStore:
             EVENT_DECISION_FIELDS,
             event_reviews,
             ("candidate_id", "reviewer_id"),
+            allow_fill_fields={"submitted_at"},
         )
 
         event_adjudications = self.event_adjudications()

@@ -1,20 +1,42 @@
 {
   "status": "completed_from_exp03_cached_features",
+  "experiment_name": "EXP07 Sensitivity Analysis",
+  "run_timestamp_utc": "2026-12-23T07:56:52.426217+00:00",
+  "configuration_path": "D:\\journal\\PAHDFR\\configs\\experiment_config.json",
+  "configuration_overrides": {},
+  "dataset_version": "Dataset A-v2",
+  "random_seed": 42,
+  "random_seed_usage": "Recorded from the official configuration; this run is deterministic and does not draw random values.",
+  "correlation_threshold": 0.4,
+  "temporal_half_life_days": 90,
+  "temporal_weight": 0.0,
+  "evidence_confidence_threshold": 0.5,
+  "content_similarity_threshold": 0.92,
+  "train_test_split": {
+    "scheme": "no train/test holdout",
+    "split_counts": {
+      "all": 74
+    },
+    "held_out_test_available": false,
+    "note": "Metrics are descriptive only; no parameter selection uses these labels."
+  },
   "n_pairs": 74,
   "configurations": 10,
-  "thresholds": [
+  "correlation_threshold_sensitivity_values": [
+    0.3,
+    0.35,
+    0.4,
     0.45,
-    0.5,
-    0.55,
-    0.6,
-    0.65
+    0.5
   ],
-  "temporal_half_life_days": [
-    90,
-    365,
-    730,
-    1825,
-    3650
+  "temporal_half_life_sensitivity_days": [
+    30.0,
+    60.0,
+    90.0,
+    180.0,
+    360.0
   ],
-  "note": "Threshold sensitivity evaluates Proposed score. Half-life sensitivity recomputes temporal compatibility from cached capture distances."
+  "test_set_used_for_parameter_selection": false,
+  "temporal_interpretation": "Half-life changes temporal compatibility, but temporal_weight=0 excludes that feature from the decision score. Therefore changing half-life must not change similarity or predictions under the official configuration.",
+  "methodology": "The pair-label input contains only split=all; no development/test holdout exists. These results are descriptive sensitivity checks, not held-out performance or parameter-selection evidence."
 }

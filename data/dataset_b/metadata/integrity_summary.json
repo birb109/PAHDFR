@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-23T08:54:59.338865+00:00",
+  "artifact_count": 199,
+  "manifest_hash_algorithm": "SHA-256",
+  "local_exact_matches": 33,
+  "reacquired_exact_matches": 42,
+  "normalized_matches": 97,
+  "unresolved_hash_mismatches": 27,
+  "unavailable_payloads": 0,
+  "hash_match_status_counts": {
+    "exact_match": 75,
+    "mismatch": 27,
+    "normalized_match": 97
+  },
+  "investigation_status_counts": {
+    "requires_manual_review": 124,
+    "resolved": 75
+  },
+  "manifest_hashes_modified": false,
+  "payloads_modified": false,
+  "tampering_inferred_from_hash_mismatch": false,
+  "collection_run_summary_available": false
+}

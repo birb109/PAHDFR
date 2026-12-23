@@ -19,6 +19,7 @@ import sqlite3
 from typing import Any, Iterable, Mapping
 from uuid import uuid4
 
+from src.hdfr.experiment_config import load_experiment_config
 from src.hdfr.collection.algorithm.algorithm_2 import (
     CorrelationResult,
     EntityObservation,
@@ -255,12 +256,23 @@ class Algorithm2Pipeline:
         self,
         entity_annotations: Iterable[Mapping[str, Any]],
         *,
-        threshold: float = 0.72,
-        half_life_days: float = 365.0,
+        threshold: float | None = None,
+        half_life_days: float | None = None,
         attribute_weights: Mapping[str, float] | None = None,
-        temporal_weight: float = 0.15,
+        temporal_weight: float | None = None,
         cluster_strategy: str = "contradiction_aware",
     ) -> Algorithm2Run:
+        config = load_experiment_config()
+        threshold = (
+            config["correlation_threshold"] if threshold is None else threshold
+        )
+        half_life_days = (
+            config["temporal_half_life_days"]
+            if half_life_days is None else half_life_days
+        )
+        temporal_weight = (
+            config["temporal_weight"] if temporal_weight is None else temporal_weight
+        )
         observations, observation_artifact, annotation_errors = self.build_observations(
             entity_annotations
         )

@@ -20,6 +20,7 @@ if str(PROJECT_ROOT) not in sys.path:
 from src.hdfr.collection.algorithm.algorithm2_pipeline import Algorithm2Pipeline
 from src.hdfr.collection.algorithm.algorithm_3 import Algorithm3Pipeline
 from src.hdfr.collection.algorithm.dataset_a_loader import DatasetALoader
+from src.hdfr.experiment_config import build_run_metadata, load_experiment_config
 
 
 def _parse_args() -> argparse.Namespace:
@@ -38,26 +39,15 @@ def _parse_args() -> argparse.Namespace:
         default=PROJECT_ROOT / "data" / "hdfr.db",
         help="Shared HDFR SQLite database (default: data/hdfr.db).",
     )
-    parser.add_argument(
-        "--threshold",
-        type=float,
-        default=0.30,
-        help="Algorithm 2 pair-correlation threshold (default: 0.30).",
-    )
-    parser.add_argument(
-        "--half-life-days",
-        type=float,
-        default=3650.0,
-        help="Temporal similarity half-life in days (default: 3650).",
-    )
+    parser.add_argument("--config", type=Path, help="Official experiment config JSON.")
+    parser.add_argument("--threshold", type=float, help="Override correlation threshold.")
+    parser.add_argument("--half-life-days", type=float, help="Override temporal half-life.")
+    parser.add_argument("--temporal-weight", type=float, help="Override temporal score weight.")
     parser.add_argument(
         "--minimum-evidence-confidence",
         type=float,
-        default=0.5,
-        help="Algorithm 3 evidence-confidence threshold (default: 0.5).",
+        help="Override Algorithm 3 evidence-confidence threshold.",
     )
-    parser.add_argument("--temporal-weight", type=float, default=0.15,
-                        help="Maximum score share for available temporal evidence (default: 0.15).")
     parser.add_argument("--cluster-strategy", choices=["contradiction_aware", "connected_components"],
                         default="contradiction_aware")
     return parser.parse_args()
@@ -79,6 +69,15 @@ def _summarize_result(result: Any) -> dict[str, Any]:
 
 def main() -> int:
     args = _parse_args()
+    config = load_experiment_config(
+        args.config,
+        overrides={
+            "correlation_threshold": args.threshold,
+            "temporal_half_life_days": args.half_life_days,
+            "temporal_weight": args.temporal_weight,
+            "evidence_confidence_threshold": args.minimum_evidence_confidence,
+        },
+    )
     database_path = args.database.resolve()
     dataset_dir = args.dataset_dir.resolve()
 
@@ -89,19 +88,27 @@ def main() -> int:
     annotations, extraction_errors = algorithm2.extract_entity_annotations(artifact_ids)
     algorithm2_run = algorithm2.run(
         annotations,
-        threshold=args.threshold,
-        half_life_days=args.half_life_days,
-        temporal_weight=args.temporal_weight,
+        threshold=float(config["correlation_threshold"]),
+        half_life_days=float(config["temporal_half_life_days"]),
+        temporal_weight=float(config["temporal_weight"]),
         cluster_strategy=args.cluster_strategy,
     )
 
     algorithm3 = Algorithm3Pipeline(database_path)
     reconstruction = algorithm3.run(
         algorithm2_run.run_id,
-        minimum_evidence_confidence=args.minimum_evidence_confidence,
+        minimum_evidence_confidence=float(config["evidence_confidence_threshold"]),
     )
 
     report = {
+        **build_run_metadata(
+            config,
+            "Dataset A Algorithm 2/3 Pipeline",
+            train_test_split={
+                "scheme": "not_applicable",
+                "description": "Operational pipeline run; no labeled training or held-out test split is used.",
+            },
+        ),
         "dataset": str(dataset_dir),
         "database": str(database_path),
         "dataset_a_artifacts_imported": imported["collected_count"],
@@ -116,12 +123,21 @@ def main() -> int:
         },
         "algorithm3": _summarize_result(reconstruction),
         "configuration": {
-            "algorithm2_threshold": args.threshold,
-            "algorithm2_half_life_days": args.half_life_days,
-            "algorithm2_temporal_weight": args.temporal_weight,
+            "algorithm2_threshold": config["correlation_threshold"],
+            "algorithm2_half_life_days": config["temporal_half_life_days"],
+            "algorithm2_temporal_weight": config["temporal_weight"],
             "algorithm2_cluster_strategy": args.cluster_strategy,
-            "algorithm3_minimum_evidence_confidence": args.minimum_evidence_confidence,
+            "algorithm3_minimum_evidence_confidence": config["evidence_confidence_threshold"],
+            "content_similarity_threshold": config["content_similarity_threshold"],
         },
+        "parameter_application": {
+            "correlation_threshold": "Applied to Algorithm 2.",
+            "temporal_half_life_days": "Used to calculate temporal compatibility; temporal_weight=0 removes its effect on the pair score.",
+            "temporal_weight": "Applied to Algorithm 2's temporal score component.",
+            "evidence_confidence_threshold": "Applied to Algorithm 3.",
+            "content_similarity_threshold": "Reserved for the content-change detector; this pipeline run does not invoke that detector.",
+        },
+        "random_seed_applied_to_algorithm_run": False,
         "ground_truth_used_as_input": False,
     }
     print(json.dumps(report, indent=2, ensure_ascii=False, default=str))

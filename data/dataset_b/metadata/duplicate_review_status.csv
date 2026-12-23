@@ -1,0 +1,5 @@
+﻿duplicate_id,artifact_id_1,artifact_id_2,annotation_status,is_duplicate,reviewer_a_id,reviewer_a_decision,reviewer_a_duplicate_type,reviewer_a_rationale,reviewer_a_submitted_at,reviewer_b_id,reviewer_b_decision,reviewer_b_duplicate_type,reviewer_b_rationale,reviewer_b_submitted_at,adjudicator_id,adjudication_status,adjudicated_duplicate_type,adjudicated_at,rationale
+DUP-CAND-001,R003_CC_01,R003_CC_09,pending,,reviewer A,not_submitted,,,,reviewer B,not_submitted,,,,,not_adjudicated,,,
+DUP-CAND-002,R003_WB_17,R003_WB_19,pending,,reviewer A,not_submitted,,,,reviewer B,not_submitted,,,,,not_adjudicated,,,
+DUP-CAND-003,R006_CC_01,R006_CC_09,pending,,reviewer A,not_submitted,,,,reviewer B,not_submitted,,,,,not_adjudicated,,,
+DUP-CAND-004,R006_CC_02,R006_CC_10,pending,,reviewer A,not_submitted,,,,reviewer B,not_submitted,,,,,not_adjudicated,,,

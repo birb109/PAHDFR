@@ -23,6 +23,7 @@ from typing import Any, Iterable, Mapping
 import unicodedata
 from urllib.parse import urlparse
 from uuid import uuid4
+from src.hdfr.experiment_config import load_experiment_config
 from src.hdfr.storage import ArtifactStorage
 from src.hdfr.provenance import record_activity, record_agent, record_entity
 
@@ -565,7 +566,7 @@ def reconstruct_historical_timeline(
     cluster_members: Iterable[Mapping[str, Any]],
     *,
     algorithm2_run_id: str,
-    minimum_evidence_confidence: float = 0.5,
+    minimum_evidence_confidence: float | None = None,
     source_reliability: Mapping[str, float] | None = None,
     confidence_weights: Mapping[str, float] | None = None,
 ) -> ReconstructionResult:
@@ -577,6 +578,10 @@ def reconstruct_historical_timeline(
     Event dates are taken only from explicit event_time fields. Capture,
     publication, and collection times are retained as separate metadata.
     """
+    if minimum_evidence_confidence is None:
+        minimum_evidence_confidence = float(
+            load_experiment_config()["evidence_confidence_threshold"]
+        )
     if not math.isfinite(minimum_evidence_confidence) or not 0 <= minimum_evidence_confidence <= 1:
         raise ValueError("minimum_evidence_confidence must be between 0 and 1")
     result = ReconstructionResult(algorithm2_run_id=str(algorithm2_run_id))
@@ -1196,11 +1201,15 @@ class Algorithm3Pipeline:
         self,
         algorithm2_run_id: str,
         *,
-        minimum_evidence_confidence: float = 0.5,
+        minimum_evidence_confidence: float | None = None,
         source_reliability: Mapping[str, float] | None = None,
         confidence_weights: Mapping[str, float] | None = None,
     ) -> ReconstructionResult:
         """Run reconstruction for one existing Algorithm 2 execution."""
+        if minimum_evidence_confidence is None:
+            minimum_evidence_confidence = float(
+                load_experiment_config()["evidence_confidence_threshold"]
+            )
         run_id = str(algorithm2_run_id).strip()
         if not run_id:
             raise ValueError("algorithm2_run_id is required")

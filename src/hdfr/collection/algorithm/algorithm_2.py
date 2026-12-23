@@ -16,6 +16,9 @@ import unicodedata
 from typing import Any, Iterable, Mapping
 from urllib.parse import quote, unquote, urldefrag, urlparse, urlunparse
 
+from src.hdfr.experiment_config import load_experiment_config
+
+
 @dataclass(frozen=True)
 class Provenance:
     """Traceable origin of an observation in the archived evidence corpus."""
@@ -292,10 +295,10 @@ def _temporal_evidence(a: EntityObservation, b: EntityObservation,
 def correlate_archived_entities(
     observations: Iterable[EntityObservation],
     *,
-    threshold: float = 0.72,
-    half_life_days: float = 365.0,
+    threshold: float | None = None,
+    half_life_days: float | None = None,
     attribute_weights: Mapping[str, float] | None = None,
-    temporal_weight: float = 0.15,
+    temporal_weight: float | None = None,
     review_margin: float = 0.15,
     cluster_strategy: str = "contradiction_aware",
     minimum_provenance_fields: tuple[str, ...] = (
@@ -309,6 +312,18 @@ def correlate_archived_entities(
     dominate identity evidence. Invalid observations are reported and skipped.
     All parameters and evidence used in a decision are included in the result.
     """
+    if threshold is None or half_life_days is None or temporal_weight is None:
+        config = load_experiment_config()
+        threshold = (
+            config["correlation_threshold"] if threshold is None else threshold
+        )
+        half_life_days = (
+            config["temporal_half_life_days"]
+            if half_life_days is None else half_life_days
+        )
+        temporal_weight = (
+            config["temporal_weight"] if temporal_weight is None else temporal_weight
+        )
     if not math.isfinite(threshold) or not 0 <= threshold <= 1:
         raise ValueError("threshold must be finite and between 0 and 1")
     if not math.isfinite(half_life_days) or half_life_days <= 0:

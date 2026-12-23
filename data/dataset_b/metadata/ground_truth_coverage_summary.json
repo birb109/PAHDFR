@@ -1,0 +1,28 @@
+{
+  "entity_registry_count": 10,
+  "collected_entity_count": 7,
+  "pending_proposal_count": 3,
+  "snapshot_count": 199,
+  "event_candidate_count": 8,
+  "event_review_decision_count": 0,
+  "event_adjudication_count": 0,
+  "final_event_count": 0,
+  "duplicate_candidate_count": 4,
+  "duplicate_review_decision_count": 0,
+  "duplicate_adjudication_count": 0,
+  "secondary_label_candidate_counts": {
+    "entity": 0,
+    "entity_match": 0,
+    "change": 0,
+    "metadata_quality": 0
+  },
+  "integrity_audit_row_count": 199,
+  "review_assignments_usable": false,
+  "recorded_candidate_workflow_complete": false,
+  "scope_limit_note": "This flag covers only recorded candidate rows; it does not prove exhaustive event discovery for each entity.",
+  "hash_match_status_counts": {
+    "exact_match": 75,
+    "mismatch": 27,
+    "normalized_match": 97
+  }
+}

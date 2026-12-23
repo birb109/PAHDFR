@@ -514,7 +514,10 @@ with algorithm2_tab:
             "Cluster strategy", ["contradiction_aware", "connected_components"],
             help="Contradiction-aware merging rejects bridge merges when known cross-cluster evidence is ambiguous or conflicting. Connected components is retained as a baseline.",
         )
-        setting_cols[4].caption("UI defaults are exploratory. Compare parameter settings on development labels; do not choose them from held-out test performance.")
+        setting_cols[4].caption(
+            "Exploratory UI settings only. They do not modify "
+            "configs/experiment_config.json and do not replace EXP03 results."
+        )
         with st.container(key="algorithm2_run_button"):
             run_algorithm2 = st.button(
                 "Run Algorithm 2 on Algorithm 1 data",

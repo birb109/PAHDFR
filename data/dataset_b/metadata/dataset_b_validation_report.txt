@@ -1,0 +1,337 @@
+Dataset B validation: WARNING
+Dataset: D:\journal\PAHDFR\data\dataset_b
+
+Counts:
+- entities: 10
+- active_entities: 7
+- proposed_entities: 3
+- snapshots: 199
+- wayback: 134
+- common_crawl: 65
+- event_candidates: 8
+- independent_event_reviews: 0
+- event_candidates_with_two_reviews: 0
+- duplicate_candidates: 4
+- independent_duplicate_reviews: 0
+- duplicate_adjudications: 0
+- duplicate_candidates_with_two_reviews: 0
+- integrity_audit_rows: 199
+- adjudicated_events: 0
+- verified_ground_truth_records: 0
+- unresolved_hash_mismatches: 27
+
+Errors (0):
+
+Warnings (310):
+- R001_CC_01: local payload SHA-256 differs; preserve both hashes
+- R001_CC_02: local payload SHA-256 differs; preserve both hashes
+- R001_CC_03: local payload SHA-256 differs; preserve both hashes
+- R001_CC_04: local payload SHA-256 differs; preserve both hashes
+- R001_CC_05: local payload SHA-256 differs; preserve both hashes
+- R001_CC_06: local payload SHA-256 differs; preserve both hashes
+- R001_CC_07: local payload SHA-256 differs; preserve both hashes
+- R001_CC_08: local payload SHA-256 differs; preserve both hashes
+- R001_CC_09: local payload SHA-256 differs; preserve both hashes
+- R001_CC_10: local payload SHA-256 differs; preserve both hashes
+- R001_CC_11: local payload SHA-256 differs; preserve both hashes
+- R001_WB_01: local payload SHA-256 differs; preserve both hashes
+- R001_WB_02: local payload SHA-256 differs; preserve both hashes
+- R001_WB_04: local payload SHA-256 differs; preserve both hashes
+- R001_WB_07: local payload SHA-256 differs; preserve both hashes
+- R001_WB_08: local payload SHA-256 differs; preserve both hashes
+- R001_WB_09: local payload SHA-256 differs; preserve both hashes
+- R001_WB_11: local payload SHA-256 differs; preserve both hashes
+- R001_WB_12: local payload SHA-256 differs; preserve both hashes
+- R001_WB_15: local payload SHA-256 differs; preserve both hashes
+- R001_WB_17: local payload SHA-256 differs; preserve both hashes
+- R001_WB_18: local payload SHA-256 differs; preserve both hashes
+- R002_CC_01: local payload SHA-256 differs; preserve both hashes
+- R002_CC_02: local payload SHA-256 differs; preserve both hashes
+- R002_CC_03: local payload SHA-256 differs; preserve both hashes
+- R002_CC_04: local payload SHA-256 differs; preserve both hashes
+- R002_CC_05: local payload SHA-256 differs; preserve both hashes
+- R002_CC_06: local payload SHA-256 differs; preserve both hashes
+- R002_CC_07: local payload SHA-256 differs; preserve both hashes
+- R002_CC_08: local payload SHA-256 differs; preserve both hashes
+- R002_CC_09: local payload SHA-256 differs; preserve both hashes
+- R002_CC_10: local payload SHA-256 differs; preserve both hashes
+- R002_CC_11: local payload SHA-256 differs; preserve both hashes
+- R002_WB_01: local payload SHA-256 differs; preserve both hashes
+- R002_WB_02: local payload SHA-256 differs; preserve both hashes
+- R002_WB_03: local payload SHA-256 differs; preserve both hashes
+- R002_WB_04: local payload SHA-256 differs; preserve both hashes
+- R002_WB_05: local payload SHA-256 differs; preserve both hashes
+- R002_WB_06: local payload SHA-256 differs; preserve both hashes
+- R002_WB_07: local payload SHA-256 differs; preserve both hashes
+- R002_WB_08: local payload SHA-256 differs; preserve both hashes
+- R002_WB_09: local payload SHA-256 differs; preserve both hashes
+- R002_WB_10: local payload SHA-256 differs; preserve both hashes
+- R002_WB_11: local payload SHA-256 differs; preserve both hashes
+- R002_WB_12: local payload SHA-256 differs; preserve both hashes
+- R002_WB_13: local payload SHA-256 differs; preserve both hashes
+- R002_WB_14: local payload SHA-256 differs; preserve both hashes
+- R002_WB_15: local payload SHA-256 differs; preserve both hashes
+- R002_WB_17: local payload SHA-256 differs; preserve both hashes
+- R002_WB_18: local payload SHA-256 differs; preserve both hashes
+- R002_WB_19: local payload SHA-256 differs; preserve both hashes
+- R003_CC_01: local payload SHA-256 differs; preserve both hashes
+- R003_CC_02: local payload SHA-256 differs; preserve both hashes
+- R003_CC_03: local payload SHA-256 differs; preserve both hashes
+- R003_CC_05: local payload SHA-256 differs; preserve both hashes
+- R003_CC_06: local payload SHA-256 differs; preserve both hashes
+- R003_CC_07: local payload SHA-256 differs; preserve both hashes
+- R003_CC_08: local payload SHA-256 differs; preserve both hashes
+- R003_CC_09: local payload SHA-256 differs; preserve both hashes
+- R003_CC_11: local payload SHA-256 differs; preserve both hashes
+- R003_WB_01: local payload SHA-256 differs; preserve both hashes
+- R003_WB_02: local payload SHA-256 differs; preserve both hashes
+- R003_WB_03: local payload SHA-256 differs; preserve both hashes
+- R003_WB_04: local payload SHA-256 differs; preserve both hashes
+- R003_WB_05: local payload SHA-256 differs; preserve both hashes
+- R003_WB_06: local payload SHA-256 differs; preserve both hashes
+- R003_WB_07: local payload SHA-256 differs; preserve both hashes
+- R003_WB_08: local payload SHA-256 differs; preserve both hashes
+- R003_WB_09: local payload SHA-256 differs; preserve both hashes
+- R003_WB_10: local payload SHA-256 differs; preserve both hashes
+- R003_WB_11: local payload SHA-256 differs; preserve both hashes
+- R003_WB_16: local payload SHA-256 differs; preserve both hashes
+- R003_WB_18: local payload SHA-256 differs; preserve both hashes
+- R004_CC_01: local payload SHA-256 differs; preserve both hashes
+- R004_CC_02: local payload SHA-256 differs; preserve both hashes
+- R004_CC_03: local payload SHA-256 differs; preserve both hashes
+- R004_CC_04: local payload SHA-256 differs; preserve both hashes
+- R004_CC_05: local payload SHA-256 differs; preserve both hashes
+- R004_CC_06: local payload SHA-256 differs; preserve both hashes
+- R004_CC_07: local payload SHA-256 differs; preserve both hashes
+- R004_CC_08: local payload SHA-256 differs; preserve both hashes
+- R004_CC_09: local payload SHA-256 differs; preserve both hashes
+- R004_CC_10: local payload SHA-256 differs; preserve both hashes
+- R004_CC_11: local payload SHA-256 differs; preserve both hashes
+- R004_WB_01: local payload SHA-256 differs; preserve both hashes
+- R004_WB_02: local payload SHA-256 differs; preserve both hashes
+- R004_WB_04: local payload SHA-256 differs; preserve both hashes
+- R004_WB_05: local payload SHA-256 differs; preserve both hashes
+- R004_WB_06: local payload SHA-256 differs; preserve both hashes
+- R004_WB_07: local payload SHA-256 differs; preserve both hashes
+- R004_WB_08: local payload SHA-256 differs; preserve both hashes
+- R004_WB_09: local payload SHA-256 differs; preserve both hashes
+- R004_WB_11: local payload SHA-256 differs; preserve both hashes
+- R004_WB_12: local payload SHA-256 differs; preserve both hashes
+- R004_WB_13: local payload SHA-256 differs; preserve both hashes
+- R004_WB_14: local payload SHA-256 differs; preserve both hashes
+- R004_WB_15: local payload SHA-256 differs; preserve both hashes
+- R004_WB_16: local payload SHA-256 differs; preserve both hashes
+- R004_WB_17: local payload SHA-256 differs; preserve both hashes
+- R004_WB_18: local payload SHA-256 differs; preserve both hashes
+- R005_CC_01: local payload SHA-256 differs; preserve both hashes
+- R005_CC_02: local payload SHA-256 differs; preserve both hashes
+- R005_CC_03: local payload SHA-256 differs; preserve both hashes
+- R005_CC_04: local payload SHA-256 differs; preserve both hashes
+- R005_CC_05: local payload SHA-256 differs; preserve both hashes
+- R005_CC_06: local payload SHA-256 differs; preserve both hashes
+- R005_CC_07: local payload SHA-256 differs; preserve both hashes
+- R005_CC_08: local payload SHA-256 differs; preserve both hashes
+- R005_CC_09: local payload SHA-256 differs; preserve both hashes
+- R005_CC_10: local payload SHA-256 differs; preserve both hashes
+- R005_CC_11: local payload SHA-256 differs; preserve both hashes
+- R005_WB_01: local payload SHA-256 differs; preserve both hashes
+- R005_WB_03: local payload SHA-256 differs; preserve both hashes
+- R005_WB_04: local payload SHA-256 differs; preserve both hashes
+- R005_WB_05: local payload SHA-256 differs; preserve both hashes
+- R005_WB_06: local payload SHA-256 differs; preserve both hashes
+- R005_WB_07: local payload SHA-256 differs; preserve both hashes
+- R005_WB_08: local payload SHA-256 differs; preserve both hashes
+- R005_WB_09: local payload SHA-256 differs; preserve both hashes
+- R005_WB_10: local payload SHA-256 differs; preserve both hashes
+- R005_WB_12: local payload SHA-256 differs; preserve both hashes
+- R005_WB_13: local payload SHA-256 differs; preserve both hashes
+- R005_WB_16: local payload SHA-256 differs; preserve both hashes
+- R005_WB_17: local payload SHA-256 differs; preserve both hashes
+- R006_CC_01: local payload SHA-256 differs; preserve both hashes
+- R006_CC_02: local payload SHA-256 differs; preserve both hashes
+- R006_CC_03: local payload SHA-256 differs; preserve both hashes
+- R006_CC_04: local payload SHA-256 differs; preserve both hashes
+- R006_CC_05: local payload SHA-256 differs; preserve both hashes
+- R006_CC_06: local payload SHA-256 differs; preserve both hashes
+- R006_CC_07: local payload SHA-256 differs; preserve both hashes
+- R006_CC_08: local payload SHA-256 differs; preserve both hashes
+- R006_CC_09: local payload SHA-256 differs; preserve both hashes
+- R006_CC_10: local payload SHA-256 differs; preserve both hashes
+- R006_WB_01: local payload SHA-256 differs; preserve both hashes
+- R006_WB_02: local payload SHA-256 differs; preserve both hashes
+- R006_WB_03: local payload SHA-256 differs; preserve both hashes
+- R006_WB_04: local payload SHA-256 differs; preserve both hashes
+- R006_WB_05: local payload SHA-256 differs; preserve both hashes
+- R006_WB_06: local payload SHA-256 differs; preserve both hashes
+- R006_WB_08: local payload SHA-256 differs; preserve both hashes
+- R006_WB_09: local payload SHA-256 differs; preserve both hashes
+- R006_WB_10: local payload SHA-256 differs; preserve both hashes
+- R006_WB_11: local payload SHA-256 differs; preserve both hashes
+- R006_WB_12: local payload SHA-256 differs; preserve both hashes
+- R006_WB_13: local payload SHA-256 differs; preserve both hashes
+- R006_WB_14: local payload SHA-256 differs; preserve both hashes
+- R006_WB_15: local payload SHA-256 differs; preserve both hashes
+- R006_WB_18: local payload SHA-256 differs; preserve both hashes
+- R007_WB_01: local payload SHA-256 differs; preserve both hashes
+- R007_WB_02: local payload SHA-256 differs; preserve both hashes
+- R007_WB_03: local payload SHA-256 differs; preserve both hashes
+- R007_WB_04: local payload SHA-256 differs; preserve both hashes
+- R007_WB_05: local payload SHA-256 differs; preserve both hashes
+- R007_WB_06: local payload SHA-256 differs; preserve both hashes
+- R007_WB_07: local payload SHA-256 differs; preserve both hashes
+- R007_WB_08: local payload SHA-256 differs; preserve both hashes
+- R007_WB_09: local payload SHA-256 differs; preserve both hashes
+- R007_WB_10: local payload SHA-256 differs; preserve both hashes
+- R007_WB_12: local payload SHA-256 differs; preserve both hashes
+- R007_WB_13: local payload SHA-256 differs; preserve both hashes
+- R007_WB_14: local payload SHA-256 differs; preserve both hashes
+- R007_WB_16: local payload SHA-256 differs; preserve both hashes
+- R007_WB_17: local payload SHA-256 differs; preserve both hashes
+- R007_WB_18: local payload SHA-256 differs; preserve both hashes
+- R007_WB_19: local payload SHA-256 differs; preserve both hashes
+- EV-CAND-R002-001: no independent event reviews submitted
+- EV-CAND-R006-001: no independent event reviews submitted
+- EV-CAND-R001-002: no independent event reviews submitted
+- EV-CAND-R001-001: no independent event reviews submitted
+- EV-CAND-R004-001: no independent event reviews submitted
+- EV-CAND-R005-001: no independent event reviews submitted
+- EV-CAND-R007-001: no independent event reviews submitted
+- EV-CAND-R003-001: no independent event reviews submitted
+- EV-CAND-R002-001: no event adjudication submitted
+- EV-CAND-R006-001: no event adjudication submitted
+- EV-CAND-R001-002: no event adjudication submitted
+- EV-CAND-R001-001: no event adjudication submitted
+- EV-CAND-R004-001: no event adjudication submitted
+- EV-CAND-R005-001: no event adjudication submitted
+- EV-CAND-R007-001: no event adjudication submitted
+- EV-CAND-R003-001: no event adjudication submitted
+- DUP-CAND-001: no independent duplicate reviews submitted
+- DUP-CAND-002: no independent duplicate reviews submitted
+- DUP-CAND-003: no independent duplicate reviews submitted
+- DUP-CAND-004: no independent duplicate reviews submitted
+- R001_CC_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_CC_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_11: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_12: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_15: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_17: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R001_WB_18: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_CC_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_10: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_11: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_12: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_13: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_14: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_15: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_17: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_18: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R002_WB_19: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_CC_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_CC_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_CC_11: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_10: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_11: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_16: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R003_WB_18: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_CC_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_CC_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_CC_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_CC_10: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_11: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_12: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_13: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_14: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_15: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_16: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_17: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R004_WB_18: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_CC_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_CC_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_10: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_12: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_13: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_16: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R005_WB_17: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_CC_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_CC_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_CC_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_10: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_11: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_12: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_13: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_14: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_15: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R006_WB_18: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_01: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_02: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_03: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_04: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_05: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_06: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_07: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_08: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_09: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_10: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_12: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_13: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_14: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_16: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_17: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_18: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+- R007_WB_19: hash investigation is not an exact local match; preserve all hashes and do not infer tampering
+
+Pending annotations are not treated as validation errors.

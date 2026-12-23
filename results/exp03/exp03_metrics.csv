@@ -1,17 +1,17 @@
-﻿method,split,status,n_pairs,tp,fp,fn,tn,precision,recall,f1,decision_threshold,temporal_half_life_days,scope,case_type
-Exact Matching,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,3650.0,adjudicated artifact pairs from Dataset A,
-Identity-only,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,3650.0,adjudicated artifact pairs from Dataset A,
-Temporal-aware,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,3650.0,adjudicated artifact pairs from Dataset A,
-Proposed HDFR,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,3650.0,adjudicated artifact pairs from Dataset A,
-Exact Matching,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.55,3650.0,only explicitly annotated source case types,ambiguous
-Identity-only,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.55,3650.0,only explicitly annotated source case types,ambiguous
-Temporal-aware,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.55,3650.0,only explicitly annotated source case types,ambiguous
-Proposed HDFR,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.55,3650.0,only explicitly annotated source case types,ambiguous
-Exact Matching,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.55,3650.0,only explicitly annotated source case types,hard_negative
-Identity-only,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.55,3650.0,only explicitly annotated source case types,hard_negative
-Temporal-aware,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.55,3650.0,only explicitly annotated source case types,hard_negative
-Proposed HDFR,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.55,3650.0,only explicitly annotated source case types,hard_negative
-Exact Matching,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.55,3650.0,only explicitly annotated source case types,positive
-Identity-only,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.55,3650.0,only explicitly annotated source case types,positive
-Temporal-aware,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.55,3650.0,only explicitly annotated source case types,positive
-Proposed HDFR,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.55,3650.0,only explicitly annotated source case types,positive
+﻿method,split,status,n_pairs,tp,fp,fn,tn,precision,recall,f1,decision_threshold,temporal_half_life_days,temporal_weight,scope,case_type
+Exact Matching,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.4,90.0,0.0,adjudicated artifact pairs from Dataset A,
+Identity-only,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.4,90.0,0.0,adjudicated artifact pairs from Dataset A,
+Temporal-aware,all,computed_adjudicated_pairs,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.4,90.0,0.0,adjudicated artifact pairs from Dataset A,
+Proposed HDFR,all,computed_adjudicated_pairs,74,25,0,9,40,1.0,0.7352941176470589,0.8474576271186441,0.4,90.0,0.0,adjudicated artifact pairs from Dataset A,
+Exact Matching,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.4,90.0,0.0,only explicitly annotated source case types,ambiguous
+Identity-only,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.4,90.0,0.0,only explicitly annotated source case types,ambiguous
+Temporal-aware,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.4,90.0,0.0,only explicitly annotated source case types,ambiguous
+Proposed HDFR,all,computed_case_breakdown,20,10,0,0,10,1.0,1.0,1.0,0.4,90.0,0.0,only explicitly annotated source case types,ambiguous
+Exact Matching,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.4,90.0,0.0,only explicitly annotated source case types,hard_negative
+Identity-only,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.4,90.0,0.0,only explicitly annotated source case types,hard_negative
+Temporal-aware,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.4,90.0,0.0,only explicitly annotated source case types,hard_negative
+Proposed HDFR,all,computed_case_breakdown,30,0,0,0,30,0.0,0.0,0.0,0.4,90.0,0.0,only explicitly annotated source case types,hard_negative
+Exact Matching,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.4,90.0,0.0,only explicitly annotated source case types,positive
+Identity-only,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.4,90.0,0.0,only explicitly annotated source case types,positive
+Temporal-aware,all,computed_case_breakdown,24,12,0,12,0,1.0,0.5,0.6666666666666666,0.4,90.0,0.0,only explicitly annotated source case types,positive
+Proposed HDFR,all,computed_case_breakdown,24,15,0,9,0,1.0,0.625,0.7692307692307693,0.4,90.0,0.0,only explicitly annotated source case types,positive

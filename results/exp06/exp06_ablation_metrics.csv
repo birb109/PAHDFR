@@ -1,6 +1,6 @@
 ﻿method,n_pairs,tp,fp,fn,tn,precision,recall,f1,threshold,status
-Full Proposed HDFR,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,recomputed_with_consistent_url_canonical_override
-Without Content,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,recomputed_with_consistent_url_canonical_override
-Without Provenance,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,recomputed_with_consistent_url_canonical_override
-Without Identity,74,28,36,6,4,0.4375,0.8235294117647058,0.5714285714285714,0.55,recomputed_with_consistent_url_canonical_override
-Identity-only,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.55,recomputed_with_consistent_url_canonical_override
+Full Proposed HDFR,74,25,0,9,40,1.0,0.7352941176470589,0.8474576271186441,0.4,recomputed_with_consistent_url_canonical_override
+Without Content,74,28,0,6,40,1.0,0.8235294117647058,0.9032258064516129,0.4,recomputed_with_consistent_url_canonical_override
+Without Provenance,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.4,recomputed_with_consistent_url_canonical_override
+Without Identity,74,34,39,0,1,0.4657534246575342,1.0,0.6355140186915887,0.4,recomputed_with_consistent_url_canonical_override
+Identity-only,74,22,0,12,40,1.0,0.6470588235294118,0.7857142857142858,0.4,recomputed_with_consistent_url_canonical_override

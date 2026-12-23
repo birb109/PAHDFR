@@ -1,0 +1,63 @@
+{
+  "event_candidate_count": 8,
+  "event_candidate_status_counts": {
+    "pending": 8
+  },
+  "duplicate_candidate_count": 4,
+  "event_decision_rows": 0,
+  "duplicate_decision_rows": 0,
+  "incomplete_pairs": {
+    "duplicate": 4,
+    "event": 8
+  },
+  "event_review_coverage": {
+    "unreviewed": 8,
+    "one_review": 0,
+    "complete_pair": 0,
+    "more_than_two_reviewers": 0
+  },
+  "duplicate_review_coverage": {
+    "unreviewed": 4,
+    "one_review": 0,
+    "complete_pair": 0,
+    "more_than_two_reviewers": 0
+  },
+  "event_existence_pairs_excluded_as_indeterminate": 0,
+  "metrics": {
+    "duplicate": {
+      "paired_count": 0,
+      "raw_agreement": null,
+      "cohens_kappa": null,
+      "kappa_note": "no complete independent reviewer pairs"
+    },
+    "event_existence": {
+      "paired_count": 0,
+      "raw_agreement": null,
+      "cohens_kappa": null,
+      "kappa_note": "no complete independent reviewer pairs"
+    },
+    "event_decision_status": {
+      "paired_count": 0,
+      "raw_agreement": null,
+      "cohens_kappa": null,
+      "kappa_note": "no complete independent reviewer pairs"
+    },
+    "event_type": {
+      "paired_count": 0,
+      "raw_agreement": null,
+      "cohens_kappa": null,
+      "kappa_note": "no complete independent reviewer pairs"
+    },
+    "event_dates": {
+      "verified_date_pair_count": 0,
+      "valid_precision_aware_date_pair_count": 0,
+      "exact_date_agreement_count": 0,
+      "exact_date_agreement": null,
+      "precision_aware_temporal_deviation_days": [],
+      "mean_precision_aware_deviation_days": null,
+      "invalid_date_pair_count": 0,
+      "note": "Date agreement uses interval distance derived from the supplied precision; no kappa is applied to continuous dates."
+    }
+  },
+  "confusion_matrix": []
+}

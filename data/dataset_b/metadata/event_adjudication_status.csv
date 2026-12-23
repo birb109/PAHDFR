@@ -1,0 +1,9 @@
+﻿candidate_id,entity_id,reviewer_a_id,reviewer_a_decision,reviewer_b_id,reviewer_b_decision,adjudicator_id,outcome,event_type,event_time,event_end_time,temporal_precision,source_title,source_uri,source_publication_date,evidence_quote,rationale,adjudicated_at,final_event_present
+EV-CAND-R001-001,R001,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R001-002,R001,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R002-001,R002,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R003-001,R003,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R004-001,R004,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R005-001,R005,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R006-001,R006,,,,,,not_adjudicated,,,,,,,,,,,false
+EV-CAND-R007-001,R007,,,,,,not_adjudicated,,,,,,,,,,,false

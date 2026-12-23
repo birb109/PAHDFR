@@ -1,0 +1,14 @@
+{
+  "config_version": 1,
+  "dataset_version": "Dataset A-v2",
+  "random_seed": 42,
+  "correlation_threshold": 0.4,
+  "temporal_half_life_days": 90,
+  "temporal_weight": 0.0,
+  "evidence_confidence_threshold": 0.5,
+  "content_similarity_threshold": 0.92,
+  "train_test_split": {
+    "scheme": "none",
+    "description": "EXP03, EXP06, and EXP07 evaluate the full adjudicated pair-label set; no train/test holdout is present."
+  }
+}
