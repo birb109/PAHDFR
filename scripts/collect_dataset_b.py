@@ -29,7 +29,6 @@ RAW_DIR = DATASET_DIR / "raw"
 METADATA_DIR = DATASET_DIR / "metadata"
 GROUND_TRUTH_DIR = DATASET_DIR / "ground_truth"
 ENTITIES_FILE = GROUND_TRUTH_DIR / "entities.csv"
-PROPOSED_CASE_STUDIES_FILE = METADATA_DIR / "proposed_case_studies.csv"
 SNAPSHOTS_FILE = METADATA_DIR / "snapshots.csv"
 WAYBACK_MANIFEST = METADATA_DIR / "wayback_cdx_raw.jsonl"
 CC_MANIFEST = METADATA_DIR / "commoncrawl_index_raw.jsonl"
@@ -116,20 +115,6 @@ def evenly_sample(rows: list[dict[str, Any]], limit: int) -> list[dict[str, Any]
 
 def load_entities() -> list[dict[str, Any]]:
     entities = read_csv(ENTITIES_FILE)
-    if not PROPOSED_CASE_STUDIES_FILE.is_file():
-        raise FileNotFoundError(
-            "Dataset B scope file is missing: "
-            f"{PROPOSED_CASE_STUDIES_FILE}"
-        )
-    pending_proposals = {
-        row.get("entity_id", "").strip()
-        for row in read_csv(PROPOSED_CASE_STUDIES_FILE)
-        if row.get("archive_status", "").strip() == "pending_archive_collection"
-    }
-    entities = [
-        entity for entity in entities
-        if entity.get("entity_id", "").strip() not in pending_proposals
-    ]
     for entity in entities:
         entity["domains"] = [d.strip() for d in entity["target_domains"].split(";") if d.strip()]
         entity["wayback_enabled"] = (

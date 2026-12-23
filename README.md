@@ -152,7 +152,7 @@ evaluate it separately from the real-world Dataset B case studies.
 
 ## Dataset B — Real-World Archival Case Studies
 
-Dataset B complements the synthetic Dataset A benchmark with public historical captures from the Wayback Machine and Common Crawl. Seven case studies and their tracked domains are configured in `data/dataset_b/ground_truth/entities.csv`.
+Dataset B complements the synthetic Dataset A benchmark with public historical captures from the Wayback Machine and Common Crawl. Ten entities are configured in `data/dataset_b/ground_truth/entities.csv`; only seven currently have archive captures.
 
 Collect archive captures:
 
@@ -162,7 +162,7 @@ py -u scripts/collect_dataset_b.py
 
 The default target is 135 Wayback captures and 75 Common Crawl captures. Actual counts depend on archive availability and successful retrieval; the collector records raw index manifests, WARC locators, collection timestamps, SHA-256 hashes, and retrieval errors.
 
-The checked-in case studies currently contain 199 snapshots (134 Wayback and 65 Common Crawl) across seven entities. `events.csv` has no verified event records yet; empty `event_time` values are not interpreted as "no event." No independent event decisions have been entered, so Cohen's kappa is not computable. The time audit has 10 HTML-metadata publication candidates, 8 unresolved conflicts, 28 legacy values with unknown provenance, and 153 missing publication times; none is silently promoted to verified truth. Four byte-identical duplicate-pair candidates are recorded as pending in `duplicate_labels.csv`; they are not adjudicated ground truth. Three additional case studies are proposed in `data/dataset_b/metadata/proposed_case_studies.csv` but are not included because archive-index access was rate-limited or timed out and no snapshots could be verified.
+The checked-in dataset contains 199 snapshots (134 Wayback and 65 Common Crawl) across seven entities. The three added entities—Python Software Foundation, Wikimedia Foundation, and Internet Society—are configured but have no archive snapshots yet; they cannot add evidence to the current evaluation. `events.csv` has no verified event records; empty `event_time` values do not mean "no event." No independent event decisions have been entered, so Cohen's kappa is not computable. The time audit has 10 HTML-metadata publication candidates, 8 unresolved conflicts, 28 legacy values with unknown provenance, and 153 missing publication times; none is silently promoted to verified truth. Four byte-identical duplicate-pair candidates are pending in `duplicate_labels.csv`; they are not adjudicated ground truth. R001-R007 are assigned to reviewers `PN001` and `TH001` and adjudicator `TN001`, but all review statuses remain `not_started`; R008-R010 are unassigned until snapshots are collected.
 
 Import Dataset B from the Algorithm 1 tab using **Import local Dataset B archival benchmark**. If a local file hash differs from the manifest hash, the importer records the actual local-file hash in `content_hash`, preserves the declared manifest hash in `source_content_hash`, and displays a warning. A mismatch means that local payload does not match its declared source hash and must be reviewed before it is treated as verified evidence.
 

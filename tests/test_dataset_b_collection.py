@@ -21,12 +21,24 @@ from scripts.annotate_dataset_b_publication_times import (
 
 
 class CommonCrawlPayloadTests(unittest.TestCase):
-    def test_collector_excludes_proposals_pending_archive_collection(self) -> None:
+    def test_expanded_entities_have_canonical_sources_and_archive_configuration(self) -> None:
         entities = {row["entity_id"]: row for row in load_entities()}
-        self.assertEqual(len(entities), 7)
-        self.assertEqual(set(entities), {f"R00{i}" for i in range(1, 8)})
-        self.assertNotIn("R008", entities)
-        self.assertIn("okfn.org/*", target_patterns("okfn.org"))
+        self.assertEqual(len(entities), 10)
+        self.assertEqual(
+            entities["R008"]["canonical_url"],
+            "https://www.python.org/psf/",
+        )
+        self.assertEqual(
+            entities["R009"]["canonical_name"],
+            "Wikimedia Foundation",
+        )
+        self.assertEqual(
+            entities["R010"]["canonical_name"],
+            "Internet Society",
+        )
+        self.assertTrue(entities["R008"]["wayback_enabled"])
+        self.assertTrue(entities["R008"]["commoncrawl_enabled"])
+        self.assertIn("python.org/psf/*", target_patterns("python.org/psf"))
 
     def test_collector_refuses_to_overwrite_an_existing_artifact_payload(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

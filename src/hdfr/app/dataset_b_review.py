@@ -195,23 +195,29 @@ def _render_event_review(dataset_dir: Path, store: DatasetBReviewStore) -> None:
     with st.form("dataset_b_event_review"):
         decision = st.selectbox(
             "Decision",
-            ["accept", "reject", "uncertain", "needs_more_evidence"],
+            ["verified", "unknown", "unresolved", "not_event"],
         )
         event_type = st.text_input(
             "Reviewed event type", value=candidate.get("event_type", "")
         )
-        event_time = st.text_input(
-            "Reviewed event time", value=candidate.get("candidate_event_time", "")
-        )
-        event_end_time = st.text_input("Reviewed event end time")
+        event_time = ""
+        event_end_time = ""
+        default_precision = "unknown"
+        if decision == "verified":
+            event_time = st.text_input(
+                "Reviewed event time",
+                value=candidate.get("candidate_event_time", ""),
+            )
+            event_end_time = st.text_input("Reviewed event end time")
+            default_precision = candidate.get("temporal_precision", "unknown")
         precision = st.selectbox(
             "Reviewed temporal precision",
             ["unknown", "year", "month", "day", "datetime"],
             index=(
                 ["unknown", "year", "month", "day", "datetime"].index(
-                    candidate.get("temporal_precision", "unknown")
+                    default_precision
                 )
-                if candidate.get("temporal_precision", "unknown")
+                if default_precision
                 in ["unknown", "year", "month", "day", "datetime"]
                 else 0
             ),
@@ -233,8 +239,8 @@ def _render_event_review(dataset_dir: Path, store: DatasetBReviewStore) -> None:
         submitted = st.form_submit_button("Submit immutable review")
     if not submitted:
         return
-    if decision == "accept" and not _valid_date_precision(event_time, precision):
-        st.error("Accepted event time must match its declared temporal precision.")
+    if decision == "verified" and not _valid_date_precision(event_time, precision):
+        st.error("Verified event time must match its declared temporal precision.")
         return
     try:
         store.submit_event_review({
@@ -370,7 +376,6 @@ def _render_duplicate_review(dataset_dir: Path, store: DatasetBReviewStore) -> N
 def _render_adjudication(dataset_dir: Path, store: DatasetBReviewStore) -> None:
     st.markdown("#### Event adjudication")
     candidates = _event_candidates(dataset_dir)
-    candidate_by_id = {row["candidate_id"]: row for row in candidates}
     reviewed = [
         row for row in candidates
         if len({r["reviewer_id"] for r in store.event_reviews(row["candidate_id"])}) >= 2
