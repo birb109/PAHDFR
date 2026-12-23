@@ -1,2 +1,3 @@
 event_id,entity_cluster_id,event_description,event_time,event_time_end,source_reference,adjudication_status,split
-# Only independently verified event IDs/times. event_id must match explicit event_identity_key or stable source event ID. Never copy capture_time into event_time.
+# Evaluation-label template only: do not feed mapped Event Time values into predictions. Dataset A uses ground_truth/events.csv and ground_truth/exp04_entity_splits.csv as its fixed 15-event dev / 13-event test labels.
+# The Publication-Time Proxy is an unverified input baseline; Simple Midpoint and Proposed HDFR use the same adjacent Capture-Time interval, with provenance checks applied only to Proposed HDFR.

@@ -107,6 +107,9 @@ def validate_dataset() -> list[str]:
         "entity_labels": read_csv(ground_truth / "entity_labels.csv"),
         "change_labels": read_csv(ground_truth / "change_labels.csv"),
         "events": read_csv(ground_truth / "events.csv"),
+        "exp04_entity_splits": read_csv(
+            ground_truth / "exp04_entity_splits.csv"
+        ),
         "duplicate_labels": read_csv(ground_truth / "duplicate_labels.csv"),
         "entity_match_labels": read_csv(ground_truth / "entity_match_labels.csv"),
         "metadata_quality_labels": read_csv(ground_truth / "metadata_quality_labels.csv"),
@@ -205,6 +208,8 @@ def validate_dataset() -> list[str]:
               f"Unknown event entity: {row['entity_id']}")
         check(row["event_type"] in {"rename", "domain_migration"},
               f"Unsupported event type: {row['event_type']}")
+        check(row.get("split") in {"dev", "test"},
+              f"{row['event_id']}: invalid evaluation split")
         before_id = row.get("before_artifact_id", "")
         after_id = row.get("after_artifact_id", "")
         check(before_id in known_ids and after_id in known_ids,
@@ -427,6 +432,23 @@ def validate_dataset() -> list[str]:
     protocol = manifest.get("temporal_conflict_protocol", {})
     protocol_dev_entities = set(protocol.get("development_entities", []))
     protocol_test_entities = set(protocol.get("test_entities", []))
+    protocol_dev_event_entities = set(
+        protocol.get("development_event_entities", [])
+    )
+    protocol_test_event_entities = set(protocol.get("test_event_entities", []))
+    entity_split_rows = tables["exp04_entity_splits"]
+    entity_split_map = {row["entity_id"]: row["split"] for row in entity_split_rows}
+    check(len(entity_split_map) == len(entity_split_rows),
+          "Duplicate entity IDs in EXP04 split labels")
+    check(set(entity_split_map) == {row["entity_id"] for row in entities},
+          "EXP04 split labels must cover all Dataset A entities")
+    check(all(split in {"dev", "test"} for split in entity_split_map.values()),
+          "EXP04 entity split labels contain an unsupported split")
+    check(Counter(entity_split_map.values()) == {"dev": 15, "test": 15},
+          "EXP04 entity splits must be balanced across all 30 entities")
+    check(all(row["split"] == entity_split_map.get(row["entity_id"])
+              for row in tables["events"]),
+          "Event split labels disagree with the entity split table")
     check(protocol.get("split_unit") == "entity_id",
           "Temporal conflict splits must be assigned by entity")
     check(protocol.get("parameter_selection") == "development_only",
@@ -436,13 +458,21 @@ def validate_dataset() -> list[str]:
     check(not (entities_by_split.get("dev", set())
                & entities_by_split.get("test", set())),
           "Temporal conflict development and test sets share entities")
-    check(protocol_dev_entities == entities_by_split.get("dev", set()),
-          "Manifest development entities do not match temporal conflict labels")
-    check(protocol_test_entities == entities_by_split.get("test", set()),
-          "Manifest test entities do not match temporal conflict labels")
-    check(protocol_dev_entities | protocol_test_entities
-          == {row["entity_id"] for row in tables["events"]},
-          "Manifest split entities do not cover all event-bearing entities")
+    check(protocol_dev_entities
+          == {entity_id for entity_id, split in entity_split_map.items()
+              if split == "dev"},
+          "Manifest development entities do not match the entity split table")
+    check(protocol_test_entities
+          == {entity_id for entity_id, split in entity_split_map.items()
+              if split == "test"},
+          "Manifest test entities do not match the entity split table")
+    check(protocol_dev_event_entities == entities_by_split.get("dev", set()),
+          "Manifest development event entities do not match conflict labels")
+    check(protocol_test_event_entities == entities_by_split.get("test", set()),
+          "Manifest test event entities do not match conflict labels")
+    event_counts_by_split = Counter(row["split"] for row in tables["events"])
+    check(event_counts_by_split == {"dev": 15, "test": 13},
+          "EXP04 Ground Truth must split into exactly 15 dev and 13 test events")
     check(all(len(splits) == 1 for splits in event_splits.values()),
           "A temporal event appears in more than one split")
     for split in ("dev", "test"):
@@ -575,6 +605,10 @@ def validate_dataset() -> list[str]:
         )),
         "temporal_conflict_scenarios": dict(Counter(
             row["scenario"] for row in tables["temporal_conflict_labels"]
+        )),
+        "event_splits": dict(Counter(row["split"] for row in tables["events"])),
+        "exp04_entity_splits": dict(Counter(
+            row["split"] for row in tables["exp04_entity_splits"]
         )),
     }
     check(distributions == actual_distributions,

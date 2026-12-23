@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET_DIR = PROJECT_ROOT / "data" / "dataset_a"
 SNAPSHOTS_PER_ENTITY = 24
 START_DATE = datetime(2020, 1, 1, tzinfo=timezone.utc)
-GENERATOR_VERSION = "2.2"
+GENERATOR_VERSION = "2.3"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -164,16 +164,54 @@ def choose_pairs(
 
 
 def generate_temporal_conflict_cases(
-    events: list[dict[str, str]], seed: int
-) -> tuple[list[dict[str, str]], list[dict[str, str]], dict[str, Any]]:
-    event_entities = sorted({row["entity_id"] for row in events})
+    events: list[dict[str, str]], entity_ids: list[str], seed: int
+) -> tuple[
+    list[dict[str, str]],
+    list[dict[str, str]],
+    list[dict[str, str]],
+    dict[str, Any],
+]:
+    event_counts: dict[str, int] = {}
+    for event in events:
+        event_counts[event["entity_id"]] = event_counts.get(event["entity_id"], 0) + 1
+    event_entities = sorted(event_counts)
     split_rng = random.Random(seed ^ 0x54434F4E)
     split_rng.shuffle(event_entities)
-    development_count = (len(event_entities) + 1) // 2
+    development_event_target = 15 if len(events) == 28 else (len(events) + 1) // 2
+    development_entity_target = (len(event_entities) + 1) // 2
+    subsets: dict[tuple[int, int], tuple[str, ...]] = {(0, 0): ()}
+    for entity_id in event_entities:
+        event_count = event_counts[entity_id]
+        for (total_events, total_entities), chosen in list(subsets.items()):
+            key = (total_events + event_count, total_entities + 1)
+            if (key[0] <= development_event_target
+                    and key[1] <= development_entity_target):
+                subsets.setdefault(key, chosen + (entity_id,))
+    development_event_entities = set(subsets.get(
+        (development_event_target, development_entity_target), ()
+    ))
+    if not development_event_entities:
+        raise ValueError("Could not create the fixed 15/13 event split by entity.")
+
+    non_event_entities = sorted(set(entity_ids) - set(event_entities))
+    split_rng.shuffle(non_event_entities)
+    development_non_event_count = len(entity_ids) // 2 - len(development_event_entities)
+    development_entities = development_event_entities | set(
+        non_event_entities[:development_non_event_count]
+    )
     split_by_entity = {
-        entity_id: "dev" if index < development_count else "test"
-        for index, entity_id in enumerate(event_entities)
+        entity_id: "dev" if entity_id in development_entities else "test"
+        for entity_id in entity_ids
     }
+
+    if sum(count for entity_id, count in event_counts.items()
+           if split_by_entity[entity_id] == "dev") != development_event_target:
+        raise ValueError("Temporal development split does not contain 15 events.")
+
+    entity_split_rows = [
+        {"entity_id": entity_id, "split": split_by_entity[entity_id]}
+        for entity_id in sorted(split_by_entity)
+    ]
 
     assertions: list[dict[str, str]] = []
     labels: list[dict[str, str]] = []
@@ -305,10 +343,14 @@ def generate_temporal_conflict_cases(
         "test_entities": sorted(
             entity_id for entity_id, split in split_by_entity.items() if split == "test"
         ),
+        "development_event_entities": sorted(development_event_entities),
+        "test_event_entities": sorted(set(event_entities) - development_event_entities),
+        "development_event_count": development_event_target,
+        "test_event_count": len(events) - development_event_target,
         "parameter_selection": "development_only",
         "test_set_used_for_parameter_selection": False,
     }
-    return assertions, labels, split_metadata
+    return assertions, labels, entity_split_rows, split_metadata
 
 
 def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
@@ -636,9 +678,16 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
         add_match(artifact_id, f"{entity_id}_S{min(number + 1, 24):02d}",
                   "ambiguous", True, "Conflicting ownership claim; same known entity.")
 
-    temporal_assertions, temporal_conflict_labels, temporal_split = (
-        generate_temporal_conflict_cases(event_rows, seed)
+    temporal_assertions, temporal_conflict_labels, entity_split_rows, temporal_split = (
+        generate_temporal_conflict_cases(
+            event_rows, [row["entity_id"] for row in entities], seed
+        )
     )
+    split_by_entity = {
+        row["entity_id"]: row["split"] for row in entity_split_rows
+    }
+    for event in event_rows:
+        event["split"] = split_by_entity[event["entity_id"]]
 
     write_csv(dataset_dir / "metadata" / "snapshots.csv", [
         "artifact_id", "source_uri", "archive_uri", "source_name", "capture_time",
@@ -654,7 +703,7 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
     write_csv(ground_truth_dir / "events.csv", [
         "event_id", "entity_id", "event_type", "event_date", "before_artifact_id",
         "after_artifact_id", "reference_start", "reference_end", "previous_value",
-        "new_value", "description", "evidence_status",
+        "new_value", "description", "evidence_status", "split",
     ], event_rows)
     write_csv(ground_truth_dir / "duplicate_labels.csv", [
         "duplicate_id", "artifact_id_1", "artifact_id_2", "is_duplicate",
@@ -672,6 +721,9 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
         "evidence_label_id", "artifact_id", "evidence_issue", "evidence_fields",
         "ground_truth", "notes",
     ], evidence_rows)
+    write_csv(ground_truth_dir / "exp04_entity_splits.csv", [
+        "entity_id", "split",
+    ], entity_split_rows)
     write_csv(dataset_dir / "temporal_assertions.csv", [
         "assertion_id", "case_id", "event_id", "entity_id", "artifact_id",
         "temporal_field", "source_id", "time_value", "precision",
@@ -702,6 +754,7 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             "entity_match_labels": len(entity_match_rows),
             "metadata_quality_labels": len(quality_rows),
             "evidence_quality_labels": len(evidence_rows),
+            "exp04_entity_splits": len(entity_split_rows),
             "temporal_assertions": len(temporal_assertions),
             "temporal_conflict_labels": len(temporal_conflict_labels),
         },
@@ -719,6 +772,8 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             "temporal_conflict_scenarios": _counts(
                 temporal_conflict_labels, "scenario"
             ),
+            "event_splits": _counts(event_rows, "split"),
+            "exp04_entity_splits": _counts(entity_split_rows, "split"),
         },
         "temporal_conflict_protocol": temporal_split,
         "generation_policy": (

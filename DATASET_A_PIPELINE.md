@@ -113,6 +113,21 @@ development/test confusion counts, Precision, Recall, and F1; it does not tune
 parameters using the test labels. Insufficient-data cases are reported
 separately and excluded from binary metrics.
 
+EXP04 event-time comparison uses the fixed entity split in
+`ground_truth/exp04_entity_splits.csv` and the `split` field in
+`ground_truth/events.csv` (15 dev events, 13 test events). Its generated
+`results/exp04/exp04_metrics.csv` is the Table 11 data source and reports all
+four methods by split, including matched-event MAE, bootstrap 95% confidence
+intervals, midpoint MAE, ordering accuracy, and mean interval width.
+
+With seed 42, Simple Midpoint Baseline and Proposed HDFR have identical test
+MAE (20.27 days; bootstrap 95% CI 14.79–26.19). Thus this Dataset A result
+does not show an additional MAE gain from provenance checking; the reduction
+against Capture-Time Baseline (37.08 days) is already achieved by midpoint
+estimation. The Publication-Time Proxy is reported separately and is not
+passed off as an Event Time label. Event Time Ground Truth is used only for
+evaluation.
+
 Scenario cohorts are assigned with a seeded shuffle and distributed across
 the entity list, rather than being selected to favor a particular algorithm.
 The benchmark remains synthetic and controlled: report its results separately

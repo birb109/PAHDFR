@@ -1,4 +1,9 @@
-﻿method,evaluated_intervals,interval_coverage_count,interval_coverage_rate,mean_interval_width_days,interval_distance_mae_days,midpoint_mae_days
-Capture-Time Baseline,28,28,1.0,93.21428571428571,0.0,46.607142857142854
-Event-Time without Provenance,3,3,1.0,840.0,0.0,67.0
-Proposed Provenance-Aware,28,28,1.0,93.21428571428571,0.0,46.607142857142854
+﻿split,method,evaluated_intervals,interval_coverage_count,interval_coverage_rate,mean_interval_width_days,interval_distance_mae_days,midpoint_mae_days
+dev,Capture-Time Baseline,15,15,1.0,90.0,0.0,19.479693672839506
+test,Capture-Time Baseline,13,13,1.0,90.0,0.0,20.270816417378917
+dev,Simple Midpoint Baseline,15,15,1.0,90.0,0.0,19.479693672839506
+test,Simple Midpoint Baseline,13,13,1.0,90.0,0.0,20.270816417378917
+dev,Publication-Time Proxy (No Provenance),15,14,0.9333333333333333,90.0,0.16333024691358025,19.013027006172837
+test,Publication-Time Proxy (No Provenance),13,12,0.9230769230769231,90.0,0.1900462962962963,21.886201032763534
+dev,Proposed HDFR,15,15,1.0,90.0,0.0,19.479693672839506
+test,Proposed HDFR,13,13,1.0,90.0,0.0,20.270816417378917

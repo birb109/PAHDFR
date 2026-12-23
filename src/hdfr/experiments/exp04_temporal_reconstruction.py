@@ -3,9 +3,10 @@
 import argparse
 import csv
 import json
+import random
 import re
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
@@ -117,6 +118,11 @@ def entity_of(row):
     return match.group(1) if match else ""
 
 
+def snapshot_number(row):
+    match = re.search(r"_S(\d+)$", str(row.get("artifact_id") or ""))
+    return int(match.group(1)) if match else 0
+
+
 def event_type(previous, current):
     old_host = host_of(previous.get("source_uri"))
     new_host = host_of(current.get("source_uri"))
@@ -156,25 +162,21 @@ def build_predictions(snapshots, root, mode):
     predictions = []
 
     for entity, items in grouped.items():
-        items.sort(key=lambda x: (
-            x["_capture"] or datetime.max.replace(tzinfo=timezone.utc),
-            x.get("artifact_id", "")
-        ))
+        items.sort(key=snapshot_number)
 
         for previous, current in zip(items, items[1:]):
             kind = event_type(previous, current)
             if not kind:
                 continue
 
-            if mode == "capture":
+            if mode in {"capture", "simple_midpoint", "proposed"}:
                 lower = previous["_capture"]
                 upper = current["_capture"]
-            elif mode == "publication":
+            elif mode == "publication_proxy":
                 lower = previous["_publication"]
                 upper = current["_publication"]
             else:
-                lower = previous["_capture"]
-                upper = current["_capture"]
+                raise ValueError(f"Unknown EXP04 prediction mode: {mode}")
 
             # A defensible interval requires both endpoints.
             if not lower or not upper or upper < lower:
@@ -203,26 +205,49 @@ def build_predictions(snapshots, root, mode):
                     upper if mode == "capture"
                     else estimate
                 ),
+                "midpoint_estimate": estimate,
                 "artifact_before": previous.get("artifact_id"),
                 "artifact_after": current.get("artifact_id"),
                 "provenance_complete": provenance_ok,
                 "temporal_basis": (
                     "capture_time_upper_bound" if mode == "capture"
-                    else "publication_time_interval_midpoint" if mode == "publication"
-                    else "provenance_checked_capture_interval_midpoint"
+                    else "publication_time_proxy_midpoint"
+                    if mode == "publication_proxy"
+                    else "capture_interval_midpoint_with_provenance"
+                    if mode == "proposed"
+                    else "capture_interval_midpoint"
                 ),
             })
 
     return predictions
 
 
-def score_predictions(name, predictions, ground_truth):
+def bootstrap_mae_ci(errors, seed=42, replicates=10000):
+    if not errors:
+        return None, None
+
+    rng = random.Random(seed)
+    sample_means = sorted(
+        sum(rng.choice(errors) for _ in range(len(errors))) / len(errors)
+        for _ in range(replicates)
+    )
+
+    def percentile(probability):
+        position = (len(sample_means) - 1) * probability
+        lower = int(position)
+        upper = min(lower + 1, len(sample_means) - 1)
+        fraction = position - lower
+        return sample_means[lower] * (1 - fraction) + sample_means[upper] * fraction
+
+    return percentile(0.025), percentile(0.975)
+
+
+def score_predictions(name, split, predictions, ground_truth):
     remaining = list(predictions)
     matched = []
-    false_positive = []
+    false_negative = []
 
     for gt in ground_truth:
-        gt_time = gt["_date"]
         candidates = []
 
         for index, pred in enumerate(remaining):
@@ -230,13 +255,9 @@ def score_predictions(name, predictions, ground_truth):
                 continue
             if pred["event_type"] != gt["event_type"]:
                 continue
-
-            lower = pred["interval_start"]
-            upper = pred["interval_end"]
-
-            if lower <= gt_time <= upper:
-                estimate = pred["predicted_time"]
-                error = abs((estimate - gt_time).total_seconds())
+            if pred["artifact_before"] == gt.get("before_artifact_id") \
+                    and pred["artifact_after"] == gt.get("after_artifact_id"):
+                error = abs((pred["predicted_time"] - gt["_date"]).total_seconds())
                 candidates.append((error, index))
 
         if candidates:
@@ -244,20 +265,26 @@ def score_predictions(name, predictions, ground_truth):
             pred = remaining.pop(index)
             matched.append((gt, pred))
         else:
-            false_positive.append(gt)
+            false_negative.append(gt)
 
     tp = len(matched)
     fp = len(predictions) - tp
-    fn = len(ground_truth) - tp
+    fn = len(false_negative)
 
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
 
-    errors = [
+    errors = sorted([
         abs((pred["predicted_time"] - gt["_date"]).total_seconds()) / 86400
         for gt, pred in matched
+    ])
+    midpoint_errors = [
+        abs((pred["midpoint_estimate"] - gt["_date"]).total_seconds()) / 86400
+        for gt, pred in matched
     ]
+    ci_lower, ci_upper = bootstrap_mae_ci(errors)
+    midpoint_ci_lower, midpoint_ci_upper = bootstrap_mae_ci(midpoint_errors)
 
     ordered = sorted(matched, key=lambda x: x[0]["_date"])
     comparable = 0
@@ -272,20 +299,47 @@ def score_predictions(name, predictions, ground_truth):
                 correct += pred_a["predicted_time"] < pred_b["predicted_time"]
 
     return {
+        "split": split,
         "method": name,
         "ground_truth_events": len(ground_truth),
         "predicted_events": len(predictions),
         "matched_events": tp,
         "false_positives": fp,
         "false_negatives": fn,
-        "event_precision": precision,
-        "event_recall": recall,
-        "event_f1": f1,
-        "temporal_mae_days": sum(errors) / len(errors) if errors else "N/A",
+        "precision": precision,
+        "recall": recall,
+        "f1_score": f1,
+        "predicted_time_mae_days": sum(errors) / len(errors) if errors else "N/A",
+        "mae_ci95_lower_days": ci_lower if ci_lower is not None else "N/A",
+        "mae_ci95_upper_days": ci_upper if ci_upper is not None else "N/A",
+        "midpoint_mae_days": (
+            sum(midpoint_errors) / len(midpoint_errors)
+            if midpoint_errors else "N/A"
+        ),
+        "midpoint_mae_ci95_lower_days": (
+            midpoint_ci_lower if midpoint_ci_lower is not None else "N/A"
+        ),
+        "midpoint_mae_ci95_upper_days": (
+            midpoint_ci_upper if midpoint_ci_upper is not None else "N/A"
+        ),
         "ordering_accuracy": correct / comparable if comparable else "N/A",
         "comparable_event_pairs": comparable,
+        "mean_interval_width_days": (
+            sum((pred["interval_end"] - pred["interval_start"]).total_seconds()
+                / 86400 for pred in predictions) / len(predictions)
+            if predictions else "N/A"
+        ),
+        "mae_evaluated_events": tp,
         "status": "computed" if ground_truth else "ground_truth_unavailable",
-    }, matched
+    }, matched, remaining, false_negative
+
+
+METHODS = [
+    ("Capture-Time Baseline", "capture"),
+    ("Simple Midpoint Baseline", "simple_midpoint"),
+    ("Publication-Time Proxy (No Provenance)", "publication_proxy"),
+    ("Proposed HDFR", "proposed"),
+]
 
 
 def detect_temporal_conflict(assertions):
@@ -420,6 +474,7 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
         snapshots_path = dataset / "snapshots.csv"
 
     events_path = dataset / "ground_truth" / "events.csv"
+    entity_splits_path = dataset / "ground_truth" / "exp04_entity_splits.csv"
     temporal_assertions_path = dataset / "temporal_assertions.csv"
     temporal_labels_path = (
         dataset / "ground_truth" / "temporal_conflict_labels.csv"
@@ -429,6 +484,8 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
         raise FileNotFoundError(f"Missing snapshots file: {snapshots_path}")
     if not events_path.exists():
         raise FileNotFoundError(f"Missing event ground truth: {events_path}")
+    if not entity_splits_path.exists():
+        raise FileNotFoundError(f"Missing EXP04 entity splits: {entity_splits_path}")
     if not temporal_assertions_path.exists():
         raise FileNotFoundError(
             f"Missing temporal-conflict inputs: {temporal_assertions_path}"
@@ -440,6 +497,13 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
 
     snapshots = read_csv(snapshots_path)
     raw_gt = read_csv(events_path)
+    split_rows = read_csv(entity_splits_path)
+    entity_splits = {row["entity_id"]: row["split"] for row in split_rows}
+    if len(entity_splits) != len(split_rows):
+        raise ValueError("EXP04 entity split labels contain duplicate entities.")
+    if set(entity_splits.values()) != {"dev", "test"}:
+        raise ValueError("EXP04 entity splits must include dev and test only.")
+
     temporal_assertions = read_csv(temporal_assertions_path)
     temporal_labels = read_csv(temporal_labels_path)
     temporal_conflict_audit, temporal_conflict_metrics = (
@@ -462,53 +526,192 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
             **row,
             "entity_id": str(row.get("entity_id") or "").strip(),
             "event_type": str(row.get("event_type") or "").strip().casefold(),
+            "split": str(row.get("split") or "").strip(),
+            "before_artifact_id": str(row.get("before_artifact_id") or "").strip(),
+            "after_artifact_id": str(row.get("after_artifact_id") or "").strip(),
             "_date": event_date,
         })
 
-    methods = [
-        ("Capture-Time Baseline", "capture"),
-        ("Event-Time without Provenance", "publication"),
-        ("Proposed Provenance-Aware", "proposed"),
-    ]
+    event_split_counts = {
+        split: sum(row["split"] == split for row in ground_truth)
+        for split in ("dev", "test")
+    }
+    if event_split_counts != {"dev": 15, "test": 13}:
+        raise ValueError(
+            "EXP04 requires the fixed 15-event development / 13-event test split; "
+            f"found {event_split_counts}."
+        )
+    if any(entity_splits.get(row["entity_id"]) != row["split"]
+           for row in ground_truth):
+        raise ValueError("events.csv split values disagree with exp04_entity_splits.csv.")
 
     metrics = []
     audit = []
     matched_rows = []
+    event_prediction_rows = []
+    interval_metrics = []
+    matches_by_method = defaultdict(list)
 
-    for name, mode in methods:
-        predictions = build_predictions(snapshots, root, mode)
-        result, matches = score_predictions(name, predictions, ground_truth)
-        metrics.append(result)
+    for name, mode in METHODS:
+        all_predictions = build_predictions(snapshots, root, mode)
+        for split in ("dev", "test"):
+            predictions = [
+                row for row in all_predictions
+                if entity_splits.get(row["entity_id"]) == split
+            ]
+            split_ground_truth = [
+                row for row in ground_truth if row["split"] == split
+            ]
+            result, matches, false_positives, false_negatives = score_predictions(
+                name, split, predictions, split_ground_truth
+            )
+            metrics.append(result)
 
-        for pred in predictions:
-            audit.append({
-                "method": name,
-                "entity_id": pred["entity_id"],
-                "event_type": pred["event_type"],
-                "interval_start": pred["interval_start"].isoformat(),
-                "interval_end": pred["interval_end"].isoformat(),
-                "predicted_time": pred["predicted_time"].isoformat(),
-                "artifact_before": pred["artifact_before"],
-                "artifact_after": pred["artifact_after"],
-                "provenance_complete": pred["provenance_complete"],
-                "temporal_basis": pred["temporal_basis"],
-            })
+            matched_by_pair = {
+                (pred["artifact_before"], pred["artifact_after"]): gt
+                for gt, pred in matches
+            }
+            false_positive_pairs = {
+                (pred["artifact_before"], pred["artifact_after"])
+                for pred in false_positives
+            }
 
-        for gt, pred in matches:
-            matched_rows.append({
-                "method": name,
-                "event_id": gt.get("event_id"),
-                "entity_id": gt["entity_id"],
-                "event_type": gt["event_type"],
-                "ground_truth_date": day_string(gt["_date"]),
-                "predicted_time": pred["predicted_time"].isoformat(),
-                "interval_start": pred["interval_start"].isoformat(),
-                "interval_end": pred["interval_end"].isoformat(),
-                "absolute_error_days": abs(
+            for pred in predictions:
+                gt = matched_by_pair.get(
+                    (pred["artifact_before"], pred["artifact_after"])
+                )
+                is_false_positive = (
+                    pred["artifact_before"], pred["artifact_after"]
+                ) in false_positive_pairs
+                prediction_id = (
+                    f"{pred['entity_id']}:{pred['event_type']}:"
+                    f"{pred['artifact_before']}->{pred['artifact_after']}"
+                )
+                reference_time = gt["_date"].isoformat() if gt else ""
+                absolute_error = (
+                    abs((pred["predicted_time"] - gt["_date"]).total_seconds()) / 86400
+                    if gt else ""
+                )
+                audit.append({
+                    "record_type": "prediction",
+                    "split": split,
+                    "method": name,
+                    "predicted_event_id": prediction_id,
+                    "matched_event_id": gt.get("event_id", "") if gt else "",
+                    "reference_event_time": reference_time,
+                    "entity_id": pred["entity_id"],
+                    "event_type": pred["event_type"],
+                    "artifact_before": pred["artifact_before"],
+                    "artifact_after": pred["artifact_after"],
+                    "predicted_interval_start": pred["interval_start"].isoformat(),
+                    "predicted_interval_end": pred["interval_end"].isoformat(),
+                    "midpoint_estimate": pred["midpoint_estimate"].isoformat(),
+                    "predicted_time": pred["predicted_time"].isoformat(),
+                    "absolute_error_days": absolute_error,
+                    "is_matched": bool(gt),
+                    "false_positive": is_false_positive,
+                    "false_negative": False,
+                    "provenance_complete": pred["provenance_complete"],
+                    "temporal_basis": pred["temporal_basis"],
+                })
+                event_prediction_rows.append({
+                    "split": split,
+                    "method": name,
+                    "predicted_event_id": prediction_id,
+                    "entity_id": pred["entity_id"],
+                    "event_type": pred["event_type"],
+                    "artifact_before": pred["artifact_before"],
+                    "artifact_after": pred["artifact_after"],
+                    "predicted_interval_start": pred["interval_start"].isoformat(),
+                    "predicted_interval_end": pred["interval_end"].isoformat(),
+                    "midpoint_estimate": pred["midpoint_estimate"].isoformat(),
+                    "predicted_time": pred["predicted_time"].isoformat(),
+                    "provenance_complete": pred["provenance_complete"],
+                    "temporal_basis": pred["temporal_basis"],
+                })
+
+            for gt in false_negatives:
+                audit.append({
+                    "record_type": "missed_event",
+                    "split": split,
+                    "method": name,
+                    "predicted_event_id": "",
+                    "matched_event_id": "",
+                    "reference_event_time": gt["_date"].isoformat(),
+                    "entity_id": gt["entity_id"],
+                    "event_type": gt["event_type"],
+                    "artifact_before": gt["before_artifact_id"],
+                    "artifact_after": gt["after_artifact_id"],
+                    "predicted_interval_start": "",
+                    "predicted_interval_end": "",
+                    "midpoint_estimate": "",
+                    "predicted_time": "",
+                    "absolute_error_days": "",
+                    "is_matched": False,
+                    "false_positive": False,
+                    "false_negative": True,
+                    "provenance_complete": False,
+                    "temporal_basis": "",
+                })
+
+            for gt, pred in matches:
+                absolute_error = abs(
                     (pred["predicted_time"] - gt["_date"]).total_seconds()
-                ) / 86400,
-                "artifact_before": pred["artifact_before"],
-                "artifact_after": pred["artifact_after"],
+                ) / 86400
+                midpoint_error = abs(
+                    (pred["midpoint_estimate"] - gt["_date"]).total_seconds()
+                ) / 86400
+                matched_row = {
+                    "split": split,
+                    "method": name,
+                    "event_id": gt["event_id"],
+                    "entity_id": gt["entity_id"],
+                    "event_type": gt["event_type"],
+                    "reference_event_time": gt["_date"].isoformat(),
+                    "predicted_event_id": (
+                        f"{pred['entity_id']}:{pred['event_type']}:"
+                        f"{pred['artifact_before']}->{pred['artifact_after']}"
+                    ),
+                    "predicted_time": pred["predicted_time"].isoformat(),
+                    "predicted_interval_start": pred["interval_start"].isoformat(),
+                    "predicted_interval_end": pred["interval_end"].isoformat(),
+                    "midpoint_estimate": pred["midpoint_estimate"].isoformat(),
+                    "absolute_error_days": absolute_error,
+                    "midpoint_absolute_error_days": midpoint_error,
+                    "artifact_before": pred["artifact_before"],
+                    "artifact_after": pred["artifact_after"],
+                    "provenance_complete": pred["provenance_complete"],
+                }
+                matched_rows.append(matched_row)
+                matches_by_method[name].append(matched_row)
+
+            covered = sum(
+                pred["interval_start"] <= gt["_date"] <= pred["interval_end"]
+                for gt, pred in matches
+            )
+            interval_distances = []
+            for gt, pred in matches:
+                if gt["_date"] < pred["interval_start"]:
+                    distance = pred["interval_start"] - gt["_date"]
+                elif gt["_date"] > pred["interval_end"]:
+                    distance = gt["_date"] - pred["interval_end"]
+                else:
+                    distance = timedelta(0)
+                interval_distances.append(distance.total_seconds() / 86400)
+            interval_metrics.append({
+                "split": split,
+                "method": name,
+                "evaluated_intervals": len(predictions),
+                "interval_coverage_count": covered,
+                "interval_coverage_rate": (
+                    covered / len(matches) if matches else "N/A"
+                ),
+                "mean_interval_width_days": result["mean_interval_width_days"],
+                "interval_distance_mae_days": (
+                    sum(interval_distances) / len(interval_distances)
+                    if interval_distances else "N/A"
+                ),
+                "midpoint_mae_days": result["midpoint_mae_days"],
             })
 
     out = Path(output_dir)
@@ -518,6 +721,18 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
     write_csv(out / "exp04_metrics.csv", metrics)
     write_csv(out / "exp04_prediction_audit.csv", audit)
     write_csv(out / "exp04_matched_events.csv", matched_rows)
+    write_csv(out / "exp04_event_predictions.csv", event_prediction_rows)
+    write_csv(out / "exp04_interval_metrics.csv", interval_metrics)
+    method_match_files = {
+        "Capture-Time Baseline": "exp04_capture_time_baseline_matches.csv",
+        "Simple Midpoint Baseline": "exp04_simple_midpoint_baseline_matches.csv",
+        "Publication-Time Proxy (No Provenance)": (
+            "exp04_publication_time_proxy_matches.csv"
+        ),
+        "Proposed HDFR": "exp04_proposed_provenance_aware_matches.csv",
+    }
+    for method, filename in method_match_files.items():
+        write_csv(out / filename, matches_by_method[method])
     write_csv(
         out / "exp04_temporal_conflict_audit.csv",
         temporal_conflict_audit,
@@ -530,17 +745,44 @@ def run(dataset_root="data/dataset_a", output_dir="results/exp04"):
     summary = {
         "snapshots": len(snapshots),
         "controlled_ground_truth_events": len(ground_truth),
+        "development_events": event_split_counts["dev"],
+        "test_events": event_split_counts["test"],
         "prediction_count_by_method": {
-            row["method"]: row["predicted_events"] for row in metrics
+            name: sum(row["predicted_events"] for row in metrics
+                      if row["method"] == name)
+            for name, _ in METHODS
+        },
+        "test_set_used_for_parameter_selection": False,
+        "table_11_source": "exp04_metrics.csv; generated directly by this run",
+        "method_definitions": {
+            "Capture-Time Baseline": (
+                "Use the Capture Time of the first changed snapshot."
+            ),
+            "Simple Midpoint Baseline": (
+                "Use the midpoint of adjacent Capture Times; no provenance gate."
+            ),
+            "Publication-Time Proxy (No Provenance)": (
+                "Use the midpoint of adjacent Publication Times as an unverified "
+                "event-time proxy; Event Time ground truth is never an input."
+            ),
+            "Proposed HDFR": (
+                "Use the Capture-Time interval midpoint only when both snapshots "
+                "have source URI, archive URI, and local HTML payload."
+            ),
+        },
+        "mae_confidence_interval": {
+            "method": "nonparametric percentile bootstrap",
+            "confidence_level": 0.95,
+            "replicates": 10000,
+            "seed": 42,
+            "basis": "matched events only; unmatched events reported as FN",
         },
         "methodology": (
-            "Events are detected from adjacent snapshot changes. "
-            "The event date is evaluated against the interval between "
-            "the last old snapshot and first changed snapshot. "
-            "Capture time is never asserted to be the event time. "
-            "Proposed mode additionally requires source URI, archive URI "
-            "and both local HTML payloads. Its midpoint is an interval "
-            "estimate, not an independently observed event timestamp."
+            "All four methods detect adjacent snapshot changes from the same "
+            "snapshot inputs, are scored against the same split-specific event "
+            "labels, and are matched by entity, type, and exact adjacent artifact "
+            "pair. The test split is held out from parameter selection. "
+            "Ground-truth Event Time is used only for scoring."
         ),
         "temporal_conflict_evaluation": {
             "detector": "exact_source_or_interval_v1",

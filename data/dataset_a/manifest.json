@@ -1,6 +1,6 @@
 {
   "dataset": "Dataset A - Controlled Historical Benchmark",
-  "generator_version": "2.2",
+  "generator_version": "2.3",
   "seed": 42,
   "entity_count": 30,
   "snapshots_per_entity": 24,
@@ -15,6 +15,7 @@
     "entity_match_labels": 74,
     "metadata_quality_labels": 64,
     "evidence_quality_labels": 20,
+    "exp04_entity_splits": 30,
     "temporal_assertions": 364,
     "temporal_conflict_labels": 196
   },
@@ -68,11 +69,53 @@
       "reference_interval_violation": 28,
       "shared_reference_mismatch": 28,
       "two_source_disagreement": 28
+    },
+    "event_splits": {
+      "dev": 15,
+      "test": 13
+    },
+    "exp04_entity_splits": {
+      "dev": 15,
+      "test": 15
     }
   },
   "temporal_conflict_protocol": {
     "split_unit": "entity_id",
     "development_entities": [
+      "E001",
+      "E003",
+      "E004",
+      "E010",
+      "E011",
+      "E012",
+      "E014",
+      "E017",
+      "E018",
+      "E020",
+      "E021",
+      "E025",
+      "E026",
+      "E029",
+      "E030"
+    ],
+    "test_entities": [
+      "E002",
+      "E005",
+      "E006",
+      "E007",
+      "E008",
+      "E009",
+      "E013",
+      "E015",
+      "E016",
+      "E019",
+      "E022",
+      "E023",
+      "E024",
+      "E027",
+      "E028"
+    ],
+    "development_event_entities": [
       "E003",
       "E010",
       "E011",
@@ -85,7 +128,7 @@
       "E029",
       "E030"
     ],
-    "test_entities": [
+    "test_event_entities": [
       "E002",
       "E006",
       "E007",
@@ -98,6 +141,8 @@
       "E027",
       "E028"
     ],
+    "development_event_count": 15,
+    "test_event_count": 13,
     "parameter_selection": "development_only",
     "test_set_used_for_parameter_selection": false
   },
