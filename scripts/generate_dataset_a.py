@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET_DIR = PROJECT_ROOT / "data" / "dataset_a"
 SNAPSHOTS_PER_ENTITY = 24
 START_DATE = datetime(2020, 1, 1, tzinfo=timezone.utc)
-GENERATOR_VERSION = "2.0"
+GENERATOR_VERSION = "2.1"
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -36,6 +36,14 @@ def write_csv(path: Path, fields: list[str], rows: list[dict[str, Any]]) -> None
 
 def format_date(value: datetime) -> str:
     return value.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def sample_event_time(before: datetime, after: datetime, rng: random.Random) -> datetime:
+    """Sample a reproducible second strictly inside a snapshot reference interval."""
+    interval_seconds = int((after - before).total_seconds())
+    if interval_seconds < 2:
+        raise ValueError("Event reference interval must contain an interior second.")
+    return before + timedelta(seconds=rng.randrange(1, interval_seconds))
 
 
 def slugify(value: str) -> str:
@@ -159,8 +167,8 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
     rng = random.Random(seed)
     entities_file = dataset_dir / "ground_truth" / "entities.csv"
     entities = read_csv(entities_file)
-    if len(entities) < 24:
-        raise ValueError(f"Dataset A needs at least 24 entities, found {len(entities)}.")
+    if len(entities) != 30:
+        raise ValueError(f"Dataset A requires exactly 30 entities, found {len(entities)}.")
 
     raw_dir = dataset_dir / "raw"
     metadata_dir = dataset_dir / "metadata"
@@ -220,7 +228,7 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             identity_by_id[artifact_id] = (name, domain)
 
     duplicate_rows: list[dict[str, str]] = []
-    for entity_id in exact_entities:
+    for entity_id in sorted(exact_entities):
         previous_id, current_id = f"{entity_id}_S21", f"{entity_id}_S22"
         html_by_id[current_id] = html_by_id[previous_id]
         duplicate_rows.append({
@@ -231,7 +239,7 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             "duplicate_type": "exact",
             "notes": "Same-entity snapshots with byte-identical HTML.",
         })
-    for entity_id in near_entities:
+    for entity_id in sorted(near_entities):
         previous_id, current_id = f"{entity_id}_S22", f"{entity_id}_S23"
         html_by_id[current_id] = html_by_id[previous_id].replace(
             "<main>", '<main data-capture="secondary">'
@@ -251,6 +259,7 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
     event_rows: list[dict[str, str]] = []
     evidence_rows: list[dict[str, str]] = []
     quality_rows: list[dict[str, str]] = []
+    event_boundary_artifacts: set[str] = set()
     artifacts = [f'{entity["entity_id"]}_S{n:02d}'
                  for entity in entities for n in range(1, SNAPSHOTS_PER_ENTITY + 1)]
 
@@ -278,12 +287,21 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
                 previous_value = f'{slugify(entity["canonical_name"])}.org'
                 new_value = f'{slugify(entity["canonical_name"])}-global.org'
             if event_type:
-                event_time = format_date(capture_date)
+                reference_start = capture_date - timedelta(days=90)
+                event_time = format_date(
+                    sample_event_time(reference_start, capture_date, rng)
+                )
+                previous_artifact_id = f"{entity_id}_S{number - 1:02d}"
+                event_boundary_artifacts.update((previous_artifact_id, artifact_id))
                 event_rows.append({
                     "event_id": f"EV_{entity_id}_{event_type.upper()}",
                     "entity_id": entity_id,
                     "event_type": event_type,
                     "event_date": event_time,
+                    "before_artifact_id": previous_artifact_id,
+                    "after_artifact_id": artifact_id,
+                    "reference_start": format_date(reference_start),
+                    "reference_end": format_date(capture_date),
                     "previous_value": previous_value,
                     "new_value": new_value,
                     "description": (
@@ -359,7 +377,10 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
                     })
 
     # Missing and inconsistent metadata are sampled from disjoint groups.
-    remaining = list(artifacts)
+    remaining = [
+        artifact_id for artifact_id in artifacts
+        if artifact_id not in event_boundary_artifacts
+    ]
     missing_capture = set(rng.sample(remaining, 24))
     remaining = [item for item in remaining if item not in missing_capture]
     missing_publication = set(rng.sample(remaining, 12))
@@ -384,25 +405,25 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
             "notes": note,
         })
 
-    for artifact_id in missing_capture:
+    for artifact_id in sorted(missing_capture):
         rows_by_id[artifact_id]["capture_time"] = ""
         add_quality(artifact_id, "capture_time", "missing_timestamp",
                     "Capture timestamp intentionally omitted.")
-    for artifact_id in missing_publication:
+    for artifact_id in sorted(missing_publication):
         rows_by_id[artifact_id]["publication_time"] = ""
         add_quality(artifact_id, "publication_time", "missing_metadata",
                     "Publication timestamp intentionally omitted.")
-    for artifact_id in missing_source:
+    for artifact_id in sorted(missing_source):
         rows_by_id[artifact_id]["source_uri"] = ""
         add_quality(artifact_id, "source_uri", "missing_metadata",
                     "Source URI intentionally omitted.")
-    for artifact_id in capture_conflicts:
+    for artifact_id in sorted(capture_conflicts):
         row = rows_by_id[artifact_id]
         actual = datetime.strptime(row["capture_time"], "%Y-%m-%dT%H:%M:%SZ")
         row["capture_time"] = format_date(actual - timedelta(days=365))
         add_quality(artifact_id, "capture_time", "timestamp_conflict",
                     "Capture timestamp predates publication_time; intentionally inconsistent.")
-    for artifact_id in event_conflicts:
+    for artifact_id in sorted(event_conflicts):
         row = rows_by_id[artifact_id]
         actual = datetime.strptime(row["event_time"], "%Y-%m-%dT%H:%M:%SZ")
         row["event_time"] = format_date(actual + timedelta(days=90))
@@ -479,7 +500,8 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
         "changed_element", "ground_truth", "description",
     ], change_rows)
     write_csv(ground_truth_dir / "events.csv", [
-        "event_id", "entity_id", "event_type", "event_date", "previous_value",
+        "event_id", "entity_id", "event_type", "event_date", "before_artifact_id",
+        "after_artifact_id", "reference_start", "reference_end", "previous_value",
         "new_value", "description", "evidence_status",
     ], event_rows)
     write_csv(ground_truth_dir / "duplicate_labels.csv", [
@@ -507,6 +529,8 @@ def generate_dataset(dataset_dir: Path, seed: int) -> dict[str, Any]:
         "snapshots_per_entity": SNAPSHOTS_PER_ENTITY,
         "snapshot_count": len(metadata_rows),
         "counts": {
+            "metadata": len(metadata_rows),
+            "entities": len(entities),
             "entity_labels": len(entity_label_rows),
             "change_labels": len(change_rows),
             "events": len(event_rows),

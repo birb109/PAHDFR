@@ -70,7 +70,8 @@ class DatasetALoader:
                     "collection_time": import_time,
                     "publication_time": self._optional(row.get("publication_time")),
                     "modification_time": self._optional(row.get("modification_time")),
-                    "event_time": self._optional(row.get("event_time")),
+                    # Dataset A Event Time is held-out ground truth, not algorithm input.
+                    "event_time": None,
                     "content_hash": actual_hash,
                     "storage_path": str(html_path),
                     "mime_type": "text/html",

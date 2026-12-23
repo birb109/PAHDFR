@@ -73,7 +73,9 @@ content or a different source URL.
 Dataset A is a controlled synthetic benchmark, not external evidence of
 real-world performance. The checked-in default contains 30 entities and 24
 snapshots per entity (720 snapshots). Ground truth is stored separately from
-the HTML and metadata provided to Algorithms 1–3.
+the HTML provided to Algorithms 1–3. Although Event Time is preserved in
+Dataset A metadata for evaluation, the importer withholds it from the
+algorithms.
 
 Regenerate the benchmark and validate its files:
 
@@ -84,7 +86,11 @@ python scripts\validate_dataset_a.py
 
 The seed is recorded in `data/dataset_a/manifest.json`; use the same seed and
 entity table to reproduce the same outputs. `--dataset-dir` may point the
-generator at another Dataset A directory. Do not edit generated CSV/HTML files
+generator at another Dataset A directory. Event times are sampled with the
+recorded seed strictly between the last unchanged snapshot and the first
+changed snapshot; those timestamps and their reference boundaries are retained
+in ground truth and metadata. The Dataset A importer deliberately withholds
+metadata Event Time from algorithm inputs. Do not edit generated CSV/HTML files
 manually; change the generator or the entity table and regenerate instead.
 
 The generated ground truth covers entity identity and change labels, rename
@@ -92,8 +98,8 @@ and domain-migration events, exact and near-duplicate artifacts, same-industry
 hard negatives, positive/negative/ambiguous entity-match pairs, missing or
 conflicting timestamps and metadata, and incomplete or contradictory page
 evidence. The manifest records per-table counts and label distributions;
-the validator checks references, deliberate edge cases, and every HTML
-SHA-256 hash.
+the validator checks references, event-time intervals, seeded reproducibility,
+deliberate edge cases, and every HTML SHA-256 hash.
 
 Scenario cohorts are assigned with a seeded shuffle and distributed across
 the entity list, rather than being selected to favor a particular algorithm.

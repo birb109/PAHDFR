@@ -1,11 +1,13 @@
 {
   "dataset": "Dataset A - Controlled Historical Benchmark",
-  "generator_version": "2.0",
+  "generator_version": "2.1",
   "seed": 42,
   "entity_count": 30,
   "snapshots_per_entity": 24,
   "snapshot_count": 720,
   "counts": {
+    "metadata": 720,
+    "entities": 30,
     "entity_labels": 720,
     "change_labels": 316,
     "events": 28,
